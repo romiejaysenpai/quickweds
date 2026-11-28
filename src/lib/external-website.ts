@@ -25,6 +25,12 @@ export const externalWebsiteConnectionSchema = z.object({
         .max(2048)
         .refine(value => !value || Boolean(normalizeExternalWebsiteUrl(value)), 'Use a valid https:// photo URL.')
         .optional(),
+    coupleEmail: z
+        .string()
+        .trim()
+        .max(254)
+        .refine(value => !value || (/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(value) && !value.toLowerCase().endsWith('.con')), 'Enter a valid notification email address.')
+        .optional(),
 }).superRefine((value, context) => {
     if (!value.rsvpPageEnabled) return;
     if (!value.externalWebsiteUrl || !value.weddingDate || !value.rsvpDeadline) {

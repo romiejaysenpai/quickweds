@@ -54,6 +54,36 @@ type WeddingPreview = {
 
 const LIGHT_BACKGROUND_STYLES = new Set(['white', 'cream', 'satin', 'paper', 'minimal', 'rose', 'linen']);
 
+const EMAIL_DOMAIN_CORRECTIONS: Record<string, string> = {
+    'gmail.con': 'gmail.com',
+    'gmial.com': 'gmail.com',
+    'gamil.com': 'gmail.com',
+    'gmail.co': 'gmail.com',
+    'yahoo.con': 'yahoo.com',
+    'yaho.com': 'yahoo.com',
+    'hotmail.con': 'hotmail.com',
+    'hotmial.com': 'hotmail.com',
+    'outlook.con': 'outlook.com',
+    'outlok.com': 'outlook.com',
+    'icloud.con': 'icloud.com',
+};
+
+function getEmailTypoSuggestion(rawEmail: string): string | null {
+    const trimmed = rawEmail.trim();
+    const atIndex = trimmed.lastIndexOf('@');
+    if (atIndex <= 0) return null;
+    const local = trimmed.slice(0, atIndex);
+    const domain = trimmed.slice(atIndex + 1).toLowerCase();
+    if (!domain) return null;
+    if (EMAIL_DOMAIN_CORRECTIONS[domain]) {
+        return `${local}@${EMAIL_DOMAIN_CORRECTIONS[domain]}`;
+    }
+    if (domain.endsWith('.con')) {
+        return `${local}@${domain.slice(0, -4)}.com`;
+    }
+    return null;
+}
+
 export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToken }: { weddingId: string; wedding?: WeddingPreview; verifiedGuest?: SearchedGuest; accessToken?: string }) {
     const events = (() => {
         if (Array.isArray(wedding?.rsvp_events)) return wedding.rsvp_events.filter((event) => event?.id && event?.name);
@@ -75,7 +105,7 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
     const isDark = visual.isDark && !hasLightOverride;
     const { isSharp, isVintage } = visual;
 
-    const fieldClass = `w-full min-h-[48px] border px-4 py-3 text-base outline-none transition-colors placeholder:text-text-secondary/65 focus:border-primary sm:px-5 sm:py-3.5 ${
+    const fieldClass = `box-border w-full max-w-full min-w-0 min-h-[48px] border px-4 py-3 text-base outline-none transition-colors placeholder:text-text-secondary/65 focus:border-primary sm:px-5 sm:py-3.5 ${
         isDark ? 'rounded-xl border-white/15 bg-white/[0.06] text-white placeholder:text-white/55' :
         isSharp ? 'rounded-none border-x-0 border-t-0 border-b border-black/25 bg-transparent px-1 sm:px-1 text-foreground focus:border-black' :
         isVintage ? 'rounded-sm border-[#d4c5b3] bg-white/75 text-foreground' :
@@ -140,7 +170,10 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
     const [accessMessage, setAccessMessage] = useState('');
     const [isRequestingAccess, setIsRequestingAccess] = useState(false);
     const [manageUrl, setManageUrl] = useState('');
+    const [submittedEmail, setSubmittedEmail] = useState('');
+    const [emailDeliveryOk, setEmailDeliveryOk] = useState(true);
     const isAttending = formData.attendance !== 'No';
+    const emailSuggestion = !activeVerifiedGuest ? getEmailTypoSuggestion(formData.guestEmail) : null;
 
     // Debounced guest list search with request cancellation
     useEffect(() => {
@@ -228,6 +261,16 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        const trimmedEmail = formData.guestEmail.trim();
+        if (!activeVerifiedGuest && trimmedEmail && trimmedEmail.toLowerCase().endsWith('.con')) {
+            const suggested = getEmailTypoSuggestion(trimmedEmail);
+            setSubmitError(
+                suggested
+                    ? `Please double-check your email address — did you mean ${suggested}?`
+                    : 'Please double-check your email domain (it ends in .con instead of .com).'
+            );
+            return;
+        }
         setIsSubmitting(true);
         setDuplicateError(false);
         setSubmitError(null);
@@ -280,6 +323,8 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
             }
 
             setManageUrl(result.manageRsvpUrl || '');
+            setSubmittedEmail(formData.guestEmail.trim());
+            setEmailDeliveryOk(result.notifications?.success !== false);
             setIsSubmitted(true);
 
             // Celebrate attending responses with lazily loaded confetti
@@ -316,13 +361,20 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
 
     if (isSubmitted) {
         return (
-            <motion.div data-wedding-card="true" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className={`p-6 sm:p-10 border text-center ${visual.cardClass}`}>
-                <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center">
+            <motion.div data-wedding-card="true" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className={`p-5 sm:p-10 border text-center ${visual.cardClass}`}>
+                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center">
                     <CheckCircle2 data-wedding-status="success" className="w-10 h-10 text-emerald-500" />
                 </div>
                 <h3 className="text-3xl font-serif mb-2 text-foreground">Thank You!</h3>
                 <p className="text-text-secondary italic">Your response has been received. Thank you for letting us know!</p>
-                {manageUrl && <a data-wedding-control="secondary" href={manageUrl} className="mt-5 inline-block underline">Update your response (link expires in 30 minutes)</a>}
+                {submittedEmail && (
+                    <p className="mt-3 text-xs leading-5 text-text-secondary break-words">
+                        {emailDeliveryOk
+                            ? `A confirmation email was sent to ${submittedEmail}. If you don't see it within a minute, check your Spam or Promotions folder.`
+                            : `Your RSVP is saved, though we couldn't deliver a confirmation email to ${submittedEmail} right now. Save your private update link below.`}
+                    </p>
+                )}
+                {manageUrl && <a data-wedding-control="secondary" href={manageUrl} className="mt-5 inline-block text-sm underline">Update your response (link expires in 30 minutes)</a>}
             </motion.div>
         );
     }
@@ -362,19 +414,19 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
                 </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5 text-left sm:space-y-6">
+            <form onSubmit={handleSubmit} className="min-w-0 space-y-5 text-left sm:space-y-6">
                 {/* Searchable guest list / Selected Guest Header */}
                 {activeVerifiedGuest ? (
-                    <div data-wedding-card="true" className={`flex items-center justify-between rounded-2xl border p-4 shadow-xs ${isDark ? 'border-primary/30 bg-primary/10' : 'border-primary/20 bg-primary/5'}`}>
-                        <div className="flex items-center gap-3">
-                            <div data-wedding-overlay="true" className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-sm">
+                    <div data-wedding-card="true" className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 shadow-xs ${isDark ? 'border-primary/30 bg-primary/10' : 'border-primary/20 bg-primary/5'}`}>
+                        <div className="flex min-w-0 items-center gap-3">
+                            <div data-wedding-overlay="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-sm">
                                 <UserCheck className="h-5 w-5" />
                             </div>
-                            <div>
+                            <div className="min-w-0">
                                 <p className="text-xs font-bold uppercase tracking-wider text-primary">Found on Guest List</p>
-                                <p className="font-serif text-lg font-bold">{activeVerifiedGuest.guestName}</p>
+                                <p className="break-words font-serif text-lg font-bold">{activeVerifiedGuest.guestName}</p>
                                 {activeVerifiedGuest.householdName && (
-                                    <p className={`text-xs ${isDark ? 'text-white/60' : 'text-text-secondary'}`}>Household: {activeVerifiedGuest.householdName}</p>
+                                    <p className={`break-words text-xs ${isDark ? 'text-white/60' : 'text-text-secondary'}`}>Household: {activeVerifiedGuest.householdName}</p>
                                 )}
                             </div>
                         </div>
@@ -511,9 +563,9 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
                 )}
 
                 {/* Email Address */}
-                <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                        <label className={labelClass}>Email Address (optional)</label>
+                <div className="min-w-0 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-1">
+                        <label className={labelClass}>Email Address (for RSVP confirmation)</label>
                         {selectedGuest?.hasEmail && (
                             <span className="text-xs text-text-secondary">
                                 Masked on file: {selectedGuest.maskedEmail}
@@ -523,11 +575,24 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
                     <input data-wedding-field="true"
                         readOnly={Boolean(activeVerifiedGuest)}
                         type="email"
-                        placeholder="For your RSVP confirmation"
+                        placeholder="you@example.com"
                         value={formData.guestEmail}
                         onChange={(e) => setFormData((prev) => ({ ...prev, guestEmail: e.target.value }))}
                         className={fieldClass}
                     />
+                    {emailSuggestion && (
+                        <button
+                            type="button"
+                            data-wedding-control="quiet"
+                            onClick={() => {
+                                setFormData((prev) => ({ ...prev, guestEmail: emailSuggestion }));
+                                setSubmitError(null);
+                            }}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-left text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
+                        >
+                            Did you mean <span className="underline">{emailSuggestion}</span>? Tap to fix
+                        </button>
+                    )}
                 </div>
 
                 {/* Attendance & Guest Count */}
@@ -674,7 +739,7 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
 
                 {/* Event Responses */}
                 {isAttending && events.length > 0 && (
-                    <fieldset data-wedding-card="true" className={`space-y-3 rounded-2xl border p-4 sm:p-5 ${isDark ? 'border-white/10 bg-white/[0.04]' : 'border-border bg-neutral/50'}`}>
+                    <fieldset data-wedding-card="true" className={`min-w-0 space-y-3 rounded-2xl border p-4 sm:p-5 ${isDark ? 'border-white/10 bg-white/[0.04]' : 'border-border bg-neutral/50'}`}>
                         <legend className={`px-2 text-sm font-bold ${isDark ? 'text-white' : 'text-foreground'}`}>Choose events</legend>
                         {events.map((event) => {
                             const response = formData.eventResponses.find((item) => item.eventId === event.id)?.attendance || 'Yes';

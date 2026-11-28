@@ -14,6 +14,7 @@ declare global {
 type VerifiedWedding = NonNullable<React.ComponentProps<typeof RSVPForm>['wedding']> & {
     bride_name?: string | null;
     groom_name?: string | null;
+    hero_image?: string | null;
     external_website_url?: string | null;
 };
 
@@ -73,32 +74,48 @@ export default function ManageRsvp() {
     const externalWebsite = verified?.wedding?.external_website_url
         ? normalizeExternalWebsiteUrl(verified.wedding.external_website_url)
         : null;
+    const heroPhoto = verified?.wedding?.hero_image
+        ? normalizeExternalWebsiteUrl(verified.wedding.hero_image)
+        : null;
     const coupleLabel = verified?.wedding
         ? [verified.wedding.bride_name, verified.wedding.groom_name].filter(Boolean).join(' & ')
         : '';
 
     return (
-        <main className="min-h-screen bg-[#FFF8F4] px-4 py-8 text-[#3A2A2D] sm:px-6 sm:py-14">
-            <div className="mx-auto max-w-2xl min-w-0">
+        <main className="min-h-[100dvh] w-full overflow-x-clip bg-[#FFF8F4] px-[max(0.875rem,env(safe-area-inset-left))] pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] text-[#3A2A2D] sm:px-6 sm:py-14">
+            <div className="mx-auto w-full max-w-2xl min-w-0">
                 {externalWebsite && (
                     <a
                         href={externalWebsite}
                         rel="noreferrer"
-                        className="mb-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-white px-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary"
+                        className="mb-5 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-border bg-white px-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary"
                     >
-                        <ArrowLeft className="h-4 w-4 shrink-0" /> Back to our wedding website
+                        <ArrowLeft className="h-4 w-4 shrink-0" />
+                        <span className="truncate">Back to our wedding website</span>
                     </a>
                 )}
 
-                <section className="overflow-hidden rounded-[2rem] border border-primary/20 bg-white p-5 shadow-xl shadow-primary/10 sm:p-10">
+                <section className="w-full min-w-0 overflow-hidden rounded-[1.5rem] border border-primary/20 bg-white p-4 shadow-xl shadow-primary/10 sm:rounded-[2rem] sm:p-10">
                     <header className="mb-6 border-b border-border/80 pb-6 text-center">
-                        <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
-                            <Heart className="h-5 w-5" strokeWidth={1.5} />
-                        </span>
-                        {coupleLabel && (
-                            <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">{coupleLabel}</p>
+                        {heroPhoto ? (
+                            <div className="mb-5 overflow-hidden rounded-2xl border border-primary/15 bg-neutral/80 p-1.5 sm:p-2">
+                                <img
+                                    src={heroPhoto}
+                                    alt={coupleLabel || 'Wedding'}
+                                    className="mx-auto block h-auto max-h-[44dvh] w-full rounded-xl object-contain sm:max-h-72"
+                                />
+                            </div>
+                        ) : (
+                            <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+                                <Heart className="h-5 w-5" strokeWidth={1.5} />
+                            </span>
                         )}
-                        <h1 className="mt-2 font-serif text-3xl font-bold text-foreground sm:text-4xl">
+                        {coupleLabel && (
+                            <p className="break-words text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                                {coupleLabel}
+                            </p>
+                        )}
+                        <h1 className="mt-2 font-serif text-2xl font-bold text-foreground sm:text-4xl">
                             Manage your RSVP
                         </h1>
                     </header>

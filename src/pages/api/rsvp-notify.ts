@@ -75,7 +75,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
         const { data: wedding, error: weddingError } = await db
             .from('weddings')
-            .select('id, user_id, bride_name, groom_name, wedding_date, wedding_time, venue_name, venue_address, maps_link, couple_email, contact_person, custom_domain, notify_on_rsvp, hero_image, couple_photo, gallery_images, invitation_image, reception_venue_photos')
+            .select('id, user_id, bride_name, groom_name, wedding_date, wedding_time, venue_name, venue_address, maps_link, couple_email, contact_person, custom_domain, external_website_url, planner_only, rsvp_page_enabled, notify_on_rsvp, hero_image, couple_photo, gallery_images, invitation_image, reception_venue_photos')
             .eq('id', safeWeddingId)
             .is('deleted_at', null)
             .maybeSingle();

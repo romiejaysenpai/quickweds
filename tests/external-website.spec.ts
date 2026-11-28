@@ -97,25 +97,32 @@ test('coordinator can view connection details but cannot change publishing', asy
   await expect(page.getByRole('button', { name: 'Save connection', exact: true })).toHaveCount(0);
 });
 
-for (const width of [320, 1280]) {
+for (const width of [320, 360, 390, 412, 768, 1280]) {
   test(`standalone RSVP submits through the existing RSVP API at ${width}px`, async ({ page }) => {
     await mockPlannerLayout(page);
     let submission: Record<string, unknown> | undefined;
-    await page.route('**/api/public/rsvp/page?**', route => route.fulfill({ json: { wedding: { ...connection, rsvp_page_enabled: true, rsvp_events: [], rsvp_allow_plus_ones: false, rsvp_allow_children: false, rsvp_search_guest_list: false } } }));
+    const heroDataSvg = 'https://ourwedding.example.test/couple-photo.jpg';
+    await page.route(heroDataSvg, route => route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><rect width="800" height="1000" fill="#f3d7dc"/></svg>' }));
+    await page.route('**/api/public/rsvp/page?**', route => route.fulfill({ json: { wedding: { ...connection, hero_image: heroDataSvg, rsvp_page_enabled: true, rsvp_events: [], rsvp_allow_plus_ones: false, rsvp_allow_children: false, rsvp_search_guest_list: false } } }));
     await page.route('**/api/public/rsvp', async route => {
       submission = route.request().postDataJSON();
-      return route.fulfill({ json: { success: true } });
+      return route.fulfill({ json: { success: true, notifications: { success: true } } });
     });
-    await page.setViewportSize({ width, height: 1000 });
+    await page.setViewportSize({ width, height: 844 });
     await page.goto(`/rsvp/${layoutWeddingId}`);
     await expect(page.getByRole('heading', { name: 'Alexandra & Christopher' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Alexandra & Christopher' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Back to our wedding website' })).toHaveAttribute('href', `${website}/`);
     await page.getByPlaceholder('Enter your full name').fill('Synthetic Wedding Guest');
+    await page.getByPlaceholder('you@example.com').fill('guest@gmail.con');
+    await expect(page.getByRole('button', { name: /Did you mean guest@gmail\.com/ })).toBeVisible();
+    await page.getByRole('button', { name: /Did you mean guest@gmail\.com/ }).click();
     expect(await escapedFields(page)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     await page.getByRole('button', { name: 'Submit RSVP', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Thank You!', exact: true })).toBeVisible();
-    await page.screenshot({ path: `/tmp/quickweds-standalone-rsvp-${width}.png`, fullPage: true });
-    expect(submission).toMatchObject({ weddingId: layoutWeddingId, guestName: 'Synthetic Wedding Guest', attendance: 'Yes', numGuests: 1 });
+    await expect(page.getByText(/A confirmation email was sent to guest@gmail\.com/)).toBeVisible();
+    expect(submission).toMatchObject({ weddingId: layoutWeddingId, guestName: 'Synthetic Wedding Guest', guestEmail: 'guest@gmail.com', attendance: 'Yes', numGuests: 1 });
   });
 }
 

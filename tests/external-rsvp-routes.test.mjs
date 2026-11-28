@@ -238,6 +238,7 @@ test('sendRsvpNotifications delivers couple alert, guest confirmation with exter
             getGuestConfirmationReact: (props) => { guestProps.push(props); return { type: 'guest', props }; },
         },
         '@/lib/rate-limiter': { sanitizeEmail: (v) => String(v || '').trim().toLowerCase() },
+        '@/lib/site-url': { getPublicAppUrl: () => 'https://example.test' },
     });
 
     const result = await sendRsvpNotifications(db, {
@@ -257,8 +258,11 @@ test('sendRsvpNotifications delivers couple alert, guest confirmation with exter
     assert.equal(inAppInserts[0].link, `/dashboard/${privateWedding.id}?tab=guests`);
     assert.equal(sentEmails.length, 2);
     assert.equal(sentEmails[0].to, 'couple-owner@example.test');
+    assert.equal(sentEmails[0].replyTo, 'guest@example.test');
     assert.match(coupleProps[0].dashboardUrl, /\/dashboard\/external-wedding$/);
+    assert.equal(coupleProps[0].confirmationImageUrl, 'https://cdn.example.test/couple-hero.jpg');
     assert.equal(sentEmails[1].to, 'guest@example.test');
+    assert.equal(sentEmails[1].replyTo, 'couple-owner@example.test');
     assert.equal(guestProps[0].weddingUrl, 'https://couple.example.test/');
     assert.equal(guestProps[0].confirmationImageUrl, 'https://cdn.example.test/couple-hero.jpg');
     assert.equal(guestProps[0].manageRsvpUrl, 'https://example.test/rsvp/manage#weddingId=external-wedding&rsvpId=r1&token=t1');
@@ -297,6 +301,7 @@ test('transactional RSVP emails fall back with deterministic idempotency when du
         });
         assert.equal(txRes.success, true);
         assert.equal(resendCalls.length, 1);
+        assert.equal(resendCalls[0].payload.text, 'Confirmed');
         assert.match(resendCalls[0].options.idempotencyKey, /^quickweds\/fallback\/[0-9a-f]{64}$/);
 
         const quotaRes = await emailModule.sendEmail({

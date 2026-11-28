@@ -164,7 +164,7 @@ function RsvpConfirmationHero({
                 {subheading ? <Text style={rsvpHeroSubheadingStyle}>{subheading}</Text> : null}
             </Section>
             <Section style={rsvpHeroImageFrameStyle}>
-                <Img src={image} alt={alt} width="536" style={rsvpHeroImageStyle} />
+                <Img src={image} alt={alt} style={rsvpHeroImageStyle} />
             </Section>
         </Section>
     );
@@ -257,20 +257,13 @@ function TimelineSteps({ steps }: { steps: { title: string; body: string }[] }) 
 }
 
 function GuestPassCard({ guestCode, checkInUrl, partyLabel }: { guestCode?: string; checkInUrl?: string; partyLabel: string }) {
-    const qrImageUrl = checkInUrl ? `https://quickchart.io/qr?size=240&margin=2&text=${encodeURIComponent(checkInUrl)}` : '';
-
     return (
         <Section style={guestPassStyle}>
             <Text style={guestPassKickerStyle}>QuickWeds Guest Pass</Text>
             <Text style={guestPassTitleStyle}>{partyLabel}</Text>
-            {qrImageUrl ? (
-                <Section style={qrWrapStyle}>
-                    <Img src={qrImageUrl} alt="Wedding check-in QR code" width="176" height="176" style={qrImageStyle} />
-                </Section>
-            ) : null}
             {guestCode ? <Text style={guestCodeStyle}>{guestCode}</Text> : null}
             <Text style={guestPassBodyStyle}>Keep this email nearby for reception, seating, and event-day updates.</Text>
-            {checkInUrl ? <Button href={checkInUrl} style={secondaryButtonStyle}>Open Guest Pass</Button> : null}
+            {checkInUrl ? <Button href={checkInUrl} style={secondaryButtonStyle}>Open Guest Pass &amp; QR</Button> : null}
         </Section>
     );
 }
@@ -433,20 +426,23 @@ export function CoupleRsvpNotificationEmail(props: WeddingEmailProps) {
     const isAttending = props.attendance === 'Yes';
     const plusOnes = Array.isArray(props.plusOneNames) ? props.plusOneNames.join(', ') : props.plusOneNames;
     const dashboardUrl = props.dashboardUrl || props.weddingUrl;
+    const coupleHeroImage = props.confirmationImageUrl || IMG.heroRsvp;
 
     return (
         <QuickWedsShell
             title="New RSVP Received"
             preview={`${props.guestName} responded ${props.attendance} for ${props.numGuests} guest${props.numGuests === 1 ? '' : 's'}.`}
             navItems={['Dashboard', 'Guests', 'RSVPs']}
-            hero={{
-                image: IMG.heroRsvp,
-                alt: 'New RSVP received',
-                eyebrow: 'Guest Response',
-                heading: 'A new RSVP just landed.',
-                subheading: props.weddingTitle || `${props.brideName} & ${props.groomName}`,
-                badge: isAttending ? 'Confirmed' : 'Updated',
-            }}
+            heroSlot={
+                <RsvpConfirmationHero
+                    image={coupleHeroImage}
+                    alt={`${props.brideName} and ${props.groomName}'s wedding`}
+                    eyebrow="Guest Response"
+                    heading="A new RSVP just landed."
+                    subheading={props.weddingTitle || `${props.brideName} & ${props.groomName}`}
+                    badge={isAttending ? 'Confirmed' : 'Updated'}
+                />
+            }
             footerNote={<Text style={footerTextStyle}>Manage this response from your <Link href={dashboardUrl} style={linkStyle}>QuickWeds dashboard</Link>.</Text>}
         >
             <Section style={contentSectionStyle}>
@@ -492,19 +488,22 @@ export function CoupleRsvpNotificationEmail(props: WeddingEmailProps) {
 }
 
 export function GuestReminderEmail(props: WeddingEmailProps) {
+    const reminderHeroImage = props.confirmationImageUrl || IMG.heroReminder;
     return (
         <QuickWedsShell
             title="Wedding Reminder"
             preview={`${props.brideName} and ${props.groomName}'s wedding is coming up. Review the date, venue, and map.`}
             navItems={['Reminder', 'Venue', 'Map']}
-            hero={{
-                image: IMG.heroReminder,
-                alt: 'Wedding countdown',
-                eyebrow: 'Friendly Reminder',
-                heading: 'The celebration is almost here.',
-                subheading: `${props.brideName} & ${props.groomName}`,
-                badge: 'Wedding Countdown',
-            }}
+            heroSlot={
+                <RsvpConfirmationHero
+                    image={reminderHeroImage}
+                    alt={`${props.brideName} and ${props.groomName}'s wedding`}
+                    eyebrow="Friendly Reminder"
+                    heading="The celebration is almost here."
+                    subheading={`${props.brideName} & ${props.groomName}`}
+                    badge="Wedding Countdown"
+                />
+            }
         >
             <Section style={contentSectionStyle}>
                 <PromoBand
@@ -673,33 +672,34 @@ const heroSubheadingStyle = {
 };
 
 const rsvpHeroPanelStyle = {
-    padding: '36px 34px 34px',
+    padding: '28px 20px 26px',
     backgroundColor: C.blush,
 };
 
 const rsvpHeroCopyStyle = {
-    padding: '0 24px 24px',
+    padding: '0 12px 20px',
     textAlign: 'center' as const,
 };
 
 const rsvpHeroImageFrameStyle = {
-    width: '536px',
-    maxWidth: '100%',
+    width: '100%',
+    maxWidth: '536px',
+    boxSizing: 'border-box' as const,
     margin: '0 auto',
-    padding: '10px',
+    padding: '8px',
     backgroundColor: C.white,
     border: `1px solid ${C.primaryLight}`,
-    borderRadius: '22px',
+    borderRadius: '20px',
 };
 
 const rsvpHeroImageStyle = {
     display: 'block',
     width: '100%',
-    maxWidth: '536px',
+    maxWidth: '100%',
     height: 'auto',
     maxHeight: '360px',
     objectFit: 'cover' as const,
-    borderRadius: '16px',
+    borderRadius: '14px',
 };
 
 const rsvpHeroHeadingStyle = {

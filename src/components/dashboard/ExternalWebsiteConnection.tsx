@@ -38,6 +38,7 @@ type ConnectionWedding = {
     rsvp_deadline: string | null;
     motif_color: string | null;
     hero_image?: string | null;
+    couple_email?: string | null;
     external_website_url: string | null;
     rsvp_page_enabled: boolean;
     planner_only: boolean;
@@ -53,6 +54,7 @@ type ConnectionForm = {
     rsvpDeadline: string;
     motifColor: string;
     heroImage: string;
+    coupleEmail: string;
     rsvpPageEnabled: boolean;
 };
 
@@ -78,6 +80,7 @@ function toForm(wedding: ConnectionWedding): ConnectionForm {
         rsvpDeadline: wedding.rsvp_deadline?.slice(0, 10) || '',
         motifColor: /^#[\da-f]{6}$/i.test(wedding.motif_color || '') ? wedding.motif_color! : '#D16C78',
         heroImage: wedding.hero_image || '',
+        coupleEmail: wedding.couple_email || '',
         rsvpPageEnabled: Boolean(wedding.rsvp_page_enabled),
     };
 }
@@ -103,6 +106,7 @@ function isFormDirty(form: ConnectionForm | null, saved: ConnectionWedding | nul
         form.rsvpDeadline !== base.rsvpDeadline ||
         form.motifColor.toLowerCase() !== base.motifColor.toLowerCase() ||
         form.heroImage !== base.heroImage ||
+        form.coupleEmail.trim().toLowerCase() !== base.coupleEmail.trim().toLowerCase() ||
         form.rsvpPageEnabled !== base.rsvpPageEnabled
     );
 }
@@ -120,6 +124,7 @@ export default function ExternalWebsiteConnection({ weddingId }: { weddingId: st
     const [copiedLink, setCopiedLink] = useState(false);
     const [platformTab, setPlatformTab] = useState<PlatformTab>('canva');
     const [uploadingPhoto, setUploadingPhoto] = useState(false);
+    const [defaultNotificationEmail, setDefaultNotificationEmail] = useState('');
 
     async function handlePhotoUpload(event: React.ChangeEvent<HTMLInputElement>) {
         const file = event.target.files?.[0];
@@ -178,6 +183,9 @@ export default function ExternalWebsiteConnection({ weddingId }: { weddingId: st
                 setSaved(result.wedding);
                 setForm(toForm(result.wedding));
                 setCanManage(Boolean(result.canManage));
+                if (typeof result.defaultNotificationEmail === 'string') {
+                    setDefaultNotificationEmail(result.defaultNotificationEmail);
+                }
             }
         })()
             .catch((reason) => {
@@ -541,6 +549,28 @@ export default function ExternalWebsiteConnection({ weddingId }: { weddingId: st
                                         />
                                     </label>
 
+                                    <div className="min-w-0 space-y-1.5">
+                                        <label className="block min-w-0 text-sm font-bold text-foreground">
+                                            RSVP notification email{' '}
+                                            <span className="font-normal text-text-secondary">(for new guest replies)</span>
+                                            <input
+                                                type="email"
+                                                maxLength={254}
+                                                placeholder={defaultNotificationEmail || 'couple@example.com'}
+                                                value={form.coupleEmail}
+                                                onChange={(event) =>
+                                                    setForm({ ...form, coupleEmail: event.target.value })
+                                                }
+                                                className={inputClass}
+                                            />
+                                        </label>
+                                        <p className="text-xs leading-5 text-text-secondary">
+                                            {defaultNotificationEmail
+                                                ? `Instant RSVP alerts go here (defaults to ${defaultNotificationEmail} if left blank). Guests also receive an instant confirmation email when they enter their email.`
+                                                : 'Instant RSVP alerts are sent here whenever a guest replies.'}
+                                        </p>
+                                    </div>
+
                                     {/* Couple / Email Photo Upload */}
                                     <div className="min-w-0 rounded-2xl border border-border/80 bg-neutral/50 p-4">
                                         <div className="flex flex-wrap items-start justify-between gap-2">
@@ -548,11 +578,11 @@ export default function ExternalWebsiteConnection({ weddingId }: { weddingId: st
                                                 <p className="text-sm font-bold text-foreground">
                                                     Couple photo{' '}
                                                     <span className="font-normal text-text-secondary">
-                                                        (for RSVP page &amp; emails)
+                                                        (RSVP page &amp; email header)
                                                     </span>
                                                 </p>
                                                 <p className="mt-1 text-xs leading-5 text-text-secondary">
-                                                    Add 1 photo to personalize your standalone RSVP page, guest RSVP confirmation emails, and thank-you notes.
+                                                    Displayed on your standalone RSVP page and attached in the header of automated RSVP confirmation, couple alert, and reminder emails.
                                                 </p>
                                             </div>
                                         </div>
@@ -699,11 +729,11 @@ export default function ExternalWebsiteConnection({ weddingId }: { weddingId: st
                                 >
                                     <div className="rounded-3xl border bg-white p-5 text-center shadow-sm" style={{ borderColor: `color-mix(in srgb, ${previewColor} 28%, #EAD6DA)` }}>
                                         {previewHeroPhoto ? (
-                                            <div className="mb-4 overflow-hidden rounded-2xl border border-border/70 bg-neutral">
+                                            <div className="mb-4 overflow-hidden rounded-2xl border border-border/70 bg-neutral/80">
                                                 <img
                                                     src={previewHeroPhoto}
                                                     alt="Guest RSVP photo preview"
-                                                    className="h-36 w-full object-cover"
+                                                    className="mx-auto h-auto max-h-48 w-full object-contain"
                                                 />
                                             </div>
                                         ) : (

@@ -5,6 +5,7 @@ import { sendEmail } from '@/lib/email';
 import { getCoupleNotificationReact, getGuestConfirmationReact } from '@/emails/quickweds-transactional';
 import { sanitizeEmail } from '@/lib/rate-limiter';
 import { normalizeExternalWebsiteUrl } from '@/lib/url-safety';
+import { getPublicAppUrl } from '@/lib/site-url';
 import { getWeddingPublicUrl } from '@/lib/wedding-slugs';
 
 type RsvpNotificationInput = {
@@ -63,7 +64,7 @@ function normalizeEmailImageUrl(url: string, rootDomain: string) {
     return '';
 }
 
-function getWeddingConfirmationImageUrl(wedding: Record<string, any>, rootDomain: string) {
+export function getWeddingConfirmationImageUrl(wedding: Record<string, any>, rootDomain = getRootDomain()) {
     const fields = [
         wedding.hero_image,
         wedding.couple_photo,
@@ -120,12 +121,13 @@ export async function sendRsvpNotifications(db: any, input: RsvpNotificationInpu
     // Never fall back to platform admin email — private guest RSVP PII belongs only to the couple.
 
     const rootDomain = getRootDomain();
+    const appBaseUrl = getPublicAppUrl().replace(/\/+$/, '');
     const externalUrl = typeof wedding.external_website_url === 'string' ? normalizeExternalWebsiteUrl(wedding.external_website_url) : null;
     const publicWeddingUrl = externalUrl || (wedding.custom_domain
         ? `https://${wedding.custom_domain}`
-        : getWeddingPublicUrl(`https://${rootDomain}`, { ...wedding, id: weddingId }));
-    const dashboardUrl = `https://${rootDomain}/dashboard/${weddingId}`;
-    const checkInUrl = seatLookupToken ? `https://${rootDomain}/seat/${encodeURIComponent(seatLookupToken)}` : '';
+        : getWeddingPublicUrl(appBaseUrl, { ...wedding, id: weddingId }));
+    const dashboardUrl = `${appBaseUrl}/dashboard/${weddingId}`;
+    const checkInUrl = seatLookupToken ? `${appBaseUrl}/seat/${encodeURIComponent(seatLookupToken)}` : '';
     const confirmationImageUrl = getWeddingConfirmationImageUrl(wedding, rootDomain);
 
     if (wedding.user_id) {
@@ -152,6 +154,7 @@ export async function sendRsvpNotifications(db: any, input: RsvpNotificationInpu
     if (recipientEmail && wedding.notify_on_rsvp !== false) {
         emailJobs.push(sendEmail({
             to: recipientEmail,
+            ...(guestEmail ? { replyTo: guestEmail } : {}),
             tracking:{key:`rsvp-owner:${weddingId}:${eventKey}:${Math.floor(Date.now()/600000)}`},
             subject: `${attendance === 'Yes' ? 'RSVP Confirmed' : 'RSVP Update'}: ${guestName} - ${wedding.bride_name} & ${wedding.groom_name}`,
             react: getCoupleNotificationReact({
@@ -170,6 +173,7 @@ export async function sendRsvpNotifications(db: any, input: RsvpNotificationInpu
                 weddingUrl: dashboardUrl,
                 dashboardUrl,
                 weddingTitle: `${wedding.bride_name} & ${wedding.groom_name}`,
+                confirmationImageUrl: confirmationImageUrl || undefined,
             }),
         }));
     }
@@ -177,6 +181,7 @@ export async function sendRsvpNotifications(db: any, input: RsvpNotificationInpu
     if (guestEmail) {
         emailJobs.push(sendEmail({
             to: guestEmail,
+            ...(recipientEmail ? { replyTo: recipientEmail } : {}),
             tracking:{key:`rsvp-guest:${weddingId}:${eventKey}:${Math.floor(Date.now()/600000)}`},
             subject: attendance === 'Yes' ? "We can't wait to see you! (RSVP Confirmation)" : 'RSVP Confirmation',
             react: getGuestConfirmationReact({

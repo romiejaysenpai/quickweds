@@ -85,6 +85,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
         if (eligibleGuests.length === 0) continue;
 
+        const reminderImageUrl = typeof wedding.hero_image === 'string'
+          ? normalizeExternalWebsiteUrl(wedding.hero_image)
+          : typeof wedding.couple_photo === 'string'
+            ? normalizeExternalWebsiteUrl(wedding.couple_photo)
+            : null;
         let sentCount = 0;
         for (const guest of eligibleGuests) {
           const react = getGuestReminderReact({
@@ -96,6 +101,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             venueName: wedding.venue_name,
             venueAddress: wedding.venue_address,
             weddingUrl,
+            confirmationImageUrl: reminderImageUrl || undefined,
             attendance: 'Yes',
             numGuests: guest.num_guests,
           });

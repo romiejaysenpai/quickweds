@@ -5,16 +5,16 @@ import { getWeddingAccess } from '@/lib/wedding-access';
 import { externalWebsiteConnectionSchema, normalizeExternalWebsiteUrl } from '@/lib/external-website';
 
 export const dynamic = 'force-dynamic';
-const columns = 'id,user_id,bride_name,groom_name,wedding_date,wedding_time,venue_name,rsvp_deadline,motif_color,hero_image,external_website_url,rsvp_page_enabled,planner_only';
+const columns = 'id,user_id,bride_name,groom_name,wedding_date,wedding_time,venue_name,rsvp_deadline,motif_color,hero_image,couple_email,notify_on_rsvp,external_website_url,rsvp_page_enabled,planner_only';
 const headers = { 'Cache-Control': 'private, no-store' };
 
 async function accessFor(db: any, user: Parameters<typeof getWeddingAccess>[1], id: string) {
     const access = await getWeddingAccess(db, user, id, { select: columns });
     return { ...access, canManage: ['owner', 'partner', 'admin'].includes(access.role || '') };
 }
-function payload(wedding: Record<string, unknown>, canManage: boolean) {
+function payload(wedding: Record<string, unknown>, canManage: boolean, fallbackOwnerEmail?: string | null) {
     const { user_id: _owner, ...safe } = wedding;
-    return { wedding: safe, canManage };
+    return { wedding: safe, canManage, ...(canManage && fallbackOwnerEmail ? { defaultNotificationEmail: fallbackOwnerEmail } : {}) };
 }
 function failure(error: unknown) {
     console.error('External website connection failed:', error);
@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
         const db = getSupabaseAdminClient() as any;
         const access = await accessFor(db, auth.user, id);
         if (!access.wedding || !access.role) return NextResponse.json({ error: 'Wedding not found or access denied.' }, { status: 403, headers });
-        return NextResponse.json(payload(access.wedding, access.canManage), { headers });
+        return NextResponse.json(payload(access.wedding, access.canManage, auth.user.email), { headers });
     } catch (error) { return failure(error); }
 }
 export async function PATCH(req: NextRequest) {
@@ -54,8 +54,11 @@ export async function PATCH(req: NextRequest) {
             ...(input.heroImage !== undefined
                 ? { hero_image: input.heroImage ? normalizeExternalWebsiteUrl(input.heroImage) : null }
                 : {}),
+            ...(input.coupleEmail !== undefined
+                ? { couple_email: input.coupleEmail ? input.coupleEmail.toLowerCase() : null, notify_on_rsvp: true }
+                : {}),
         }).eq('id', access.wedding.id).is('deleted_at', null).select(columns).single();
         if (error) throw error;
-        return NextResponse.json(payload(data, true), { headers });
+        return NextResponse.json(payload(data, true, auth.user.email), { headers });
     } catch (error) { return failure(error); }
 }

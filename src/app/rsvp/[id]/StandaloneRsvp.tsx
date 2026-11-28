@@ -72,7 +72,7 @@ export default function StandaloneRsvp({ weddingId }: { weddingId: string }) {
 
     return (
         <main
-            className="min-h-screen overflow-x-clip px-4 py-7 text-[#3A2A2D] sm:px-6 sm:py-14"
+            className="min-h-[100dvh] w-full overflow-x-clip px-[max(0.875rem,env(safe-area-inset-left))] pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] text-[#3A2A2D] sm:px-6 sm:py-12 md:py-16"
             style={
                 {
                     '--primary': color,
@@ -81,28 +81,29 @@ export default function StandaloneRsvp({ weddingId }: { weddingId: string }) {
                 } as CSSProperties
             }
         >
-            <div className="mx-auto max-w-2xl min-w-0">
+            <div className="mx-auto w-full max-w-2xl min-w-0">
                 {/* Top navigation bar */}
-                <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 sm:mb-6">
                     {website ? (
                         <a
                             href={website}
                             rel="noreferrer"
-                            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-white/95 px-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary"
+                            className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-border bg-white/95 px-3.5 text-xs font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary sm:px-4 sm:text-sm"
                         >
-                            <ArrowLeft className="h-4 w-4 shrink-0" /> Our wedding website
+                            <ArrowLeft className="h-4 w-4 shrink-0" />
+                            <span className="truncate">Our wedding website</span>
                         </a>
                     ) : (
                         <span />
                     )}
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-white/80 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-text-secondary">
-                        <Lock className="h-3 w-3 text-primary" /> Guest RSVP
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-white/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-text-secondary sm:text-[11px]">
+                        <Lock className="h-3 w-3 shrink-0 text-primary" /> Guest RSVP
                     </span>
                 </div>
 
                 {/* Stationery Invitation Card */}
                 <section
-                    className="relative overflow-hidden rounded-[2rem] border border-primary/20 bg-white shadow-2xl shadow-primary/10"
+                    className="relative w-full min-w-0 overflow-hidden rounded-[1.5rem] border border-primary/20 bg-white shadow-2xl shadow-primary/10 sm:rounded-[2rem]"
                     aria-label="Wedding RSVP"
                 >
                     {/* Top motif accent bar */}
@@ -114,13 +115,13 @@ export default function StandaloneRsvp({ weddingId }: { weddingId: string }) {
                         }}
                     />
 
-                    <div className="p-5 sm:p-10">
+                    <div className="min-w-0 p-4 sm:p-8 md:p-10">
                         {error ? (
-                            <div className="py-12 text-center">
+                            <div className="py-10 text-center sm:py-12">
                                 <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                                     <Heart className="h-6 w-6" strokeWidth={1.5} />
                                 </span>
-                                <h1 className="mt-5 font-serif text-3xl font-bold text-foreground">
+                                <h1 className="mt-5 font-serif text-2xl font-bold text-foreground sm:text-3xl">
                                     RSVP page unavailable
                                 </h1>
                                 <p role="alert" className="mx-auto mt-3 max-w-md text-sm leading-6 text-text-secondary">
@@ -135,7 +136,7 @@ export default function StandaloneRsvp({ weddingId }: { weddingId: string }) {
                                 </button>
                             </div>
                         ) : !wedding ? (
-                            <div role="status" className="flex min-h-72 flex-col items-center justify-center gap-3 text-center">
+                            <div role="status" className="flex min-h-64 flex-col items-center justify-center gap-3 text-center sm:min-h-72">
                                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                                     <Loader2 className="h-5 w-5 animate-spin" />
                                 </span>
@@ -143,13 +144,13 @@ export default function StandaloneRsvp({ weddingId }: { weddingId: string }) {
                             </div>
                         ) : (
                             <>
-                                <header className="mb-8 border-b border-border/80 pb-8 text-center">
+                                <header className="mb-6 border-b border-border/80 pb-6 text-center sm:mb-8 sm:pb-8">
                                     {heroPhoto ? (
-                                        <div className="mb-6 overflow-hidden rounded-2xl border border-primary/15 bg-neutral shadow-sm">
+                                        <div className="relative mb-5 overflow-hidden rounded-2xl border border-primary/15 bg-neutral/80 p-1.5 shadow-sm sm:mb-6 sm:p-2">
                                             <img
                                                 src={heroPhoto}
                                                 alt={`${wedding.bride_name} & ${wedding.groom_name}`}
-                                                className="h-52 w-full object-cover sm:h-64"
+                                                className="mx-auto block h-auto max-h-[52dvh] w-full rounded-xl object-contain sm:max-h-[400px]"
                                             />
                                         </div>
                                     ) : (
@@ -164,43 +165,43 @@ export default function StandaloneRsvp({ weddingId }: { weddingId: string }) {
                                             <Heart className="h-5 w-5" strokeWidth={1.5} />
                                         </span>
                                     )}
-                                    <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-primary">
+                                    <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-primary sm:text-[11px]">
                                         You’re invited
                                     </p>
-                                    <h1 className="mt-4 break-words font-serif text-4xl font-bold leading-tight text-foreground sm:text-5xl">
+                                    <h1 className="mt-3 break-words [overflow-wrap:anywhere] font-serif text-[clamp(1.85rem,6.5vw,3.15rem)] font-bold leading-[1.15] text-foreground">
                                         {wedding.bride_name}{' '}
                                         <span className="font-serif italic font-normal text-primary">&amp;</span>{' '}
                                         {wedding.groom_name}
                                     </h1>
 
                                     {(wedding.wedding_date || wedding.venue_name) && (
-                                        <div className="mt-6 flex flex-wrap justify-center gap-2.5 text-sm text-text-secondary">
+                                        <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs text-text-secondary sm:mt-6 sm:gap-2.5 sm:text-sm">
                                             {wedding.wedding_date && (
-                                                <p className="inline-flex min-w-0 items-center gap-2 rounded-full border border-border/80 bg-neutral/80 px-4 py-1.5 font-medium text-foreground">
-                                                    <CalendarDays className="h-4 w-4 shrink-0 text-primary" />
-                                                    <span>
+                                                <p className="inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full border border-border/80 bg-neutral/80 px-3.5 py-1.5 font-medium text-foreground">
+                                                    <CalendarDays className="h-3.5 w-3.5 shrink-0 text-primary sm:h-4 sm:w-4" />
+                                                    <span className="break-words">
                                                         {dayLabel(wedding.wedding_date)}
                                                         {wedding.wedding_time ? ` · ${wedding.wedding_time.slice(0, 5)}` : ''}
                                                     </span>
                                                 </p>
                                             )}
                                             {wedding.venue_name && (
-                                                <p className="inline-flex max-w-full min-w-0 items-center gap-2 rounded-full border border-border/80 bg-neutral/80 px-4 py-1.5 font-medium text-foreground">
-                                                    <MapPin className="h-4 w-4 shrink-0 text-primary" />
-                                                    <span className="break-words">{wedding.venue_name}</span>
+                                                <p className="inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full border border-border/80 bg-neutral/80 px-3.5 py-1.5 font-medium text-foreground">
+                                                    <MapPin className="h-3.5 w-3.5 shrink-0 text-primary sm:h-4 sm:w-4" />
+                                                    <span className="break-words [overflow-wrap:anywhere]">{wedding.venue_name}</span>
                                                 </p>
                                             )}
                                         </div>
                                     )}
                                 </header>
 
-                                <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                                    <div>
+                                <div className="mb-5 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
+                                    <div className="min-w-0">
                                         <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
                                             {closed ? 'RSVPs have closed' : 'Will you celebrate with us?'}
                                         </h2>
                                         {!closed && (
-                                            <p className="mt-1.5 text-sm text-text-secondary">
+                                            <p className="mt-1 text-sm text-text-secondary">
                                                 {wedding.rsvp_deadline
                                                     ? `Kindly reply by ${dayLabel(wedding.rsvp_deadline)}.`
                                                     : 'We look forward to hearing from you.'}
@@ -208,8 +209,8 @@ export default function StandaloneRsvp({ weddingId }: { weddingId: string }) {
                                         )}
                                     </div>
                                     {!closed && wedding.rsvp_deadline && (
-                                        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-                                            <Clock className="h-3.5 w-3.5" /> Reply by {dayLabel(wedding.rsvp_deadline)}
+                                        <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+                                            <Clock className="h-3.5 w-3.5 shrink-0" /> Reply by {dayLabel(wedding.rsvp_deadline)}
                                         </span>
                                     )}
                                 </div>
@@ -229,7 +230,7 @@ export default function StandaloneRsvp({ weddingId }: { weddingId: string }) {
                                     <a
                                         href={website}
                                         rel="noreferrer"
-                                        className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-neutral/50 px-5 py-3 text-center text-sm font-bold text-foreground transition hover:border-primary/40 hover:bg-white hover:text-primary"
+                                        className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-neutral/50 px-4 py-3 text-center text-sm font-bold text-foreground transition hover:border-primary/40 hover:bg-white hover:text-primary sm:mt-8"
                                     >
                                         <ArrowLeft className="h-4 w-4 shrink-0" /> Back to our wedding website
                                     </a>
@@ -239,7 +240,7 @@ export default function StandaloneRsvp({ weddingId }: { weddingId: string }) {
                     </div>
                 </section>
 
-                <p className="mt-6 text-center text-xs font-medium tracking-wide text-text-secondary">
+                <p className="mt-5 text-center text-xs font-medium tracking-wide text-text-secondary sm:mt-6">
                     RSVP powered by QuickWeds
                 </p>
             </div>

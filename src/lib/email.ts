@@ -35,8 +35,10 @@ interface SendEmailParams {
     tracking?: EmailTracking;
     idempotencyKey?: string;
     to: string | string[];
+    replyTo?: string | string[];
     subject?: string;
     html?: string;
+    text?: string;
     react?: ReactElement;
     template?: {
         id: string;
@@ -46,7 +48,25 @@ interface SendEmailParams {
     tags?: { name: string; value: string }[];
 }
 
-export async function sendEmail({ to, subject, html, react, template, attachments, tags, tracking, idempotencyKey }: SendEmailParams) {
+function htmlToPlainText(rawHtml: string): string {
+    return rawHtml
+        .replace(/<style[\s\S]*?<\/style>/gi, '')
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/<a\s+[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, '$2 ($1)')
+        .replace(/<\/(p|div|h[1-6]|li|tr|section)>/gi, '\n')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&amp;/gi, '&')
+        .replace(/&lt;/gi, '<')
+        .replace(/&gt;/gi, '>')
+        .replace(/&quot;/gi, '"')
+        .replace(/&#39;/gi, "'")
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+}
+
+export async function sendEmail({ to, replyTo, subject, html, text, react, template, attachments, tags, tracking, idempotencyKey }: SendEmailParams) {
     const resend = getResendClient();
     if (!resend) {
         console.error('Email configuration missing. Set RESEND_API_KEY before sending.');
@@ -73,18 +93,33 @@ export async function sendEmail({ to, subject, html, react, template, attachment
         let payload: any = {
             from: FROM_EMAIL,
             to: validRecipients,
+            ...(replyTo ? { replyTo } : {}),
             ...(subject ? { subject } : {}),
             ...(template?.id
                 ? { template: { id: template.id, variables: template.variables } }
                 : react
                     ? { react }
                     : { html: html || '' }),
+            ...(text ? { text } : {}),
             ...(attachments && attachments.length > 0 ? { attachments } : {}),
             ...(tags && tags.length > 0 ? { tags } : {}),
         };
 
+        if (react) {
+            payload.html = await render(react);
+            if (!payload.text) {
+                try {
+                    payload.text = await render(react, { plainText: true });
+                } catch {
+                    payload.text = htmlToPlainText(payload.html);
+                }
+            }
+            delete payload.react;
+        } else if (payload.html && !payload.text) {
+            payload.text = htmlToPlainText(payload.html);
+        }
+
         if (tracking) {
-            if (react) { payload.html = await render(react); delete payload.react; }
             if (attachments?.length || template) throw new Error('Tracked sends require frozen HTML without attachments or hosted templates.');
             try {
                 delivery = await claimEmailDelivery(tracking, payload);
@@ -106,7 +141,6 @@ export async function sendEmail({ to, subject, html, react, template, attachment
             }
         }
         if(!tracking && !idempotencyKey){
-            if(react){payload.html=await render(react);delete payload.react;}
             idempotencyKey=`quickweds/message/${createHash('sha256').update(JSON.stringify(payload)).digest('hex')}/${Math.floor(Date.now()/300000)}`;
         }
         const { data, error } = await resend.emails.send(payload, idempotencyKey ? { idempotencyKey } : undefined);
@@ -148,7 +182,7 @@ export async function queueEmailBatch(items: Array<{tracking: EmailTracking;to:s
  const db=(await import('@/lib/supabase-admin')).getSupabaseAdminClient() as any;
  const jobs:DeliveryClaim[]=[];
  for(let offset=0;offset<items.length;offset+=1000){
-  const rows=items.slice(offset,offset+1000).map(item=>({key:createHash('sha256').update(item.tracking.key).digest('hex'),wedding_id:item.tracking.weddingId,guard:item.tracking.guard,quota_limit:item.tracking.quotaLimit??null,payload:{from:FROM_EMAIL,to:[item.to],subject:item.subject,html:item.html}}));
+  const rows=items.slice(offset,offset+1000).map(item=>({key:createHash('sha256').update(item.tracking.key).digest('hex'),wedding_id:item.tracking.weddingId,guard:item.tracking.guard,quota_limit:item.tracking.quotaLimit??null,payload:{from:FROM_EMAIL,to:[item.to],subject:item.subject,html:item.html,text:htmlToPlainText(item.html)}}));
   const {data,error}=await db.rpc('quickweds_enqueue_email_batch',{p_rows:rows});if(error)throw error;jobs.push(...(data||[]));
  }
  return jobs;

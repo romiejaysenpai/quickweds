@@ -3,6 +3,7 @@ import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { createRateLimitMiddleware, getClientIP, sanitizeWeddingId } from '@/lib/rate-limit';
 import { createRsvpAccessToken, getRsvpManageUrl, verifyRsvpAccessToken } from '@/lib/rsvp-access';
 import { resolveRsvpWeddingById } from '@/lib/rsvp-wedding';
+import { normalizeExternalWebsiteUrl } from '@/lib/url-safety';
 import { createElement } from 'react';
 import { sendEmail } from '@/lib/email';
 
@@ -27,7 +28,7 @@ export async function POST(req: NextRequest) {
         const { wedding, error: weddingError } = await resolveRsvpWeddingById(
             db,
             weddingId,
-            'id, template, motif_color, rsvp_events, rsvp_allow_plus_ones, rsvp_allow_children, bride_name, groom_name, external_website_url'
+            'id, template, motif_color, hero_image, rsvp_events, rsvp_allow_plus_ones, rsvp_allow_children, bride_name, groom_name, external_website_url'
         );
         if (weddingError) throw weddingError;
         if (!wedding) return verifying ? NextResponse.json({ error: 'This link is invalid or expired.' }, { status: 403, headers }) : accepted();
@@ -48,7 +49,31 @@ export async function POST(req: NextRequest) {
         if (guest?.guest_email) {
             const token = createRsvpAccessToken(weddingId, rsvpId, guest.guest_email);
             const url = getRsvpManageUrl(weddingId, rsvpId, token);
-            const result = await sendEmail({ to: guest.guest_email, tracking: { key: `rsvp-access:${weddingId}:${rsvpId}:${Math.floor(Date.now() / 600000)}` }, subject: 'Your secure RSVP link', react: createElement('div', null, createElement('p', null, 'Use this private link to view or update your RSVP. It expires in 30 minutes. Please do not share it.'), createElement('a', { href: url }, 'Manage my RSVP')) });
+            const heroUrl = typeof wedding.hero_image === 'string' ? normalizeExternalWebsiteUrl(wedding.hero_image) : null;
+            const coupleNames = [wedding.bride_name, wedding.groom_name].filter(Boolean).join(' & ') || 'Your Wedding Invitation';
+            const result = await sendEmail({
+                to: guest.guest_email,
+                tracking: { key: `rsvp-access:${weddingId}:${rsvpId}:${Math.floor(Date.now() / 600000)}` },
+                subject: `Your secure RSVP link — ${coupleNames}`,
+                react: createElement(
+                    'div',
+                    { style: { fontFamily: 'Helvetica Neue, Helvetica, Arial, sans-serif', maxWidth: '560px', margin: '0 auto', padding: '24px 16px', color: '#3A2A2D' } },
+                    heroUrl
+                        ? createElement('img', {
+                              src: heroUrl,
+                              alt: coupleNames,
+                              style: { display: 'block', width: '100%', maxWidth: '528px', height: 'auto', maxHeight: '280px', objectFit: 'cover', borderRadius: '16px', marginBottom: '20px' },
+                          })
+                        : null,
+                    createElement('p', { style: { fontSize: '12px', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#D16C78', margin: '0 0 8px' } }, coupleNames),
+                    createElement('h1', { style: { fontFamily: 'Georgia, serif', fontSize: '26px', margin: '0 0 12px' } }, 'Manage your RSVP'),
+                    createElement('p', { style: { fontSize: '15px', lineHeight: '1.6', color: '#6B5E62', margin: '0 0 20px' } }, 'Use this private link to view or update your RSVP. It expires in 30 minutes. Please do not share it.'),
+                    createElement('a', {
+                        href: url,
+                        style: { display: 'inline-block', backgroundColor: '#D16C78', color: '#ffffff', textDecoration: 'none', padding: '12px 22px', borderRadius: '999px', fontWeight: 700, fontSize: '14px' },
+                    }, 'Manage my RSVP')
+                ),
+            });
             if (!result.success) console.error('RSVP access email delivery failed');
         }
         return accepted();

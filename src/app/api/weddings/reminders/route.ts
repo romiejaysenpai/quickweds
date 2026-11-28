@@ -114,6 +114,14 @@ export async function POST(req: NextRequest) {
         const safeDateHtml = escapeHtml(sanitizedWeddingDate);
         const safeDeadlineHtml = escapeHtml(sanitizedRsvpDeadline);
         const safeUrlHtml = escapeHtml(weddingUrl);
+        const rawHeaderImage = typeof wedding.hero_image === 'string' && wedding.hero_image.trim()
+            ? toSafeHttpUrl(wedding.hero_image.trim())
+            : typeof wedding.couple_photo === 'string' && wedding.couple_photo.trim()
+                ? toSafeHttpUrl(wedding.couple_photo.trim())
+                : null;
+        const headerImageHtml = rawHeaderImage && rawHeaderImage.startsWith('https://')
+            ? `<div style="margin-bottom: 20px; border-radius: 16px; overflow: hidden; border: 1px solid #F0E0E3;"><img src="${escapeHtml(rawHeaderImage)}" alt="${safeBrideHtml} &amp; ${safeGroomHtml}" style="display: block; width: 100%; max-width: 560px; height: auto; max-height: 280px; object-fit: cover;" /></div>`
+            : '';
 
         const { data: ownerProfile } = await db
             .from('user_app_profiles')
@@ -128,6 +136,7 @@ export async function POST(req: NextRequest) {
             subject: `Reminder: ${sanitizedBrideName} & ${sanitizedGroomName} would love your RSVP`,
             html: `
                 <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; color: #2e2e2e;">
+                    ${headerImageHtml}
                     <h1 style="font-size: 24px; margin-bottom: 12px;">A quick RSVP reminder</h1>
                     <p style="line-height: 1.6;">Hi ${escapeHtml(guest.guest_name || 'Guest')},</p>
                     <p style="line-height: 1.6;">
