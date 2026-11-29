@@ -82,13 +82,26 @@ function getDefaultGalleryLayout(template: string, masonry: boolean): Exclude<Ga
     return 'grid';
 }
 
+function isOptimizableImageSrc(trimmedSrc: string): boolean {
+    if (!trimmedSrc) return false;
+    if (trimmedSrc.startsWith('/') && !trimmedSrc.startsWith('//')) return true;
+    try {
+        const parsed = new URL(trimmedSrc);
+        if (parsed.protocol !== 'https:') return false;
+        const host = parsed.hostname.toLowerCase();
+        return host.endsWith('.supabase.co') || host === 'res.cloudinary.com';
+    } catch {
+        return false;
+    }
+}
+
 function GalleryImage({ src, alt, className }: { src: string; alt: string; className?: string }) {
     const trimmedSrc = typeof src === 'string' ? src.trim() : '';
     const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
     const [erroredSrc, setErroredSrc] = useState<string | null>(null);
     const isLoaded = loadedSrc === trimmedSrc;
     const hasError = erroredSrc === trimmedSrc;
-    const canOptimize = trimmedSrc.startsWith('/') || trimmedSrc.includes('.supabase.co') || trimmedSrc.includes('res.cloudinary.com');
+    const canOptimize = isOptimizableImageSrc(trimmedSrc);
 
     if (!trimmedSrc || hasError) {
         return (

@@ -174,13 +174,28 @@ ${inner}
 </div>`;
 }
 
+function safeEmailHttpUrl(value?: string | null): string {
+    if (!value) return '';
+    try {
+        const parsed = new URL(value.trim());
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.toString();
+        }
+        return '';
+    } catch {
+        return '';
+    }
+}
+
 /** Primary CTA button */
 function ctaButton(url: string, label: string, opts: { color?: string; textColor?: string; fullWidth?: boolean } = {}) {
+    const validUrl = safeEmailHttpUrl(url);
+    if (!validUrl) return '';
     const bg = opts.color || C.primary;
     const tc = opts.textColor || '#ffffff';
     const display = opts.fullWidth ? 'block' : 'inline-block';
     const width = opts.fullWidth ? 'width:100%;text-align:center;' : '';
-    const safeUrl = esc(url);
+    const safeUrl = esc(validUrl);
     return `<tr>
     <td class="qw-pad" align="center" style="padding:12px 44px 44px;">
         <table role="presentation" border="0" cellpadding="0" cellspacing="0" ${opts.fullWidth ? 'width="100%"' : ''}>
@@ -198,9 +213,11 @@ function ctaButton(url: string, label: string, opts: { color?: string; textColor
 
 /** Secondary CTA button (outlined style) */
 function ctaButtonSecondary(url: string, label: string) {
+    const validUrl = safeEmailHttpUrl(url);
+    if (!validUrl) return '';
     return `<tr>
     <td class="qw-pad" align="center" style="padding:0 44px 36px;">
-        <a href="${esc(url)}" target="_blank" style="display:inline-block;padding:14px 36px;color:${C.primary};text-decoration:none;font-family:${FONT_BODY};font-weight:700;font-size:14px;letter-spacing:0.3px;border-radius:12px;border:2px solid ${C.primaryLight};">
+        <a href="${esc(validUrl)}" target="_blank" style="display:inline-block;padding:14px 36px;color:${C.primary};text-decoration:none;font-family:${FONT_BODY};font-weight:700;font-size:14px;letter-spacing:0.3px;border-radius:12px;border:2px solid ${C.primaryLight};">
             ${esc(label)}
         </a>
     </td>
@@ -331,7 +348,8 @@ export function getGuestConfirmationHtml(props: EmailTemplateProps) {
 
     const isAttending = attendance === 'Yes';
     const safeGuestCode = guestCode ? esc(guestCode) : '';
-    const safeCheckInUrl = checkInUrl ? esc(checkInUrl) : '';
+    const safeMapsLink = safeEmailHttpUrl(mapsLink);
+    const safeWeddingUrl = safeEmailHttpUrl(weddingUrl);
     const qrImageUrl = checkInUrl ? `https://quickchart.io/qr?size=240&margin=2&text=${encodeURIComponent(checkInUrl)}` : '';
 
     const detailsSection = isAttending ? `
@@ -340,7 +358,7 @@ export function getGuestConfirmationHtml(props: EmailTemplateProps) {
             ${sectionLabel('Wedding Details')}
             <table border="0" cellpadding="0" cellspacing="0" width="100%">
                 ${infoRow('📅', 'Date & Time', `${esc(weddingDate)}${weddingTime ? ` at ${esc(weddingTime)}` : ''}`)}
-                ${venueName ? infoRow('📍', 'The Venue', `${esc(venueName)}${venueAddress ? `<br/><span style="font-size:14px;font-weight:400;color:${C.textSecondary};">${esc(venueAddress)}</span>` : ''}${mapsLink ? `<br/><a href="${esc(mapsLink)}" style="color:${C.primary};font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px dashed ${C.primary};">Open in Google Maps &rarr;</a>` : ''}`) : ''}
+                ${venueName ? infoRow('📍', 'The Venue', `${esc(venueName)}${venueAddress ? `<br/><span style="font-size:14px;font-weight:400;color:${C.textSecondary};">${esc(venueAddress)}</span>` : ''}${safeMapsLink ? `<br/><a href="${esc(safeMapsLink)}" style="color:${C.primary};font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px dashed ${C.primary};">Open in Google Maps &rarr;</a>` : ''}`) : ''}
             </table>
         </td></tr>` : '';
 
@@ -394,7 +412,7 @@ export function getGuestConfirmationHtml(props: EmailTemplateProps) {
         ${qrSection}
         ${guestPrepSection}
         ${ctaButton(weddingUrl, 'View Full Invitation')}
-        ${footer(`<p style="margin:0;font-size:12px;color:${C.textMuted};font-family:${FONT_BODY};">To update your RSVP, <a href="${esc(weddingUrl)}" style="color:${C.primary};text-decoration:underline;">visit the invitation page</a>.</p>`)}`);
+        ${footer(safeWeddingUrl ? `<p style="margin:0;font-size:12px;color:${C.textMuted};font-family:${FONT_BODY};">To update your RSVP, <a href="${esc(safeWeddingUrl)}" style="color:${C.primary};text-decoration:underline;">visit the invitation page</a>.</p>` : '')}`);
 
     return emailShell(`RSVP Confirmation — ${brideName} & ${groomName}`, content);
 }
@@ -461,6 +479,7 @@ export function getGuestReminderHtml(props: EmailTemplateProps) {
         venueName, venueAddress, mapsLink, weddingUrl
     } = props;
 
+    const safeMapsLink = safeEmailHttpUrl(mapsLink);
     const content = emailTable(`
         ${logoBar()}
         ${heroImage(IMG.heroReminder, 'Wedding countdown')}
@@ -482,7 +501,7 @@ export function getGuestReminderHtml(props: EmailTemplateProps) {
                         <p style="margin:0;font-size:12px;color:${C.textMuted};text-transform:uppercase;letter-spacing:1.5px;font-weight:600;font-family:${FONT_BODY};">Where</p>
                         <p style="margin:6px 0 0;font-size:18px;font-weight:700;color:${C.text};font-family:${FONT_BODY};">${esc(venueName)}</p>
                         ${venueAddress ? `<p style="margin:4px 0 0;font-size:14px;color:${C.textSecondary};line-height:1.5;font-family:${FONT_BODY};">${esc(venueAddress)}</p>` : ''}
-                        ${mapsLink ? `<a href="${esc(mapsLink)}" style="display:inline-block;margin-top:12px;color:${C.primary};font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px dashed ${C.primary};font-family:${FONT_BODY};">Open in Google Maps &rarr;</a>` : ''}
+                        ${safeMapsLink ? `<a href="${esc(safeMapsLink)}" style="display:inline-block;margin-top:12px;color:${C.primary};font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px dashed ${C.primary};font-family:${FONT_BODY};">Open in Google Maps &rarr;</a>` : ''}
                     </td></tr>` : ''}
                 </table>
             `, { bg: C.bgSoft, border: C.borderLight })}
@@ -492,7 +511,7 @@ export function getGuestReminderHtml(props: EmailTemplateProps) {
                 ${sectionLabel('Quick Checklist')}
                 ${checklist([
         'Review the latest invitation details before you leave.',
-        mapsLink ? 'Open the map link and save the route.' : 'Confirm travel time and parking before the day.',
+        safeMapsLink ? 'Open the map link and save the route.' : 'Confirm travel time and parking before the day.',
         'Keep this email handy in case the couple shares last-minute updates.',
     ])}
             `, { bg: '#FFFCFA', border: C.borderLight, padding: '28px' })}
@@ -638,25 +657,24 @@ export function getCollaboratorInviteHtml(input: {
     const safeInviteeEmail = esc(input.inviteeEmail);
     const safeInviterEmail = input.inviterEmail ? esc(input.inviterEmail) : 'A QuickWeds user';
     const safeRole = esc(input.role);
-    const safeBrideName = esc(input.brideName || 'Bride');
-    const safeGroomName = esc(input.groomName || 'Groom');
+    const brideLabel = input.brideName || 'Bride';
+    const groomLabel = input.groomName || 'Groom';
     const safeWeddingDate = input.weddingDate ? esc(input.weddingDate) : '';
     const safeVenueName = input.venueName ? esc(input.venueName) : '';
-    const safeDashboardUrl = esc(input.dashboardUrl);
 
     const content = emailTable(`
         ${logoBar()}
         ${heroImage(IMG.heroCollab, 'Collaboration invite')}
         <tr><td align="center" style="padding:40px 44px 16px;">
             ${eyebrow("You're Invited")}
-            ${heading1(`Join ${input.brideName} & ${input.groomName}'s Wedding Workspace`)}
+            ${heading1(`Join ${brideLabel} & ${groomLabel}'s Wedding Workspace`)}
         </td></tr>
         <tr><td style="padding:20px 44px 32px;">
             ${paragraph(`Hi ${safeInviteeEmail},`)}
             ${paragraph(`${safeInviterEmail} invited you as a <strong style="color:${C.text};">${safeRole}</strong> so you can help manage wedding planning details in QuickWeds.`)}
             ${card(`
                 <p style="margin:0 0 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:${C.primary};font-family:${FONT_BODY};">Wedding Workspace</p>
-                ${heading2(`${input.brideName} & ${input.groomName}`)}
+                ${heading2(`${brideLabel} & ${groomLabel}`)}
                 ${safeWeddingDate ? `<p style="margin:8px 0 0;font-size:14px;color:${C.textSecondary};font-family:${FONT_BODY};"><strong>Date:</strong> ${safeWeddingDate}</p>` : ''}
                 ${safeVenueName ? `<p style="margin:4px 0 0;font-size:14px;color:${C.textSecondary};font-family:${FONT_BODY};"><strong>Venue:</strong> ${safeVenueName}</p>` : ''}
             `, { bg: C.bgSoft, border: C.border })}
@@ -873,7 +891,7 @@ export function getAdminReviewNotificationHtml(input: AdminReviewEmailInput): {
     const content = emailTable(`
         ${logoBar()}
         <tr><td class="qw-pad" style="padding:24px 44px 16px;">
-            ${eyebrow('QuickWeds Admin &bull; Review Moderation')}
+            ${eyebrow('QuickWeds Admin · Review Moderation')}
             ${heading1('New Couple Review Received')}
         </td></tr>
         <tr><td class="qw-pad" style="padding:0 44px 20px;">

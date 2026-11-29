@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getAuthenticatedRequest } from "@/lib/api-rate-limit";
+import { isKnownAdminEmail } from "@/lib/admin";
 import { getSupabaseAdminClient } from "@/lib/supabase-admin";
 import { getWeddingAccess } from "@/lib/wedding-access";
 import { retryStoredEmail, verifyStoredEmailReceipt } from "@/lib/email";
@@ -84,6 +85,12 @@ async function handle(req: NextRequest) {
       .limit(5);
     if (error) throw error;
     if (request.action === "reconcile") {
+      if (!auth.user.email_confirmed_at || !isKnownAdminEmail(auth.user.email)) {
+        return NextResponse.json(
+          { error: "Only QuickWeds administrators can reconcile provider email receipts." },
+          { status: 403 },
+        );
+      }
       if (!request.jobId || !request.providerId || jobs.length !== 1)
         return NextResponse.json(
           { error: "Select an email and enter its provider receipt ID." },
@@ -128,8 +135,7 @@ async function handle(req: NextRequest) {
     );
     return NextResponse.json(
       {
-        error:
-          error instanceof Error ? error.message : "Email recovery failed.",
+        error: "Email recovery failed. Please try again.",
       },
       { status: 500 },
     );

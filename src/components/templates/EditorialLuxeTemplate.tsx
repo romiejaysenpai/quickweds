@@ -64,14 +64,14 @@ export default function EditorialLuxeTemplate({ wedding, gallery, isExpired }: T
       />
 
       {/* Hero: Asymmetrical 2-Column Magazine Cover */}
-      <section className="relative min-h-[92vh] flex items-center px-4 sm:px-8 lg:px-14 py-12 lg:py-20 overflow-hidden border-b border-current/10">
+      <section className="relative min-h-[92svh] flex items-center px-4 sm:px-8 lg:px-14 py-10 lg:py-16 overflow-hidden border-b border-current/10">
         <div className="mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center relative z-10">
           {/* Left Column: Portrait Frame */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 relative aspect-[3/4] max-h-[780px] w-full overflow-hidden rounded-2xl lg:rounded-3xl shadow-2xl shadow-black/10 border border-current/10 bg-white/85 p-2.5 sm:p-3"
+            className="order-2 lg:order-1 lg:col-span-6 relative aspect-[3/4] max-h-[780px] w-full overflow-hidden rounded-2xl lg:rounded-3xl shadow-2xl shadow-black/10 border border-current/10 bg-white/85 p-2.5 sm:p-3"
           >
             <div className="relative h-full w-full overflow-hidden rounded-xl lg:rounded-2xl">
               <WeddingHeroVisual
@@ -101,7 +101,7 @@ export default function EditorialLuxeTemplate({ wedding, gallery, isExpired }: T
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 flex flex-col justify-center space-y-6 lg:space-y-8"
+            className="order-1 lg:order-2 lg:col-span-6 flex flex-col justify-center space-y-6 lg:space-y-8"
           >
             {hasCustomMonogram && (
               <div>
@@ -189,6 +189,8 @@ export default function EditorialLuxeTemplate({ wedding, gallery, isExpired }: T
           venueAddress={wedding.venue_address}
           template={wedding.template}
           motifColor={motifColor}
+          cardStyle={wedding.card_style}
+          wedding={wedding}
         />
       )}
 
@@ -208,6 +210,8 @@ export default function EditorialLuxeTemplate({ wedding, gallery, isExpired }: T
         template={wedding.template}
         motifColor={motifColor}
         galleryLayout={wedding.gallery_layout || 'editorial'}
+        cardStyle={wedding.card_style}
+        wedding={wedding}
       />
 
       <AttireSection wedding={wedding} />
@@ -220,6 +224,7 @@ export default function EditorialLuxeTemplate({ wedding, gallery, isExpired }: T
           template={wedding.template}
           motifColor={motifColor}
           templateStyle={wedding.template_style}
+          wedding={wedding}
         />
       )}
 

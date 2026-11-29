@@ -10,12 +10,14 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const weddingId = sanitizeWeddingId(searchParams.get('weddingId') || '');
     const query = (searchParams.get('q') || '').replace(/[(),]/g, '').trim().slice(0, 200);
+    const cleanQuery = escapeLikePattern(query);
+    const safeQuery = escapePostgrestQuotedValue(cleanQuery);
 
     if (!weddingId) {
         return NextResponse.json({ error: 'Wedding ID is required.' }, { status: 400 });
     }
 
-    if (!query || query.length < 2) {
+    if (!safeQuery || safeQuery.length < 2) {
         return NextResponse.json({ guests: [] });
     }
 
@@ -40,15 +42,13 @@ export async function GET(req: NextRequest) {
             return NextResponse.json({ guests: [] });
         }
 
-        const cleanQuery = escapeLikePattern(query);
         const likeFilter = `%${cleanQuery}%`;
 
         // Search by guest_name, household_name, or plus_one_name
-        const safeQuery = escapePostgrestQuotedValue(cleanQuery);
         const orFilter = `guest_name.ilike."%${safeQuery}%",household_name.ilike."%${safeQuery}%",plus_one_name.ilike."%${safeQuery}%"`;
         const { data: rows, error: searchError } = await db
             .from('rsvps')
-            .select('id, guest_name, guest_email, household_name')
+            .select('id, guest_name, household_name')
             .eq('wedding_id', weddingId)
             .or(orFilter)
             .limit(10);
@@ -57,7 +57,7 @@ export async function GET(req: NextRequest) {
             // Fallback for older schemas without household columns
             const fallbackResult = await db
                 .from('rsvps')
-                .select('id, guest_name, guest_email')
+                .select('id, guest_name')
                 .eq('wedding_id', weddingId)
                 .ilike('guest_name', likeFilter)
                 .limit(10);
@@ -66,7 +66,6 @@ export async function GET(req: NextRequest) {
                 id: row.id,
                 guestName: row.guest_name,
                 householdName: null,
-                verificationAvailable: Boolean(row.guest_email),
             }));
             return NextResponse.json({ guests }, { headers: { ...limited.headers, 'Cache-Control': 'no-store' } });
         }
@@ -75,7 +74,6 @@ export async function GET(req: NextRequest) {
             id: row.id,
             guestName: row.guest_name,
             householdName: row.household_name || null,
-            verificationAvailable: Boolean(row.guest_email),
         }));
 
         return NextResponse.json({ guests }, { headers: { ...limited.headers, 'Cache-Control': 'no-store' } });

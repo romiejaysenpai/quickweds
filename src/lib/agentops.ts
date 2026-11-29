@@ -373,6 +373,26 @@ export async function executeLifecycleTask(
     const canonical = (await getEligibleLifecycleTasks(db, 1, task.userId)).find(candidate => candidate.id === task.id && candidate.lifecycleStage === task.lifecycleStage);
     if (!canonical || canonical.suppressed) return { success: false, status: 'skipped_ineligible', action: 'skipped_ineligible', error: 'This task is no longer eligible.' };
     task = canonical;
+
+    if (task.requiresApproval && !dryRun) {
+        const { data: approvalRow, error: approvalError } = await (db as any)
+            .from('agentops_approvals')
+            .select('id')
+            .eq('status', 'approved')
+            .contains('task_data', { id: task.id })
+            .limit(1)
+            .maybeSingle();
+        if (approvalError) throw approvalError;
+        if (!approvalRow) {
+            return {
+                success: false,
+                status: 'approval_required',
+                action: 'approval_required',
+                error: 'Task requires human approval in agentops_approvals before execution.',
+            };
+        }
+    }
+
     let unsubscribeUrl = '';
     if (['planner_pro_education', 'guest_list_idle', 'post_wedding_followup'].includes(task.lifecycleStage)) {
         const { data: subscription, error } = await (db as any).from('marketing_nurture_subscribers').select('status,unsubscribe_token').eq('user_id', task.userId).maybeSingle();
@@ -407,7 +427,14 @@ export async function executeLifecycleTask(
         });
     }
 
-    if (unsubscribeUrl) html += `<p><a href="${unsubscribeUrl}">Unsubscribe from planning tips</a></p>`;
+    if (unsubscribeUrl) {
+        const unsubBlock = `<p style="margin:24px auto;text-align:center;font-family:Arial,sans-serif;font-size:12px;color:#7A5A61;"><a href="${unsubscribeUrl}" style="color:#D16C78;text-decoration:underline;">Unsubscribe from planning tips</a></p>`;
+        if (/<\/body>/i.test(html)) {
+            html = html.replace(/<\/body>/i, `${unsubBlock}</body>`);
+        } else {
+            html += unsubBlock;
+        }
+    }
     if (dryRun) {
         return { success: true, action: `dry_run:${task.lifecycleStage}` };
     }

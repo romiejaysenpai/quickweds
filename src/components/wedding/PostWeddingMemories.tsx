@@ -557,7 +557,7 @@ export default function PostWeddingMemories({ wedding }: PostWeddingMemoriesProp
                                             key={entry.id}
                                             className={`p-5 rounded-2xl border border-current/15 flex flex-col justify-between ${visual.cardClass}`}
                                         >
-                                            <p className={`font-serif text-base italic leading-relaxed ${visual.bodyClass}`}>
+                                            <p className={`font-serif text-base italic leading-relaxed whitespace-pre-line break-words ${visual.bodyClass}`}>
                                                 &ldquo;{entry.message}&rdquo;
                                             </p>
                                             <div className="flex items-center gap-3 pt-4 mt-4 border-t border-current/10">
@@ -655,16 +655,18 @@ export default function PostWeddingMemories({ wedding }: PostWeddingMemoriesProp
                                                 <p className="text-xs text-white/70">Snapped by {selectedPhoto.uploader_name}</p>
                                             )}
                                         </div>
-                                        <a
-                                            href={selectedPhoto.cloudinary_url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            download
-                                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/20 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/30"
-                                        >
-                                            <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                                            <span>Download</span>
-                                        </a>
+                                        {toSafeHttpUrl(selectedPhoto.cloudinary_url) && (
+                                            <a
+                                                href={toSafeHttpUrl(selectedPhoto.cloudinary_url)!}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                download
+                                                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/20 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/30"
+                                            >
+                                                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                                                <span>Download</span>
+                                            </a>
+                                        )}
                                     </div>
                                 </div>
                             </motion.div>

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { ArrowUp, Check, Copy } from 'lucide-react';
 import { MonogramMark } from '@/components/MonogramMark';
 import { copyToClipboard } from '@/lib/client-clipboard';
@@ -207,9 +206,11 @@ export default function WeddingFooter({ wedding }: { wedding: Wedding }) {
                         Back to top
                     </button>
 
-                    <Link
+                    <a
                         data-wedding-control="secondary"
-                        href="/"
+                        href="https://www.quickweds.site"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         aria-label="Made with QuickWeds"
                         className="inline-flex min-h-11 items-center gap-2.5 opacity-55 transition-opacity hover:opacity-95"
                     >
@@ -221,7 +222,7 @@ export default function WeddingFooter({ wedding }: { wedding: Wedding }) {
                             height={32}
                             className={`h-4 w-auto grayscale ${visual.isDark ? 'brightness-0 invert' : ''}`}
                         />
-                    </Link>
+                    </a>
                 </div>
             </div>
         </footer>

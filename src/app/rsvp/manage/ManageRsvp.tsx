@@ -130,6 +130,9 @@ export default function ManageRsvp() {
                             wedding={{ ...verified.wedding, template: verified.wedding.template || 'romantic', background_style: 'cream' }}
                             verifiedGuest={verified.guest}
                             accessToken={verified.token}
+                            onUpdatedAccessToken={(nextToken) => {
+                                setVerified((current) => current ? { ...current, token: nextToken } : current);
+                            }}
                         />
                     ) : (
                         <p role="status" className="flex min-h-40 items-center justify-center gap-2.5 text-sm font-semibold text-text-secondary">

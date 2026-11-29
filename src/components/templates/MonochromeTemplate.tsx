@@ -153,6 +153,8 @@ export default function MonochromeTemplate({ wedding, gallery, isExpired }: Temp
           venueAddress={wedding.venue_address}
           template={wedding.template}
           motifColor={motifColor}
+          cardStyle={wedding.card_style}
+          wedding={wedding}
         />
       )}
 
@@ -172,6 +174,8 @@ export default function MonochromeTemplate({ wedding, gallery, isExpired }: Temp
         template={wedding.template}
         motifColor={motifColor}
         galleryLayout={wedding.gallery_layout || 'horizontal'}
+        cardStyle={wedding.card_style}
+        wedding={wedding}
       />
 
       <AttireSection wedding={wedding} />
@@ -184,6 +188,7 @@ export default function MonochromeTemplate({ wedding, gallery, isExpired }: Temp
           template={wedding.template}
           motifColor={motifColor}
           templateStyle={wedding.template_style}
+          wedding={wedding}
         />
       )}
 

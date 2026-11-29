@@ -60,7 +60,7 @@ export default function PhotoUploadsPage() {
                     <p className="mt-3 max-w-2xl text-sm leading-6 text-text-secondary">Review pending photos, approve gallery-ready uploads, reject unsuitable submissions, and manage sharing codes.</p>
                 </section>
 
-                <PhotoSharingManager weddingId={weddingId} hasPlannerPro={false} />
+                <PhotoSharingManager weddingId={weddingId} />
             </div>
         </main>
     );

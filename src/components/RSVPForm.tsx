@@ -52,7 +52,10 @@ type WeddingPreview = {
     rsvp_search_guest_list?: boolean;
 };
 
-const LIGHT_BACKGROUND_STYLES = new Set(['white', 'cream', 'satin', 'paper', 'minimal', 'rose', 'linen']);
+const LIGHT_BACKGROUND_STYLES = new Set([
+    'white', 'cream', 'satin', 'paper', 'minimal', 'rose', 'linen',
+    'ivory', 'blush', 'sage', 'champagne', 'sand', 'lavender', 'pearl', 'warm-ivory',
+]);
 
 const EMAIL_DOMAIN_CORRECTIONS: Record<string, string> = {
     'gmail.con': 'gmail.com',
@@ -84,7 +87,7 @@ function getEmailTypoSuggestion(rawEmail: string): string | null {
     return null;
 }
 
-export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToken }: { weddingId: string; wedding?: WeddingPreview; verifiedGuest?: SearchedGuest; accessToken?: string }) {
+export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToken, onUpdatedAccessToken }: { weddingId: string; wedding?: WeddingPreview; verifiedGuest?: SearchedGuest; accessToken?: string; onUpdatedAccessToken?: (nextToken: string, manageUrl: string) => void }) {
     const events = (() => {
         if (Array.isArray(wedding?.rsvp_events)) return wedding.rsvp_events.filter((event) => event?.id && event?.name);
         if (typeof wedding?.rsvp_events !== 'string') return [];
@@ -97,10 +100,11 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
     })() as WeddingRsvpEvent[];
 
     const visual = getTemplateVisualProfile(wedding?.template, wedding?.motif_color);
+    const normalizedBgStyle = String(wedding?.background_style || '').trim().toLowerCase();
     const hasLightOverride = Boolean(
         wedding?.template_style === 'luxury-planner' ||
         wedding?.template === 'luxury-planner' ||
-        (wedding?.background_style && LIGHT_BACKGROUND_STYLES.has(wedding.background_style))
+        (normalizedBgStyle && LIGHT_BACKGROUND_STYLES.has(normalizedBgStyle))
     );
     const isDark = visual.isDark && !hasLightOverride;
     const { isSharp, isVintage } = visual;
@@ -162,9 +166,13 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
         childrenCount: verifiedGuest?.childrenCount || 0,
         householdName: verifiedGuest?.householdName || '',
         householdMembers: verifiedGuest?.householdMembers?.join('\n') || '',
-        eventResponses: (verifiedGuest?.eventResponses?.filter((resp) =>
-            events.some((event) => event.id === resp.eventId)
-        ) || events.map((event) => ({ eventId: event.id, attendance: 'Yes' as const }))) as RsvpEventResponse[],
+        eventResponses: events.map((event) => {
+            const existing = verifiedGuest?.eventResponses?.find((resp) => resp.eventId === event.id);
+            return {
+                eventId: event.id,
+                attendance: existing?.attendance || (verifiedGuest?.attendance === 'No' ? 'No' : 'Yes'),
+            };
+        }) as RsvpEventResponse[],
     });
 
     const [accessMessage, setAccessMessage] = useState('');
@@ -306,15 +314,19 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
                     householdMembers: isAttending && allowPlusOnes && safeNumGuests > 1
                         ? formData.householdMembers.split(/\n|,/).map((name) => name.trim()).filter(Boolean)
                         : [],
-                    eventResponses: formData.eventResponses.filter((resp) =>
-                        events.some((event) => event.id === resp.eventId)
-                    ),
+                    eventResponses: events.map((event) => {
+                        const existing = formData.eventResponses.find((resp) => resp.eventId === event.id);
+                        return {
+                            eventId: event.id,
+                            attendance: existing?.attendance || (isAttending ? 'Yes' : 'No'),
+                        };
+                    }),
                 }),
             });
             const result = await response.json().catch(() => ({}));
 
             if (!response.ok) {
-                if (response.status === 409 || result.code === 'duplicate_rsvp') {
+                if (result.code === 'duplicate_rsvp' || result.code === 'verification_required') {
                     setDuplicateError(true);
                 }
                 setSubmitError(result.error || 'Submission failed. Please try again.');
@@ -323,6 +335,9 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
             }
 
             setManageUrl(result.manageRsvpUrl || '');
+            if (result.accessToken && onUpdatedAccessToken) {
+                onUpdatedAccessToken(result.accessToken, result.manageRsvpUrl || '');
+            }
             setSubmittedEmail(formData.guestEmail.trim());
             setEmailDeliveryOk(result.notifications?.success !== false);
             setIsSubmitted(true);
@@ -365,16 +380,31 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
                 <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center">
                     <CheckCircle2 data-wedding-status="success" className="w-10 h-10 text-emerald-500" />
                 </div>
-                <h3 className="text-3xl font-serif mb-2 text-foreground">Thank You!</h3>
-                <p className="text-text-secondary italic">Your response has been received. Thank you for letting us know!</p>
+                <h3 className={`text-3xl font-serif mb-2 ${isDark ? 'text-white' : 'text-foreground'}`}>Thank You!</h3>
+                <p className={`${isDark ? 'text-white/75' : 'text-text-secondary'} italic`}>Your response has been received. Thank you for letting us know!</p>
                 {submittedEmail && (
-                    <p className="mt-3 text-xs leading-5 text-text-secondary break-words">
+                    <p className={`mt-3 text-xs leading-5 ${isDark ? 'text-white/70' : 'text-text-secondary'} break-words`}>
                         {emailDeliveryOk
                             ? `A confirmation email was sent to ${submittedEmail}. If you don't see it within a minute, check your Spam or Promotions folder.`
                             : `Your RSVP is saved, though we couldn't deliver a confirmation email to ${submittedEmail} right now. Save your private update link below.`}
                     </p>
                 )}
-                {manageUrl && <a data-wedding-control="secondary" href={manageUrl} className="mt-5 inline-block text-sm underline">Update your response (link expires in 30 minutes)</a>}
+                {manageUrl && (
+                    onUpdatedAccessToken ? (
+                        <button
+                            type="button"
+                            data-wedding-control="secondary"
+                            onClick={() => setIsSubmitted(false)}
+                            className="mt-5 inline-block text-sm underline"
+                        >
+                            Update your response
+                        </button>
+                    ) : (
+                        <a data-wedding-control="secondary" href={manageUrl} className="mt-5 inline-block text-sm underline">
+                            Update your response (link expires in 30 minutes)
+                        </a>
+                    )
+                )}
             </motion.div>
         );
     }
@@ -398,14 +428,14 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
             <h3 className="sr-only">RSVP for our Special Day</h3>
 
             {duplicateError && (
-                <div data-wedding-status="error" className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 flex items-center gap-3">
+                <div role="alert" data-wedding-status="error" className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 flex items-center gap-3">
                     <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0" />
                     <p className="text-sm text-red-600">You have already submitted an RSVP for this name. Please select your name from the search to update your response.</p>
                 </div>
             )}
 
             {submitError && (
-                <div data-wedding-status="error" className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 flex items-center gap-3 text-left">
+                <div role="alert" data-wedding-status="error" className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 flex items-center gap-3 text-left">
                     <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0" />
                     <div>
                         <p className="font-bold text-red-600 text-sm">Submission Error</p>

@@ -11,7 +11,7 @@ interface AuthContextType {
     isAdmin: boolean;
     adminChecked: boolean;
     loading: boolean;
-    logout: () => Promise<void>;
+    logout: (options?: { localOnly?: boolean }) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -29,10 +29,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [loading, setLoading] = useState(true);
     const completedAdminCheckRef = useRef<{ key: string; isAdmin: boolean } | null>(null);
     const pendingAdminCheckRef = useRef<{ key: string; promise: Promise<boolean> } | null>(null);
+    const checkGenerationRef = useRef(0);
     const isMountedRef = useRef(true);
 
     // CRITICAL FIX #2: Check admin status server-side without duplicate/racy requests
     const checkAdminStatus = useCallback(async (currentUser: User | null, session?: Session | null) => {
+        const generation = ++checkGenerationRef.current;
+
         if (!currentUser) {
             completedAdminCheckRef.current = null;
             pendingAdminCheckRef.current = null;
@@ -47,18 +50,17 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             let activeSession = session || null;
             if (!activeSession) {
                 const { session: loadedSession, error } = await getSafeSupabaseSession();
+                if (!isMountedRef.current || checkGenerationRef.current !== generation) return;
                 if (error) {
-                    if (isMountedRef.current) {
-                        setIsAdmin(false);
-                        setAdminChecked(true);
-                    }
+                    setIsAdmin(false);
+                    setAdminChecked(true);
                     return;
                 }
                 activeSession = loadedSession;
             }
 
             if (!activeSession?.access_token) {
-                if (isMountedRef.current) {
+                if (isMountedRef.current && checkGenerationRef.current === generation) {
                     setIsAdmin(false);
                     setAdminChecked(true);
                 }
@@ -67,14 +69,14 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
             const adminCheckKey = `${currentUser.id}:${activeSession.access_token.slice(-16)}`;
             if (completedAdminCheckRef.current?.key === adminCheckKey) {
-                if (isMountedRef.current) {
+                if (isMountedRef.current && checkGenerationRef.current === generation) {
                     setIsAdmin(completedAdminCheckRef.current.isAdmin);
                     setAdminChecked(true);
                 }
                 return;
             }
 
-            if (isMountedRef.current) {
+            if (isMountedRef.current && checkGenerationRef.current === generation) {
                 setAdminChecked(false);
             }
 
@@ -90,7 +92,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 })
                     .then(async (response) => {
                         if (!response.ok) return false;
-                        const data = await response.json();
+                        const data = await response.json().catch(() => ({}));
                         const nextIsAdmin = Boolean(data.isAdmin);
                         completedAdminCheckRef.current = { key: adminCheckKey, isAdmin: nextIsAdmin };
                         return nextIsAdmin;
@@ -105,13 +107,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
             }
 
             const resolvedIsAdmin = await checkPromise;
-            if (isMountedRef.current) {
+            if (isMountedRef.current && checkGenerationRef.current === generation) {
                 setIsAdmin(resolvedIsAdmin);
                 setAdminChecked(true);
             }
         } catch (error) {
             console.error('Error checking admin status:', error);
-            if (isMountedRef.current) {
+            if (isMountedRef.current && checkGenerationRef.current === generation) {
                 setIsAdmin(false);
                 setAdminChecked(true);
             }
@@ -189,24 +191,29 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         };
     }, [checkAdminStatus]);
 
-    const logout = useCallback(async () => {
+    const logout = useCallback(async (options?: { localOnly?: boolean }) => {
+        checkGenerationRef.current += 1;
         invalidateSessionCache();
         try {
-            const { error } = await supabase.auth.signOut();
-
-            if (error && isInvalidRefreshTokenError(error)) {
-                await clearLocalSupabaseSession();
-            } else if (error) {
-                throw error;
-            }
-        } catch (error) {
-            if (isInvalidRefreshTokenError(error)) {
+            if (options?.localOnly) {
                 await clearLocalSupabaseSession();
             } else {
-                throw error;
+                const { error } = await supabase.auth.signOut();
+                if (error) {
+                    await clearLocalSupabaseSession();
+                }
             }
+        } catch {
+            await clearLocalSupabaseSession();
         } finally {
             invalidateSessionCache();
+            completedAdminCheckRef.current = null;
+            pendingAdminCheckRef.current = null;
+            if (isMountedRef.current) {
+                setUser(null);
+                setIsAdmin(false);
+                setAdminChecked(true);
+            }
             if (typeof window !== 'undefined' && 'caches' in window) {
                 void window.caches.keys()
                     .then((keys) => Promise.all(
@@ -217,12 +224,6 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                     .catch(() => {});
             }
         }
-
-        completedAdminCheckRef.current = null;
-        pendingAdminCheckRef.current = null;
-        setUser(null);
-        setIsAdmin(false);
-        setAdminChecked(true);
     }, []);
 
     const value = useMemo(

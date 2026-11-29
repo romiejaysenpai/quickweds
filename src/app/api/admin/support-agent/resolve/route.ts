@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { getRequestUser } from '@/lib/api-auth';
 import { isKnownAdminEmail } from '@/lib/admin';
 import { sendEmail } from '@/lib/email';
+import { createRateLimitMiddleware } from '@/lib/rate-limit';
 import { getPublicAppUrl } from '@/lib/site-url';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 
@@ -56,9 +57,12 @@ function getResolutionEmailHtml(input: {
 export async function POST(req: NextRequest) {
     const { user, error } = await getRequestUser(req);
     if (!user) return NextResponse.json({ error }, { status: 401 });
-    if (!isKnownAdminEmail(user.email)) {
+    if (!user.email_confirmed_at || !isKnownAdminEmail(user.email)) {
         return NextResponse.json({ error: 'Admin access required.' }, { status: 403 });
     }
+    const rateLimit = createRateLimitMiddleware('ADMIN_ACTION');
+    const limited = await rateLimit.check(`admin-support-resolve:${user.id}`);
+    if (limited.limited) return limited.response;
 
     try {
         const body = await req.json().catch(() => ({}));
@@ -72,18 +76,16 @@ export async function POST(req: NextRequest) {
         const db = getSupabaseAdminClient() as any;
         const { data: ticket, error: ticketError } = await db
             .from('support_tickets')
-            .select('id, user_email, subject, affected_feature, status')
+            .select('id, user_email, subject, affected_feature, status, resolution_email_sent_at')
             .eq('id', ticketId)
             .single();
 
         if (ticketError || !ticket) {
-            throw new Error(ticketError?.message || 'Support ticket not found');
+            return NextResponse.json({ error: 'Support ticket not found.' }, { status: 404 });
         }
 
         const userEmail = String(ticket.user_email || '').trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEmail)) {
-            return NextResponse.json({ error: 'Ticket does not have a valid reporter email.' }, { status: 400 });
-        }
+        const hasValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEmail);
 
         const now = new Date().toISOString();
         const { error: updateError } = await db
@@ -97,6 +99,25 @@ export async function POST(req: NextRequest) {
             .eq('id', ticketId);
 
         if (updateError) throw updateError;
+
+        if (!hasValidEmail || ticket.resolution_email_sent_at) {
+            await db
+                .from('support_agent_audit_logs')
+                .insert({
+                    ticket_id: ticketId,
+                    actor: user.email || user.id,
+                    event_type: 'ticket_resolved_without_email',
+                    metadata: {
+                        reason: !hasValidEmail ? 'no_reporter_email' : 'already_notified',
+                        existingEmailSentAt: ticket.resolution_email_sent_at || null,
+                    },
+                });
+            return NextResponse.json({
+                success: true,
+                emailSent: false,
+                emailSentAt: ticket.resolution_email_sent_at || null,
+            });
+        }
 
         const emailResult = await sendEmail({
             to: userEmail,
@@ -120,7 +141,7 @@ export async function POST(req: NextRequest) {
                     },
                 });
 
-            return NextResponse.json({ error: emailResult.error || 'Resolution email failed.' }, { status: 502 });
+            return NextResponse.json({ error: 'Ticket marked resolved, but notification email failed.' }, { status: 502 });
         }
 
         const sentAt = new Date().toISOString();
@@ -163,10 +184,11 @@ export async function POST(req: NextRequest) {
 
         return NextResponse.json({
             success: true,
+            emailSent: true,
             emailSentAt: sentAt,
         });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to resolve and notify reporter.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Support ticket resolve error:', err);
+        return NextResponse.json({ error: 'Unable to resolve and notify reporter.' }, { status: 500 });
     }
 }

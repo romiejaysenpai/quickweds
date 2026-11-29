@@ -100,18 +100,18 @@ export default function AccountPlanCredits({
                         </p>
                     </div>
 
-                    {!(isAccountPro || primaryHasPro) && (
+                    {!isAccountPro && (
                         <div className="shrink-0 flex flex-col gap-2">
                             <button
                                 type="button"
-                                onClick={() => handleOpenUpgrade(primaryWedding?.id)}
+                                onClick={() => handleOpenUpgrade(undefined)}
                                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-primary to-primary-hover text-white text-sm font-bold shadow-xl shadow-primary/25 hover:shadow-2xl hover:scale-[1.02] active:scale-[0.99] transition-all"
                             >
                                 <Sparkles className="w-4 h-4" />
-                                Upgrade to Pro for ₱850
+                                Upgrade Account to Pro for ₱850
                             </button>
                             <p className="text-[11px] font-bold text-text-secondary/70 text-center">
-                                Pay once • No hidden fees
+                                Pay once • Covers all owned weddings
                             </p>
                         </div>
                     )}

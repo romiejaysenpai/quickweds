@@ -82,9 +82,14 @@ export default function PreviewPage() {
         window.addEventListener('message', handleMessage);
         window.addEventListener('storage', handleStorage);
 
-        const storedPreview =
-            window.sessionStorage.getItem(previewStorageKey) ||
-            window.localStorage.getItem(previewStorageKey);
+        let storedPreview: string | null = null;
+        try {
+            storedPreview =
+                window.sessionStorage.getItem(previewStorageKey) ||
+                window.localStorage.getItem(previewStorageKey);
+        } catch {
+            storedPreview = null;
+        }
 
         if (storedPreview) {
             try {

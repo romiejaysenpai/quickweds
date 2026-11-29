@@ -81,12 +81,15 @@ export async function GET(req: NextRequest) {
         const db = getSupabaseAdminClient() as any;
         const { data: guest, error } = await db
             .from('rsvps')
-            .select('id, wedding_id, guest_name, guest_email, num_guests, table_assignment, plus_one_allowed, plus_one_name, plus_one_rsvp_status, guest_code, checked_in_at')
+            .select('id, wedding_id, guest_name, guest_email, attendance, rsvp_status, num_guests, table_assignment, plus_one_allowed, plus_one_name, plus_one_rsvp_status, guest_code, checked_in_at')
             .eq('seat_lookup_token', token)
             .maybeSingle();
 
         if (error) throw error;
         if (!guest) return NextResponse.json({ error: 'Seat link not found.' }, { status: 404 });
+        if (guest.attendance === 'No' || (guest.rsvp_status === 'declined' && guest.attendance !== 'Yes')) {
+            return NextResponse.json({ error: 'This RSVP is currently marked as declined.' }, { status: 404 });
+        }
 
         const response = await buildSeatResponse(db, guest, 'personal_qr');
         response.headers.set('Cache-Control', 'no-store');

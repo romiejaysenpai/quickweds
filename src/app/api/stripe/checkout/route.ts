@@ -15,13 +15,21 @@ export async function POST(req: NextRequest) {
         );
     }
 
+    const { user, error: authError } = await getRequestUser(req);
+    if (!user) {
+        return NextResponse.json({ error: authError || 'Please sign in to continue checkout.' }, { status: 401 });
+    }
+
     const rateLimit = createRateLimitMiddleware('CHECKOUT');
-    const rateKey = getClientIP(req);
+    const rateKey = `user:${user.id}:${getClientIP(req)}`;
     const limited = await rateLimit.check(rateKey);
     if (limited.limited) return limited.response;
 
     try {
-        const body = await req.json();
+        const body = await req.json().catch(() => null);
+        if (!body || typeof body !== 'object') {
+            return NextResponse.json({ error: 'Invalid checkout request payload.' }, { status: 400 });
+        }
         const validation = validateRequest(checkoutSchema, body);
 
         if (!validation.success) {
@@ -33,13 +41,7 @@ export async function POST(req: NextRequest) {
         // Only one price exists today, so never trust a client-supplied higher-tier plan label.
         const plan = scope === 'account' ? 'account_pro' : 'planner_pro';
         const weddingId = validation.data.weddingId ? sanitizeWeddingId(validation.data.weddingId) : '';
-
-        let userId: string | null = null;
-        const { user, error } = await getRequestUser(req);
-        if (!user) {
-            return NextResponse.json({ error: error || 'Please sign in to continue checkout.' }, { status: 401 });
-        }
-        userId = user.id;
+        const userId = user.id;
 
         if (scope === 'wedding' && !weddingId) {
             return NextResponse.json({ error: 'Wedding ID is required for Planner Pro checkout.' }, { status: 400 });
@@ -48,11 +50,16 @@ export async function POST(req: NextRequest) {
         const db = getSupabaseAdminClient() as any;
 
         if (plan === 'account_pro') {
-            const { data: userProfile } = await db
+            const { data: userProfile, error: userProfileError } = await db
                 .from('user_app_profiles')
                 .select('is_pro, payment_status')
                 .eq('user_id', user.id)
                 .maybeSingle();
+
+            if (userProfileError && userProfileError.code !== '42P01' && userProfileError.code !== 'PGRST205') {
+                console.error('Stripe checkout account profile lookup failed:', userProfileError);
+                return NextResponse.json({ error: 'Unable to verify account plan status right now. Please try again.' }, { status: 500 });
+            }
 
             const hasAccountPro = Boolean(userProfile?.is_pro || userProfile?.payment_status === 'paid');
             if (hasAccountPro) {
@@ -77,11 +84,16 @@ export async function POST(req: NextRequest) {
                 return NextResponse.json({ error: 'You do not have permission to upgrade this wedding.' }, { status: 403 });
             }
 
-            const { data: ownerProfile } = await db
+            const { data: ownerProfile, error: ownerProfileError } = await db
                 .from('user_app_profiles')
                 .select('is_pro, payment_status')
                 .eq('user_id', access.wedding.user_id)
                 .maybeSingle();
+
+            if (ownerProfileError && ownerProfileError.code !== '42P01' && ownerProfileError.code !== 'PGRST205') {
+                console.error('Stripe checkout owner profile lookup failed:', ownerProfileError);
+                return NextResponse.json({ error: 'Unable to verify wedding plan status right now. Please try again.' }, { status: 500 });
+            }
 
             const ownerHasAccountPro = Boolean(ownerProfile?.is_pro || ownerProfile?.payment_status === 'paid');
 
@@ -98,23 +110,25 @@ export async function POST(req: NextRequest) {
         }
 
         const configuredAppUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, '');
-        const appUrl = configuredAppUrl || req.nextUrl.origin;
+        const appUrl = configuredAppUrl || (process.env.NODE_ENV === 'production' ? 'https://www.quickweds.site' : req.nextUrl.origin);
         const price = PRICING.PLANNER_PRO_PRICE;
         const productName = scope === 'account' ? 'QuickWeds Account Pro' : 'QuickWeds Planner Pro';
         const productDescription = scope === 'account'
             ? 'Account-level unlock for more than 3 wedding websites and planner access across owned weddings.'
             : 'One-time unlock for unlimited guest emails, full planner tools, seating, reminders, collaborators, Google Calendar, photo tools, exports, and custom domains.';
         const successUrl = scope === 'account'
-            ? `${appUrl}/payment/success?scope=account&plan=${plan}`
-            : `${appUrl}/payment/success?session_id={CHECKOUT_SESSION_ID}&wedding_id=${weddingId}&plan=${plan}`;
+            ? `${appUrl}/payment/success?session_id={CHECKOUT_SESSION_ID}&scope=account&plan=${plan}`
+            : `${appUrl}/payment/success?session_id={CHECKOUT_SESSION_ID}&wedding_id=${encodeURIComponent(weddingId)}&plan=${plan}`;
         const cancelUrl = scope === 'account'
             ? `${appUrl}/payment/cancel?scope=account`
-            : `${appUrl}/payment/cancel?wedding_id=${weddingId}`;
+            : `${appUrl}/payment/cancel?wedding_id=${encodeURIComponent(weddingId)}`;
 
         const stripe = getStripe();
         const amountCents = Math.round(price * 100);
+        const idempotencyBucket = Math.floor(Date.now() / 30000);
+        const idempotencyKey = `qw-checkout:${userId}:${scope}:${weddingId || 'account'}:${amountCents}:${idempotencyBucket}`;
 
-        // Create Stripe checkout session
+        // Create Stripe checkout session with short-window idempotency key to prevent double-click duplicates
         const session = await stripe.checkout.sessions.create({
             payment_method_types: ['card'],
             customer_email: user.email ?? undefined,
@@ -146,12 +160,11 @@ export async function POST(req: NextRequest) {
                 expectedAmount: String(amountCents),
                 expectedCurrency: PRICING.CURRENCY,
             },
-        });
+        }, { idempotencyKey });
 
         return NextResponse.json({ url: session.url }, { headers: limited.headers });
     } catch (error: unknown) {
-        const message = error instanceof Error ? error.message : 'Failed to create checkout session';
         console.error('Stripe checkout error:', error);
-        return NextResponse.json({ error: message }, { status: 500 });
+        return NextResponse.json({ error: 'Unable to start checkout right now. Please try again.' }, { status: 500 });
     }
 }

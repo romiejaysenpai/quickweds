@@ -260,6 +260,8 @@ export default function EditorialRomanceTemplate({ wedding, gallery, isExpired }
           venueAddress={wedding.venue_address}
           template={wedding.template}
           motifColor={motifColor}
+          cardStyle={wedding.card_style}
+          wedding={wedding}
         />
       )}
 
@@ -279,6 +281,8 @@ export default function EditorialRomanceTemplate({ wedding, gallery, isExpired }
         template={wedding.template}
         motifColor={motifColor}
         galleryLayout={wedding.gallery_layout || 'editorial'}
+        cardStyle={wedding.card_style}
+        wedding={wedding}
       />
 
       <AttireSection wedding={wedding} />
@@ -291,6 +295,7 @@ export default function EditorialRomanceTemplate({ wedding, gallery, isExpired }
           template={wedding.template}
           motifColor={motifColor}
           templateStyle={wedding.template_style}
+          wedding={wedding}
         />
       )}
 

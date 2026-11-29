@@ -228,11 +228,16 @@ export default function EnvelopeWaxSealTemplate({ wedding, gallery, isExpired }:
         />
 
         <div className="relative z-10 mx-auto max-w-2xl space-y-6 text-center">
-          {(wedding.story?.trim() || wedding.thank_you_message?.trim()) ? (
-            <p className="mx-auto max-w-md font-serif text-base italic sm:text-lg">
-              &ldquo;{wedding.is_thank_you_mode && wedding.thank_you_message?.trim() ? wedding.thank_you_message.trim() : wedding.story!.trim()}&rdquo;
-            </p>
-          ) : null}
+          {(() => {
+            const noteText = wedding.is_thank_you_mode
+              ? (wedding.thank_you_message?.trim() || wedding.story?.trim() || '')
+              : (wedding.story?.trim() || '');
+            return noteText ? (
+              <p className="mx-auto max-w-md font-serif text-base italic sm:text-lg">
+                &ldquo;{noteText}&rdquo;
+              </p>
+            ) : null;
+          })()}
 
           <div className="mx-auto h-px w-12 bg-current opacity-35" />
 

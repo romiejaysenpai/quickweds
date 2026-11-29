@@ -3,6 +3,7 @@ import { getAuthenticatedRequest } from "@/lib/api-rate-limit";
 import { getSupabaseAdminClient } from "@/lib/supabase-admin";
 import { getWeddingAccess } from "@/lib/wedding-access";
 import { createPhotoZip } from "@/lib/photo-zip";
+import { isWeddingPhotoPath } from "@/lib/photo-path";
 import { z } from "zod";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -47,7 +48,7 @@ export async function POST(req: NextRequest) {
         !["quickweds", "quickweds-guest-photos"].includes(
           photo.storage_bucket,
         ) ||
-        !photo.cloudinary_public_id?.startsWith(`guest-uploads/${weddingId}/`)
+        !isWeddingPhotoPath(photo.cloudinary_public_id, weddingId)
       )
         return NextResponse.json(
           {

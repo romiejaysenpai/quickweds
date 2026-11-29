@@ -1,7 +1,7 @@
 import { hydratePhotoUrls } from '@/lib/photo-urls';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { getRequestUser } from '@/lib/api-auth';
+import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { isKnownAdminEmail } from '@/lib/admin';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { getWeddingAccess } from '@/lib/wedding-access';
@@ -11,8 +11,9 @@ import { DEFAULT_PHOTO_PORTAL_SETTINGS, getPhotoPortalSettings, normalizePhotoPo
 export const dynamic = 'force-dynamic';
 
 async function getContext(req: NextRequest, weddingId: string) {
-    const { user, error } = await getRequestUser(req);
-    if (!user) return { response: NextResponse.json({ error: error || 'Unauthorized' }, { status: 401 }) };
+    const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+    if (auth.response) return { response: auth.response };
+    const { user } = auth;
 
     const db = getSupabaseAdminClient() as any;
     const access = await getWeddingAccess(db, user, weddingId, {
@@ -29,7 +30,7 @@ async function getContext(req: NextRequest, weddingId: string) {
         .maybeSingle();
 
     const hasPro = hasPlannerProAccess({
-        isAdmin: isKnownAdminEmail(user.email),
+        isAdmin: Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email)),
         wedding: access.wedding,
         accountProfile,
     });
@@ -70,8 +71,8 @@ export async function GET(req: NextRequest) {
             hasPro: context.hasPro,
         });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to load photo portal.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Photo portal load error:', err);
+        return NextResponse.json({ error: 'Unable to load photo portal.' }, { status: 500 });
     }
 }
 
@@ -112,7 +113,7 @@ export async function PATCH(req: NextRequest) {
         if (error) throw error;
         return NextResponse.json({ settings: normalizePhotoPortalSettings(data) });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to save photo portal settings.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Photo portal settings save error:', err);
+        return NextResponse.json({ error: 'Unable to save photo portal settings.' }, { status: 500 });
     }
 }

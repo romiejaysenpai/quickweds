@@ -10,7 +10,7 @@ export function isSupplierReviewAction(value: string | null | undefined): value 
 }
 
 function getReviewSecret() {
-    return process.env.SUPPLIER_REVIEW_SECRET || '';
+    return (process.env.SUPPLIER_REVIEW_SECRET || '').trim();
 }
 
 function getPayload(supplierId: string, action: SupplierReviewAction, expires: string) {
@@ -19,8 +19,8 @@ function getPayload(supplierId: string, action: SupplierReviewAction, expires: s
 
 export function signSupplierReviewAction(supplierId: string, action: SupplierReviewAction, expires: string) {
     const secret = getReviewSecret();
-    if (!secret) {
-        throw new Error('Missing supplier review signing secret');
+    if (!secret || secret.length < 32) {
+        throw new Error('SUPPLIER_REVIEW_SECRET must be configured and at least 32 characters long.');
     }
 
     return crypto
@@ -36,6 +36,11 @@ export function verifySupplierReviewAction(
     token: string
 ) {
     if (!/^[a-f0-9]{64}$/i.test(token)) {
+        return false;
+    }
+
+    const secret = getReviewSecret();
+    if (!secret || secret.length < 32) {
         return false;
     }
 

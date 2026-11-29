@@ -82,7 +82,7 @@ export default function TemplatesPage() {
           </p>
 
           {/* Category Filter Tabs */}
-          <div className="mt-8 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 sm:pb-0">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
             {CATALOG_FILTERS.map((filter) => {
               const isActive = selectedFilter === filter.id;
               const count =
@@ -98,7 +98,7 @@ export default function TemplatesPage() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setSelectedFilter(filter.id)}
-                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition duration-200 ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-bold transition duration-200 sm:px-4 ${
                     isActive
                       ? 'bg-primary text-white shadow-md shadow-primary/25'
                       : 'border border-border/80 bg-white text-text-secondary hover:border-primary/40 hover:text-primary'
@@ -119,7 +119,7 @@ export default function TemplatesPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {filteredTemplates.map((template) => (
+          {filteredTemplates.map((template, index) => (
             <article
               key={template.id}
               className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl sm:rounded-[1.75rem]"
@@ -134,6 +134,7 @@ export default function TemplatesPage() {
                     src={template.image}
                     alt={`${template.name} wedding website template preview`}
                     fill
+                    priority={index < 4}
                     sizes="(max-width: 639px) calc(50vw - 1rem), (max-width: 1023px) calc(50vw - 2rem), 300px"
                     className="object-cover object-top transition duration-500 group-hover:scale-[1.035]"
                   />

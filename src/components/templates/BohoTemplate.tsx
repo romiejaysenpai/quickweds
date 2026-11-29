@@ -58,7 +58,7 @@ export default function BohoTemplate({ wedding, gallery, isExpired }: TemplatePr
 
                 <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
                     {/* Hero Text Content */}
-                    <div className="lg:col-span-7 z-10 text-center lg:text-left order-2 lg:order-1">
+                    <div className="lg:col-span-7 z-10 text-center lg:text-left order-1">
                         <motion.div
                             initial={false}
                             animate={{ opacity: 1, x: 0 }}
@@ -110,7 +110,7 @@ export default function BohoTemplate({ wedding, gallery, isExpired }: TemplatePr
                     </div>
 
                     {/* Hero Image / Frame */}
-                    <div className="lg:col-span-5 order-1 lg:order-2">
+                    <div className="lg:col-span-5 order-2">
                         <motion.div
                             initial={false}
                             animate={{ opacity: 1, scale: 1 }}

@@ -100,7 +100,7 @@ test('checklist route falls back cleanly when quickweds_seed_checklist RPC and d
  };
  const route=load('src/app/api/planner/checklist/route.ts',{
   'next/server':{NextResponse:{json:(body,init)=>({status:init?.status||200,body})}},
-  '@/lib/api-auth':{getRequestUser:async()=>({user:{id:'u1',email:'couple@example.com'}})},
+  '@/lib/api-rate-limit':{getAuthenticatedRequest:async()=>({user:{id:'u1',email:'couple@example.com'},response:null,rateLimitHeaders:{}})},
   '@/lib/supabase-admin':{getSupabaseAdminClient:()=>db},
   '@/lib/wedding-access':{getWeddingAccess:async()=>({wedding:{id:'w1',user_id:'u1',is_premium:false,payment_status:'free'},canManage:true})},
   '@/lib/planner-limits':{FREE_PLAN_LIMITS:{checklistTasks:2},hasPlannerProAccess:()=>false},

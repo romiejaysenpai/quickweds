@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getRequestUser } from '@/lib/api-auth';
+import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { isKnownAdminEmail } from '@/lib/admin';
 
 /**
@@ -8,15 +8,20 @@ import { isKnownAdminEmail } from '@/lib/admin';
  */
 export async function GET(req: NextRequest) {
     try {
-        const { user } = await getRequestUser(req);
-
-        if (!user?.email) {
-            return NextResponse.json({ isAdmin: false }, { status: 401 });
+        const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+        if (auth.response) {
+            return NextResponse.json({ isAdmin: false }, { status: auth.response.status, headers: { 'Cache-Control': 'private, no-store' } });
         }
 
-        return NextResponse.json({ isAdmin: isKnownAdminEmail(user.email) });
+        const { user } = auth;
+        const isVerifiedAdmin = Boolean(user?.email && user.email_confirmed_at && isKnownAdminEmail(user.email));
+
+        return NextResponse.json(
+            { isAdmin: isVerifiedAdmin },
+            { headers: { 'Cache-Control': 'private, no-store' } }
+        );
     } catch (error) {
         console.error('Admin check error:', error);
-        return NextResponse.json({ isAdmin: false }, { status: 500 });
+        return NextResponse.json({ isAdmin: false }, { status: 500, headers: { 'Cache-Control': 'private, no-store' } });
     }
 }

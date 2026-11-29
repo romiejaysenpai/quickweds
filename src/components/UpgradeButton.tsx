@@ -40,24 +40,41 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
             return;
         }
 
-        if (!user) return;
+        if (!user) {
+            setWeddingId(null);
+            setFetchingWedding(false);
+            return;
+        }
 
+        let cancelled = false;
         const fetchFirstWedding = async () => {
             setFetchingWedding(true);
-            const { data } = await supabase
-                .from('weddings')
-                .select('id')
-                .eq('user_id', user.id)
-                .is('deleted_at', null)
-                .limit(1);
+            try {
+                const { data, error } = await supabase
+                    .from('weddings')
+                    .select('id')
+                    .eq('user_id', user.id)
+                    .is('deleted_at', null)
+                    .order('created_at', { ascending: true })
+                    .limit(1);
 
-            if (data && data.length > 0) {
-                setWeddingId(data[0].id);
+                if (cancelled) return;
+                if (!error && data && data.length > 0) {
+                    setWeddingId(data[0].id);
+                } else {
+                    setWeddingId(null);
+                }
+            } catch {
+                if (!cancelled) setWeddingId(null);
+            } finally {
+                if (!cancelled) setFetchingWedding(false);
             }
-            setFetchingWedding(false);
         };
 
         void fetchFirstWedding();
+        return () => {
+            cancelled = true;
+        };
     }, [user, propWeddingId, scope]);
 
     if (isAdmin || hideForIosApp) return null;
@@ -68,16 +85,23 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
         setLoading(true);
         try {
             const { data: sessionData } = await getCachedSession();
+            if (!sessionData.session?.access_token) {
+                const next = typeof window !== 'undefined'
+                    ? encodeURIComponent(window.location.pathname + window.location.search)
+                    : '';
+                window.location.href = next ? `/login?next=${next}` : '/login';
+                return;
+            }
             const response = await fetch('/api/stripe/checkout', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     ...(isIosAppShell() ? { 'X-QuickWeds-Client': 'ios-capacitor' } : {}),
-                    ...(sessionData.session?.access_token ? { Authorization: `Bearer ${sessionData.session.access_token}` } : {}),
+                    Authorization: `Bearer ${sessionData.session.access_token}`,
                 },
                 body: JSON.stringify({ weddingId: scope === 'wedding' ? weddingId : undefined, plan, scope }),
             });
-            const data = await response.json();
+            const data = await response.json().catch(() => ({}));
 
             if (!response.ok || !data.url) {
                 throw new Error(data.error || 'Unable to start checkout.');
@@ -97,7 +121,7 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
 
     if (fetchingWedding) {
         return (
-            <button disabled className={`px-6 py-3 rounded-xl font-bold transition-all flex items-center gap-2 opacity-50 cursor-not-allowed ${baseStyles} ${className}`}>
+            <button type="button" disabled className={`px-6 py-3 rounded-xl font-bold transition-all flex items-center gap-2 opacity-50 cursor-not-allowed ${baseStyles} ${className}`}>
                 <Loader2 className="w-5 h-5 animate-spin" />
                 Loading...
             </button>
@@ -118,6 +142,7 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
 
     return (
         <button
+            type="button"
             onClick={handleUpgrade}
             disabled={loading}
             className={`px-6 py-3 rounded-xl font-bold transition-all flex items-center gap-2 ${baseStyles} ${className} ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}

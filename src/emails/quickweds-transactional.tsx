@@ -42,6 +42,19 @@ const FONT_HEADING = 'Georgia, Times New Roman, serif';
 const FONT_BODY = 'Helvetica Neue, Helvetica, Arial, sans-serif';
 const SUPABASE_IMG = 'https://jioouyzzitvtlpzqqbkz.supabase.co/storage/v1/object/public/quickweds/landing_page_images';
 
+function safeEmailUrl(value?: string | null): string | undefined {
+    if (!value) return undefined;
+    try {
+        const parsed = new URL(value.trim());
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.toString();
+        }
+        return undefined;
+    } catch {
+        return undefined;
+    }
+}
+
 const IMG = {
     logo: `${SUPABASE_IMG}/Untitled%20-%2009%20July%202026%20at%2002.51.57%20(16).png`,
     heroWelcome: `${SUPABASE_IMG}/Wedding%20Website%20Builder.png`,
@@ -286,9 +299,11 @@ function Checklist({ items }: { items: string[] }) {
 }
 
 function CtaButton({ href, children }: { href: string; children: React.ReactNode }) {
+    const safeHref = safeEmailUrl(href);
+    if (!safeHref) return null;
     return (
         <Section style={buttonWrapStyle}>
-            <Button href={href} style={buttonStyle}>{children}</Button>
+            <Button href={safeHref} style={buttonStyle}>{children}</Button>
         </Section>
     );
 }
@@ -319,7 +334,7 @@ export function WelcomeEmail({ userName }: { userName: string }) {
                 subheading: `Hi ${userName}, build a polished invitation, collect RSVPs, and keep every planning detail moving in one calm workspace.`,
                 badge: 'New Couple Workspace',
             }}
-            footerNote={<Text style={footerTextStyle}>With love from the <strong style={{ color: C.primary }}>QuickWeds</strong> team.</Text>}
+            footerNote={<Text style={footerTextStyle}>With love from the <strong style={{ color: C.white }}>QuickWeds</strong> team.</Text>}
         >
             <Section style={contentSectionStyle}>
                 <PromoBand
@@ -375,7 +390,7 @@ export function GuestConfirmationEmail(props: WeddingEmailProps) {
                     badge={isAttending ? 'Confirmed' : 'Received'}
                 />
             }
-            footerNote={<Text style={footerTextStyle}>Need to update your RSVP? <Link href={props.manageRsvpUrl || props.weddingUrl} style={linkStyle}>Open your secure RSVP link</Link>.</Text>}
+            footerNote={<Text style={footerTextStyle}>Need to update your RSVP? <Link href={safeEmailUrl(props.manageRsvpUrl || props.weddingUrl) || 'https://www.quickweds.site'} style={footerLinkStyle}>Open your secure RSVP link</Link>.</Text>}
         >
             <Section style={contentSectionStyle}>
                 <PromoBand
@@ -396,7 +411,7 @@ export function GuestConfirmationEmail(props: WeddingEmailProps) {
                                 { label: 'Address', value: props.venueAddress },
                             ]}
                         >
-                            {props.mapsLink ? <Link href={props.mapsLink} style={inlineButtonStyle}>Open in Google Maps &rarr;</Link> : null}
+                            {safeEmailUrl(props.mapsLink) ? <Link href={safeEmailUrl(props.mapsLink)!} style={inlineButtonStyle}>Open in Google Maps &rarr;</Link> : null}
                         </DetailCard>
                     </Section>
                     <Section style={contentSectionStyle}>
@@ -443,7 +458,7 @@ export function CoupleRsvpNotificationEmail(props: WeddingEmailProps) {
                     badge={isAttending ? 'Confirmed' : 'Updated'}
                 />
             }
-            footerNote={<Text style={footerTextStyle}>Manage this response from your <Link href={dashboardUrl} style={linkStyle}>QuickWeds dashboard</Link>.</Text>}
+            footerNote={<Text style={footerTextStyle}>Manage this response from your <Link href={safeEmailUrl(dashboardUrl) || 'https://www.quickweds.site/dashboard'} style={footerLinkStyle}>QuickWeds dashboard</Link>.</Text>}
         >
             <Section style={contentSectionStyle}>
                 <Row>
@@ -522,7 +537,7 @@ export function GuestReminderEmail(props: WeddingEmailProps) {
                         { label: 'Address', value: props.venueAddress },
                     ]}
                 >
-                    {props.mapsLink ? <Link href={props.mapsLink} style={inlineButtonStyle}>Open in Google Maps &rarr;</Link> : null}
+                    {safeEmailUrl(props.mapsLink) ? <Link href={safeEmailUrl(props.mapsLink)!} style={inlineButtonStyle}>Open in Google Maps &rarr;</Link> : null}
                 </DetailCard>
             </Section>
             <FeatureGrid items={[
@@ -1092,6 +1107,12 @@ const legalStyle = {
 
 const linkStyle = {
     color: C.primaryDark,
+    fontWeight: 800,
+    textDecoration: 'underline',
+};
+
+const footerLinkStyle = {
+    color: C.white,
     fontWeight: 800,
     textDecoration: 'underline',
 };

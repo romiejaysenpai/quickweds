@@ -1,7 +1,4 @@
-export const THANK_YOU_DEFAULT_MESSAGE = `Thank you for celebrating our special day with us. Your presence, love, and support made our wedding even more meaningful. We are so grateful to have shared this beautiful moment with you.
-
-With love,
-[Couple Names]`;
+export const THANK_YOU_DEFAULT_MESSAGE = `Thank you for celebrating our special day with us. Your presence, love, and support made our wedding even more meaningful. We are so grateful to have shared this beautiful moment with you.`;
 
 export const THANK_YOU_TEMPLATE_IDS = [
     'elegant-classic',

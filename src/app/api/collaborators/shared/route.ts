@@ -1,35 +1,19 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
+import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 
-type SupabaseAdminClient = ReturnType<typeof getSupabaseAdminClient>;
-
-async function getRequestUser(req: Request, supabase: SupabaseAdminClient) {
-    const authHeader = req.headers.get('authorization') || '';
-    const accessToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-
-    if (!accessToken) {
-        return { user: null, error: 'Missing bearer token' };
+export async function GET(req: NextRequest) {
+    const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+    if (auth.response) {
+        return NextResponse.json({ error: 'Unauthorized', sharedWeddings: [] }, { status: auth.response.status });
     }
+    const { user } = auth;
 
-    const { data, error } = await supabase.auth.getUser(accessToken);
-    if (error || !data.user) {
-        return { user: null, error: 'Unauthorized' };
-    }
-
-    return { user: data.user, error: null };
-}
-
-export async function GET(req: Request) {
-    let supabase: SupabaseAdminClient;
+    let supabase: ReturnType<typeof getSupabaseAdminClient>;
     try {
         supabase = getSupabaseAdminClient();
     } catch {
         return NextResponse.json({ error: 'Server configuration error', sharedWeddings: [] }, { status: 500 });
-    }
-
-    const { user, error } = await getRequestUser(req, supabase);
-    if (!user) {
-        return NextResponse.json({ error, sharedWeddings: [] }, { status: 401 });
     }
 
     const email = user.email?.trim().toLowerCase();
@@ -45,7 +29,8 @@ export async function GET(req: Request) {
             .order('created_at', { ascending: false });
 
         if (inviteError) {
-            return NextResponse.json({ error: inviteError.message, sharedWeddings: [] }, { status: 500 });
+            console.error('Shared weddings invite lookup failed:', inviteError);
+            return NextResponse.json({ error: 'Unable to load shared weddings', sharedWeddings: [] }, { status: 500 });
         }
 
         if (!invites?.length) {
@@ -59,7 +44,8 @@ export async function GET(req: Request) {
             .in('id', weddingIds);
 
         if (weddingError) {
-            return NextResponse.json({ error: weddingError.message, sharedWeddings: [] }, { status: 500 });
+            console.error('Shared weddings lookup failed:', weddingError);
+            return NextResponse.json({ error: 'Unable to load shared weddings', sharedWeddings: [] }, { status: 500 });
         }
 
         const weddingById = new Map(
@@ -77,8 +63,9 @@ export async function GET(req: Request) {
 
         return NextResponse.json({ sharedWeddings });
     } catch (err) {
+        console.error('Shared weddings error:', err);
         return NextResponse.json({
-            error: err instanceof Error ? err.message : 'Unable to load shared weddings',
+            error: 'Unable to load shared weddings',
             sharedWeddings: [],
         }, { status: 500 });
     }

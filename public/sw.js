@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'quickweds-pwa-v5';
+const CACHE_VERSION = 'quickweds-pwa-v6';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
@@ -123,7 +123,7 @@ async function networkFirstPage(request, url) {
       const cached = await cache.match(request);
       if (cached) return cached;
     }
-    return caches.match('/offline') || Response.error();
+    return (await caches.match('/offline')) || Response.error();
   }
 }
 
@@ -149,7 +149,14 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  if (isDeniedRequest(url, request)) return;
+  if (isDeniedRequest(url, request)) {
+    if (request.mode === 'navigate' && request.method === 'GET' && url.origin === self.location.origin) {
+      event.respondWith(
+        fetch(request).catch(async () => (await caches.match('/offline')) || Response.error())
+      );
+    }
+    return;
+  }
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirstPage(request, url));
@@ -215,10 +222,12 @@ self.addEventListener('notificationclick', (event) => {
   }
 
   event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (clients) => {
       for (const client of clients) {
         if ('focus' in client) {
-          client.navigate(targetUrl);
+          if ('navigate' in client && typeof client.navigate === 'function') {
+            await client.navigate(targetUrl).catch(() => {});
+          }
           return client.focus();
         }
       }

@@ -932,14 +932,25 @@ function NewFeaturesSection() {
 function ContactSection() {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setSubmitError('');
     setLoading(true);
-    const formData = new FormData(e.currentTarget);
-    await submitInquiry(formData);
-    setLoading(false);
-    setSent(true);
+    try {
+      const formData = new FormData(e.currentTarget);
+      const result = await submitInquiry(formData);
+      if (!result?.success) {
+        setSubmitError(result?.error || 'Unable to send your message right now. Please try again.');
+        return;
+      }
+      setSent(true);
+    } catch {
+      setSubmitError('Unable to send your message right now. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -1012,6 +1023,11 @@ function ContactSection() {
                     <label htmlFor="message" className="block text-xs font-black uppercase tracking-widest text-text-secondary/60 mb-2">Message</label>
                     <textarea required id="message" name="message" rows={4} className="w-full rounded-xl border border-border bg-neutral px-4 py-3 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 resize-none" placeholder="Tell us more about your inquiry..."></textarea>
                   </div>
+                  {submitError && (
+                    <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
+                      {submitError}
+                    </p>
+                  )}
                   <button type="submit" disabled={loading} className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-xl shadow-primary/20 transition hover:bg-primary-hover disabled:opacity-70">
                     {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                     Send Message
@@ -1323,7 +1339,7 @@ export default function Home({ initialReviews }: { initialReviews?: AppReview[] 
                 <Link href="/profile" className="hidden min-h-[40px] items-center rounded-xl border border-border bg-white px-3.5 text-sm font-bold leading-none text-text-secondary transition hover:border-primary/40 hover:bg-primary/5 hover:text-primary sm:inline-flex">
                   My Profile
                 </Link>
-                <button type="button" onClick={logout} className="hidden h-10 items-center text-sm font-bold leading-none text-text-secondary transition hover:text-primary sm:inline-flex">
+                <button type="button" onClick={() => void logout()} className="hidden h-10 items-center text-sm font-bold leading-none text-text-secondary transition hover:text-primary sm:inline-flex">
                   Logout
                 </button>
               </>

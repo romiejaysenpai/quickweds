@@ -70,7 +70,8 @@ export async function GET(req: Request) {
 
     const { data: events, error } = await db
         .from('planner_events')
-        .select('*, weddings(id, user_id, bride_name, groom_name, deleted_at)')
+        .select('*, weddings!inner(id, user_id, bride_name, groom_name, deleted_at)')
+        .is('weddings.deleted_at', null)
         .is('reminder_sent_at', null)
         .gte('starts_at', now.toISOString())
         .lte('starts_at', horizon.toISOString())
@@ -128,7 +129,10 @@ export async function GET(req: Request) {
                         plannerUrl,
                     }),
                 });
-                if (!delivery.success) continue;
+                if (!delivery.success) {
+                    errors.push({ id: String(event.id), error: 'Failed to deliver reminder email' });
+                    continue;
+                }
             }
 
             const { error: notificationError } = await db.from('user_notifications').upsert({

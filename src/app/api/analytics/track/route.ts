@@ -1,9 +1,19 @@
-import { createHash } from 'crypto';
+import { createHmac } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
-import { getRequestUser } from '@/lib/api-auth';
+import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
+import { getWeddingAccess } from '@/lib/wedding-access';
+import { resolvePublicWeddingById } from '@/lib/public-wedding-lookup';
 import { createRateLimitMiddleware, getClientIP, sanitizeInput, sanitizeWeddingId } from '@/lib/rate-limit';
 import { z } from 'zod';
+
+function hashVisitorSession(weddingId: string, clientIP: string) {
+    const secret = process.env.ANALYTICS_HASH_SECRET
+        || process.env.RSVP_ACCESS_SECRET
+        || process.env.SUPABASE_SERVICE_ROLE_KEY
+        || 'quickweds-analytics-fallback';
+    return `anon-${createHmac('sha256', secret).update(`${weddingId}:${clientIP}`).digest('hex').slice(0, 16)}`;
+}
 
 // Validation schema for analytics events (supports both 8-char and 36-char UUID wedding IDs)
 const analyticsEventSchema = z.object({
@@ -70,6 +80,16 @@ export async function POST(req: NextRequest) {
 
         const supabase = getSupabaseAdminClient() as any;
 
+        // Verify the target wedding exists and is not deleted before recording public events
+        const { wedding: publicWedding, error: weddingLookupError } = await resolvePublicWeddingById(supabase, sanitizedWeddingId, 'id');
+        if (weddingLookupError) {
+            console.error('Analytics wedding lookup error:', weddingLookupError);
+            return NextResponse.json({ error: 'Failed to track event' }, { status: 500 });
+        }
+        if (!publicWedding) {
+            return NextResponse.json({ error: 'Wedding not found' }, { status: 404 });
+        }
+
         // Insert analytics event
         const { error: insertError } = await supabase.from('wedding_analytics_events').insert({
             wedding_id: sanitizedWeddingId,
@@ -77,7 +97,7 @@ export async function POST(req: NextRequest) {
             source: source ? sanitizeInput(source, { maxLength: 50 }) : 'direct',
             session_id: sessionId
                 ? sanitizeInput(sessionId, { maxLength: 100 })
-                : `anon-${createHash('sha256').update(`${sanitizedWeddingId}:${clientIP}`).digest('hex').slice(0, 16)}`,
+                : hashVisitorSession(sanitizedWeddingId, clientIP),
             referrer: sanitizedReferrer,
             metadata: sanitizedMetadata,
         });
@@ -100,6 +120,10 @@ export async function POST(req: NextRequest) {
  */
 export async function GET(req: NextRequest) {
     try {
+        const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+        if (auth.response) return auth.response;
+        const { user } = auth;
+
         const { searchParams } = new URL(req.url);
         const weddingId = searchParams.get('weddingId');
 
@@ -112,44 +136,33 @@ export async function GET(req: NextRequest) {
             return NextResponse.json({ error: 'Invalid wedding ID' }, { status: 400 });
         }
 
-        const { user, error: authError } = await getRequestUser(req);
-        if (authError || !user) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
-
         const supabase = getSupabaseAdminClient() as any;
+        const access = await getWeddingAccess(supabase, user, sanitizedWeddingId, {
+            select: 'id, user_id',
+            collaboratorRoles: ['partner', 'coordinator'],
+        });
 
-        // Check if user has access to this wedding
-        const { data: wedding, error: weddingError } = await supabase
-            .from('weddings')
-            .select('user_id')
-            .eq('id', sanitizedWeddingId)
-            .single();
-
-        if (weddingError || !wedding) {
+        if (!access.wedding) {
             return NextResponse.json({ error: 'Wedding not found' }, { status: 404 });
         }
-
-        // Check if user is owner or collaborator
-        const hasAccess = await checkWeddingAccess(supabase, sanitizedWeddingId, user.id, user.email);
-        if (!hasAccess) {
+        if (!access.canManage) {
             return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
         }
 
-        // Get analytics summary
+        // Get analytics summary (bounded up to 10,000 events)
         const { data: events, error: eventsError } = await supabase
             .from('wedding_analytics_events')
-            .select('*')
+            .select('id, event_type, source, session_id, referrer, metadata, created_at')
             .eq('wedding_id', sanitizedWeddingId)
             .order('created_at', { ascending: false })
-            .limit(1000);
+            .limit(10000);
 
         if (eventsError) {
             console.error('Analytics fetch error:', eventsError);
             return NextResponse.json({ error: 'Failed to fetch analytics' }, { status: 500 });
         }
 
-        // Calculate summary
+        // Calculate summary and strip session_id before returning recentEvents
         const visitEvents = events?.filter((e: any) => e.event_type === 'visit') || [];
         const uniqueVisitors = new Set(visitEvents.map((e: any) => e.session_id).filter(Boolean)).size;
 
@@ -161,44 +174,14 @@ export async function GET(req: NextRequest) {
             rsvpSubmissions: events?.filter((e: any) => e.event_type === 'rsvp_submitted').length || 0,
             shareActions: events?.filter((e: any) => e.event_type?.startsWith('share_')).length || 0,
             sourceBreakdown: calculateSourceBreakdown(events || []),
-            recentEvents: (events || []).slice(0, 50),
+            recentEvents: (events || []).slice(0, 50).map(({ session_id: _sid, ...rest }: any) => rest),
         };
 
-        return NextResponse.json(summary);
+        return NextResponse.json(summary, { headers: { 'Cache-Control': 'private, no-store' } });
     } catch (error) {
         console.error('Analytics GET error:', error);
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
-}
-
-async function checkWeddingAccess(supabase: any, weddingId: string, userId: string, userEmail?: string): Promise<boolean> {
-    // Check if user is owner
-    const { data: wedding } = await supabase
-        .from('weddings')
-        .select('user_id')
-        .eq('id', weddingId)
-        .single();
-
-    if (wedding?.user_id === userId) {
-        return true;
-    }
-
-    // Check if user is collaborator
-    if (userEmail) {
-        const { data: collaborator } = await supabase
-            .from('wedding_collaborators')
-            .select('id')
-            .eq('wedding_id', weddingId)
-            .eq('email', userEmail.toLowerCase())
-            .eq('status', 'accepted')
-            .maybeSingle();
-
-        if (collaborator) {
-            return true;
-        }
-    }
-
-    return false;
 }
 
 function calculateSourceBreakdown(events: Array<{ source?: string }>) {

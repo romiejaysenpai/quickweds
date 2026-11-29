@@ -3,8 +3,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getStripe, PRICING } from '@/lib/stripe';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 
-function isPaidCheckoutSession(session: Stripe.Checkout.Session) {
-    const minAmountCents = Math.round(PRICING.PLANNER_PRO_PRICE * 100);
+function isPaidCheckoutSession(session: Stripe.Checkout.Session, expectedAmount?: number) {
+    const minAmountCents = expectedAmount && expectedAmount > 0
+        ? expectedAmount
+        : Math.round(PRICING.PLANNER_PRO_PRICE * 100);
     return (
         session.mode === 'payment' &&
         session.payment_status === 'paid' &&
@@ -26,11 +28,58 @@ async function claimWebhookEvent(supabase: any, eventId: string, eventType: stri
 
         if (!error) return 'claimed';
         if (error.code === '23505') return 'duplicate';
-        if (error.code === '42P01' || error.code === 'PGRST205') return 'unavailable';
+        if (error.code === '42P01' || error.code === 'PGRST205') {
+            console.warn('Stripe webhook idempotency table stripe_webhook_events is unavailable.');
+            return 'unavailable';
+        }
         throw error;
     } catch (err: any) {
-        if (err?.code === '42P01' || err?.code === 'PGRST205') return 'unavailable';
+        if (err?.code === '42P01' || err?.code === 'PGRST205') {
+            console.warn('Stripe webhook idempotency table stripe_webhook_events is unavailable.');
+            return 'unavailable';
+        }
         throw err;
+    }
+}
+
+async function releaseWebhookEventClaim(supabase: any, eventId: string) {
+    try {
+        await supabase
+            .from('stripe_webhook_events')
+            .delete()
+            .eq('event_id', eventId);
+    } catch (releaseErr) {
+        console.error('Failed to release failed Stripe webhook claim:', releaseErr);
+    }
+}
+
+async function restoreByPaymentIntent(supabase: any, paymentIntentId: string) {
+    const now = new Date().toISOString();
+    const [weddingRes, profileRes] = await Promise.all([
+        supabase
+            .from('weddings')
+            .update({
+                is_premium: true,
+                payment_status: 'paid',
+                plan_type: 'planner_pro',
+            })
+            .eq('stripe_payment_intent_id', paymentIntentId)
+            .eq('payment_status', 'disputed'),
+        supabase
+            .from('user_app_profiles')
+            .update({
+                is_pro: true,
+                payment_status: 'paid',
+                plan_type: 'account_pro',
+                updated_at: now,
+            })
+            .eq('stripe_payment_intent_id', paymentIntentId)
+            .eq('payment_status', 'disputed'),
+    ]);
+
+    if (weddingRes.error) throw weddingRes.error;
+    if (profileRes.error && profileRes.error.code !== '42P01' && profileRes.error.code !== 'PGRST205') {
+        throw profileRes.error;
     }
 }
 
@@ -77,11 +126,11 @@ export async function POST(req: NextRequest) {
 
         if (webhookSecret) {
             event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
-        } else if (process.env.NODE_ENV === 'development') {
+        } else if (process.env.NODE_ENV === 'development' && process.env.ALLOW_UNSIGNED_STRIPE_WEBHOOKS === 'true') {
             event = JSON.parse(body) as Stripe.Event;
         } else {
             return NextResponse.json(
-                { error: 'STRIPE_WEBHOOK_SECRET is missing in production' },
+                { error: 'STRIPE_WEBHOOK_SECRET is missing' },
                 { status: 500 }
             );
         }
@@ -90,11 +139,16 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'Invalid webhook signature' }, { status: 400 });
     }
 
+    let claimedEventId: string | null = null;
+    let supabase: any = null;
     try {
-        const supabase: any = getSupabaseAdminClient();
+        supabase = getSupabaseAdminClient();
         const claimStatus = await claimWebhookEvent(supabase, event.id, event.type);
         if (claimStatus === 'duplicate') {
             return NextResponse.json({ received: true, duplicate: true });
+        }
+        if (claimStatus === 'claimed') {
+            claimedEventId = event.id;
         }
 
         if (event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded') {
@@ -107,7 +161,7 @@ export async function POST(req: NextRequest) {
             const expectedAmount = Number(session.metadata?.expectedAmount || 0);
             const expectedCurrency = session.metadata?.expectedCurrency || PRICING.CURRENCY;
 
-            if (!isPaidCheckoutSession(session)) {
+            if (!isPaidCheckoutSession(session, expectedAmount)) {
                 console.warn('Ignoring unpaid or underpaid Stripe checkout session:', session.id);
                 return NextResponse.json({ received: true });
             }
@@ -177,6 +231,8 @@ export async function POST(req: NextRequest) {
                     .eq('id', weddingId);
 
                 if (error) throw error;
+            } else {
+                console.error('Paid Stripe checkout session missing both userId and weddingId metadata:', session.id);
             }
         } else if (event.type === 'charge.refunded') {
             const charge = event.data.object as Stripe.Charge;
@@ -190,12 +246,21 @@ export async function POST(req: NextRequest) {
             if (paymentIntentId) {
                 await revokeByPaymentIntent(supabase, paymentIntentId, 'disputed');
             }
+        } else if (event.type === 'charge.dispute.closed') {
+            const dispute = event.data.object as Stripe.Dispute;
+            const paymentIntentId = typeof dispute.payment_intent === 'string' ? dispute.payment_intent : null;
+            if (paymentIntentId && dispute.status === 'won') {
+                await restoreByPaymentIntent(supabase, paymentIntentId);
+            }
         } else if (event.type === 'checkout.session.async_payment_failed' || event.type === 'checkout.session.expired') {
             return NextResponse.json({ received: true });
         }
 
         return NextResponse.json({ received: true });
     } catch (error) {
+        if (supabase && claimedEventId) {
+            await releaseWebhookEventClaim(supabase, claimedEventId);
+        }
         console.error('Stripe webhook processing failed:', error);
         return NextResponse.json({ error: 'Webhook processing failed' }, { status: 500 });
     }

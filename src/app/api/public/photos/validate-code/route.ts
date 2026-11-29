@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
       { error: "Wedding and sharing code are required." },
       { status: 400 },
     );
-  const limited = await createRateLimitMiddleware("PHOTO_UPLOAD").check(
+  const limited = await createRateLimitMiddleware("PHOTO_CODE_VALIDATE").check(
     `${getClientIP(req)}:${identifier}:photo-code`,
   );
   if (limited.limited) return limited.response;
@@ -43,6 +43,25 @@ export async function POST(req: NextRequest) {
         { error: "Wedding not found." },
         { status: 404 },
       );
+    const { data: daySettings, error: daySettingsError } = await db
+      .from("wedding_day_settings")
+      .select("photo_upload_enabled")
+      .eq("wedding_id", wedding.id)
+      .maybeSingle();
+    if (
+      daySettingsError &&
+      daySettingsError.code !== "42P01" &&
+      daySettingsError.code !== "PGRST205" &&
+      !String(daySettingsError.message || "").includes("wedding_day_settings")
+    ) {
+      throw daySettingsError;
+    }
+    if (daySettings?.photo_upload_enabled === false) {
+      return NextResponse.json(
+        { error: "Guest photo uploads are currently closed for this wedding." },
+        { status: 403 },
+      );
+    }
     const { data: sharing, error: codeError } = await db
       .from("photo_sharing_codes")
       .select("id,max_uploads,current_uploads,expires_at")

@@ -198,6 +198,7 @@ export async function submitInquiry(formData: FormData) {
         return { success: false, error: 'Too many support submissions. Please try again later.' };
     }
 
+    const name = getOptionalString(formData, 'name', 120);
     const subject = String(formData.get('subject') || '').trim().slice(0, 200);
     const message = String(formData.get('message') || '').trim().slice(0, 5000);
     const rawUserEmail = String(formData.get('userEmail') || '').trim();
@@ -217,6 +218,7 @@ export async function submitInquiry(formData: FormData) {
         return { success: false, error: 'A valid email address is required for custom plan inquiries' };
     }
 
+    const safeName = name ? escapeHtml(name) : '';
     const safeSubject = escapeHtml(subject);
     const safeMessage = escapeHtml(message);
     const safeUserEmail = escapeHtml(userEmail || 'Unknown User');
@@ -225,7 +227,7 @@ export async function submitInquiry(formData: FormData) {
     const ticketId = await createSupportTicket({
         userEmail: userEmail || null,
         subject,
-        message,
+        message: name ? `Name: ${name}\n\n${message}` : message,
         category: isCustomPlanInquiry ? 'custom-plan' : 'general',
         affectedFeature: isCustomPlanInquiry ? 'pricing/custom plan' : 'general support',
         browser,
@@ -234,6 +236,7 @@ export async function submitInquiry(formData: FormData) {
         safeMetadata: {
             inquiryType: isCustomPlanInquiry ? 'custom-plan' : 'general',
             source: 'support_page',
+            ...(name ? { senderName: name } : {}),
         },
     });
 
@@ -243,6 +246,7 @@ export async function submitInquiry(formData: FormData) {
         </p>
         
         <div style="background-color: #fdf8f9; border-left: 4px solid ${brandColor}; padding: 20px; margin-bottom: 30px; border-radius: 4px;">
+            ${safeName ? `<p style="margin: 0 0 8px 0; font-size: 14px;"><strong>Name:</strong> ${safeName}</p>` : ''}
             <p style="margin: 0 0 8px 0; font-size: 14px;"><strong>From:</strong> <span style="color: ${brandColor};">${safeUserEmail}</span></p>
             ${ticketId ? `<p style="margin: 0 0 8px 0; font-size: 14px;"><strong>Ticket ID:</strong> ${escapeHtml(ticketId)}</p>` : ''}
             <p style="margin: 0 0 8px 0; font-size: 14px;"><strong>Type:</strong> ${isCustomPlanInquiry ? 'Custom Plan Request' : 'General Inquiry'}</p>

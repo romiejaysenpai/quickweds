@@ -250,8 +250,16 @@ function getUpdatePayload(type: string, values: Record<string, any>) {
         payload.amount = getNonNegativeNumber(payload.amount);
     }
 
-    if (type === 'event' && Object.prototype.hasOwnProperty.call(payload, 'reminder_minutes')) {
-        payload.reminder_minutes = parseReminderMinutes(payload.reminder_minutes);
+    if (type === 'event') {
+        if (Object.prototype.hasOwnProperty.call(payload, 'reminder_minutes')) {
+            payload.reminder_minutes = parseReminderMinutes(payload.reminder_minutes);
+        }
+        if (
+            Object.prototype.hasOwnProperty.call(payload, 'starts_at') ||
+            Object.prototype.hasOwnProperty.call(payload, 'reminder_minutes')
+        ) {
+            payload.reminder_sent_at = null;
+        }
     }
 
     if (type === 'foodDrink') {
@@ -348,13 +356,14 @@ async function getAuthorizedPlannerContext(req: NextRequest, weddingId: string) 
 
     if (accountProfile.error) throw accountProfile.error;
 
+    const isAdmin = Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email));
     return {
         db,
         wedding,
         user,
-        isAdmin: isKnownAdminEmail(user.email),
+        isAdmin,
         hasPlannerPro: hasPlannerProAccess({
-            isAdmin: isKnownAdminEmail(user.email),
+            isAdmin,
             wedding,
             accountProfile: accountProfile.data,
         }),
@@ -404,8 +413,7 @@ async function handleDeletePlannerItem(req: NextRequest, parsedBody?: Record<str
         return NextResponse.json({ success: true, deletedId: itemId, type });
     } catch (err) {
         console.error('Error in handleDeletePlannerItem:', err);
-        const message = err instanceof Error ? err.message : String((err as any)?.message || err || 'Unable to delete planner item.');
-        return NextResponse.json({ error: message }, { status: 500 });
+        return NextResponse.json({ error: 'Unable to delete planner item.' }, { status: 500 });
     }
 }
 
@@ -435,6 +443,12 @@ async function handleCreatePlannerItem(req: NextRequest, parsedBody?: Record<str
 
         if (!requiredLabel) {
             return NextResponse.json({ error: 'Planner item title/name is required.' }, { status: 400 });
+        }
+        if (type === 'event') {
+            const startsAt = cleanString((payload as any).starts_at);
+            if (!startsAt || Number.isNaN(new Date(startsAt).getTime())) {
+                return NextResponse.json({ error: 'A valid event start date and time is required.' }, { status: 400 });
+            }
         }
 
         const fkError = await verifyScopedForeignKeys(db, weddingId, payload);
@@ -504,8 +518,7 @@ async function handleCreatePlannerItem(req: NextRequest, parsedBody?: Record<str
         throw result.error;
     } catch (err) {
         console.error('Error in handleCreatePlannerItem:', err);
-        const message = err instanceof Error ? err.message : String((err as any)?.message || err || 'Unable to create planner item.');
-        return NextResponse.json({ error: message }, { status: 500 });
+        return NextResponse.json({ error: 'Unable to create planner item.' }, { status: 500 });
     }
 }
 
@@ -534,6 +547,26 @@ export async function PATCH(req: NextRequest) {
         }
 
         const payload = getUpdatePayload(type, values);
+        const requiredKey =
+            type === 'budget' || type === 'foodDrink'
+                ? 'item_name'
+                : type === 'vendor'
+                    ? 'name'
+                    : 'title';
+        if (Object.prototype.hasOwnProperty.call(payload, requiredKey)) {
+            const cleanedRequired = cleanString(payload[requiredKey]);
+            if (!cleanedRequired) {
+                return NextResponse.json({ error: 'Planner item title/name cannot be blank.' }, { status: 400 });
+            }
+            payload[requiredKey] = cleanedRequired;
+        }
+        if (type === 'event' && Object.prototype.hasOwnProperty.call(payload, 'starts_at')) {
+            const startsAt = cleanString(payload.starts_at);
+            if (!startsAt || Number.isNaN(new Date(startsAt).getTime())) {
+                return NextResponse.json({ error: 'A valid event start date and time is required.' }, { status: 400 });
+            }
+            payload.starts_at = startsAt;
+        }
         const fkError = await verifyScopedForeignKeys(db, weddingId, payload);
         if (fkError) {
             return NextResponse.json({ error: fkError }, { status: 400 });
@@ -581,8 +614,7 @@ export async function PATCH(req: NextRequest) {
         throw result.error;
     } catch (err) {
         console.error('Error in PATCH planner item:', err);
-        const message = err instanceof Error ? err.message : String((err as any)?.message || err || 'Unable to update planner item.');
-        return NextResponse.json({ error: message }, { status: 500 });
+        return NextResponse.json({ error: 'Unable to update planner item.' }, { status: 500 });
     }
 }
 

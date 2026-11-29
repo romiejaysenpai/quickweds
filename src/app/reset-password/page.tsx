@@ -62,9 +62,22 @@ export default function ResetPasswordPage() {
                 : null;
 
             if (code) {
+                const { session: preExistingSession } = await getSafeSupabaseSession();
+                if (!active) return;
+                if (preExistingSession) {
+                    setRecoveryState('ready');
+                    return;
+                }
+
                 const { error: exchangeError } = await exchangeRecoveryCodeOnce(code);
                 if (!active) return;
                 if (exchangeError) {
+                    const { session: concurrentSession } = await getSafeSupabaseSession();
+                    if (!active) return;
+                    if (concurrentSession) {
+                        setRecoveryState('ready');
+                        return;
+                    }
                     setError('We could not validate this recovery link. Please request a new one.');
                     setRecoveryState('invalid');
                     return;
@@ -116,7 +129,7 @@ export default function ResetPasswordPage() {
             setRecoveryState('complete');
             setPassword('');
             setConfirmation('');
-            await supabase.auth.signOut({ scope: 'local' });
+            await supabase.auth.signOut({ scope: 'global' }).catch(() => supabase.auth.signOut({ scope: 'local' }));
             invalidateSessionCache();
         } catch (updateError) {
             setError(updateError instanceof Error ? updateError.message : 'Unable to update your password.');

@@ -92,16 +92,17 @@ export function getEmailLimitMessage(needed = 1, used = 0) {
 }
 
 export function isSchemaMissingError(error: any) {
-    const text = `${error?.code || ''} ${error?.message || ''} ${error?.details || ''}`.toLowerCase();
+    const code = String(error?.code || '');
+    const text = `${error?.message || ''} ${error?.details || ''}`.toLowerCase();
     return (
+        code === 'PGRST204' ||
+        code === 'PGRST205' ||
+        code === '42P01' ||
+        code === '42703' ||
         text.includes('schema cache') ||
         text.includes('does not exist') ||
-        text.includes('could not find') ||
-        text.includes('column') ||
-        error?.code === 'PGRST204' ||
-        error?.code === 'PGRST205' ||
-        error?.code === '42P01' ||
-        error?.code === '42703'
+        text.includes('could not find the table') ||
+        text.includes('could not find the')
     );
 }
 

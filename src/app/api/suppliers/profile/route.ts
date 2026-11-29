@@ -1,9 +1,11 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { createClient } from '@supabase/supabase-js';
 import { getRequestUser } from '@/lib/api-auth';
 import { getPrimaryAdminEmail, isKnownAdminEmail } from '@/lib/admin';
 import { sendEmail } from '@/lib/email';
+import { clearServerCache } from '@/lib/server-cache';
 import { getPublicAppUrl } from '@/lib/site-url';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import {
@@ -172,7 +174,7 @@ export async function GET(req: NextRequest) {
     try {
         const adminDb = getSupplierAdminClientOrNull();
         const db = adminDb || getSupplierUserClient(req);
-        const isAdmin = isKnownAdminEmail(user.email);
+        const isAdmin = Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email));
 
         const { data: profile, error: profileError } = await db
             .from('supplier_profiles')
@@ -257,16 +259,27 @@ export async function POST(req: NextRequest) {
         }
 
         const baseSlug = buildSupplierSlug(input);
-        const slug = adminDb
-            ? await getUniqueSupplierSlug(db, baseSlug, existing?.id)
-            : `${baseSlug}-${user.id.slice(0, 8)}`;
+        const slug = existing?.status === 'approved' && existing.slug
+            ? existing.slug
+            : adminDb
+                ? await getUniqueSupplierSlug(db, baseSlug, existing?.id)
+                : `${baseSlug}-${user.id.slice(0, 8)}`;
         const publicListingChanged = existing?.status === 'approved' && (
             input.business_name !== existing.business_name ||
+            input.category !== existing.category ||
+            input.city !== existing.city ||
+            input.province !== existing.province ||
+            input.price_band !== (existing.price_band || 'Custom quote') ||
+            input.phone !== (existing.phone || null) ||
+            input.email !== (existing.email || null) ||
+            input.whatsapp !== (existing.whatsapp || null) ||
+            input.cover_image_url !== (existing.cover_image_url || null) ||
             input.description !== existing.description ||
             input.summary !== existing.summary ||
             input.website_url !== existing.website_url ||
             input.instagram_url !== existing.instagram_url ||
             input.facebook_url !== existing.facebook_url ||
+            JSON.stringify(input.service_areas || []) !== JSON.stringify(existing.service_areas || []) ||
             JSON.stringify(input.gallery_images || []) !== JSON.stringify(existing.gallery_images || [])
         );
 
@@ -296,6 +309,13 @@ export async function POST(req: NextRequest) {
                 .single();
 
             if (updateError) throw updateError;
+            clearServerCache('supplier_profiles:');
+            try {
+                revalidatePath('/suppliers');
+                if (data?.slug) revalidatePath(`/suppliers/${data.slug}`);
+            } catch {
+                // Safe outside request lifecycle
+            }
             if (shouldNotifyAdmin) {
                 await sendSupplierReviewEmail(data as SupplierProfile, user.email);
                 await sendSupplierUnderReviewEmail(data as SupplierProfile, user.email);
@@ -310,6 +330,12 @@ export async function POST(req: NextRequest) {
             .single();
 
         if (insertError) throw insertError;
+        clearServerCache('supplier_profiles:');
+        try {
+            revalidatePath('/suppliers');
+        } catch {
+            // Safe outside request lifecycle
+        }
         if (shouldNotifyAdmin) {
             await sendSupplierReviewEmail(data as SupplierProfile, user.email);
             await sendSupplierUnderReviewEmail(data as SupplierProfile, user.email);

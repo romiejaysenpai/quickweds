@@ -29,6 +29,7 @@ export const RATE_LIMITS = {
     ENTOURAGE_RESPONSE: { maxRequests: 30, windowMs: 15 * 60 * 1000 }, // 30 per 15 minutes
     GUEST_BOOK: { maxRequests: 12, windowMs: 60 * 60 * 1000 },       // 12 per hour
     PHOTO_UPLOAD: { maxRequests: 20, windowMs: 60 * 60 * 1000 },     // 20 per hour
+    PHOTO_CODE_VALIDATE: { maxRequests: 120, windowMs: 15 * 60 * 1000 }, // 120 per 15 minutes (venue Wi-Fi NAT safe)
     SEAT_LOOKUP: { maxRequests: 300, windowMs: 15 * 60 * 1000 },     // 300 per 15 minutes (venue Wi-Fi NAT safe)
     SEAT_CHECKIN: { maxRequests: 500, windowMs: 60 * 60 * 1000 },    // 500 per hour per staff/wedding
     SEAT_MUTATION: { maxRequests: 60, windowMs: 60 * 60 * 1000 },    // 60 per hour (bulk link generation)

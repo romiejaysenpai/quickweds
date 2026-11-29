@@ -2,6 +2,7 @@
 
 import nativeStyles from './NativeTemplate.module.css';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
+import { toSafeHttpUrl } from '@/lib/url-safety';
 import { MapPin, CheckCircle2, Sparkles, Hash, PhoneCall } from 'lucide-react';
 import { BioSection, DetailsSection, GallerySection, GiftSection, TimelineSection, VideoSection, AttireSection } from '../wedding';
 import {
@@ -75,16 +76,17 @@ export default function WatercolorMeadowTemplate({ wedding, gallery, isExpired }
     ? formatWeddingDate(wedding.wedding_date, { day: '2-digit', month: 'long', year: 'numeric' }).toUpperCase()
     : '';
 
-  const mapsUrl = wedding.maps_link || (wedding.venue_name
+  const mapsUrl = toSafeHttpUrl(wedding.maps_link) || (wedding.venue_name
     ? `https://maps.google.com/?q=${encodeURIComponent(`${wedding.venue_name} ${wedding.venue_address || ''}`.trim())}`
     : '');
 
   // Build real guest notes only from configured couple data (no fabricated rules)
   const guestNotes: { title: string; detail: string; icon: 'rsvp' | 'children' | 'hashtag' | 'contact' }[] = [];
   if (!wedding.is_thank_you_mode && wedding.rsvp_deadline) {
+    const formattedDeadline = formatWeddingDate(wedding.rsvp_deadline, { month: 'long', day: 'numeric', year: 'numeric' });
     guestNotes.push({
       title: 'Kindly RSVP',
-      detail: `Please confirm your attendance by ${wedding.rsvp_deadline}.`,
+      detail: `Please confirm your attendance by ${formattedDeadline || wedding.rsvp_deadline}.`,
       icon: 'rsvp',
     });
   }

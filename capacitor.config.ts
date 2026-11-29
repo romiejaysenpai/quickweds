@@ -7,8 +7,9 @@ const config: CapacitorConfig = {
   backgroundColor: '#FFF8F4',
   appendUserAgent: 'QuickWeds-iOS-App',
   server: {
-    url: 'https://quickweds.site',
+    url: 'https://www.quickweds.site',
     cleartext: false,
+    allowNavigation: ['www.quickweds.site', 'quickweds.site'],
   },
   ios: {
     contentInset: 'never',

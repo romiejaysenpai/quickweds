@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
     const normalizedBody = rawBody && typeof rawBody === 'object' && (rawBody as Record<string, unknown>).attendance === 'No'
         ? {
             ...(rawBody as Record<string, unknown>),
-            numGuests: Math.max(1, Number((rawBody as Record<string, unknown>).numGuests || 1)),
+            numGuests: 1,
             childrenCount: 0,
         }
         : rawBody;
@@ -138,7 +138,9 @@ export async function POST(req: NextRequest) {
         insertData.message = message || null;
         insertData.plus_one_names = !isDeclined && resolvedNumGuests > 1 ? plusOneNames || null : null;
         insertData.plus_one_name = !isDeclined && resolvedNumGuests > 1 ? getPrimaryPlusOneName(plusOneNames) || null : null;
-        insertData.plus_one_rsvp_status = !isDeclined && resolvedNumGuests > 1 ? 'confirmed' : 'not_invited';
+        insertData.plus_one_rsvp_status = !isDeclined && resolvedNumGuests > 1
+            ? 'confirmed'
+            : (existingRsvp?.plus_one_allowed ? 'declined' : 'not_invited');
         insertData.song_request = !isDeclined ? songRequest || null : null;
         insertData.children_count = resolvedChildrenCount;
         insertData.household_name = householdName || null;
@@ -225,8 +227,13 @@ export async function POST(req: NextRequest) {
             seatLookupToken: typeof insertData.seat_lookup_token === 'string' ? insertData.seat_lookup_token : '',
         });
 
+        const guestNotificationResult = Array.isArray((notifications as any)?.results)
+            ? (notifications as any).results.find((item: any) => item?.type === 'guest_confirmation')
+            : null;
+        const guestEmailSent = guestNotificationResult ? Boolean(guestNotificationResult.success) : Boolean(notifications?.success);
+
         return NextResponse.json(
-            { success: true, rsvpId: rsvp.id, accessToken, manageRsvpUrl, notifications },
+            { success: true, rsvpId: rsvp.id, accessToken, manageRsvpUrl, notifications: { success: guestEmailSent } },
             { headers: { ...limited.headers, 'Cache-Control': 'no-store' } }
         );
     } catch (error) {

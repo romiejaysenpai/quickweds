@@ -84,7 +84,9 @@ function SectionCard({
 
 function getSafeReturnTo(value?: string | string[]) {
   const raw = Array.isArray(value) ? value[0] : value;
-  if (!raw || !raw.startsWith('/') || raw.startsWith('//')) return '/user-guide';
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\') || /[\u0000-\u001F\u007F]/.test(raw)) {
+    return '/user-guide';
+  }
   return raw;
 }
 

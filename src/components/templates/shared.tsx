@@ -337,7 +337,7 @@ export function WeddingHeroVisual({
     const label = alt || `${wedding.bride_name} and ${wedding.groom_name}`;
 
     if (resolvedSrc) {
-        const resolvedImgClass = `h-full w-full object-cover ${imgClassName || ''}`.trim();
+        const resolvedImgClass = `h-full w-full object-cover ${className || ''} ${imgClassName || ''}`.trim();
         return (
             <SafeWeddingImage
                 src={resolvedSrc}

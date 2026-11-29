@@ -96,9 +96,9 @@ export default function TimelineTemplate({ wedding, gallery, isExpired }: Templa
             </section>
 
             <TimelineSection id="timeline" timeline={wedding.program_timeline || ''} wedding={wedding} />
-            <VideoSection id="video" video={wedding.teaser_video} poster={wedding.hero_image} template={wedding.template} motifColor={wedding.motif_color} templateStyle={wedding.template_style} />
+            <VideoSection id="video" video={wedding.teaser_video} poster={wedding.hero_image} template={wedding.template} motifColor={wedding.motif_color} templateStyle={wedding.template_style} wedding={wedding} />
             <BioSection id="bio" wedding={wedding} />
-            <GallerySection id="gallery" gallery={gallery} template={wedding.template} motifColor={wedding.motif_color} galleryLayout={wedding.gallery_layout} />
+            <GallerySection id="gallery" gallery={gallery} template={wedding.template} motifColor={wedding.motif_color} galleryLayout={wedding.gallery_layout} cardStyle={wedding.card_style} wedding={wedding} />
             <DetailsSection id="details" wedding={wedding} />
             <AttireSection wedding={wedding} />
             {!wedding.is_thank_you_mode && (
@@ -111,6 +111,8 @@ export default function TimelineTemplate({ wedding, gallery, isExpired }: Templa
                     venueAddress={wedding.venue_address}
                     template={wedding.template}
                     motifColor={wedding.motif_color}
+                    cardStyle={wedding.card_style}
+                    wedding={wedding}
                 />
             )}
             <GiftSection id="gift" wedding={wedding} />

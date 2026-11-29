@@ -32,7 +32,9 @@ export function encryptGoogleToken(token?: string | null): string | null {
     if (!token) return null;
     if (token.startsWith(TOKEN_ENCRYPTION_PREFIX)) return token;
     const key = getTokenEncryptionKey();
-    if (!key) return token;
+    if (!key) {
+        throw new Error('GOOGLE_TOKEN_ENCRYPTION_KEY or GOOGLE_OAUTH_STATE_SECRET must be configured.');
+    }
 
     const iv = randomBytes(12);
     const cipher = createCipheriv('aes-256-gcm', key, iv);
@@ -189,8 +191,11 @@ export async function revokeGoogleCalendarToken(token?: string | null) {
 export async function upsertGoogleCalendarEvent(accessToken: string, calendarId: string, event: any) {
     const endDate = event.ends_at || new Date(new Date(event.starts_at).getTime() + 60 * 60 * 1000).toISOString();
     const stableId = createHash('sha256').update(`quickweds:${event.id}`).digest('hex');
-    const body = {
-        ...(!event.google_event_id ? { id: stableId } : {}),
+    const rawReminderMinutes = Number(event.reminder_minutes);
+    const clampedReminderMinutes = Number.isFinite(rawReminderMinutes) && rawReminderMinutes > 0
+        ? Math.min(40320, Math.round(rawReminderMinutes))
+        : 0;
+    const baseBody = {
         summary: event.title,
         location: event.location || undefined,
         description: event.notes || undefined,
@@ -198,13 +203,18 @@ export async function upsertGoogleCalendarEvent(accessToken: string, calendarId:
         end: { dateTime: new Date(endDate).toISOString() },
         reminders: {
             useDefault: false,
-            overrides: event.reminder_minutes ? [{ method: 'popup', minutes: Number(event.reminder_minutes) }] : [],
+            overrides: clampedReminderMinutes > 0 ? [{ method: 'popup', minutes: clampedReminderMinutes }] : [],
         },
     };
+    const body = {
+        ...(!event.google_event_id ? { id: stableId } : {}),
+        ...baseBody,
+    };
     const encodedCalendarId = encodeURIComponent(calendarId || 'primary');
+    const collectionUrl = `https://www.googleapis.com/calendar/v3/calendars/${encodedCalendarId}/events`;
     const url = event.google_event_id
-        ? `https://www.googleapis.com/calendar/v3/calendars/${encodedCalendarId}/events/${encodeURIComponent(event.google_event_id)}`
-        : `https://www.googleapis.com/calendar/v3/calendars/${encodedCalendarId}/events`;
+        ? `${collectionUrl}/${encodeURIComponent(event.google_event_id)}`
+        : collectionUrl;
     let response = await fetch(url, {
         method: event.google_event_id ? 'PUT' : 'POST',
         headers: {
@@ -214,10 +224,17 @@ export async function upsertGoogleCalendarEvent(accessToken: string, calendarId:
         body: JSON.stringify(body),
     });
     if (!event.google_event_id && response.status === 409) {
-        response = await fetch(`${url}/${stableId}`, {
+        response = await fetch(`${collectionUrl}/${stableId}`, {
             method: 'PUT',
             headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
             body: JSON.stringify(body),
+        });
+    } else if (event.google_event_id && (response.status === 404 || response.status === 410)) {
+        // Stale or manually deleted event in Google Calendar: recreate cleanly via POST
+        response = await fetch(collectionUrl, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(baseBody),
         });
     }
     const data = await response.json().catch(() => ({}));

@@ -16,6 +16,21 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { getCachedSession } from '@/lib/session-cache';
 import { getCurrencySymbol } from '@/lib/currency';
+import { guestPartySize, isGuestAttending } from '@/lib/guest-counts';
+
+function formatWeddingDateSafely(dateValue?: string | null) {
+    if (!dateValue) return '';
+    const trimmed = dateValue.trim();
+    const normalized = /^\d{4}-\d{2}-\d{2}$/.test(trimmed) ? `${trimmed}T12:00:00` : trimmed;
+    const parsed = new Date(normalized);
+    if (Number.isNaN(parsed.getTime())) return trimmed;
+    return parsed.toLocaleDateString(undefined, { dateStyle: 'full' });
+}
+
+function formatMoney(value: unknown) {
+    const amount = Number(value ?? 0);
+    return (Number.isFinite(amount) ? amount : 0).toLocaleString(undefined, { minimumFractionDigits: 2 });
+}
 
 // Types representing the API payload structure
 type Wedding = {
@@ -193,16 +208,13 @@ export default function CoordinatorReportPage() {
 
     // Headcount Computations
     const headcountSummary = useMemo(() => {
-        const confirmed = rsvps
-            .filter((g) => g.rsvp_status === 'confirmed' || g.rsvp_status === 'confirmed_manual' || g.attendance === 'Yes');
-        const declined = rsvps
-            .filter((g) => g.rsvp_status === 'declined' || g.attendance === 'No');
-        const pending = rsvps
-            .filter((g) => g.rsvp_status === 'pending' && g.attendance !== 'Yes' && g.attendance !== 'No');
+        const confirmed = rsvps.filter((g) => isGuestAttending(g));
+        const declined = rsvps.filter((g) => g.rsvp_status === 'declined' || g.attendance === 'No');
+        const pending = rsvps.filter((g) => !isGuestAttending(g) && g.rsvp_status !== 'declined' && g.attendance !== 'No');
 
-        const confirmedHeadcount = confirmed.reduce((sum, g) => sum + (g.num_guests || 1), 0);
-        const declinedHeadcount = declined.reduce((sum, g) => sum + (g.num_guests || 1), 0);
-        const pendingHeadcount = pending.reduce((sum, g) => sum + (g.num_guests || 1), 0);
+        const confirmedHeadcount = confirmed.reduce((sum, g) => sum + guestPartySize(g), 0);
+        const declinedHeadcount = declined.reduce((sum, g) => sum + guestPartySize(g), 0);
+        const pendingHeadcount = pending.reduce((sum, g) => sum + guestPartySize(g), 0);
 
         return {
             totalGuests: confirmedHeadcount + declinedHeadcount + pendingHeadcount,
@@ -253,7 +265,7 @@ export default function CoordinatorReportPage() {
 
     // Unassigned confirmed guests
     const unassignedGuests = useMemo(() => {
-        const confirmed = rsvps.filter((g) => g.rsvp_status === 'confirmed' || g.rsvp_status === 'confirmed_manual' || g.attendance === 'Yes');
+        const confirmed = rsvps.filter((g) => isGuestAttending(g));
         return confirmed.filter((guest) => {
             const hasAssignment = seatingAssignments.some((sa) => sa.rsvp_id === guest.id);
             const hasTextAssignment = guest.table_assignment && guest.table_assignment.trim() !== '';
@@ -265,8 +277,7 @@ export default function CoordinatorReportPage() {
     const vipGuests = useMemo(() => {
         return rsvps.filter((g) => {
             const isVip = String(g.guest_group || '').toLowerCase() === 'vip';
-            const isAttending = g.rsvp_status === 'confirmed' || g.rsvp_status === 'confirmed_manual' || g.attendance === 'Yes';
-            return isVip && isAttending;
+            return isVip && isGuestAttending(g);
         });
     }, [rsvps]);
 
@@ -274,8 +285,7 @@ export default function CoordinatorReportPage() {
     const dietaryGuests = useMemo(() => {
         return rsvps.filter((g) => {
             const hasDietary = g.dietary_details && g.dietary_details.trim() !== '';
-            const isAttending = g.rsvp_status === 'confirmed' || g.rsvp_status === 'confirmed_manual' || g.attendance === 'Yes';
-            return hasDietary && isAttending;
+            return hasDietary && isGuestAttending(g);
         });
     }, [rsvps]);
 
@@ -283,22 +293,24 @@ export default function CoordinatorReportPage() {
     const budgetSummary = useMemo(() => {
         // Vendors unpaid
         const outstandingVendors = vendors.map((vendor) => {
+            const amount = Number(vendor.amount ?? 0) || 0;
             const isPaid = vendor.payment_status?.toLowerCase() === 'paid';
-            const paidAmount = isPaid ? vendor.amount : 0;
-            const balance = vendor.amount - paidAmount;
+            const paidAmount = isPaid ? amount : 0;
+            const balance = Math.max(0, amount - paidAmount);
 
             return {
                 ...vendor,
+                amount,
                 paid: paidAmount,
                 balance
             };
         }).filter((v) => v.balance > 0);
 
         // Budget items unpaid
-        const outstandingBudgets = budgets.filter((b) => !b.is_paid && b.actual_cost > 0);
+        const outstandingBudgets = budgets.filter((b) => !b.is_paid && (Number(b.actual_cost ?? 0) || 0) > 0);
 
         const totalVendorOwed = outstandingVendors.reduce((sum, v) => sum + v.balance, 0);
-        const totalBudgetOwed = outstandingBudgets.reduce((sum, b) => sum + (b.actual_cost || 0), 0);
+        const totalBudgetOwed = outstandingBudgets.reduce((sum, b) => sum + (Number(b.actual_cost ?? 0) || 0), 0);
 
         return {
             outstandingVendors,
@@ -412,7 +424,7 @@ export default function CoordinatorReportPage() {
                         </div>
                         <div className="text-left md:text-right text-sm leading-6 shrink-0 print:text-black">
                             {wedding?.wedding_date && (
-                                <p><strong>Wedding Date:</strong> {new Date(wedding.wedding_date).toLocaleDateString(undefined, { dateStyle: 'full' })}</p>
+                                <p><strong>Wedding Date:</strong> {formatWeddingDateSafely(wedding.wedding_date)}</p>
                             )}
                             {wedding?.wedding_time && (
                                 <p><strong>Time:</strong> {wedding.wedding_time}</p>
@@ -718,7 +730,7 @@ export default function CoordinatorReportPage() {
                                             <div className="space-y-1.5 text-xs text-text-secondary print:text-black leading-relaxed">
                                                 {vendor.phone && <p><strong>Phone:</strong> {vendor.phone}</p>}
                                                 {vendor.email && <p><strong>Email:</strong> {vendor.email}</p>}
-                                                {vendor.amount > 0 && <p><strong>Rate/Budget:</strong> {currencySymbol}{vendor.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>}
+                                                {Number(vendor.amount ?? 0) > 0 && <p><strong>Rate/Budget:</strong> {currencySymbol}{formatMoney(vendor.amount)}</p>}
                                                 {vendor.notes && <p className="italic mt-2 whitespace-pre-wrap">{vendor.notes}</p>}
                                             </div>
                                         </div>
@@ -754,8 +766,8 @@ export default function CoordinatorReportPage() {
                                                         <td className="py-3 pr-4 font-bold text-foreground print:text-black">{vendor.name}</td>
                                                         <td className="py-3 pr-4 text-text-secondary print:text-black capitalize">{vendor.role}</td>
                                                         <td className="py-3 pr-4 text-text-secondary print:text-black capitalize">{vendor.payment_status}</td>
-                                                        <td className="py-3 pr-4 text-text-secondary print:text-black">{currencySymbol}{vendor.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
-                                                        <td className="py-3 font-bold text-rose-700 print:text-black">{currencySymbol}{vendor.balance.toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+                                                        <td className="py-3 pr-4 text-text-secondary print:text-black">{currencySymbol}{formatMoney(vendor.amount)}</td>
+                                                        <td className="py-3 font-bold text-rose-700 print:text-black">{currencySymbol}{formatMoney(vendor.balance)}</td>
                                                     </tr>
                                                 ))}
 
@@ -765,8 +777,8 @@ export default function CoordinatorReportPage() {
                                                         <td className="py-3 pr-4 font-bold text-foreground print:text-black">{budget.item_name}</td>
                                                         <td className="py-3 pr-4 text-text-secondary print:text-black capitalize">{budget.category}</td>
                                                         <td className="py-3 pr-4 text-text-secondary print:text-black">Unpaid</td>
-                                                        <td className="py-3 pr-4 text-text-secondary print:text-black">{currencySymbol}{budget.estimated_cost.toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
-                                                        <td className="py-3 font-bold text-rose-700 print:text-black">{currencySymbol}{budget.actual_cost.toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+                                                        <td className="py-3 pr-4 text-text-secondary print:text-black">{currencySymbol}{formatMoney(budget.estimated_cost)}</td>
+                                                        <td className="py-3 font-bold text-rose-700 print:text-black">{currencySymbol}{formatMoney(budget.actual_cost)}</td>
                                                     </tr>
                                                 ))}
                                             </tbody>
@@ -778,7 +790,7 @@ export default function CoordinatorReportPage() {
                                         <div className={`p-4 rounded-2xl border ${printTheme === 'monochrome' ? 'border-black' : 'border-rose-100 bg-rose-50/30'} text-right max-w-sm w-full`}>
                                             <p className="text-[10px] font-black uppercase tracking-wider text-rose-800 print:text-black">Total Outstanding Balance</p>
                                             <p className="mt-1 text-2xl font-serif font-bold text-rose-700 print:text-black">
-                                                {currencySymbol}{budgetSummary.totalOwed.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                {currencySymbol}{formatMoney(budgetSummary.totalOwed)}
                                             </p>
                                         </div>
                                     </div>

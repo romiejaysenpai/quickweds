@@ -23,6 +23,8 @@ function SupportPageContent() {
   const [inquiryMessage, setInquiryMessage] = useState(isCustomPlanRequest ? 'Hi QuickWeds team, I am interested in a custom plan. Here is what I need:\n\nWedding size:\nNeeded features:\nTimeline:\nBudget range:\nOther notes:' : '');
   const [inquirySent, setInquirySent] = useState(false);
   const [feedbackSent, setFeedbackSent] = useState(false);
+  const [inquiryError, setInquiryError] = useState('');
+  const [feedbackError, setFeedbackError] = useState('');
   const [isSubmittingInquiry, setIsSubmittingInquiry] = useState(false);
   const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false);
   const [screenshot, setScreenshot] = useState<File | null>(null);
@@ -41,50 +43,70 @@ function SupportPageContent() {
 
   const handleInquiry = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setInquiryError('');
     setIsSubmittingInquiry(true);
-    const formData = new FormData(e.currentTarget);
-    if (user?.email) {
-      formData.append('userEmail', user.email);
+    try {
+      const formData = new FormData(e.currentTarget);
+      if (user?.email) {
+        formData.append('userEmail', user.email);
+      }
+      if (user?.id) {
+        formData.append('userId', user.id);
+      }
+      const clientContext = getClientContext();
+      formData.append('pageUrl', clientContext.pageUrl);
+      formData.append('browser', clientContext.browser);
+      formData.append('device', clientContext.device);
+
+      const result = await submitInquiry(formData);
+      if (!result?.success) {
+        setInquiryError(result?.error || 'Unable to send your inquiry right now. Please try again.');
+        return;
+      }
+
+      setInquirySent(true);
+    } catch {
+      setInquiryError('Unable to send your inquiry right now. Please try again.');
+    } finally {
+      setIsSubmittingInquiry(false);
     }
-    if (user?.id) {
-      formData.append('userId', user.id);
-    }
-    const clientContext = getClientContext();
-    formData.append('pageUrl', clientContext.pageUrl);
-    formData.append('browser', clientContext.browser);
-    formData.append('device', clientContext.device);
-    
-    await submitInquiry(formData);
-    
-    setIsSubmittingInquiry(false);
-    setInquirySent(true);
   };
 
   const handleFeedback = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setFeedbackError('');
     setIsSubmittingFeedback(true);
-    const formData = new FormData(e.currentTarget);
-    if (user?.email) {
-      formData.append('userEmail', user.email);
+    try {
+      const formData = new FormData(e.currentTarget);
+      if (user?.email) {
+        formData.append('userEmail', user.email);
+      }
+      if (user?.id) {
+        formData.append('userId', user.id);
+      }
+      const clientContext = getClientContext();
+      formData.append('pageUrl', clientContext.pageUrl);
+      formData.append('browser', clientContext.browser);
+      formData.append('device', clientContext.device);
+
+      if (screenshot) {
+        formData.append('screenshot', screenshot);
+      }
+
+      const result = await submitFeedback(formData);
+      if (!result?.success) {
+        setFeedbackError(result?.error || 'Unable to submit feedback right now. Please try again.');
+        return;
+      }
+
+      setFeedbackSent(true);
+      setScreenshot(null);
+      setScreenshotPreview(null);
+    } catch {
+      setFeedbackError('Unable to submit feedback right now. Please try again.');
+    } finally {
+      setIsSubmittingFeedback(false);
     }
-    if (user?.id) {
-      formData.append('userId', user.id);
-    }
-    const clientContext = getClientContext();
-    formData.append('pageUrl', clientContext.pageUrl);
-    formData.append('browser', clientContext.browser);
-    formData.append('device', clientContext.device);
-    
-    if (screenshot) {
-      formData.append('screenshot', screenshot);
-    }
-    
-    await submitFeedback(formData);
-    
-    setIsSubmittingFeedback(false);
-    setFeedbackSent(true);
-    setScreenshot(null);
-    setScreenshotPreview(null);
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -196,6 +218,11 @@ function SupportPageContent() {
                     placeholder="Describe your question or issue..."
                   />
                 </div>
+                {inquiryError && (
+                  <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
+                    {inquiryError}
+                  </p>
+                )}
                 <button type="submit" disabled={isSubmittingInquiry} className="w-full inline-flex justify-center items-center gap-2 min-h-[44px] rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary-hover disabled:opacity-70">
                   {isSubmittingInquiry ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                   Send Inquiry
@@ -303,6 +330,11 @@ function SupportPageContent() {
                   />
                 </div>
 
+                {feedbackError && (
+                  <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-semibold text-red-700">
+                    {feedbackError}
+                  </p>
+                )}
                 <button type="submit" disabled={isSubmittingFeedback} className="w-full inline-flex justify-center items-center gap-2 min-h-[44px] rounded-xl bg-foreground px-4 py-2 text-sm font-bold text-white shadow-lg shadow-black/10 transition hover:bg-black/80 disabled:opacity-70">
                   {isSubmittingFeedback ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                   Submit Feedback

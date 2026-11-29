@@ -1,6 +1,8 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getRequestUser } from '@/lib/api-auth';
+import { isKnownAdminEmail } from '@/lib/admin';
+import { hasPlannerProAccess } from '@/lib/planner-limits';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { createRateLimitMiddleware, sanitizeWeddingId } from '@/lib/rate-limit';
 import {
@@ -21,23 +23,40 @@ class HttpStatusError extends Error {
     }
 }
 
-async function getOwnerConnection(db: any, weddingId: string, userId: string) {
+async function getOwnerConnection(
+    db: any,
+    weddingId: string,
+    user: { id: string; email?: string | null; email_confirmed_at?: string | null },
+    options?: { requirePro?: boolean }
+) {
     const { data: wedding, error: weddingError } = await db
         .from('weddings')
-        .select('id, user_id')
+        .select('id, user_id, is_premium, payment_status')
         .eq('id', weddingId)
         .is('deleted_at', null)
         .maybeSingle();
     if (weddingError) throw weddingError;
-    if (!wedding || wedding.user_id !== userId) {
+    if (!wedding || wedding.user_id !== user.id) {
         throw new HttpStatusError('Only the wedding owner can sync Google Calendar', 403);
+    }
+
+    if (options?.requirePro) {
+        const { data: accountProfile } = await db
+            .from('user_app_profiles')
+            .select('is_pro, payment_status')
+            .eq('user_id', user.id)
+            .maybeSingle();
+        const isAdmin = Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email));
+        if (!hasPlannerProAccess({ isAdmin, wedding, accountProfile })) {
+            throw new HttpStatusError('Google Calendar sync requires Planner Pro.', 402);
+        }
     }
 
     const { data: connection, error } = await db
         .from('planner_google_calendar_connections')
         .select('*')
         .eq('wedding_id', weddingId)
-        .eq('user_id', userId)
+        .eq('user_id', user.id)
         .is('revoked_at', null)
         .maybeSingle();
 
@@ -91,7 +110,7 @@ export async function POST(req: NextRequest) {
 
     const db = getSupabaseAdminClient() as any;
     try {
-        const connection = await getOwnerConnection(db, weddingId, user.id);
+        const connection = await getOwnerConnection(db, weddingId, user, { requirePro: true });
         const accessToken = await getAccessToken(db, connection);
         const { data: events, error: eventsError } = await db
             .from('planner_events')
@@ -159,7 +178,7 @@ export async function DELETE(req: NextRequest) {
 
     const db = getSupabaseAdminClient() as any;
     try {
-        const connection = await getOwnerConnection(db, weddingId, user.id);
+        const connection = await getOwnerConnection(db, weddingId, user);
         const accessToken = await getAccessToken(db, connection);
         const { data: event, error: eventError } = await db
             .from('planner_events')

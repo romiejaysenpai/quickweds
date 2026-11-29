@@ -1,8 +1,11 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { X, Sparkles, CheckCircle2, Crown } from 'lucide-react';
 import UpgradeButton from '@/components/UpgradeButton';
+import { isIosAppShell } from '@/lib/capacitor';
+
+const subscribeNoop = () => () => {};
 
 export interface UpgradeModalProps {
     isOpen: boolean;
@@ -40,8 +43,13 @@ export default function UpgradeModal({
     featureHighlight,
     features,
 }: UpgradeModalProps) {
+    const iosAppShell = useSyncExternalStore(subscribeNoop, isIosAppShell, () => false);
+
     useEffect(() => {
         if (!isOpen) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
 
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
@@ -50,7 +58,10 @@ export default function UpgradeModal({
         };
 
         window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener('keydown', handleKeyDown);
+        };
     }, [isOpen, onClose]);
 
     if (!isOpen) return null;
@@ -78,7 +89,7 @@ export default function UpgradeModal({
                 <button
                     type="button"
                     onClick={onClose}
-                    className="absolute top-4 right-4 p-2 rounded-full text-text-secondary hover:text-foreground hover:bg-neutral/80 transition-colors"
+                    className="absolute top-4 right-4 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-text-secondary hover:text-foreground hover:bg-neutral/80 transition-colors"
                     aria-label="Close modal"
                 >
                     <X className="h-5 w-5" />
@@ -93,25 +104,29 @@ export default function UpgradeModal({
                     )}
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.18em] mb-2">
-                    <span>{isAccount ? 'Account Pro' : 'Planner Pro'}</span>
-                    <span>•</span>
-                    <span>₱850 Pay Once</span>
-                </div>
+                {!iosAppShell && (
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.18em] mb-2">
+                        <span>{isAccount ? 'Account Pro' : 'Planner Pro'}</span>
+                        <span>•</span>
+                        <span>₱850 Pay Once</span>
+                    </div>
+                )}
 
                 <h3 id="upgrade-modal-title" className="font-serif text-2xl sm:text-3xl font-bold text-foreground mb-2">
-                    {displayTitle}
+                    {iosAppShell ? (isAccount ? 'QuickWeds Account Pro' : 'QuickWeds Planner Pro') : displayTitle}
                 </h3>
 
                 <p className="text-xs sm:text-sm leading-relaxed text-text-secondary mb-5">
-                    {displayDescription}
+                    {iosAppShell
+                        ? 'Plan upgrades are managed through your QuickWeds web account.'
+                        : displayDescription}
                 </p>
 
                 {featureHighlight && (
                     <div className="mb-4 rounded-2xl border border-primary/25 bg-gradient-to-r from-primary/10 to-amber-500/10 p-3.5 text-left text-xs font-bold text-foreground flex items-start gap-2.5">
                         <Sparkles className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                         <div>
-                            <span className="text-[10px] font-black uppercase tracking-wider text-primary block">Ready to unlock</span>
+                            <span className="text-[10px] font-black uppercase tracking-wider text-primary block">Pro feature</span>
                             <span>{featureHighlight}</span>
                         </div>
                     </div>
@@ -128,24 +143,28 @@ export default function UpgradeModal({
                     ))}
                 </div>
 
-                <div className="rounded-xl bg-amber-500/10 border border-amber-500/20 px-3 py-2 text-[11px] font-bold text-amber-800 mb-5 text-center">
-                    ✨ One-time purchase of ₱850. No recurring subscriptions or hidden fees.
-                </div>
+                {!iosAppShell && (
+                    <div className="rounded-xl bg-amber-500/10 border border-amber-500/20 px-3 py-2 text-[11px] font-bold text-amber-800 mb-5 text-center">
+                        ✨ One-time purchase of ₱850. No recurring subscriptions or hidden fees.
+                    </div>
+                )}
 
                 <div className="space-y-2">
-                    <UpgradeButton
-                        weddingId={weddingId}
-                        scope={scope}
-                        plan={isAccount ? 'account_pro' : 'planner_pro'}
-                        className="w-full justify-center py-3.5 text-sm sm:text-base shadow-xl"
-                        label={isAccount ? 'Unlock Account Pro for ₱850' : 'Unlock Planner Pro for ₱850'}
-                    />
+                    {!iosAppShell && (
+                        <UpgradeButton
+                            weddingId={weddingId}
+                            scope={scope}
+                            plan={isAccount ? 'account_pro' : 'planner_pro'}
+                            className="w-full justify-center py-3.5 text-sm sm:text-base shadow-xl"
+                            label={isAccount ? 'Unlock Account Pro for ₱850' : 'Unlock Planner Pro for ₱850'}
+                        />
+                    )}
                     <button
                         type="button"
                         onClick={onClose}
                         className="w-full py-2.5 text-xs font-bold text-text-secondary hover:text-foreground transition-colors"
                     >
-                        Maybe later
+                        {iosAppShell ? 'Close' : 'Maybe later'}
                     </button>
                 </div>
             </div>

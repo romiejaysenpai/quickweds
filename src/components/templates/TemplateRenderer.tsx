@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { MotionConfig } from 'framer-motion';
 import { WeddingAccentProvider } from '@/components/wedding/SectionTemplateElement';
 import type { CSSProperties, ComponentType } from 'react';
 
@@ -258,7 +259,7 @@ export function renderWeddingTemplate(props: TemplateProps) {
     const hasStationeryFallback = ['love-letter', 'butter-blue', 'ribbon-romance'].includes(template);
     const composition = props.wedding.template_style?.match(/(?:^|_)v([2-5])$/)?.[1] || (!hasPortrait && !hasStationeryFallback ? '5' : undefined);
     const composed = Boolean(composition && (template !== 'classic' || !hasPortrait));
-    return <WeddingAccentProvider accent={props.wedding.accent_style}><div className="wedding-template" data-template={template} data-template-style={props.wedding.template_style || 'default'}>
+    return <MotionConfig reducedMotion="user"><WeddingAccentProvider accent={props.wedding.accent_style}><div className="wedding-template" data-template={template} data-template-style={props.wedding.template_style || 'default'}>
         {isReference ? <ReferenceComponent {...props} /> : composed ? <ComposedTemplate {...props} composition={`v${composition}` as 'v2' | 'v3' | 'v4' | 'v5'} /> : <Component {...props} />}
-    </div></WeddingAccentProvider>;
+    </div></WeddingAccentProvider></MotionConfig>;
 }

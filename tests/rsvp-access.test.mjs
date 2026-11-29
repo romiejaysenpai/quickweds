@@ -67,7 +67,8 @@ test('A02 access request always returns generic 202 and sends only to stored ema
 });
 test('A02 guest search serializes only discovery fields, never emails, attendance or seat capability', async () => {
  const db=database(wedding,{...guest,household_name:'Synthetic Household'}); const { GET }=load('src/app/api/public/rsvp/search/route.ts',{'next/server':next,'@/lib/rate-limit':rate,'@/lib/supabase-admin':{getSupabaseAdminClient:()=>db}});
- const res=await GET({url:'https://example.test/?weddingId=wedding1&q=Syn'}); const payload=await res.json(); assert.deepEqual(Object.keys(payload.guests[0]).sort(),['guestName','householdName','id','verificationAvailable']); assert.ok(!JSON.stringify(payload).includes('private-seat-token')); assert.ok(!JSON.stringify(payload).includes(guest.guest_email));
+ const res=await GET({url:'https://example.test/?weddingId=wedding1&q=Syn'}); const payload=await res.json(); assert.deepEqual(Object.keys(payload.guests[0]).sort(),['guestName','householdName','id']); assert.ok(!JSON.stringify(payload).includes('private-seat-token')); assert.ok(!JSON.stringify(payload).includes(guest.guest_email));
+ const wildcardRes=await GET({url:'https://example.test/?weddingId=wedding1&q=%22%22'}); const wildcardPayload=await wildcardRes.json(); assert.deepEqual(wildcardPayload.guests,[]);
 });
 test('A16 new open registration returns a scoped edit capability; restricted single guest Yes succeeds', async () => {
  const db=database({...wedding,rsvp_allow_plus_ones:false},null); const res=await route(db).POST(request({...base,rsvpId:undefined,numGuests:1})); assert.equal(res.status,200); const data=await res.json(); assert.equal(access.verifyRsvpAccessToken(data.accessToken,wedding.id,data.rsvpId,guest.guest_email),true); assert.equal(db.writes[0].payload.num_guests,1);

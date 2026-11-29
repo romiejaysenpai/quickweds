@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { getRequestUser } from '@/lib/api-auth';
+import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { getWeddingAccess } from '@/lib/wedding-access';
 import { FREE_PLAN_LIMITS, hasPlannerProAccess } from '@/lib/planner-limits';
@@ -93,8 +93,9 @@ async function seedChecklistFallback(
 }
 
 export async function POST(req: NextRequest) {
-    const { user } = await getRequestUser(req);
-    if (!user) return NextResponse.json({ error: 'Please sign in.' }, { status: 401 });
+    const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+    if (auth.response) return auth.response;
+    const { user } = auth;
     const parsed = schema.safeParse(await req.json().catch(() => null));
     if (!parsed.success) return NextResponse.json({ error: 'Invalid checklist.' }, { status: 400 });
     try {
@@ -103,7 +104,11 @@ export async function POST(req: NextRequest) {
         if (!wedding || !canManage) return NextResponse.json({ error: 'Wedding not found or access denied.' }, { status: 403 });
         const { data: profile, error: profileError } = await db.from('user_app_profiles').select('is_pro,payment_status').eq('user_id', wedding.user_id).maybeSingle();
         if (profileError) throw profileError;
-        const pro = hasPlannerProAccess({ wedding, accountProfile: profile, isAdmin: isKnownAdminEmail(user.email) });
+        const pro = hasPlannerProAccess({
+            wedding,
+            accountProfile: profile,
+            isAdmin: Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email)),
+        });
         const limit = pro ? null : FREE_PLAN_LIMITS.checklistTasks;
         const { data, error } = await db.rpc('quickweds_seed_checklist', { p_wedding_id: wedding.id, p_rows: parsed.data.rows, p_limit: limit });
         if (error) {

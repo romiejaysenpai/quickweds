@@ -14,6 +14,7 @@ export default function SignUpPage() {
     const [password, setPassword] = useState('');
     const [name, setName] = useState('');
     const [error, setError] = useState('');
+    const [notice, setNotice] = useState('');
     const [loading, setLoading] = useState(false);
     const router = useRouter();
 
@@ -54,9 +55,13 @@ export default function SignUpPage() {
         e.preventDefault();
         setLoading(true);
         setError('');
+        setNotice('');
         try {
             const normalizedEmail = email.trim().toLowerCase();
             const trimmedName = name.trim();
+            if (password.length < 8) {
+                throw new Error('Password must be at least 8 characters long.');
+            }
             const rateResponse = await fetch('/api/auth/rate-limit', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -67,10 +72,16 @@ export default function SignUpPage() {
                 throw new Error(rateData.error || 'Too many requests. Please try again later.');
             }
 
+            const nextPath = getSafeNextPath();
+            const callbackPath = nextPath === '/dashboard'
+                ? '/auth/callback'
+                : `/auth/callback?next=${encodeURIComponent(nextPath)}`;
+
             const { data, error } = await supabase.auth.signUp({
                 email: normalizedEmail,
                 password,
                 options: {
+                    emailRedirectTo: getPublicRedirectUrl(callbackPath),
                     data: {
                         full_name: trimmedName,
                     },
@@ -78,30 +89,34 @@ export default function SignUpPage() {
             });
             if (error) throw error;
 
-            // Trigger admin notification & welcome email with verified user id / token
+            // Trigger admin notification & welcome email only for newly created users (not existing-email anti-enumeration responses)
             const token = data.session?.access_token;
-            void fetch('/api/admin/notify-signup', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-                },
-                body: JSON.stringify({
-                    record: {
-                        id: data.user?.id,
-                        email: normalizedEmail,
-                        full_name: trimmedName,
-                        source: 'email_signup',
-                    }
-                })
-            }).catch(err => console.error('Notification Error:', err));
+            const isExistingAccount = Array.isArray(data.user?.identities) && data.user.identities.length === 0;
+            if (!isExistingAccount) {
+                void fetch('/api/admin/notify-signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+                    },
+                    body: JSON.stringify({
+                        record: {
+                            id: data.user?.id,
+                            email: normalizedEmail,
+                            full_name: trimmedName,
+                            source: 'email_signup',
+                        }
+                    })
+                }).catch(err => console.error('Notification Error:', err));
+            }
 
             if (!token) {
-                setError('Account created! Please check your email inbox to confirm your email address, then sign in.');
+                setNotice('Account created! Please check your email inbox to confirm your email address, then sign in.');
+                setPassword('');
                 return;
             }
 
-            const redirectPath = await resolvePostAuthPath(token, getSafeNextPath(), data.user?.email);
+            const redirectPath = await resolvePostAuthPath(token, nextPath, data.user?.email);
             router.replace(redirectPath);
         } catch (err: any) {
             setError(err.message || 'Failed to create account');
@@ -154,18 +169,25 @@ export default function SignUpPage() {
                     <p className="text-text-secondary text-sm italic">Start your <span className="text-primary">forever</span> journey today</p>
                 </div>
 
+                {notice && (
+                    <div role="status" className="mb-6 p-4 bg-success-bg text-foreground text-sm rounded-xl border border-accent/40 font-medium">
+                        {notice}
+                    </div>
+                )}
+
                 {error && (
-                    <div className="mb-6 p-4 bg-error-bg text-error-text text-sm rounded-xl border border-border italic">
+                    <div role="alert" className="mb-6 p-4 bg-error-bg text-error-text text-sm rounded-xl border border-border italic">
                         {error}
                     </div>
                 )}
 
                 <form onSubmit={handleSignUp} className="space-y-6">
                     <div className="space-y-2">
-                        <label className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Full Name</label>
+                        <label htmlFor="signup-name" className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Full Name</label>
                         <div className="relative">
                             <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary/40 pointer-events-none" />
                             <input
+                                id="signup-name"
                                 type="text"
                                 required
                                 autoComplete="name"
@@ -178,10 +200,11 @@ export default function SignUpPage() {
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Email Address</label>
+                        <label htmlFor="signup-email" className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Email Address</label>
                         <div className="relative">
                             <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary/40 pointer-events-none" />
                             <input
+                                id="signup-email"
                                 type="email"
                                 required
                                 inputMode="email"
@@ -198,15 +221,17 @@ export default function SignUpPage() {
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Password</label>
+                        <label htmlFor="signup-password" className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Password</label>
                         <div className="relative">
                             <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-primary/40 pointer-events-none" />
                             <input
+                                id="signup-password"
                                 type="password"
                                 required
+                                minLength={8}
                                 autoComplete="new-password"
                                 className="icon-field-left w-full pl-14 pr-4 py-4 rounded-2xl bg-neutral border border-border focus:border-primary focus:bg-white outline-none transition-all placeholder:text-text-secondary/30"
-                                placeholder="********"
+                                placeholder="Minimum 8 characters"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                             />

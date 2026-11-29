@@ -7,6 +7,7 @@ import type { Wedding } from '@/types/wedding';
 import { derivePalette, getSectionTitleStyle, getTypography, getTemplateVisualProfile, type TemplateVisualProfile } from '@/lib/theme-engine';
 import { useSectionActions } from '@/context/SectionContext';
 import { copyToClipboard } from '@/lib/client-clipboard';
+import { toSafeHttpUrl } from '@/lib/url-safety';
 import { useCallback, useEffect, useState } from 'react';
 import { Lightbox } from './GallerySection';
 import SafeWeddingImage from './SafeWeddingImage';
@@ -33,13 +34,19 @@ function parseInvitationImages(value: Wedding['invitation_image']): string[] {
     try {
         if (value.trim().startsWith('[')) {
             const parsed = JSON.parse(value);
-            return Array.isArray(parsed) ? parsed.filter((src): src is string => typeof src === 'string' && src.length > 0) : [];
+            return Array.isArray(parsed)
+                ? parsed
+                    .map((src) => (typeof src === 'string' ? toSafeHttpUrl(src) : null))
+                    .filter((src): src is string => Boolean(src))
+                : [];
         }
     } catch {
-        return value ? [value] : [];
+        const safe = toSafeHttpUrl(value);
+        return safe ? [safe] : [];
     }
 
-    return [value];
+    const safe = toSafeHttpUrl(value);
+    return safe ? [safe] : [];
 }
 
 function DetailCard({
@@ -145,7 +152,7 @@ function DetailCard({
                                 onClick={() => {
                                     const address = value + ' ' + (subtitle || '');
                                     const encodedAddress = encodeURIComponent(address);
-                                    const webUrl = link || `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+                                    const webUrl = toSafeHttpUrl(link) || `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
                                     window.open(webUrl, '_blank', 'noopener,noreferrer');
                                 }}
                                 className={`inline-flex min-h-11 items-center gap-1.5 border border-current/25 px-5 py-2 text-[11px] font-medium uppercase tracking-[0.22em] transition-colors hover:bg-current/5 ${
@@ -248,7 +255,7 @@ export default function DetailsSection({ wedding, invert = false, id }: DetailsS
                         className={wedding.reception_venue_name ? undefined : 'sm:col-span-2'}
                         value={wedding.venue_name || 'Destination TBD'}
                         subtitle={wedding.venue_address || 'Coming soon to your inbox'}
-                        link={wedding.maps_link || (wedding.venue_address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([wedding.venue_name, wedding.venue_address].filter(Boolean).join(', '))}` : undefined)}
+                        link={toSafeHttpUrl(wedding.maps_link) || (wedding.venue_address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([wedding.venue_name, wedding.venue_address].filter(Boolean).join(', '))}` : undefined)}
                         copyText={wedding.venue_address || wedding.venue_name}
                         isSharp={isSharp} isDark={isDark} isVintage={isVintage}
                         palette={palette}
@@ -263,7 +270,7 @@ export default function DetailsSection({ wedding, invert = false, id }: DetailsS
                             title="The Reception"
                             value={wedding.reception_venue_name}
                             subtitle={wedding.reception_venue_address}
-                            link={wedding.reception_maps_link || (wedding.reception_venue_address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([wedding.reception_venue_name, wedding.reception_venue_address].filter(Boolean).join(', '))}` : undefined)}
+                            link={toSafeHttpUrl(wedding.reception_maps_link) || (wedding.reception_venue_address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([wedding.reception_venue_name, wedding.reception_venue_address].filter(Boolean).join(', '))}` : undefined)}
                             copyText={wedding.reception_venue_address || wedding.reception_venue_name}
                             isSharp={isSharp} isDark={isDark} isVintage={isVintage}
                             palette={palette}

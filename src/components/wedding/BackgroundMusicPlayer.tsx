@@ -13,21 +13,26 @@ interface BackgroundMusicPlayerProps {
 }
 
 const START_EVENT = 'quickweds:start-background-music';
+const PAUSE_EVENT = 'quickweds:pause-background-music';
+const PAUSE_VOICE_EVENT = 'quickweds:pause-voice-greeting';
 
 export default function BackgroundMusicPlayer({ audioUrl, title, motifColor, template }: BackgroundMusicPlayerProps) {
     const visual = getTemplateVisualProfile(template, motifColor || undefined);
     const audioRef = useRef<HTMLAudioElement | null>(null);
+    const hasInteractedRef = useRef(false);
     const [isPlaying, setIsPlaying] = useState(false);
     const [isReady, setIsReady] = useState(false);
-    const [hasInteracted, setHasInteracted] = useState(false);
+    const [hasError, setHasError] = useState(false);
 
     const playAudio = useCallback(async () => {
         const audio = audioRef.current;
         if (!audio) return;
 
-        setHasInteracted(true);
+        hasInteractedRef.current = true;
+        window.dispatchEvent(new CustomEvent(PAUSE_VOICE_EVENT));
 
         try {
+            setHasError(false);
             await audio.play();
             setIsPlaying(true);
         } catch {
@@ -57,25 +62,31 @@ export default function BackgroundMusicPlayer({ audioUrl, title, motifColor, tem
             void playAudio();
         };
 
+        const handlePause = () => {
+            pauseAudio();
+        };
+
         const handleFirstInteraction = (event: Event) => {
             if ((event.target as Element | null)?.closest?.('[data-music-toggle]')) {
                 return;
             }
-            if (!hasInteracted) {
+            if (!hasInteractedRef.current) {
                 void playAudio();
             }
         };
 
         window.addEventListener(START_EVENT, handleStart);
+        window.addEventListener(PAUSE_EVENT, handlePause);
         window.addEventListener('pointerdown', handleFirstInteraction, { once: true });
         window.addEventListener('keydown', handleFirstInteraction, { once: true });
 
         return () => {
             window.removeEventListener(START_EVENT, handleStart);
+            window.removeEventListener(PAUSE_EVENT, handlePause);
             window.removeEventListener('pointerdown', handleFirstInteraction);
             window.removeEventListener('keydown', handleFirstInteraction);
         };
-    }, [hasInteracted, playAudio]);
+    }, [playAudio, pauseAudio]);
 
     if (!audioUrl) return null;
 
@@ -90,11 +101,17 @@ export default function BackgroundMusicPlayer({ audioUrl, title, motifColor, tem
                 onLoadStart={() => {
                     setIsReady(false);
                     setIsPlaying(false);
-                    setHasInteracted(false);
+                    setHasError(false);
+                    hasInteractedRef.current = false;
                 }}
                 onCanPlay={() => setIsReady(true)}
                 onPause={() => setIsPlaying(false)}
                 onPlay={() => setIsPlaying(true)}
+                onError={() => {
+                    setIsReady(false);
+                    setIsPlaying(false);
+                    setHasError(true);
+                }}
             />
 
             <AnimatePresence>
@@ -124,7 +141,7 @@ export default function BackgroundMusicPlayer({ audioUrl, title, motifColor, tem
                                 Wedding Music
                             </span>
                             <span className="mt-0.5 block max-w-[13rem] truncate text-xs font-medium sm:text-sm">
-                                {title?.trim() || (isReady ? 'Tap to play our song' : 'Loading song...')}
+                                {hasError ? 'Audio unavailable' : (title?.trim() || (isReady ? 'Tap to play our song' : 'Loading song...'))}
                             </span>
                         </span>
                         {isPlaying && (

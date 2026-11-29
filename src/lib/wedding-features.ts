@@ -261,13 +261,17 @@ export async function trackWeddingEvent(
             // Skip objects, arrays, functions, etc.
         }
 
-        await supabase.from('wedding_analytics_events').insert({
-            wedding_id: sanitizedWeddingId,
-            event_type: sanitizedEventType,
-            source,
-            session_id: sessionId,
-            referrer: sanitizedReferrer,
-            metadata: sanitizedMetadata,
+        await fetch('/api/analytics/track', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            body: JSON.stringify({
+                weddingId: sanitizedWeddingId,
+                eventType: sanitizedEventType,
+                source,
+                sessionId,
+                metadata: sanitizedMetadata,
+            }),
         });
     } catch (error) {
         console.warn('Analytics tracking unavailable:', error);

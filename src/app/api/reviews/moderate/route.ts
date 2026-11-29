@@ -9,6 +9,7 @@ import {
 } from '@/lib/app-review-auth';
 import { getPublicAppUrl } from '@/lib/site-url';
 import { createRateLimitMiddleware, getClientIP } from '@/lib/rate-limit';
+import { clearServerCache } from '@/lib/server-cache';
 
 function escapeHtml(value: string): string {
   return value
@@ -272,6 +273,7 @@ export async function POST(request: NextRequest) {
       return renderModerationPage('Database Error', 'Failed to update review status. Please try again in the Admin Hub.', undefined, false, 500);
     }
 
+    clearServerCache('app_reviews:');
     try {
       revalidatePath('/');
       revalidatePath('/reviews');

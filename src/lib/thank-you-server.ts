@@ -4,6 +4,7 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getRequestUser } from '@/lib/api-auth';
 import { isKnownAdminEmail } from '@/lib/admin';
+import { isGuestAttending } from '@/lib/guest-counts';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { getWeddingAccess } from '@/lib/wedding-access';
 import { hasPlannerProAccess, isSchemaMissingError } from '@/lib/planner-limits';
@@ -51,7 +52,7 @@ export async function getThankYouAccessContext(req: NextRequest, weddingId: stri
 
     const db = getSupabaseAdminClient() as any;
     const access = await getWeddingAccess(db, user, weddingId, {
-        select: 'id, user_id, bride_name, groom_name, wedding_date, hero_image, is_premium, payment_status',
+        select: 'id, user_id, bride_name, groom_name, wedding_date, hero_image, couple_email, is_premium, payment_status',
         collaboratorRoles: ['partner', 'coordinator'],
     });
 
@@ -70,7 +71,7 @@ export async function getThankYouAccessContext(req: NextRequest, weddingId: stri
         user,
         wedding: access.wedding,
         hasPlannerPro: hasPlannerProAccess({
-            isAdmin: isKnownAdminEmail(user.email),
+            isAdmin: Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email)),
             wedding: access.wedding,
             accountProfile,
         }),
@@ -102,7 +103,7 @@ export function normalizeThankYouPayload(body: Record<string, any>, wedding: any
 }
 
 export function isConfirmedGuest(guest: Pick<ThankYouRecipient, 'rsvp_status' | 'attendance'>) {
-    return guest.rsvp_status === 'confirmed' || guest.rsvp_status === 'confirmed_manual' || guest.attendance === 'Yes';
+    return isGuestAttending(guest);
 }
 
 export async function getConfirmedThankYouRecipients(db: any, weddingId: string): Promise<ThankYouRecipient[]> {

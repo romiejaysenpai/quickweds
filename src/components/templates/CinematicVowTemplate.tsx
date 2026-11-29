@@ -188,6 +188,8 @@ export default function CinematicVowTemplate({ wedding, gallery, isExpired }: Te
           venueAddress={wedding.venue_address}
           template={wedding.template}
           motifColor={motifColor}
+          cardStyle={wedding.card_style}
+          wedding={wedding}
         />
       )}
 
@@ -207,6 +209,8 @@ export default function CinematicVowTemplate({ wedding, gallery, isExpired }: Te
         template={wedding.template}
         motifColor={motifColor}
         galleryLayout={wedding.gallery_layout || 'film'}
+        cardStyle={wedding.card_style}
+        wedding={wedding}
       />
 
       <AttireSection wedding={wedding} />
@@ -219,6 +223,7 @@ export default function CinematicVowTemplate({ wedding, gallery, isExpired }: Te
           template={wedding.template}
           motifColor={motifColor}
           templateStyle={wedding.template_style}
+          wedding={wedding}
         />
       )}
 

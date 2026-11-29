@@ -24,14 +24,15 @@ import {
     WeddingMonogram,
 } from './shared';
 
+import { toSafeHttpUrl } from '@/lib/url-safety';
+
 function isDirectVideoUrl(url?: string | null): boolean {
     if (!url) return false;
     const trimmed = url.trim();
-    return (
-        /\.(mp4|webm|mov|m4v|ogg)(?:[?#].*)?$/i.test(trimmed) ||
-        trimmed.startsWith('blob:') ||
-        trimmed.startsWith('data:video/')
-    );
+    if (trimmed.startsWith('blob:')) return true;
+    const safeUrl = toSafeHttpUrl(trimmed);
+    if (!safeUrl) return false;
+    return /\.(mp4|webm|mov|m4v|ogg)(?:[?#].*)?$/i.test(safeUrl);
 }
 
 export default function RoyalTemplate({ wedding, gallery, isExpired }: TemplateProps) {

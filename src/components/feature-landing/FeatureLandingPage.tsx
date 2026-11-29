@@ -214,7 +214,7 @@ function LegacyBudgetDemo() {
 
 function BudgetDemo() {
   const [currencyCode, setCurrencyCode] = useState<SupportedCurrencyCode>('USD');
-  const [budgetInput, setBudgetInput] = useState('0');
+  const [budgetInput, setBudgetInput] = useState('28000');
   const [expenses, setExpenses] = useState<Record<string, number>>({ Venue: 9800, Catering: 6200, Photo: 3400, Style: 2100 });
   const totalInputRef = useRef<HTMLInputElement>(null);
   const currency = SUPPORTED_CURRENCIES.find((item) => item.code === currencyCode) ?? SUPPORTED_CURRENCIES[0];

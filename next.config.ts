@@ -50,8 +50,13 @@ const nextConfig: NextConfig = {
         '/reset-password',
         '/planner',
         '/profile',
+        '/settings',
         '/supplier/dashboard',
         '/rsvp/manage',
+        '/admin/:path*',
+        '/dashboard/:path*',
+        '/onboarding/:path*',
+        '/payment/:path*',
       ].map((source) => ({
         source,
         headers: [

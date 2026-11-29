@@ -7,6 +7,8 @@ import {
     verifyGoogleCalendarState,
 } from '@/lib/google-calendar';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
+import { isKnownAdminEmail } from '@/lib/admin';
+import { hasPlannerProAccess } from '@/lib/planner-limits';
 import { getPublicAppUrl } from '@/lib/site-url';
 import { sanitizeWeddingId } from '@/lib/rate-limit';
 
@@ -45,13 +47,30 @@ export async function GET(req: NextRequest) {
         const db = getSupabaseAdminClient() as any;
         const { data: wedding, error: weddingError } = await db
             .from('weddings')
-            .select('id, user_id')
+            .select('id, user_id, is_premium, payment_status')
             .eq('id', safeWeddingId)
             .is('deleted_at', null)
             .maybeSingle();
 
         if (weddingError || !wedding || wedding.user_id !== payload.userId) {
             throw new Error('Unauthorized wedding calendar connection');
+        }
+
+        const { data: accountProfile } = await db
+            .from('user_app_profiles')
+            .select('is_pro, payment_status')
+            .eq('user_id', payload.userId)
+            .maybeSingle();
+
+        let isAdmin = false;
+        if (!hasPlannerProAccess({ wedding, accountProfile })) {
+            const { data: ownerData } = await db.auth.admin.getUserById(payload.userId);
+            isAdmin = Boolean(ownerData?.user?.email_confirmed_at && isKnownAdminEmail(ownerData?.user?.email));
+        }
+        if (!hasPlannerProAccess({ isAdmin, wedding, accountProfile })) {
+            return clearNonceCookie(
+                NextResponse.redirect(`${getPublicAppUrl()}/dashboard/${safeWeddingId}/planner?tab=calendar&googleCalendarError=${encodeURIComponent('Google Calendar sync requires Planner Pro.')}`)
+            );
         }
 
         const tokens = await exchangeGoogleCalendarCode(code);

@@ -1,12 +1,13 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
+import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
+import { getWeddingAccess } from '@/lib/wedding-access';
 import { sendEmail, getCollaboratorInviteHtml } from '@/lib/email';
 import { sanitizeEmail, sanitizeInput, sanitizeWeddingId } from '@/lib/rate-limiter';
 import { FREE_PLAN_LIMITS, hasPlannerProAccess } from '@/lib/planner-limits';
 import { isKnownAdminEmail } from '@/lib/admin';
 
-type SupabaseAdminClient = ReturnType<typeof getSupabaseAdminClient>;
 type WeddingInviteContext = {
     id: string;
     user_id: string;
@@ -30,29 +31,20 @@ function getAppUrl() {
     return appUrl.replace(/\/+$/, '');
 }
 
-export async function POST(req: Request) {
-    let supabase: SupabaseAdminClient;
+export async function POST(req: NextRequest) {
+    const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+    if (auth.response) return auth.response;
+    const { user } = auth;
+
+    let supabase: ReturnType<typeof getSupabaseAdminClient>;
     try {
         supabase = getSupabaseAdminClient();
     } catch {
         return NextResponse.json({ error: 'Server configuration error' }, { status: 500 });
     }
 
-    const authHeader = req.headers.get('authorization') || '';
-    const accessToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-
-    if (!accessToken) {
-        return NextResponse.json({ error: 'Missing bearer token' }, { status: 401 });
-    }
-
-    const { data: authData, error: authError } = await supabase.auth.getUser(accessToken);
-    const user = authData?.user;
-    if (authError || !user) {
-        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
     try {
-        const body = await req.json();
+        const body = await req.json().catch(() => null);
         const parsed = inviteSchema.safeParse(body);
         if (!parsed.success) {
             return NextResponse.json({ error: parsed.error.issues[0]?.message || 'Invalid invite details' }, { status: 400 });
@@ -66,31 +58,42 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: 'Invalid invite details' }, { status: 400 });
         }
 
-        const { data: wedding, error: weddingError } = await supabase
-            .from('weddings')
-            .select('id, user_id, bride_name, groom_name, wedding_date, venue_name, is_premium, payment_status')
-            .eq('id', weddingId)
-            .is('deleted_at', null)
-            .single();
+        const access = await getWeddingAccess(supabase as any, user, weddingId, {
+            select: 'id, user_id, bride_name, groom_name, wedding_date, venue_name, is_premium, payment_status',
+            collaboratorRoles: ['partner'],
+        });
 
-        if (weddingError || !wedding) {
+        if (!access.wedding) {
             return NextResponse.json({ error: 'Wedding not found' }, { status: 404 });
         }
 
-        const weddingContext = wedding as WeddingInviteContext;
+        if (!access.canManage) {
+            return NextResponse.json({ error: 'Only the owner or accepted partner can invite collaborators' }, { status: 403 });
+        }
 
-        if (weddingContext.user_id !== user.id) {
-            const { data: collaborator } = await supabase
+        const weddingContext = access.wedding as WeddingInviteContext;
+
+        // Prevent inviting the current user or the wedding owner
+        if (user.email?.trim().toLowerCase() === inviteEmail) {
+            return NextResponse.json({ error: 'You already have access to this wedding.' }, { status: 400 });
+        }
+        if (weddingContext.user_id) {
+            const { data: ownerData } = await supabase.auth.admin.getUserById(weddingContext.user_id);
+            if (ownerData?.user?.email?.trim().toLowerCase() === inviteEmail) {
+                return NextResponse.json({ error: 'The wedding owner already has full access.' }, { status: 400 });
+            }
+        }
+
+        // Prevent non-owner partners from escalating an existing coordinator to partner
+        if (access.role === 'partner' && role === 'partner') {
+            const { data: existingCollab } = await (supabase as any)
                 .from('wedding_collaborators')
-                .select('id')
+                .select('role')
                 .eq('wedding_id', weddingId)
-                .eq('email', user.email?.toLowerCase() || '')
-                .eq('role', 'partner')
-                .eq('status', 'accepted')
+                .eq('email', inviteEmail)
                 .maybeSingle();
-
-            if (!collaborator) {
-                return NextResponse.json({ error: 'Only the owner or accepted partner can invite collaborators' }, { status: 403 });
+            if (existingCollab && existingCollab.role === 'coordinator') {
+                return NextResponse.json({ error: 'Only the wedding owner can upgrade a coordinator to partner.' }, { status: 403 });
             }
         }
 
@@ -100,7 +103,7 @@ export async function POST(req: Request) {
             .eq('user_id', weddingContext.user_id)
             .maybeSingle();
         const hasPlannerPro = hasPlannerProAccess({
-            isAdmin: isKnownAdminEmail(user.email),
+            isAdmin: Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email)),
             wedding: weddingContext,
             accountProfile: ownerProfile,
         });
@@ -144,6 +147,10 @@ export async function POST(req: Request) {
             emailError: emailResult.success ? null : emailResult.error,
         });
     } catch (error) {
-        return NextResponse.json({ error: error instanceof Error ? error.message : 'Failed to invite collaborator' }, { status: 500 });
+        console.error('Collaborator invite failed:', error);
+        const msg = error instanceof Error && error.message.includes('collaborator_limit_reached')
+            ? 'Free workspaces include 1 partner collaborator. Upgrade to Planner Pro for more helpers.'
+            : 'Failed to invite collaborator.';
+        return NextResponse.json({ error: msg }, { status: error instanceof Error && error.message.includes('collaborator_limit_reached') ? 402 : 500 });
     }
 }

@@ -45,9 +45,24 @@ export function isAccountType(value: unknown): value is AccountType {
     return value === 'couple' || value === 'supplier';
 }
 
+const DISALLOWED_REDIRECT_PREFIXES = ['/login', '/signup', '/auth/callback', '/api'];
+
 export function getSafeAppPath(value: string | null | undefined, fallback = '/dashboard') {
     if (!value) return fallback;
-    return value.startsWith('/') && !value.startsWith('//') ? value : fallback;
+    const trimmed = value.trim();
+    if (!trimmed.startsWith('/') || trimmed.startsWith('//')) return fallback;
+    if (trimmed.includes('\\') || /[\u0000-\u001f\u007f]/.test(trimmed)) return fallback;
+
+    try {
+        const parsed = new URL(trimmed, 'https://quickweds.invalid');
+        if (parsed.origin !== 'https://quickweds.invalid') return fallback;
+        if (DISALLOWED_REDIRECT_PREFIXES.some((prefix) => parsed.pathname === prefix || parsed.pathname.startsWith(`${prefix}/`))) {
+            return fallback;
+        }
+        return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    } catch {
+        return fallback;
+    }
 }
 
 export function getDefaultRoleRedirect(accountType?: AccountType | null) {
@@ -65,11 +80,16 @@ export function hasSupplierIntent(path?: string | null) {
     return safePath === '/supplier' || safePath.startsWith('/supplier/');
 }
 
+const SHARED_ACCOUNT_PREFIXES = ['/profile', '/settings', '/privacy', '/terms', '/cookies', '/support'];
+
 export function isPathAllowedForAccountType(path: string, accountType: AccountType) {
     const safePath = getSafeAppPath(path, getDefaultRoleRedirect(accountType));
 
     if (safePath.startsWith(ACCOUNT_ONBOARDING_PATH)) return true;
     if (safePath.startsWith('/suppliers')) return true;
+    if (SHARED_ACCOUNT_PREFIXES.some((prefix) => safePath === prefix || safePath.startsWith(`${prefix}/`) || safePath.startsWith(`${prefix}?`))) {
+        return true;
+    }
 
     if (accountType === 'supplier') {
         return safePath.startsWith('/supplier');
@@ -109,7 +129,7 @@ export async function getClientAccountProfile(token: string) {
     const response = await fetch('/api/account/profile?includeUsage=false', {
         headers: { Authorization: `Bearer ${token}` },
     });
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
         const message = data.error || 'Unable to load account profile';
@@ -134,7 +154,7 @@ export async function updateClientAccountProfile(
         },
         body: JSON.stringify(payload),
     });
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
         throw new Error(data.error || 'Unable to save account profile');
@@ -165,7 +185,7 @@ export async function getClientAccountSummary(token: string) {
     const response = await fetch('/api/account/profile', {
         headers: { Authorization: `Bearer ${token}` },
     });
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
         const message = data.error || 'Unable to load account profile and credits';

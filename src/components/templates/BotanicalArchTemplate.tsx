@@ -187,6 +187,8 @@ export default function BotanicalArchTemplate({ wedding, gallery, isExpired }: T
           venueAddress={wedding.venue_address}
           template={wedding.template}
           motifColor={motifColor}
+          cardStyle={wedding.card_style}
+          wedding={wedding}
         />
       )}
 
@@ -206,6 +208,8 @@ export default function BotanicalArchTemplate({ wedding, gallery, isExpired }: T
         template={wedding.template}
         motifColor={motifColor}
         galleryLayout={wedding.gallery_layout || 'masonry'}
+        cardStyle={wedding.card_style}
+        wedding={wedding}
       />
 
       <AttireSection wedding={wedding} />
@@ -218,6 +222,7 @@ export default function BotanicalArchTemplate({ wedding, gallery, isExpired }: T
           template={wedding.template}
           motifColor={motifColor}
           templateStyle={wedding.template_style}
+          wedding={wedding}
         />
       )}
 

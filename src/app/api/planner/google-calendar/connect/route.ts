@@ -1,6 +1,8 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getRequestUser } from '@/lib/api-auth';
+import { isKnownAdminEmail } from '@/lib/admin';
+import { hasPlannerProAccess } from '@/lib/planner-limits';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { createRateLimitMiddleware, sanitizeWeddingId } from '@/lib/rate-limit';
 import {
@@ -26,13 +28,27 @@ export async function GET(req: NextRequest) {
     const db = getSupabaseAdminClient() as any;
     const { data: wedding, error: weddingError } = await db
         .from('weddings')
-        .select('id, user_id')
+        .select('id, user_id, is_premium, payment_status')
         .eq('id', weddingId)
         .is('deleted_at', null)
         .maybeSingle();
 
     if (weddingError || !wedding || wedding.user_id !== user.id) {
         return NextResponse.json({ error: 'Only the wedding owner can connect Google Calendar' }, { status: 403 });
+    }
+
+    const { data: accountProfile } = await db
+        .from('user_app_profiles')
+        .select('is_pro, payment_status')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+    const isAdmin = Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email));
+    if (!hasPlannerProAccess({ isAdmin, wedding, accountProfile })) {
+        return NextResponse.json(
+            { error: 'Google Calendar sync requires Planner Pro. Upgrade your wedding or account to connect.' },
+            { status: 402 }
+        );
     }
 
     try {

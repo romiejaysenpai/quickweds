@@ -47,19 +47,24 @@ async function lookupCustomDomainWeddingId(hostWithoutPort: string): Promise<str
             signal: AbortSignal.timeout(2500),
         });
 
+        if (!res.ok) {
+            return null;
+        }
+
         let weddingId: string | null = null;
-        if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data) && data.length > 0 && typeof data[0]?.id === 'string') {
-                weddingId = sanitizeWeddingId(data[0].id) || null;
-            }
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0 && typeof data[0]?.id === 'string') {
+            weddingId = sanitizeWeddingId(data[0].id) || null;
         }
 
         if (domainCache.size >= DOMAIN_CACHE_MAX_SIZE) {
             const oldestKey = domainCache.keys().next().value;
             if (oldestKey) domainCache.delete(oldestKey);
         }
-        domainCache.set(hostWithoutPort, { weddingId, expiresAt: now + DOMAIN_CACHE_TTL_MS });
+        domainCache.set(hostWithoutPort, {
+            weddingId,
+            expiresAt: now + (weddingId ? DOMAIN_CACHE_TTL_MS : 15_000),
+        });
         return weddingId;
     } catch (e) {
         console.error('Error fetching custom domain mapping from Supabase:', e);
@@ -122,7 +127,9 @@ export async function proxy(req: NextRequest) {
     const weddingId = await lookupCustomDomainWeddingId(hostWithoutPort);
     if (weddingId) {
         const targetPath = path === '/' ? `/w/${weddingId}` : `/w/${weddingId}${path}`;
-        return NextResponse.rewrite(new URL(targetPath, req.url));
+        const rewriteUrl = req.nextUrl.clone();
+        rewriteUrl.pathname = targetPath;
+        return NextResponse.rewrite(rewriteUrl);
     }
 
     return NextResponse.next();

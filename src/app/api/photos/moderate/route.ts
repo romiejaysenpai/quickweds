@@ -2,7 +2,7 @@ import {isWeddingPhotoPath} from '@/lib/photo-path';
 import { hydratePhotoUrls } from '@/lib/photo-urls';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { getRequestUser } from '@/lib/api-auth';
+import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { invalidateDashboardCounters } from '@/lib/dashboard-counters';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { getWeddingAccess } from '@/lib/wedding-access';
@@ -20,8 +20,9 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-        const { user, error } = await getRequestUser(req);
-        if (!user) return NextResponse.json({ error: error || 'Unauthorized' }, { status: 401 });
+        const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+        if (auth.response) return auth.response;
+        const { user } = auth;
 
         const db = getSupabaseAdminClient() as any;
         const access = await getWeddingAccess(db, user, weddingId);
@@ -39,14 +40,19 @@ export async function POST(req: NextRequest) {
         if (String(photo.wedding_id) !== weddingId) return NextResponse.json({ error: 'Photo does not belong to this wedding.' }, { status: 403 });
 
         if (action === 'delete') {
-            if(photo.storage_bucket==='quickweds-guest-photos'&&!isWeddingPhotoPath(photo.cloudinary_public_id,weddingId))throw new Error('Invalid private photo path.');
-            if (isWeddingPhotoPath(photo.cloudinary_public_id,weddingId)) {
+            if (isWeddingPhotoPath(photo.cloudinary_public_id, weddingId)) {
                 const { error: storageError } = await db.storage
                     .from(photo.storage_bucket === 'quickweds-guest-photos' ? 'quickweds-guest-photos' : 'quickweds')
                     .remove([photo.cloudinary_public_id]);
                 if (storageError) {
                     throw new Error('Unable to remove photo storage. Please retry.');
                 }
+            } else if (photo.cloudinary_public_id) {
+                console.warn('Skipping storage removal for non-standard wedding photo path:', {
+                    weddingId,
+                    photoId,
+                    bucket: photo.storage_bucket,
+                });
             }
 
             const { error: deleteError } = await db
@@ -76,7 +82,7 @@ export async function POST(req: NextRequest) {
         await invalidateDashboardCounters(weddingId);
         return NextResponse.json({ success: true, photo: (await hydratePhotoUrls(db, [data],weddingId))[0] });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to update photo.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Photo moderation error:', err);
+        return NextResponse.json({ error: 'Unable to update photo.' }, { status: 500 });
     }
 }

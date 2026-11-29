@@ -38,7 +38,7 @@ function getMissingWeddingColumn(error: unknown, select?: string) {
 
     if (select) {
         const columns = select.split(',').map((c) => c.trim().toLowerCase());
-        const found = columns.find((c) => c && normalized.includes(c));
+        const found = columns.find((c) => c && c !== 'id' && new RegExp(`\\b${c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(normalized));
         if (found) return found;
     }
 

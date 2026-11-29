@@ -107,16 +107,16 @@ const WEDDING_OPTIONAL_COLUMNS = [
 const WEDDING_OPTIONAL_COLUMN_SET = new Set<string>(WEDDING_OPTIONAL_COLUMNS);
 
 function isSchemaMissingError(error: any) {
-    const text = `${error?.code || ''} ${error?.message || ''} ${error?.details || ''}`.toLowerCase();
+    const code = String(error?.code || '');
+    const text = `${code} ${error?.message || ''} ${error?.details || ''}`.toLowerCase();
     return (
+        code === 'PGRST204' ||
+        code === 'PGRST205' ||
+        code === '42P01' ||
+        code === '42703' ||
         text.includes('schema cache') ||
         text.includes('does not exist') ||
-        text.includes('could not find') ||
-        text.includes('column') ||
-        error?.code === 'PGRST204' ||
-        error?.code === 'PGRST205' ||
-        error?.code === '42P01' ||
-        error?.code === '42703'
+        text.includes('could not find the')
     );
 }
 
@@ -196,14 +196,10 @@ async function findWeddingById(db: any, weddingId: string) {
             !omittedColumns.has(missingColumn)
         ) {
             omittedColumns.add(missingColumn);
+            if (missingColumn === 'deleted_at') {
+                includeDeletedAtFilter = false;
+            }
             console.warn(`Planner wedding lookup retrying without missing weddings.${missingColumn} column.`);
-            continue;
-        }
-
-        if (includeDeletedAtFilter) {
-            includeDeletedAtFilter = false;
-            omittedColumns.add('deleted_at');
-            console.warn('Planner wedding lookup retrying without deleted_at filter.');
             continue;
         }
 
@@ -239,7 +235,7 @@ export async function GET(req: NextRequest) {
         }
 
         const resolvedWeddingId = wedding.id;
-        const isAdmin = isKnownAdminEmail(user.email);
+        const isAdmin = Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email));
         let accessRole: PlannerAccessRole = 'denied';
 
         if (wedding.user_id === user.id || isAdmin) {
@@ -249,7 +245,7 @@ export async function GET(req: NextRequest) {
                 .from('wedding_collaborators')
                 .select('status, role')
                 .eq('wedding_id', resolvedWeddingId)
-                .ilike('email', user.email.trim())
+                .eq('email', user.email.trim().toLowerCase())
                 .maybeSingle();
 
             if (collaborator) {
@@ -284,15 +280,27 @@ export async function GET(req: NextRequest) {
         );
 
         const entourageInvitationsForAccess = accessRole === 'owner' || accessRole === 'partner'
-            ? await safePlannerList(
-                db
+            ? await (async () => {
+                const fullResult = await db
                     .from('entourage_invitations')
-                    .select('id, wedding_id, member_key, name, email, role, message, template_key, status, sent_at, responded_at, created_at, updated_at')
+                    .select('id, wedding_id, member_key, name, email, role, message, template_key, card_theme, proposal_title, proposal_hero_image_url, response_details, status, sent_at, responded_at, created_at, updated_at')
                     .eq('wedding_id', resolvedWeddingId)
                     .order('created_at', { ascending: false })
-                    .limit(500),
-                'entourage invitations'
-            )
+                    .limit(500);
+                if (!fullResult.error) return fullResult.data || [];
+                if (isSchemaMissingError(fullResult.error)) {
+                    return safePlannerList(
+                        db
+                            .from('entourage_invitations')
+                            .select('id, wedding_id, member_key, name, email, role, message, template_key, status, sent_at, responded_at, created_at, updated_at')
+                            .eq('wedding_id', resolvedWeddingId)
+                            .order('created_at', { ascending: false })
+                            .limit(500),
+                        'entourage invitations'
+                    );
+                }
+                throw fullResult.error;
+            })()
             : [];
 
         const [tasks, budgets, vendors, events, foodDrinks, googleCalendarConnection, honeymoonItems, rsvps] = await Promise.all([
@@ -335,11 +343,17 @@ export async function GET(req: NextRequest) {
             entourageInvitations: entourageInvitationsForAccess,
         });
     } catch (err) {
-        const message = err instanceof Error ? err.message : (typeof err === 'object' && err ? JSON.stringify(err) : 'Unable to load planner data');
-        const code = message.includes('Missing Supabase admin configuration')
+        console.error('Planner load error:', err);
+        const rawMessage = err instanceof Error ? err.message : '';
+        const isConfigMissing = rawMessage.includes('Missing Supabase admin configuration');
+        const code = isConfigMissing
             ? 'server_config_missing'
             : 'planner_load_failed';
 
-        return NextResponse.json({ error: message, code, accessRole: 'denied' }, { status: 500 });
+        return NextResponse.json({
+            error: isConfigMissing ? 'Server configuration is incomplete.' : 'Unable to load planner data.',
+            code,
+            accessRole: 'denied',
+        }, { status: 500 });
     }
 }

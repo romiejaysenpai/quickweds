@@ -162,6 +162,7 @@ function LivePreview({
             channelRef.current?.close();
             channelRef.current = null;
             try {
+                window.sessionStorage.removeItem(previewStorageKey);
                 window.localStorage.removeItem(previewStorageKey);
             } catch {
                 // Ignore storage cleanup issues

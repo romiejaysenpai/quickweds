@@ -13,9 +13,11 @@ interface VoiceGreetingProps {
 }
 
 export default function VoiceGreeting({ audioUrl, motifColor, coupleNames, template }: VoiceGreetingProps) {
-    const [isPlaying, setIsPlaying] = useState(false);
+    const [playingUrl, setPlayingUrl] = useState<string | null>(null);
     const [isVisible, setIsVisible] = useState(false);
-    const [hasError, setHasError] = useState(false);
+    const [errorUrl, setErrorUrl] = useState<string | null>(null);
+    const isPlaying = Boolean(audioUrl && playingUrl === audioUrl);
+    const hasError = Boolean(audioUrl && errorUrl === audioUrl);
     const audioRef = useRef<HTMLAudioElement | null>(null);
     const prefersReducedMotion = useReducedMotion();
     const visual = getTemplateVisualProfile(template || 'classic', motifColor || '#D16C78');
@@ -27,22 +29,35 @@ export default function VoiceGreeting({ audioUrl, motifColor, coupleNames, templ
         return () => clearTimeout(timer);
     }, []);
 
+    useEffect(() => {
+        const handlePauseVoice = () => {
+            if (audioRef.current) {
+                audioRef.current.pause();
+            }
+            setPlayingUrl(null);
+        };
+        window.addEventListener('quickweds:pause-voice-greeting', handlePauseVoice);
+        return () => window.removeEventListener('quickweds:pause-voice-greeting', handlePauseVoice);
+    }, []);
+
     const togglePlay = async () => {
-        if (!audioRef.current) return;
+        if (!audioRef.current || !audioUrl) return;
 
         if (isPlaying) {
             audioRef.current.pause();
-            setIsPlaying(false);
+            setPlayingUrl(null);
             return;
         }
 
+        window.dispatchEvent(new CustomEvent('quickweds:pause-background-music'));
+
         try {
-            setHasError(false);
+            setErrorUrl(null);
             await audioRef.current.play();
-            setIsPlaying(true);
+            setPlayingUrl(audioUrl);
         } catch {
-            setIsPlaying(false);
-            setHasError(true);
+            setPlayingUrl(null);
+            setErrorUrl(audioUrl);
         }
     };
 
@@ -51,14 +66,15 @@ export default function VoiceGreeting({ audioUrl, motifColor, coupleNames, templ
     return (
         <>
             <audio
+                key={audioUrl}
                 ref={audioRef}
                 src={audioUrl}
                 preload="metadata"
-                onEnded={() => setIsPlaying(false)}
-                onPause={() => setIsPlaying(false)}
+                onEnded={() => setPlayingUrl(null)}
+                onPause={() => setPlayingUrl(null)}
                 onError={() => {
-                    setIsPlaying(false);
-                    setHasError(true);
+                    setPlayingUrl(null);
+                    setErrorUrl(audioUrl);
                 }}
             />
 
@@ -75,6 +91,7 @@ export default function VoiceGreeting({ audioUrl, motifColor, coupleNames, templ
                         <motion.button
                             type="button"
                             data-wedding-control="media"
+                            data-music-toggle="true"
                             whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
                             whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                             onClick={togglePlay}

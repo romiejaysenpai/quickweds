@@ -1633,9 +1633,20 @@ export default function BuilderForm() {
             let submitError: unknown = null;
             let slugConflictRetries = 0;
             for (let attempt = 0; attempt < 10; attempt += 1) {
-                const { error } = await supabase
-                    .from('weddings')
-                    .upsert(submitPayload, { onConflict: 'id' });
+                let error: unknown = null;
+                if (editId) {
+                    const { id: _omitId, user_id: _omitUserId, ...updatePayload } = submitPayload;
+                    const res = await supabase
+                        .from('weddings')
+                        .update(updatePayload)
+                        .eq('id', weddingId);
+                    error = res.error;
+                } else {
+                    const res = await supabase
+                        .from('weddings')
+                        .upsert(submitPayload, { onConflict: 'id' });
+                    error = res.error;
+                }
 
                 if (!error) {
                     submitError = null;
@@ -1730,17 +1741,26 @@ export default function BuilderForm() {
                 const { data: sessionData } = await supabase.auth.getSession();
                 const token = sessionData.session?.access_token;
                 if (token) {
-                    void fetch('/api/public/weddings/invalidate-cache', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            Authorization: `Bearer ${token}`,
-                        },
-                        body: JSON.stringify({
-                            weddingId,
-                            publicSlug: submitPayload.public_slug || publicSlug || existingPublicSlug,
-                        }),
-                    }).catch((error) => console.warn('Wedding cache invalidation request failed:', error));
+                    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                    const timeoutId = controller ? setTimeout(() => controller.abort(), 2500) : null;
+                    try {
+                        await fetch('/api/public/weddings/invalidate-cache', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                Authorization: `Bearer ${token}`,
+                            },
+                            body: JSON.stringify({
+                                weddingId,
+                                publicSlug: submitPayload.public_slug || publicSlug || existingPublicSlug,
+                            }),
+                            signal: controller?.signal,
+                        });
+                    } catch (error) {
+                        console.warn('Wedding cache invalidation request failed:', error);
+                    } finally {
+                        if (timeoutId) clearTimeout(timeoutId);
+                    }
                 }
             } catch (cacheError) {
                 console.warn('Wedding cache invalidation skipped:', cacheError);
@@ -3091,11 +3111,13 @@ export default function BuilderForm() {
         },
     ] as const;
 
-    const togglePaletteColor = (field: string, color: string) => {
+    const togglePaletteColor = (field: string, color: string, fallbackColor?: string) => {
         setFormData((prev: any) => {
-            const current = Array.isArray(prev[field]) ? prev[field] : [];
+            const raw = Array.isArray(prev[field]) ? prev[field] : [];
+            const current = raw.length > 0 ? raw : (fallbackColor ? [fallbackColor] : []);
             if (current.includes(color)) {
-                return { ...prev, [field]: current.filter((c: string) => c !== color) };
+                const next = current.filter((c: string) => c !== color);
+                return { ...prev, [field]: next };
             }
             return { ...prev, [field]: [...current, color] };
         });
@@ -3227,14 +3249,16 @@ export default function BuilderForm() {
                                                 >
                                                     <span className="h-3.5 w-3.5 rounded-full border border-black/10" style={{ backgroundColor: color }} />
                                                     <span className="font-mono text-[10px] uppercase font-bold">{color}</span>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => togglePaletteColor(group.colorsField, color)}
-                                                        className="ml-0.5 text-text-secondary/70 hover:text-red-500"
-                                                        aria-label={`Remove color ${color}`}
-                                                    >
-                                                        ×
-                                                    </button>
+                                                    {paletteColors.length > 1 && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => togglePaletteColor(group.colorsField, color, colorValue)}
+                                                            className="ml-0.5 text-text-secondary/70 hover:text-red-500"
+                                                            aria-label={`Remove color ${color}`}
+                                                        >
+                                                            ×
+                                                        </button>
+                                                    )}
                                                 </span>
                                             ))}
                                         </div>
@@ -3247,7 +3271,7 @@ export default function BuilderForm() {
                                                     <button
                                                         key={color}
                                                         type="button"
-                                                        onClick={() => togglePaletteColor(group.colorsField, color)}
+                                                        onClick={() => togglePaletteColor(group.colorsField, color, colorValue)}
                                                         className={`relative h-8 rounded-lg border-2 transition-all ${
                                                             isSelected ? 'scale-105 border-primary ring-2 ring-primary/40 shadow-md' : 'border-border/60 hover:border-primary/50'
                                                         }`}
@@ -3923,7 +3947,7 @@ export default function BuilderForm() {
                 const token = data.session?.access_token;
                 if (!token) throw new Error('Please sign in again to export an MP4.');
                 const video = await createMonogramWebm(monogramExportRef.current, formData.logoAnimation);
-                await requestMonogramMp4(video, token, monogramFilename);
+                await requestMonogramMp4(video, token, monogramFilename, editId || undefined);
             }
         } catch (error) {
             alert(getErrorMessage(error));

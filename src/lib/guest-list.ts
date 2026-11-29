@@ -120,11 +120,13 @@ export function parseInteger(value: string | null | undefined, fallback = 1) {
 }
 
 export function escapeCsvCell(value: unknown) {
-    const stringValue = value == null ? '' : String(value);
-    return `"${stringValue.replace(/"/g, '""')}"`;
+    const raw = value == null ? '' : String(value);
+    const safe = /^[\s]*[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+    return `"${safe.replace(/"/g, '""')}"`;
 }
 
-export function parseCsv(text: string) {
+export function parseCsv(rawText: string) {
+    const text = rawText.replace(/^\uFEFF/, '');
     const rows: string[][] = [];
     let currentRow: string[] = [];
     let currentCell = '';

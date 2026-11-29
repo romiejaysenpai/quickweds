@@ -5,10 +5,11 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { BookOpen, Heart, LayoutDashboard, Plus, Settings, Store } from 'lucide-react';
 import { isIosAppShell, isNativeAppShell } from '@/lib/capacitor';
+import { getClientAccountProfile, getRoleAwareRedirect } from '@/lib/account';
 import { getCachedSession } from '@/lib/session-cache';
 
-const PUBLIC_PREFIXES = ['/w/', '/seat/', '/privacy', '/terms', '/cookies', '/support'];
-const AUTH_PATHS = ['/login', '/signup', '/forgot-password', '/auth/callback', '/onboarding/account-type'];
+const PUBLIC_PREFIXES = ['/w/', '/seat/', '/entourage/', '/rsvp/', '/offline', '/payment/', '/privacy', '/terms', '/cookies', '/support'];
+const AUTH_PATHS = ['/login', '/signup', '/forgot-password', '/reset-password', '/auth/callback', '/onboarding/account-type'];
 
 function shouldShowNativeTabs(pathname: string) {
   if (!pathname || pathname === '/') return false;
@@ -79,9 +80,20 @@ export default function NativeAppChrome() {
     if (!isNative || currentPath !== '/') return;
 
     let cancelled = false;
-    void getCachedSession().then(({ data }) => {
+    void getCachedSession().then(async ({ data }) => {
       if (cancelled) return;
-      router.replace(data.session ? '/dashboard' : '/login');
+      if (!data.session) {
+        router.replace('/login');
+        return;
+      }
+      try {
+        const profile = await getClientAccountProfile(data.session.access_token);
+        if (!cancelled) {
+          router.replace(getRoleAwareRedirect(profile?.account_type));
+        }
+      } catch {
+        if (!cancelled) router.replace('/dashboard');
+      }
     }).catch(() => {
       if (!cancelled) router.replace('/login');
     });

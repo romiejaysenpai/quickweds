@@ -3,6 +3,7 @@ import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { createRateLimitMiddleware, getClientIP, sanitizeWeddingId } from '@/lib/rate-limit';
 import { createRsvpAccessToken, getRsvpManageUrl, verifyRsvpAccessToken } from '@/lib/rsvp-access';
 import { resolveRsvpWeddingById } from '@/lib/rsvp-wedding';
+import { isRsvpDeadlineExpired } from '@/lib/rsvp-deadline';
 import { normalizeExternalWebsiteUrl } from '@/lib/url-safety';
 import { createElement } from 'react';
 import { sendEmail } from '@/lib/email';
@@ -28,10 +29,15 @@ export async function POST(req: NextRequest) {
         const { wedding, error: weddingError } = await resolveRsvpWeddingById(
             db,
             weddingId,
-            'id, template, motif_color, hero_image, rsvp_events, rsvp_allow_plus_ones, rsvp_allow_children, bride_name, groom_name, external_website_url'
+            'id, template, motif_color, hero_image, couple_photo, rsvp_deadline, rsvp_search_guest_list, rsvp_events, rsvp_allow_plus_ones, rsvp_allow_children, bride_name, groom_name, external_website_url'
         );
         if (weddingError) throw weddingError;
         if (!wedding) return verifying ? NextResponse.json({ error: 'This link is invalid or expired.' }, { status: 403, headers }) : accepted();
+        if (isRsvpDeadlineExpired(wedding.rsvp_deadline)) {
+            return verifying
+                ? NextResponse.json({ error: 'RSVPs for this wedding are closed. Please contact the couple directly.', code: 'rsvp_closed' }, { status: 403, headers })
+                : accepted();
+        }
         const { data: guest, error } = await db.from('rsvps').select('*').eq('id', rsvpId).eq('wedding_id', weddingId).maybeSingle();
         if (error) throw error;
         if (verifying) {

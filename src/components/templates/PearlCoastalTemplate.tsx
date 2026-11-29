@@ -99,17 +99,17 @@ export default function PearlCoastalTemplate({ wedding, gallery, isExpired }: Te
       </div>
 
       {/* ── TOP HERO: ARCH PHOTO & COASTAL SHELL VIGNETTE ── */}
-      <section data-native-composition data-native-hero className="relative z-10 mx-auto max-w-2xl px-4 pt-12 pb-10 text-center sm:px-8">
-        <p className="mb-4 text-[10px] font-sans font-semibold uppercase tracking-[0.35em] text-[var(--native-ink)] opacity-75 sm:text-xs">
+      <section data-native-composition data-native-hero className="relative z-10 mx-auto max-w-2xl px-4 pt-8 pb-8 text-center sm:px-8 sm:pt-10">
+        <p className="mb-3 text-[10px] font-sans font-semibold uppercase tracking-[0.35em] text-[var(--native-ink)] opacity-75 sm:text-xs">
           {copy.eyebrow}
         </p>
 
-        <div className="mb-6 flex justify-center">
+        <div className="mb-4 flex justify-center">
           <WeddingMonogram wedding={wedding} className="scale-75" />
         </div>
 
         {/* Arch Portrait Frame with Botanical Coastal Crest */}
-        <div data-native-portrait className="relative mx-auto mb-8 max-w-[380px]">
+        <div data-native-portrait className="relative mx-auto mb-5 max-w-[230px] sm:max-w-[260px]">
           <div className="pointer-events-none absolute -top-3 -left-3 z-20 flex items-center gap-1.5">
             <ScallopShell className="h-7 w-7" />
             <Pearl size="sm" />
@@ -117,9 +117,9 @@ export default function PearlCoastalTemplate({ wedding, gallery, isExpired }: Te
 
           <div
             data-native-card
-            className="relative aspect-[3/3.8] w-full overflow-hidden rounded-t-[160px] rounded-b-2xl border-2 border-white bg-white p-2 shadow-xl"
+            className="relative aspect-[4/4.2] w-full overflow-hidden rounded-t-[130px] rounded-b-2xl border-2 border-white bg-white p-2 shadow-xl"
           >
-            <div className="relative h-full w-full overflow-hidden rounded-t-[150px] rounded-b-xl">
+            <div className="relative h-full w-full overflow-hidden rounded-t-[120px] rounded-b-xl">
               <WeddingHeroVisual
                 wedding={wedding}
                 gallery={gallery}
@@ -137,13 +137,13 @@ export default function PearlCoastalTemplate({ wedding, gallery, isExpired }: Te
         </div>
 
         {/* Bespoke Coastal Sea-Coral & Seashell Divider Crest */}
-        <div className="mx-auto mb-5 flex justify-center">
+        <div className="mx-auto mb-3 flex justify-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={TEMPLATE_ELEMENT_ASSETS.coastalShells}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none h-auto w-56 object-contain opacity-90 sm:w-64"
+            className="pointer-events-none h-auto w-36 object-contain opacity-90 sm:w-44"
           />
         </div>
 

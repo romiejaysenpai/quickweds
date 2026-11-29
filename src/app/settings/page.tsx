@@ -7,15 +7,16 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
 import { getCachedSession } from '@/lib/session-cache';
-import { getClientAccountSummary, type AccountProfile, type AccountUsageSummary } from '@/lib/account';
+import { getClientAccountSummary, getDefaultRoleRedirect, type AccountProfile, type AccountUsageSummary } from '@/lib/account';
 import AccountPlanCredits from '@/components/profile/AccountPlanCredits';
 
 export default function SettingsPage() {
-  const { user, logout, isAdmin } = useAuth();
+  const { user, loading: authLoading, logout, isAdmin } = useAuth();
   const router = useRouter();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [isUpdating, setIsUpdating] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteConfirmation, setDeleteConfirmation] = useState('');
@@ -24,8 +25,10 @@ export default function SettingsPage() {
   const [updateError, setUpdateError] = useState('');
   const [profileData, setProfileData] = useState<AccountProfile | null>(null);
   const [usageSummary, setUsageSummary] = useState<AccountUsageSummary | null>(null);
+  const [loadingUsage, setLoadingUsage] = useState(true);
 
   const loadUsage = useCallback(async () => {
+    setLoadingUsage(true);
     try {
       const { data: sessionData } = await getCachedSession();
       const token = sessionData.session?.access_token;
@@ -36,16 +39,22 @@ export default function SettingsPage() {
       }
     } catch (err) {
       console.warn('Unable to load usage summary in settings:', err);
+    } finally {
+      setLoadingUsage(false);
     }
   }, []);
 
   useEffect(() => {
+    if (!authLoading && !user) {
+      router.replace('/login?next=/settings');
+      return;
+    }
     if (user) {
       setFullName(user.user_metadata?.full_name || '');
       setEmail(user.email || '');
       void loadUsage();
     }
-  }, [user, loadUsage]);
+  }, [authLoading, user, router, loadUsage]);
 
   const handleUpdateProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,16 +64,28 @@ export default function SettingsPage() {
 
     try {
       const updates: any = {};
+      const trimmedFullName = fullName.trim();
+      const trimmedEmail = email.trim();
       
-      if (fullName !== user?.user_metadata?.full_name) {
-        updates.data = { full_name: fullName };
+      if (trimmedFullName !== (user?.user_metadata?.full_name || '')) {
+        updates.data = { full_name: trimmedFullName };
       }
       
-      if (email !== user?.email) {
-        updates.email = email;
+      if (trimmedEmail && trimmedEmail !== user?.email) {
+        updates.email = trimmedEmail;
       }
       
       if (password) {
+        if (password.length < 8) {
+          setUpdateError('New password must be at least 8 characters.');
+          setIsUpdating(false);
+          return;
+        }
+        if (password !== confirmPassword) {
+          setUpdateError('Passwords do not match.');
+          setIsUpdating(false);
+          return;
+        }
         updates.password = password;
       }
 
@@ -79,12 +100,13 @@ export default function SettingsPage() {
       if (error) throw error;
 
       let successMsg = 'Profile updated successfully.';
-      if (email !== user?.email) {
+      if (trimmedEmail && trimmedEmail !== user?.email) {
         successMsg += ' Please check your new email to verify the change.';
       }
       
       setUpdateSuccess(successMsg);
-      setPassword(''); // Clear password field after update
+      setPassword('');
+      setConfirmPassword('');
     } catch (error: any) {
       setUpdateError(error.message || 'Failed to update profile.');
     } finally {
@@ -110,13 +132,13 @@ export default function SettingsPage() {
           ...(sessionData.session?.access_token ? { Authorization: `Bearer ${sessionData.session.access_token}` } : {}),
         },
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         throw new Error(data.error || 'Unable to delete account.');
       }
 
-      await logout();
+      await logout({ localOnly: true });
       router.replace('/?accountDeleted=1');
     } catch (error: any) {
       setUpdateError(error.message || 'Unable to delete account.');
@@ -124,10 +146,20 @@ export default function SettingsPage() {
     }
   };
 
+  if (authLoading || !user) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-6">
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
+      </div>
+    );
+  }
+
+  const backPath = profileData?.account_type === 'supplier' ? getDefaultRoleRedirect('supplier') : '/dashboard';
+
   return (
-    <div className="min-h-screen bg-background p-6 pb-24">
+    <div className="min-h-screen mobile-safe-bottom bg-background p-6 pb-24">
       <div className="max-w-2xl mx-auto pt-8">
-        <Link href="/dashboard" className="inline-flex items-center gap-2 text-text-secondary hover:text-primary mb-6 transition-colors text-sm font-semibold">
+        <Link href={backPath} className="inline-flex items-center gap-2 text-text-secondary hover:text-primary mb-6 transition-colors text-sm font-semibold">
           <ArrowLeft className="w-4 h-4" /> Back to Dashboard
         </Link>
         <div className="relative mb-8 overflow-hidden rounded-[2rem] bg-primary p-6 sm:p-8 flex items-center min-h-[160px] sm:min-h-[200px]">
@@ -166,12 +198,19 @@ export default function SettingsPage() {
 
         {/* Plan Status & Credits Dashboard */}
         <div className="mb-6">
-          <AccountPlanCredits
-            profile={profileData}
-            usageSummary={usageSummary}
-            isAdmin={isAdmin}
-            onRefresh={loadUsage}
-          />
+          {loadingUsage ? (
+            <div className="rounded-3xl border border-border bg-white p-8 flex items-center justify-center gap-3 text-sm text-text-secondary">
+              <Loader2 className="w-5 h-5 animate-spin text-primary" />
+              Loading plan & usage details...
+            </div>
+          ) : (
+            <AccountPlanCredits
+              profile={profileData}
+              usageSummary={usageSummary}
+              isAdmin={isAdmin}
+              onRefresh={loadUsage}
+            />
+          )}
         </div>
 
         <div className="bg-white rounded-2xl border border-border p-6 sm:p-8 shadow-sm">
@@ -231,12 +270,28 @@ export default function SettingsPage() {
                 <input 
                   type="password" 
                   id="password" 
+                  minLength={8}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full rounded-xl border border-border bg-neutral px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary/20" 
-                  placeholder="Leave blank to keep current password" 
+                  placeholder="Minimum 8 characters (leave blank to keep current)" 
                 />
               </div>
+
+              {password && (
+                <div>
+                  <label className="block text-sm font-bold text-text-secondary mb-1" htmlFor="confirmPassword">Confirm New Password</label>
+                  <input 
+                    type="password" 
+                    id="confirmPassword" 
+                    minLength={8}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    className="w-full rounded-xl border border-border bg-neutral px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary/20" 
+                    placeholder="Re-enter your new password" 
+                  />
+                </div>
+              )}
             </div>
 
             <div className="pt-6">
@@ -252,7 +307,7 @@ export default function SettingsPage() {
           </form>
         </div>
 
-        <div className="mt-6 border border-red-200 bg-red-50 p-6 sm:p-8">
+        <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-6 sm:p-8">
           <div className="flex items-start gap-3">
             <div className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-red-100 text-red-700">
               <AlertTriangle className="h-5 w-5" />

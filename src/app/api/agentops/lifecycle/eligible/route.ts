@@ -12,7 +12,8 @@ export async function GET(req: NextRequest) {
 
     try {
         const url = new URL(req.url);
-        const limit = Math.min(Math.max(Number(url.searchParams.get('limit') || 25), 1), 100);
+        const rawLimit = Number(url.searchParams.get('limit') || 25);
+        const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(Math.floor(rawLimit), 1), 100) : 25;
 
         const db = getSupabaseAdminClient();
         const tasks = await getEligibleLifecycleTasks(db, limit);
@@ -21,6 +22,6 @@ export async function GET(req: NextRequest) {
     } catch (error) {
         const message = error instanceof Error ? error.message : 'Failed to fetch eligible tasks';
         console.error('[agentops/lifecycle/eligible] Error:', message);
-        return NextResponse.json({ error: message }, { status: 500 });
+        return NextResponse.json({ error: 'Failed to fetch eligible tasks' }, { status: 500 });
     }
 }

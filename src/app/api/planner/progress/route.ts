@@ -134,8 +134,12 @@ async function handle(req: NextRequest) {
           throw results[i].error;
         }
         if (results[i].data?.length > 5000)
-          throw new Error(
-            "This planner is too large for the overview. Use the individual planning tools.",
+          return NextResponse.json(
+            {
+              error:
+                "This planner is too large for the overview. Use the individual planning tools.",
+            },
+            { status: 413 },
           );
         data[tables[i]] = results[i].data || [];
       }
@@ -158,25 +162,76 @@ async function handle(req: NextRequest) {
       const { type, ...values } = parsed.data;
       const table =
         type === "gift" ? "planner_gifts" : "planner_payment_milestones";
-      // Client UUID makes a retried create idempotent without overwriting an existing item.
+
+      // Verify any linked records belong to the same wedding before writing
+      if (type === "milestone") {
+        const ms = parsed.data;
+        if (ms.planner_vendor_id) {
+          const { data: vendorRow } = await db
+            .from("planner_vendors")
+            .select("id")
+            .eq("id", ms.planner_vendor_id)
+            .eq("wedding_id", weddingId)
+            .maybeSingle();
+          if (!vendorRow) {
+            return NextResponse.json(
+              { error: "Linked vendor does not belong to this wedding." },
+              { status: 400 },
+            );
+          }
+        }
+        if (ms.planner_budget_id) {
+          const { data: budgetRow } = await db
+            .from("planner_budgets")
+            .select("id")
+            .eq("id", ms.planner_budget_id)
+            .eq("wedding_id", weddingId)
+            .maybeSingle();
+          if (!budgetRow) {
+            return NextResponse.json(
+              { error: "Linked budget item does not belong to this wedding." },
+              { status: 400 },
+            );
+          }
+        }
+      } else if (parsed.data.rsvp_id) {
+        const { data: rsvpRow } = await db
+          .from("rsvps")
+          .select("id")
+          .eq("id", parsed.data.rsvp_id)
+          .eq("wedding_id", weddingId)
+          .maybeSingle();
+        if (!rsvpRow) {
+          return NextResponse.json(
+            { error: "Linked guest RSVP does not belong to this wedding." },
+            { status: 400 },
+          );
+        }
+      }
+
+      // Client UUID makes a retried create idempotent without querying other weddings.
       const { data: existing, error: existingError } = await db
         .from(table)
-        .select("id,wedding_id")
+        .select("id")
         .eq("id", values.id)
+        .eq("wedding_id", weddingId)
         .maybeSingle();
       if (existingError) throw existingError;
       if (existing) {
-        if (existing.wedding_id !== weddingId)
-          return NextResponse.json(
-            { error: "Invalid request." },
-            { status: 409 },
-          );
         return NextResponse.json({ success: true, id: existing.id });
       }
       const { error } = await db
         .from(table)
         .insert({ ...values, wedding_id: weddingId });
-      if (error) throw error;
+      if (error) {
+        if (error.code === "23505") {
+          return NextResponse.json(
+            { error: "Invalid request." },
+            { status: 409 },
+          );
+        }
+        throw error;
+      }
       return NextResponse.json({ success: true, id: values.id });
     }
     if(req.method==='DELETE'){

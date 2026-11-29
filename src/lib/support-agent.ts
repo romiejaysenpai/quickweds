@@ -148,7 +148,7 @@ export function classifySupportTicket(ticket: SupportTicketRecord): SupportIssue
     if (/(security|hacked|breach|privacy|exposed|leak|permission|rls|unauthorized|2fa|token|secret)/i.test(text)) {
         return 'Security';
     }
-    if (/(payment|billing|stripe|checkout|charge|refund|subscription|invoice|plan|pro)/i.test(text)) {
+    if (/\b(payment|billing|stripe|checkout|charge|refund|subscription|invoice|planner pro|account pro)\b/i.test(text)) {
         return 'Payment';
     }
     if (/(email|resend|notification|invite|reminder|deliver|spam|inbox)/i.test(text)) {

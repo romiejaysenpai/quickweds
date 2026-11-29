@@ -49,7 +49,7 @@ export default function FilmTemplate({ wedding, gallery, isExpired }: TemplatePr
             {/* Vintage Film Grain Overlay */}
             <div className="absolute inset-0 opacity-10 pointer-events-none z-0" style={{ backgroundImage: 'var(--qw-film-texture)' }} />
 
-            <section className="min-h-screen py-20 flex flex-col items-center justify-center px-4 sm:px-6 relative">
+            <section className="min-h-[100svh] py-14 flex flex-col items-center justify-center px-4 sm:px-6 relative">
                 {/* 35mm Film Sprocket Hole Header & Footer */}
                 <div
                     className="absolute top-0 left-0 w-full h-10 bg-black border-b border-white/10"
@@ -63,9 +63,9 @@ export default function FilmTemplate({ wedding, gallery, isExpired }: TemplatePr
                 <motion.div
                     initial={false}
                     animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                    className="bg-zinc-950 p-4 pb-10 pt-4 max-w-lg w-full shadow-[0_25px_80px_rgba(0,0,0,0.8)] border border-white/10 rounded-sm relative z-10"
+                    className="bg-zinc-950 p-3.5 pb-6 pt-3.5 max-w-md w-full shadow-[0_25px_80px_rgba(0,0,0,0.8)] border border-white/10 rounded-sm relative z-10"
                 >
-                    <div className="aspect-[4/5] bg-zinc-900 mb-4 relative overflow-hidden group rounded-sm border border-white/10">
+                    <div className="aspect-[4/3] max-h-[38svh] bg-zinc-900 mb-3.5 relative overflow-hidden group rounded-sm border border-white/10">
                         <WeddingHeroVisual
                             wedding={wedding}
                             gallery={gallery}
@@ -76,20 +76,20 @@ export default function FilmTemplate({ wedding, gallery, isExpired }: TemplatePr
                             imgClassName="sepia-[0.15] contrast-125 group-hover:scale-105 transition-transform duration-700"
                         />
                     </div>
-                    <div data-wedding-card="true" className="text-center font-serif text-zinc-900 bg-amber-50 p-6 sm:p-8 rounded-sm shadow-inner">
+                    <div data-wedding-card="true" className="text-center font-serif text-zinc-900 bg-amber-50 p-5 sm:p-6 rounded-sm shadow-inner">
                         {hasCustomMonogram && (
-                            <div className="mb-3 flex justify-center">
-                                <WeddingMonogram wedding={wedding} />
+                            <div className="mb-2 flex justify-center">
+                                <WeddingMonogram wedding={wedding} className="scale-90" />
                             </div>
                         )}
-                        <p className="text-[10px] font-mono tracking-[0.4em] uppercase text-zinc-500 mb-2">{copy.eyebrow}</p>
+                        <p className="text-[10px] font-mono tracking-[0.4em] uppercase text-zinc-500 mb-1.5">{copy.eyebrow}</p>
                         <h1
-                            className={`text-3xl sm:text-5xl font-serif font-bold mb-2 tracking-tight text-zinc-900 ${titleStyle.className}`}
+                            className={`text-3xl sm:text-4xl font-serif font-bold mb-2 tracking-tight text-zinc-900 ${titleStyle.className}`}
                             style={hasTitleChoice ? titleStyle.style : undefined}
                         >
                             {wedding.bride_name} &amp; {wedding.groom_name}
                         </h1>
-                        <div className="w-12 h-px bg-zinc-400 mx-auto my-4" />
+                        <div className="w-12 h-px bg-zinc-400 mx-auto my-3" />
                         {(formattedDate || wedding.venue_name) && (
                             <p className="text-xs uppercase tracking-widest font-mono text-zinc-600">
                                 {[formattedDate, wedding.venue_name].filter(Boolean).join(' • ')}
@@ -101,7 +101,7 @@ export default function FilmTemplate({ wedding, gallery, isExpired }: TemplatePr
                 <motion.div
                     initial={false}
                     animate={{ opacity: 1, y: 0 }}
-                    className="mt-8 z-10 flex flex-wrap justify-center gap-3"
+                    className="mt-5 z-10 flex flex-wrap justify-center gap-3"
                 >
                     <a
                         href={copy.ctaHref}

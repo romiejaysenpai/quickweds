@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { getRequestUser } from '@/lib/api-auth';
+import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { sanitizeWeddingId } from '@/lib/rate-limit';
 import { getWeddingAccess } from '@/lib/wedding-access';
@@ -24,10 +24,9 @@ export async function GET(req: NextRequest) {
     }
 
     try {
-        const { user, error: authError } = await getRequestUser(req);
-        if (!user) {
-            return NextResponse.json({ error: authError || 'Unauthorized' }, { status: 401 });
-        }
+        const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+        if (auth.response) return auth.response;
+        const { user } = auth;
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const db = getSupabaseAdminClient() as any;
@@ -46,6 +45,7 @@ export async function GET(req: NextRequest) {
         const resolvedWeddingId = access.wedding.id;
 
         // Fetch settings, guests, seating tables/assignments, vendors, budget items, timeline events in parallel
+        // Use explicit non-secret column selections (excludes seat_lookup_token / guest_code / private tokens)
         const [
             settingsResult,
             rsvps,
@@ -55,13 +55,60 @@ export async function GET(req: NextRequest) {
             budgets,
             events
         ] = await Promise.all([
-            db.from('wedding_day_settings').select('*').eq('wedding_id', resolvedWeddingId).maybeSingle(),
-            safeQueryList(db.from('rsvps').select('*').eq('wedding_id', resolvedWeddingId).order('guest_name', { ascending: true }), 'rsvps'),
-            safeQueryList(db.from('seating_tables').select('*').eq('wedding_id', resolvedWeddingId).order('table_name', { ascending: true }), 'seating_tables'),
-            safeQueryList(db.from('seating_assignments').select('*').eq('wedding_id', resolvedWeddingId), 'seating_assignments'),
-            safeQueryList(db.from('planner_vendors').select('*').eq('wedding_id', resolvedWeddingId).order('name', { ascending: true }), 'vendors'),
-            safeQueryList(db.from('planner_budgets').select('*').eq('wedding_id', resolvedWeddingId).order('item_name', { ascending: true }), 'budgets'),
-            safeQueryList(db.from('planner_events').select('*').eq('wedding_id', resolvedWeddingId).order('starts_at', { ascending: true }), 'events'),
+            db.from('wedding_day_settings').select('emergency_contacts, coordinator_notes, checkin_enabled, photo_upload_enabled').eq('wedding_id', resolvedWeddingId).maybeSingle(),
+            safeQueryList(
+                db
+                    .from('rsvps')
+                    .select('id, guest_name, guest_email, rsvp_status, attendance, num_guests, guest_group, table_assignment, plus_one_allowed, plus_one_name, plus_one_email, plus_one_rsvp_status, children_count, meal_preference, dietary_details, message')
+                    .eq('wedding_id', resolvedWeddingId)
+                    .order('guest_name', { ascending: true })
+                    .limit(2000),
+                'rsvps'
+            ),
+            safeQueryList(
+                db
+                    .from('seating_tables')
+                    .select('id, table_name, table_shape, capacity')
+                    .eq('wedding_id', resolvedWeddingId)
+                    .order('table_name', { ascending: true })
+                    .limit(500),
+                'seating_tables'
+            ),
+            safeQueryList(
+                db
+                    .from('seating_assignments')
+                    .select('id, table_id, rsvp_id, guest_name, guest_email')
+                    .eq('wedding_id', resolvedWeddingId)
+                    .limit(2000),
+                'seating_assignments'
+            ),
+            safeQueryList(
+                db
+                    .from('planner_vendors')
+                    .select('id, role, name, email, phone, notes, amount, payment_status, payment_method')
+                    .eq('wedding_id', resolvedWeddingId)
+                    .order('name', { ascending: true })
+                    .limit(500),
+                'vendors'
+            ),
+            safeQueryList(
+                db
+                    .from('planner_budgets')
+                    .select('id, category, item_name, estimated_cost, actual_cost, is_paid')
+                    .eq('wedding_id', resolvedWeddingId)
+                    .order('item_name', { ascending: true })
+                    .limit(1000),
+                'budgets'
+            ),
+            safeQueryList(
+                db
+                    .from('planner_events')
+                    .select('id, title, starts_at, ends_at, location, notes')
+                    .eq('wedding_id', resolvedWeddingId)
+                    .order('starts_at', { ascending: true })
+                    .limit(500),
+                'events'
+            ),
         ]);
 
         const settings = settingsResult.error ? null : (settingsResult.data || { emergency_contacts: [], coordinator_notes: '' });
@@ -80,7 +127,6 @@ export async function GET(req: NextRequest) {
 
     } catch (err) {
         console.error('Error loading coordinator report data:', err);
-        const message = err instanceof Error ? err.message : 'Unable to load coordinator report data.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        return NextResponse.json({ error: 'Unable to load coordinator report data.' }, { status: 500 });
     }
 }

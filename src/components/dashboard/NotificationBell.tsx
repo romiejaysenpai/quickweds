@@ -91,6 +91,7 @@ export default function NotificationBell() {
         const { data, error } = await (supabase as any)
             .from('user_notifications')
             .select('*')
+            .eq('user_id', user.id)
             .order('created_at', { ascending: false })
             .limit(30);
 
@@ -163,10 +164,12 @@ export default function NotificationBell() {
     }, [isOpen, selectedNotification]);
 
     const markAsRead = async (id: string) => {
+        if (!user) return;
         const { error } = await (supabase as any)
             .from('user_notifications')
             .update({ is_read: true })
-            .eq('id', id);
+            .eq('id', id)
+            .eq('user_id', user.id);
 
         if (!error) {
             setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, is_read: true } : n)));
@@ -190,10 +193,12 @@ export default function NotificationBell() {
     };
 
     const deleteNotification = async (id: string) => {
+        if (!user) return;
         const { error } = await (supabase as any)
             .from('user_notifications')
             .delete()
-            .eq('id', id);
+            .eq('id', id)
+            .eq('user_id', user.id);
 
         if (!error) {
             setNotifications((prev) => prev.filter((n) => n.id !== id));

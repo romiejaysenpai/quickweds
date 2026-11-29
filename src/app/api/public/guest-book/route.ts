@@ -15,10 +15,20 @@ export async function GET(req: NextRequest) {
 
     try {
         const db = getSupabaseAdminClient() as any;
-        const { wedding, error: weddingError } = await resolvePublicWeddingById(db, weddingId, 'id');
+        const { wedding, error: weddingError } = await resolvePublicWeddingById(
+            db,
+            weddingId,
+            'id, is_thank_you_mode, show_guestbook_in_thank_you_mode'
+        );
 
         if (weddingError) throw weddingError;
         if (!wedding) return NextResponse.json({ error: 'Wedding not found.' }, { status: 404 });
+        if (wedding.is_thank_you_mode && wedding.show_guestbook_in_thank_you_mode === false) {
+            return NextResponse.json(
+                { entries: [], disabled: true },
+                { headers: { ...limited.headers, 'Cache-Control': 'no-store' } }
+            );
+        }
 
         const { data, error } = await db
             .from('guest_book')
@@ -55,10 +65,20 @@ export async function POST(req: NextRequest) {
 
     try {
         const db = getSupabaseAdminClient() as any;
-        const { wedding, error: weddingError } = await resolvePublicWeddingById(db, weddingId, 'id');
+        const { wedding, error: weddingError } = await resolvePublicWeddingById(
+            db,
+            weddingId,
+            'id, is_thank_you_mode, show_guestbook_in_thank_you_mode'
+        );
 
         if (weddingError) throw weddingError;
         if (!wedding) return NextResponse.json({ error: 'Wedding not found.' }, { status: 404 });
+        if (wedding.is_thank_you_mode && wedding.show_guestbook_in_thank_you_mode === false) {
+            return NextResponse.json(
+                { error: 'The guest book is closed for this wedding.' },
+                { status: 403, headers: limited.headers }
+            );
+        }
 
         const { data, error } = await db
             .from('guest_book')

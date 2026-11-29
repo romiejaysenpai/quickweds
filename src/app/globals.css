@@ -738,7 +738,7 @@ html {
     max-width: 100%;
   }
 
-  /* Mobile-optimized default headings (layered so Tailwind responsive utilities win) */
+  /* Mobile-optimized default headings & labels (layered so Tailwind responsive utilities win) */
   @layer base {
     h1 {
       font-size: 1.75rem;
@@ -754,18 +754,17 @@ html {
       font-size: 1.25rem;
       line-height: 1.4;
     }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
   }
 
   /* Remove decorative 500px elements visibility on xs screens */
   .glow-decoration {
     opacity: 0.3 !important;
-  }
-
-  /* Better spacing for mobile forms */
-  label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-size: 0.95rem;
   }
 }
 

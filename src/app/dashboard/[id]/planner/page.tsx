@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { supabase } from '@/lib/supabase';
 import { emailOperationId, completeEmailOperation } from '@/lib/email-operation';
 import { calculatePlannerBudget } from '@/lib/planner-budget';
+import { csvCell } from '@/lib/planner-progress';
 import { CheckCircle2, Circle, Plus, Trash2, ListTodo, Wallet, Users, LayoutDashboard, ArrowLeft, Loader2, PieChart as PieChartIcon, TrendingDown, DollarSign, Layout, Camera, Mail, LockKeyhole, Sparkles, Search, Home, ChevronDown, CalendarDays, Utensils, Clock, Image as ImageIcon, Download, Plane, MapPin, RefreshCw, Link as LinkIcon, Edit2, Save, X, Send, UserCheck, ClipboardCheck, QrCode, Filter, ArrowUpDown, Calendar, Check } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -2305,10 +2306,6 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
         setCurrencyMenuOpen(false);
         if (nextCurrency === localCurrency) return;
         void saveWeddingBudget('currency', nextCurrency);
-    };
-    const csvCell = (value: unknown) => {
-        const text = String(value ?? '').replace(/"/g, '""');
-        return `"${text}"`;
     };
     const downloadBudgetCsv = () => {
         const rows = [

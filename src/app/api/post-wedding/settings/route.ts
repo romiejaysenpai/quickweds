@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { getRequestUser } from '@/lib/api-auth';
+import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { sanitizeWeddingId } from '@/lib/rate-limit';
 import { getWeddingAccess } from '@/lib/wedding-access';
@@ -32,8 +32,9 @@ function isMissingColumnError(error: unknown, column?: string) {
 }
 
 async function getContext(req: NextRequest, weddingId: string) {
-    const { user, error } = await getRequestUser(req);
-    if (!user) return { response: NextResponse.json({ error: error || 'Unauthorized' }, { status: 401 }) };
+    const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+    if (auth.response) return { response: auth.response };
+    const { user } = auth;
 
     const db = getSupabaseAdminClient() as any;
     const baseSelect = 'id, user_id, bride_name, groom_name, wedding_date, public_slug, is_thank_you_mode, thank_you_message, photo_album_link';
@@ -72,6 +73,7 @@ export async function GET(req: NextRequest) {
             db.from('wedding_photos')
                 .select('id', { count: 'exact', head: true })
                 .eq('wedding_id', weddingId)
+                .eq('is_approved', true)
                 .eq('status', 'approved'),
             db.from('wedding_photos')
                 .select('id', { count: 'exact', head: true })
@@ -106,8 +108,7 @@ export async function GET(req: NextRequest) {
         });
     } catch (error: any) {
         console.error('Failed to load post-wedding settings:', error);
-        const message = error?.message || 'Failed to load post-wedding settings.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        return NextResponse.json({ error: 'Failed to load post-wedding settings.' }, { status: 500 });
     }
 }
 
@@ -165,6 +166,9 @@ export async function PATCH(req: NextRequest) {
 
         // Attempt update with graceful retries stripping optional unmigrated columns if necessary
         for (let attempt = 0; attempt < 3; attempt++) {
+            if (Object.keys(activePayload).length === 0) {
+                break;
+            }
             const { error } = await db
                 .from('weddings')
                 .update(activePayload)
@@ -191,8 +195,7 @@ export async function PATCH(req: NextRequest) {
 
         if (updateError) {
             console.error('Update wedding error:', updateError);
-            const detail = updateError.message || updateError.details || 'Failed to update post-wedding settings.';
-            return NextResponse.json({ error: `Failed to update post-wedding settings: ${detail}` }, { status: 500 });
+            return NextResponse.json({ error: 'Failed to update post-wedding settings.' }, { status: 500 });
         }
 
         // Invalidate public website cache so changes appear on public site immediately
@@ -213,16 +216,17 @@ export async function PATCH(req: NextRequest) {
                 show_photos_in_thank_you_mode: typeof activePayload.show_photos_in_thank_you_mode === 'boolean'
                     ? activePayload.show_photos_in_thank_you_mode
                     : access.wedding.show_photos_in_thank_you_mode !== false,
-                show_guestbook_in_thank_you_mode: typeof updatePayload.show_guestbook_in_thank_you_mode === 'boolean'
-                    ? updatePayload.show_guestbook_in_thank_you_mode
+                show_guestbook_in_thank_you_mode: typeof activePayload.show_guestbook_in_thank_you_mode === 'boolean'
+                    ? activePayload.show_guestbook_in_thank_you_mode
                     : access.wedding.show_guestbook_in_thank_you_mode !== false,
-                photo_recap_style: (updatePayload.photo_recap_style as string) || access.wedding.photo_recap_style || 'polaroid',
+                photo_recap_style: activePayload.photo_recap_style === 'grid' || activePayload.photo_recap_style === 'polaroid'
+                    ? activePayload.photo_recap_style
+                    : (access.wedding.photo_recap_style === 'grid' ? 'grid' : 'polaroid'),
             },
         });
     } catch (error: any) {
         console.error('Failed to update post-wedding settings:', error);
-        const message = error?.message || 'Failed to update post-wedding settings.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        return NextResponse.json({ error: 'Failed to update post-wedding settings.' }, { status: 500 });
     }
 }
 

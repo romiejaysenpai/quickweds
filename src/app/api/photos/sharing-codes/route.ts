@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { randomBytes } from 'crypto';
-import { getRequestUser } from '@/lib/api-auth';
+import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { getWeddingAccess } from '@/lib/wedding-access';
 
@@ -18,8 +18,9 @@ function generateSharingCode() {
 }
 
 async function requireCodeAccess(req: NextRequest, weddingId: string) {
-    const { user, error } = await getRequestUser(req);
-    if (!user) return { response: NextResponse.json({ error: error || 'Unauthorized' }, { status: 401 }) };
+    const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+    if (auth.response) return { response: auth.response };
+    const { user } = auth;
 
     const db = getSupabaseAdminClient() as any;
     const access = await getWeddingAccess(db, user, weddingId);
@@ -60,8 +61,8 @@ async function createSharingCode(req: NextRequest, body: Record<string, unknown>
 
         throw lastError;
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to generate sharing code.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Photo sharing code create error:', err);
+        return NextResponse.json({ error: 'Unable to generate sharing code.' }, { status: 500 });
     }
 }
 
@@ -86,8 +87,8 @@ async function toggleSharingCode(req: NextRequest, body: Record<string, unknown>
         if (error) throw error;
         return NextResponse.json({ code: data });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to update sharing code.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Photo sharing code toggle error:', err);
+        return NextResponse.json({ error: 'Unable to update sharing code.' }, { status: 500 });
     }
 }
 
@@ -130,8 +131,8 @@ async function deleteSharingCode(req: NextRequest, parsedBody?: Record<string, u
 
         return NextResponse.json({ success: true, deletedId: codeId });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to delete sharing code.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Photo sharing code delete error:', err);
+        return NextResponse.json({ error: 'Unable to delete sharing code.' }, { status: 500 });
     }
 }
 

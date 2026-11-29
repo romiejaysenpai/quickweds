@@ -268,29 +268,29 @@ function PremiumHero({
                 <motion.div
                     initial={false}
                     animate={{ opacity: 1, y: 0 }}
-                    className={`relative z-10 flex min-h-[42rem] flex-col justify-center px-7 py-16 text-center sm:px-16 sm:py-20 ${theme.layout === 'split' ? 'md:w-[54%] md:text-left' : ''} ${hasPhotoOverlayHero ? 'text-white' : ''}`}
+                    className={`relative z-10 flex min-h-[38rem] flex-col justify-center px-7 py-12 text-center sm:px-16 sm:py-14 ${theme.layout === 'split' ? 'md:w-[54%] md:text-left' : ''} ${hasPhotoOverlayHero ? 'text-white' : ''}`}
                 >
                     {hasCustomMonogram && (
-                        <div className={`mb-5 ${theme.layout === 'split' ? 'md:self-start' : 'mx-auto'}`}>
+                        <div className={`mb-4 ${theme.layout === 'split' ? 'md:self-start' : 'mx-auto'}`}>
                             <WeddingMonogram wedding={wedding} />
                         </div>
                     )}
                     <p className="text-[10px] font-bold uppercase tracking-[0.32em] opacity-75 sm:text-xs">{eyebrow}</p>
-                    <div className={`my-7 h-px w-16 opacity-70 ${theme.layout === 'split' ? 'md:mx-0 mx-auto' : 'mx-auto'}`} style={{ backgroundColor: theme.primary }} />
+                    <div className={`my-5 h-px w-16 opacity-70 ${theme.layout === 'split' ? 'md:mx-0 mx-auto' : 'mx-auto'}`} style={{ backgroundColor: theme.primary }} />
                     <h1
-                        className={`font-serif leading-[1.05] tracking-[-0.055em] ${theme.layout === 'editorial' ? 'text-5xl sm:text-7xl lg:text-[8rem]' : 'text-5xl sm:text-7xl lg:text-8xl'} ${titleStyle.className}`}
+                        className={`font-serif leading-[1.05] tracking-[-0.055em] ${theme.layout === 'editorial' ? 'text-5xl sm:text-6xl lg:text-7xl xl:text-[6.25rem]' : 'text-5xl sm:text-7xl lg:text-8xl'} ${titleStyle.className}`}
                         style={hasTitleChoice ? titleStyle.style : undefined}
                     >
                         {title}
                     </h1>
-                    <p className={`mt-8 max-w-md text-sm leading-7 opacity-80 sm:text-base ${theme.layout === 'split' ? 'md:mx-0 mx-auto' : 'mx-auto'}`}>
+                    <p className={`mt-5 max-w-md text-sm leading-7 opacity-80 sm:text-base ${theme.layout === 'split' ? 'md:mx-0 mx-auto' : 'mx-auto'}`}>
                         {wedding.is_thank_you_mode || wedding.is_save_the_date ? copy.subtitle : theme.mood}
                     </p>
-                    <div className="mt-10 flex flex-col gap-2 text-[10px] font-bold uppercase tracking-[0.25em] opacity-80 sm:text-xs">
+                    <div className="mt-6 flex flex-col gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] opacity-80 sm:text-xs">
                         <span>{formatDate(wedding.wedding_date)}</span>
                         <span className="opacity-60">{wedding.venue_name}</span>
                     </div>
-                    <div className={`mt-8 flex flex-col gap-3 ${theme.layout === 'split' ? 'md:items-start items-center' : 'items-center'}`}>
+                    <div className={`mt-6 flex flex-col gap-3 ${theme.layout === 'split' ? 'md:items-start items-center' : 'items-center'}`}>
                         <a
                             href={copy.ctaHref}
                             data-wedding-control="primary"

@@ -7,6 +7,7 @@ import { getRequestUser } from '@/lib/api-auth';
 import { getWeddingAccess } from '@/lib/wedding-access';
 import { isKnownAdminEmail } from '@/lib/admin';
 import { hasPlannerProAccess } from '@/lib/planner-limits';
+import { invalidateWeddingPublicCache } from '@/lib/public-wedding';
 
 type AccessCheckResult =
     | { ok: true; customDomain: string | null; isPremium: boolean; userId: string }
@@ -144,17 +145,6 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'Vercel API keys are not configured in environment.' }, { status: 500 });
         }
 
-        // Clean up any previous domain attached to this wedding so it isn't orphaned in Vercel
-        if (access.customDomain && access.customDomain !== domain) {
-            await fetch(
-                `https://api.vercel.com/v9/projects/${process.env.VERCEL_PROJECT_ID}/domains/${encodeURIComponent(access.customDomain)}`,
-                {
-                    method: 'DELETE',
-                    headers: { Authorization: `Bearer ${process.env.VERCEL_TOKEN}` },
-                }
-            ).catch(() => {});
-        }
-
         const response = await fetch(`https://api.vercel.com/v10/projects/${process.env.VERCEL_PROJECT_ID}/domains`, {
             method: 'POST',
             headers: {
@@ -164,10 +154,13 @@ export async function POST(req: NextRequest) {
             body: JSON.stringify({ name: domain }),
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
 
-        if (data.error) {
-            return NextResponse.json({ error: data.error.message }, { status: response.status });
+        if (!response.ok || data.error) {
+            return NextResponse.json(
+                { error: data?.error?.message || 'Failed to add domain to Vercel.' },
+                { status: response.ok ? 400 : response.status }
+            );
         }
 
         const { error: persistError } = await supabase
@@ -176,7 +169,7 @@ export async function POST(req: NextRequest) {
             .eq('id', weddingId);
 
         if (persistError) {
-            // Best-effort rollback on Vercel
+            // Best-effort rollback of newly added domain on Vercel (previous domain remains intact!)
             await fetch(
                 `https://api.vercel.com/v9/projects/${process.env.VERCEL_PROJECT_ID}/domains/${encodeURIComponent(domain)}`,
                 {
@@ -187,8 +180,21 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'Failed to save custom domain to wedding record.' }, { status: 500 });
         }
 
+        // Only remove the previously attached domain AFTER the new domain succeeded and persisted
+        if (access.customDomain && access.customDomain !== domain) {
+            await fetch(
+                `https://api.vercel.com/v9/projects/${process.env.VERCEL_PROJECT_ID}/domains/${encodeURIComponent(access.customDomain)}`,
+                {
+                    method: 'DELETE',
+                    headers: { Authorization: `Bearer ${process.env.VERCEL_TOKEN}` },
+                }
+            ).catch(() => {});
+        }
+
+        await invalidateWeddingPublicCache(weddingId);
         return NextResponse.json(data, { headers: limited.headers });
-    } catch {
+    } catch (err) {
+        console.error('Domain POST failed:', err);
         return NextResponse.json({ error: 'Failed to add domain to Vercel' }, { status: 500 });
     }
 }
@@ -215,13 +221,6 @@ export async function GET(req: NextRequest) {
             return NextResponse.json({ error: access.error }, { status: access.status });
         }
 
-        if (!access.isPremium) {
-            return NextResponse.json(
-                { error: 'Planner Pro is required to manage a custom domain.' },
-                { status: 403 }
-            );
-        }
-
         const domain = rawDomain.trim().toLowerCase();
         const validation = domainSchema.safeParse({ domain });
         if (!validation.success) {
@@ -237,7 +236,7 @@ export async function GET(req: NextRequest) {
         }
 
         const response = await fetch(
-            `https://api.vercel.com/v9/projects/${process.env.VERCEL_PROJECT_ID}/domains/${encodeURIComponent(domain)}/config`,
+            `https://api.vercel.com/v6/domains/${encodeURIComponent(domain)}/config`,
             {
                 method: 'GET',
                 headers: {
@@ -246,9 +245,16 @@ export async function GET(req: NextRequest) {
             }
         );
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data?.error) {
+            return NextResponse.json(
+                { error: data?.error?.message || 'Failed to fetch domain verification status.' },
+                { status: response.ok ? 502 : response.status, headers: limited.headers }
+            );
+        }
         return NextResponse.json(data, { headers: limited.headers });
-    } catch {
+    } catch (err) {
+        console.error('Domain GET failed:', err);
         return NextResponse.json({ error: 'Failed to fetch domain verification status' }, { status: 500 });
     }
 }
@@ -272,13 +278,6 @@ export async function DELETE(req: NextRequest) {
     const access = await verifyWeddingAccess(req, weddingId);
     if (!access.ok) {
         return NextResponse.json({ error: access.error }, { status: access.status });
-    }
-
-    if (!access.isPremium) {
-        return NextResponse.json(
-            { error: 'Planner Pro is required to manage a custom domain.' },
-            { status: 403 }
-        );
     }
 
     const domain = rawDomain.trim().toLowerCase();
@@ -306,10 +305,10 @@ export async function DELETE(req: NextRequest) {
             }
         );
 
-        const data = await response.json();
-        if (data?.error && response.status !== 404) {
+        const data = await response.json().catch(() => ({}));
+        if ((!response.ok || data?.error) && response.status !== 404) {
             return NextResponse.json(
-                { error: data.error.message || 'Failed to delete custom domain from Vercel.' },
+                { error: data?.error?.message || 'Failed to delete custom domain from Vercel.' },
                 { status: response.status }
             );
         }
@@ -327,8 +326,10 @@ export async function DELETE(req: NextRequest) {
             );
         }
 
+        await invalidateWeddingPublicCache(weddingId);
         return NextResponse.json(data, { headers: limited.headers });
-    } catch {
+    } catch (err) {
+        console.error('Domain DELETE failed:', err);
         return NextResponse.json({ error: 'Failed to delete custom domain from Vercel.' }, { status: 500 });
     }
 }

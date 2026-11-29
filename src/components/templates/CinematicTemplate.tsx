@@ -99,9 +99,8 @@ export default function CinematicTemplate({ wedding, gallery, isExpired }: Templ
 
                     {(formattedDate || wedding.venue_name) && (
                         <motion.div
-                            initial={{ opacity: 0 }}
+                            initial={{ opacity: 1 }}
                             animate={{ opacity: 1 }}
-                            transition={{ duration: 1, delay: 0.8 }}
                             className="flex flex-col sm:flex-row gap-4 items-center justify-center pt-4"
                         >
                             <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono tracking-[0.3em] uppercase text-amber-200/90">
@@ -113,9 +112,8 @@ export default function CinematicTemplate({ wedding, gallery, isExpired }: Templ
                     )}
 
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 1, y: 0 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 1 }}
                         className="pt-4 flex flex-wrap items-center justify-center gap-4"
                     >
                         <a
@@ -138,7 +136,7 @@ export default function CinematicTemplate({ wedding, gallery, isExpired }: Templ
                 </div>
             </section>
 
-            <VideoSection id="video" video={wedding.teaser_video} poster={wedding.hero_image} template={wedding.template} motifColor={wedding.motif_color} templateStyle={wedding.template_style} />
+            <VideoSection id="video" video={wedding.teaser_video} poster={wedding.hero_image} template={wedding.template} motifColor={wedding.motif_color} templateStyle={wedding.template_style} wedding={wedding} />
             <BioSection id="bio" wedding={wedding} />
             <DetailsSection id="details" wedding={wedding} invert />
             
@@ -153,11 +151,13 @@ export default function CinematicTemplate({ wedding, gallery, isExpired }: Templ
                     venueAddress={wedding.venue_address}
                     template={wedding.template}
                     motifColor={wedding.motif_color}
+                    cardStyle={wedding.card_style}
+                    wedding={wedding}
                 />
             )}
 
             <TimelineSection id="timeline" timeline={wedding.program_timeline || ''} wedding={wedding} />
-            <GallerySection id="gallery" gallery={gallery} template={wedding.template} motifColor={wedding.motif_color} galleryLayout={wedding.gallery_layout} />
+            <GallerySection id="gallery" gallery={gallery} template={wedding.template} motifColor={wedding.motif_color} galleryLayout={wedding.gallery_layout} cardStyle={wedding.card_style} wedding={wedding} />
             <AttireSection wedding={wedding} />
             <GiftSection id="gift" wedding={wedding} invert />
             <SharedNewSections id="additional" wedding={wedding} isExpired={isExpired} />

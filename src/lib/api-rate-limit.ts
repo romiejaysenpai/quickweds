@@ -5,7 +5,7 @@ import { getRequestUser } from '@/lib/api-auth';
 import { checkRateLimitAsync, type RateLimitKey } from '@/lib/rate-limit';
 
 type AuthenticatedResult =
-    | { user: { id: string; email?: string }; response?: never; rateLimitHeaders: Record<string, string> }
+    | { user: { id: string; email?: string; email_confirmed_at?: string | null }; response?: never; rateLimitHeaders: Record<string, string> }
     | { user?: never; response: NextResponse; rateLimitHeaders?: never };
 
 /**

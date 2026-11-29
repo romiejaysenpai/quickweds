@@ -8,6 +8,7 @@ import { getPublicAppUrl } from '@/lib/site-url';
 import { getWeddingPublicUrl } from '@/lib/wedding-slugs';
 import { createRateLimitMiddleware, sanitizeWeddingId } from '@/lib/rate-limit';
 import { isKnownAdminEmail } from '@/lib/admin';
+import { isGuestAttending } from '@/lib/guest-counts';
 import { hasPlannerProAccess, FREE_PLAN_LIMITS } from '@/lib/planner-limits';
 import { getWeddingAccess } from '@/lib/wedding-access';
 
@@ -15,10 +16,6 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 const AUTOMATION_TYPE = 'photo_upload_reminder';
-
-function isConfirmedRsvp(rsvp: any) {
-    return rsvp.rsvp_status === 'confirmed' || rsvp.rsvp_status === 'confirmed_manual' || rsvp.attendance === 'Yes';
-}
 
 function normalizeEmail(value: unknown) {
     return String(value || '').trim().toLowerCase();
@@ -62,9 +59,33 @@ export async function POST(req: NextRequest) {
             );
         }
 
+        const { data: daySettings, error: daySettingsError } = await db
+            .from('wedding_day_settings')
+            .select('photo_upload_enabled')
+            .eq('wedding_id', weddingId)
+            .maybeSingle();
+        if (
+            daySettingsError &&
+            daySettingsError.code !== '42P01' &&
+            daySettingsError.code !== 'PGRST205' &&
+            !String(daySettingsError.message || '').includes('wedding_day_settings')
+        ) {
+            throw daySettingsError;
+        }
+        if (daySettings?.photo_upload_enabled === false) {
+            return NextResponse.json(
+                { error: 'Guest photo uploads are currently paused. Re-enable uploads before sending photo reminders.' },
+                { status: 409 }
+            );
+        }
+
         const { data: ownerProfile, error: profileError } = await db.from('user_app_profiles').select('is_pro,payment_status').eq('user_id', access.wedding.user_id).maybeSingle();
         if (profileError) throw profileError;
-        const pro = hasPlannerProAccess({ isAdmin: isKnownAdminEmail(user.email), wedding: access.wedding, accountProfile: ownerProfile });
+        const pro = hasPlannerProAccess({
+            isAdmin: Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email)),
+            wedding: access.wedding,
+            accountProfile: ownerProfile,
+        });
         const { data: rsvps, error: rsvpError } = await db
             .from('rsvps')
             .select('id, guest_name, guest_email, rsvp_status, attendance')
@@ -76,7 +97,7 @@ export async function POST(req: NextRequest) {
         const recipientsByEmail = new Map<string, any>();
         for (const rsvp of rsvps || []) {
             const email = normalizeEmail(rsvp.guest_email);
-            if (!email || !isConfirmedRsvp(rsvp) || recipientsByEmail.has(email)) continue;
+            if (!email || !isGuestAttending(rsvp) || recipientsByEmail.has(email)) continue;
             recipientsByEmail.set(email, rsvp);
         }
 
@@ -85,19 +106,32 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ sent: 0, skipped: 0, failed: 0, message: 'No confirmed guests with email addresses were found.' });
         }
 
-        const { data: existingLogs, error: logsError } = await db
-            .from('automation_logs')
-            .select('id,target_email,status')
-            .eq('wedding_id', weddingId)
-            .eq('automation_type', AUTOMATION_TYPE)
-            .in('target_email', emails);
+        const [{ data: existingLogs, error: logsError }, { data: sharingCodes }] = await Promise.all([
+            db
+                .from('automation_logs')
+                .select('id,target_email,status')
+                .eq('wedding_id', weddingId)
+                .eq('automation_type', AUTOMATION_TYPE)
+                .in('target_email', emails),
+            db
+                .from('photo_sharing_codes')
+                .select('code, expires_at')
+                .eq('wedding_id', weddingId)
+                .eq('is_active', true)
+                .order('created_at', { ascending: false })
+                .limit(5),
+        ]);
 
         if (logsError) throw logsError;
 
+        const activeCode = (sharingCodes || []).find(
+            (row: any) => row?.code && (!row.expires_at || new Date(row.expires_at).getTime() > Date.now())
+        )?.code;
         const alreadySent = new Set((existingLogs || []).filter((log: any) => log.status === 'sent').map((log: any) => normalizeEmail(log.target_email)));
         const baseUrl = getPublicAppUrl();
         const publicUrl = getWeddingPublicUrl(baseUrl, access.wedding);
-        const uploadUrl = `${publicUrl.replace(/\/+$/, '')}/photos`;
+        const baseUploadUrl = `${publicUrl.replace(/\/+$/, '')}/photos`;
+        const uploadUrl = activeCode ? `${baseUploadUrl}?code=${encodeURIComponent(activeCode)}` : baseUploadUrl;
         const coupleName = [access.wedding.bride_name, access.wedding.groom_name].filter(Boolean).join(' & ') || 'the couple';
 
         let sent = 0;
@@ -153,7 +187,7 @@ export async function POST(req: NextRequest) {
 
         return NextResponse.json({ sent, skipped, failed, failures });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to send photo reminders.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Send photo reminder error:', err);
+        return NextResponse.json({ error: 'Unable to send photo reminders.' }, { status: 500 });
     }
 }

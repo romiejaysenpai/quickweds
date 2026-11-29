@@ -2,6 +2,7 @@
 
 import nativeStyles from './NativeTemplate.module.css';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
+import { toSafeHttpUrl } from '@/lib/url-safety';
 import { MapPin } from 'lucide-react';
 import { BioSection, DetailsSection, GallerySection, GiftSection, TimelineSection, VideoSection, AttireSection } from '../wedding';
 import {
@@ -90,11 +91,11 @@ export default function TornPaperTerracottaTemplate({ wedding, gallery, isExpire
       <div aria-hidden="true" data-native-grain className="pointer-events-none absolute inset-0 z-0 opacity-[0.14]" />
 
       {/* ── PANEL 1: TORN DECKLE PAPER INVITATION HERO ── */}
-      <div className="relative z-10 mx-auto max-w-2xl px-3 pt-10 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-2xl px-3 pt-5 sm:px-6 sm:pt-6">
         <div
           data-native-hero
           data-native-card
-          className="relative overflow-hidden rounded-t-3xl bg-[var(--native-paper)] px-4 pt-10 pb-16 text-center shadow-2xl sm:px-10"
+          className="relative overflow-hidden rounded-t-3xl bg-[var(--native-paper)] px-4 pt-6 pb-10 text-center shadow-2xl sm:px-10 sm:pt-8"
         >
           {/* Terracotta floral corner botanicals */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -107,22 +108,22 @@ export default function TornPaperTerracottaTemplate({ wedding, gallery, isExpire
 
           <div className="relative z-10">
             {wedding.quote?.trim() ? (
-              <blockquote className="mx-auto mb-6 max-w-xs font-serif text-xs italic leading-relaxed text-[var(--native-ink)] opacity-90 sm:text-sm">
+              <blockquote className="mx-auto mb-3 max-w-xs font-serif text-xs italic leading-relaxed text-[var(--native-ink)] opacity-90 sm:text-sm">
                 &ldquo;{wedding.quote.trim()}&rdquo;
               </blockquote>
             ) : null}
 
-            <div className="mb-4 inline-block border-b border-[var(--native-border)]/35 px-6 py-2">
+            <div className="mb-2 inline-block border-b border-[var(--native-border)]/35 px-6 py-1">
               <WeddingMonogram wedding={wedding} className="scale-75" />
             </div>
 
-            <p className="mb-8 text-[10px] font-sans font-bold uppercase tracking-[0.35em] text-[var(--native-accent)] sm:text-xs">
+            <p className="mb-4 text-[10px] font-sans font-bold uppercase tracking-[0.35em] text-[var(--native-accent)] sm:text-xs">
               {copy.eyebrow}
             </p>
 
             {/* Primary Portrait with Ripped Bottom Edge */}
-            <div data-native-portrait className="relative mx-auto mb-8 max-w-md">
-              <div className="relative aspect-[3/4] w-full overflow-hidden border-2 border-white shadow-lg">
+            <div data-native-portrait className="relative mx-auto mb-4 max-w-[260px] sm:max-w-[300px]">
+              <div className="relative aspect-[4/3.4] w-full overflow-hidden border-2 border-white shadow-lg">
                 <WeddingHeroVisual
                   wedding={wedding}
                   gallery={gallery}
@@ -135,32 +136,32 @@ export default function TornPaperTerracottaTemplate({ wedding, gallery, isExpire
             </div>
 
             {/* Terracotta Rose & Pampas Botanical Ornament Crest */}
-            <div className="my-6 flex justify-center">
+            <div className="my-3 flex justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={TEMPLATE_ELEMENT_ASSETS.terracottaFlorals}
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none h-24 w-auto object-contain opacity-90 sm:h-28"
+                className="pointer-events-none h-14 w-auto object-contain opacity-90 sm:h-16"
               />
             </div>
 
             <h1
               data-native-title
-              className={`break-words font-serif text-4xl italic tracking-wide text-[var(--native-ink)] sm:text-6xl ${titleStyle.className}`}
+              className={`break-words font-serif text-3xl italic tracking-wide text-[var(--native-ink)] sm:text-5xl ${titleStyle.className}`}
               style={titleStyle.style}
             >
               <span>{wedding.bride_name}</span>
-              <span className="my-1 block text-2xl font-light not-italic text-[var(--native-accent)]">&amp;</span>
+              <span className="my-0.5 block text-xl font-light not-italic text-[var(--native-accent)]">&amp;</span>
               <span>{wedding.groom_name}</span>
             </h1>
 
-            <p className="mx-auto mt-3 max-w-xs font-serif text-xs italic text-[var(--native-ink)] opacity-85 sm:text-sm">
+            <p className="mx-auto mt-2 max-w-xs font-serif text-xs italic text-[var(--native-ink)] opacity-85 sm:text-sm">
               {copy.subtitle}
             </p>
 
             {hasValidDate && (
-              <div className="my-5 inline-block border-y border-[var(--native-border)]/40 px-8 py-2.5">
+              <div className="my-3 inline-block border-y border-[var(--native-border)]/40 px-8 py-2">
                 <span className="mb-1 block text-[10px] font-sans font-bold uppercase tracking-[0.3em] text-[var(--native-accent)]">
                   {formattedMonth}
                 </span>
@@ -247,16 +248,20 @@ export default function TornPaperTerracottaTemplate({ wedding, gallery, isExpire
               </p>
             )}
 
-            {(wedding.reception_maps_link || wedding.maps_link) && (
-              <a
-                href={wedding.reception_maps_link || wedding.maps_link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--native-border)]/45 bg-white/75 px-7 py-2.5 text-xs font-sans font-bold uppercase tracking-[0.2em] text-[var(--native-ink)] shadow-sm transition-colors hover:bg-white"
-              >
-                <MapPin className="h-4 w-4 text-[var(--native-accent)]" aria-hidden="true" /> View Location
-              </a>
-            )}
+            {(() => {
+              const safeLocationUrl = toSafeHttpUrl(wedding.reception_maps_link || wedding.maps_link);
+              if (!safeLocationUrl) return null;
+              return (
+                <a
+                  href={safeLocationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--native-border)]/45 bg-white/75 px-7 py-2.5 text-xs font-sans font-bold uppercase tracking-[0.2em] text-[var(--native-ink)] shadow-sm transition-colors hover:bg-white"
+                >
+                  <MapPin className="h-4 w-4 text-[var(--native-accent)]" aria-hidden="true" /> View Location
+                </a>
+              );
+            })()}
 
             {showSecondPortrait && (
               <div className="relative mx-auto my-10 max-w-md">

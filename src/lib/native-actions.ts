@@ -4,21 +4,23 @@ import { Browser } from '@capacitor/browser';
 import { Share } from '@capacitor/share';
 import { isNativeAppShell } from '@/lib/capacitor';
 import { copyToClipboard } from '@/lib/client-clipboard';
+import { toSafeHttpUrl } from '@/lib/url-safety';
 
 export async function openExternalUrl(url: string) {
-    if (!url) return;
+    const safeUrl = toSafeHttpUrl(url);
+    if (!safeUrl) return;
 
-    if (isNativeAppShell() && /^https?:\/\//i.test(url)) {
+    if (isNativeAppShell()) {
         await Browser.open({
-            url,
+            url: safeUrl,
             presentationStyle: 'popover',
         });
         return;
     }
 
-    const opened = window.open(url, '_blank', 'noopener,noreferrer');
+    const opened = window.open(safeUrl, '_blank', 'noopener,noreferrer');
     if (!opened) {
-        window.location.href = url;
+        window.location.href = safeUrl;
     }
 }
 

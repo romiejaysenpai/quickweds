@@ -117,12 +117,28 @@ export default function CollaboratorsPanel({
         }
     };
 
-    const removeInvite = async (collaboratorId: string) => {
+    const removeInvite = async (collaboratorId: string, email: string) => {
+        if (!window.confirm(`Remove ${email} from this wedding workspace?`)) return;
         try {
-            await removeWeddingCollaborator(collaboratorId);
+            const { data } = await getCachedSession();
+            const token = data.session?.access_token;
+            if (!token) throw new Error('Please sign in again.');
+
+            const response = await fetch('/api/collaborators/list', {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({ weddingId, collaboratorId }),
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(result.error || 'Failed to remove collaborator');
+            }
             await loadCollaborators();
         } catch (error) {
-            alert(error instanceof Error ? error.message : 'Failed to remove collaborator');
+            setNotice({ type: 'error', message: error instanceof Error ? error.message : 'Failed to remove collaborator' });
         }
     };
 
@@ -208,9 +224,11 @@ export default function CollaboratorsPanel({
                                     )}
                                     {(canManage || isOwnInvite) && (
                                         <button
-                                            onClick={() => removeInvite(collaborator.id)}
+                                            type="button"
+                                            onClick={() => removeInvite(collaborator.id, collaborator.email)}
                                             className="h-11 w-11 rounded-xl border border-border text-text-secondary hover:text-red-500 hover:border-red-200 transition-all inline-flex items-center justify-center"
                                             title="Remove collaborator"
+                                            aria-label={`Remove ${collaborator.email}`}
                                         >
                                             <X className="w-4 h-4" />
                                         </button>

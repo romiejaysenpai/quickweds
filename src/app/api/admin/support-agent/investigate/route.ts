@@ -2,6 +2,7 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getRequestUser } from '@/lib/api-auth';
 import { isKnownAdminEmail } from '@/lib/admin';
+import { createRateLimitMiddleware } from '@/lib/rate-limit';
 import { runSupportInvestigation } from '@/lib/support-agent';
 
 export const dynamic = 'force-dynamic';
@@ -9,9 +10,12 @@ export const dynamic = 'force-dynamic';
 export async function POST(req: NextRequest) {
     const { user, error } = await getRequestUser(req);
     if (!user) return NextResponse.json({ error }, { status: 401 });
-    if (!isKnownAdminEmail(user.email)) {
+    if (!user.email_confirmed_at || !isKnownAdminEmail(user.email)) {
         return NextResponse.json({ error: 'Admin access required.' }, { status: 403 });
     }
+    const rateLimit = createRateLimitMiddleware('ADMIN_ACTION');
+    const limited = await rateLimit.check(`admin-support-investigate:${user.id}`);
+    if (limited.limited) return limited.response;
 
     try {
         const body = await req.json().catch(() => ({}));
@@ -28,7 +32,7 @@ export async function POST(req: NextRequest) {
             investigation,
         });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to investigate ticket.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Support ticket investigation error:', err);
+        return NextResponse.json({ error: 'Unable to investigate ticket.' }, { status: 500 });
     }
 }

@@ -1,35 +1,26 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
+import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
+import { getWeddingAccess } from '@/lib/wedding-access';
 
-type SupabaseAdminClient = ReturnType<typeof getSupabaseAdminClient>;
+const removeSchema = z.object({
+    weddingId: z.string().min(1).max(100),
+    collaboratorId: z.string().uuid(),
+});
 
-async function getRequestUser(req: Request, supabase: SupabaseAdminClient) {
-    const authHeader = req.headers.get('authorization') || '';
-    const accessToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-
-    if (!accessToken) {
-        return { user: null, error: 'Missing bearer token' };
+export async function GET(req: NextRequest) {
+    const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+    if (auth.response) {
+        return NextResponse.json({ error: 'Unauthorized', collaborators: [] }, { status: auth.response.status });
     }
+    const { user } = auth;
 
-    const { data, error } = await supabase.auth.getUser(accessToken);
-    if (error || !data.user) {
-        return { user: null, error: 'Unauthorized' };
-    }
-
-    return { user: data.user, error: null };
-}
-
-export async function GET(req: Request) {
-    let supabase: SupabaseAdminClient;
+    let supabase: ReturnType<typeof getSupabaseAdminClient>;
     try {
         supabase = getSupabaseAdminClient();
     } catch {
         return NextResponse.json({ error: 'Server configuration error', collaborators: [] }, { status: 500 });
-    }
-
-    const { user, error } = await getRequestUser(req, supabase);
-    if (!user) {
-        return NextResponse.json({ error, collaborators: [] }, { status: 401 });
     }
 
     const { searchParams } = new URL(req.url);
@@ -40,30 +31,16 @@ export async function GET(req: Request) {
     }
 
     try {
-        const { data: wedding, error: weddingError } = await (supabase as any)
-            .from('weddings')
-            .select('id, user_id')
-            .eq('id', weddingId)
-            .maybeSingle();
+        const access = await getWeddingAccess(supabase as any, user, weddingId, {
+            select: 'id, user_id',
+            collaboratorRoles: ['partner', 'coordinator'],
+        });
 
-        if (weddingError || !wedding) {
-            return NextResponse.json({ error: weddingError?.message || 'Wedding not found', collaborators: [] }, { status: 404 });
+        if (!access.wedding) {
+            return NextResponse.json({ error: 'Wedding not found', collaborators: [] }, { status: 404 });
         }
 
-        const userEmail = user.email?.toLowerCase() || '';
-        const { data: currentCollaborator, error: accessError } = await (supabase as any)
-            .from('wedding_collaborators')
-            .select('id, status')
-            .eq('wedding_id', weddingId)
-            .eq('email', userEmail)
-            .maybeSingle();
-
-        if (accessError) {
-            return NextResponse.json({ error: accessError.message, collaborators: [] }, { status: 500 });
-        }
-
-        const canView = wedding.user_id === user.id || currentCollaborator?.status === 'accepted';
-        if (!canView) {
+        if (!access.canManage) {
             return NextResponse.json({ error: 'Access denied', collaborators: [] }, { status: 403 });
         }
 
@@ -74,14 +51,69 @@ export async function GET(req: Request) {
             .order('created_at', { ascending: true });
 
         if (collaboratorError) {
-            return NextResponse.json({ error: collaboratorError.message, collaborators: [] }, { status: 500 });
+            console.error('Collaborator list failed:', collaboratorError);
+            return NextResponse.json({ error: 'Unable to load collaborators', collaborators: [] }, { status: 500 });
         }
 
         return NextResponse.json({ collaborators: data || [] });
     } catch (err) {
+        console.error('Collaborator list error:', err);
         return NextResponse.json({
-            error: err instanceof Error ? err.message : 'Unable to load collaborators',
+            error: 'Unable to load collaborators',
             collaborators: [],
         }, { status: 500 });
+    }
+}
+
+export async function DELETE(req: NextRequest) {
+    const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+    if (auth.response) return auth.response;
+    const { user } = auth;
+
+    const parsed = removeSchema.safeParse(await req.json().catch(() => ({})));
+    if (!parsed.success) {
+        return NextResponse.json({ error: 'Invalid removal request.' }, { status: 400 });
+    }
+
+    try {
+        const supabase = getSupabaseAdminClient() as any;
+        const { weddingId, collaboratorId } = parsed.data;
+        const access = await getWeddingAccess(supabase, user, weddingId, {
+            select: 'id, user_id',
+            collaboratorRoles: ['partner'],
+        });
+
+        if (!access.wedding) {
+            return NextResponse.json({ error: 'Wedding not found.' }, { status: 404 });
+        }
+
+        const { data: target, error: targetError } = await supabase
+            .from('wedding_collaborators')
+            .select('id, email')
+            .eq('id', collaboratorId)
+            .eq('wedding_id', weddingId)
+            .maybeSingle();
+
+        if (targetError) throw targetError;
+        if (!target) {
+            return NextResponse.json({ error: 'Collaborator not found.' }, { status: 404 });
+        }
+
+        const isSelf = Boolean(user.email && String(target.email || '').trim().toLowerCase() === user.email.trim().toLowerCase());
+        if (!access.canManage && !isSelf) {
+            return NextResponse.json({ error: 'Only the wedding owner, partner, or the invited user can remove this entry.' }, { status: 403 });
+        }
+
+        const { error: deleteError } = await supabase
+            .from('wedding_collaborators')
+            .delete()
+            .eq('id', collaboratorId)
+            .eq('wedding_id', weddingId);
+
+        if (deleteError) throw deleteError;
+        return NextResponse.json({ success: true });
+    } catch (err) {
+        console.error('Collaborator removal error:', err);
+        return NextResponse.json({ error: 'Unable to remove collaborator.' }, { status: 500 });
     }
 }

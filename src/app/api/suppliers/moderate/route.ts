@@ -1,7 +1,10 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { getRequestUser } from '@/lib/api-auth';
 import { isKnownAdminEmail } from '@/lib/admin';
+import { createRateLimitMiddleware } from '@/lib/rate-limit';
+import { clearServerCache } from '@/lib/server-cache';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import {
     getSupplierOwnerEmail,
@@ -15,12 +18,16 @@ const ACTIONS = ['approve', 'reject', 'deactivate', 'feature', 'unfeature'] as c
 export async function POST(req: NextRequest) {
     const { user, error } = await getRequestUser(req);
     if (!user) return NextResponse.json({ error }, { status: 401 });
-    if (!isKnownAdminEmail(user.email)) {
+    if (!user.email_confirmed_at || !isKnownAdminEmail(user.email)) {
         return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
     }
 
+    const rateLimit = createRateLimitMiddleware('ADMIN_ACTION');
+    const limited = await rateLimit.check(`supplier-moderate:${user.id}`);
+    if (limited.limited) return limited.response;
+
     try {
-        const body = await req.json();
+        const body = await req.json().catch(() => ({}));
         const supplierId = String(body.supplierId || '');
         const action = String(body.action || '') as typeof ACTIONS[number];
 
@@ -48,6 +55,13 @@ export async function POST(req: NextRequest) {
             .single();
 
         if (updateError) throw updateError;
+        clearServerCache('supplier_profiles:');
+        try {
+            revalidatePath('/suppliers');
+            if (data?.slug) revalidatePath(`/suppliers/${data.slug}`);
+        } catch {
+            // Safe outside request lifecycle
+        }
         if (action === 'approve' || action === 'reject') {
             const profile = data as SupplierProfile;
             const ownerEmail = await getSupplierOwnerEmail(db, profile);
@@ -58,9 +72,9 @@ export async function POST(req: NextRequest) {
                 await sendSupplierRejectedEmail(profile, ownerEmail);
             }
         }
-        return NextResponse.json({ profile: data });
+        return NextResponse.json({ profile: data }, { headers: limited.headers });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to moderate supplier';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Supplier moderation error:', err);
+        return NextResponse.json({ error: 'Unable to moderate supplier' }, { status: 500 });
     }
 }

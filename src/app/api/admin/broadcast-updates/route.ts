@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { getRequestUser } from '@/lib/api-auth';
 import { isKnownAdminEmail } from '@/lib/admin';
 import { sendEmail } from '@/lib/email';
+import { createRateLimitMiddleware } from '@/lib/rate-limit';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 
 export const dynamic = 'force-dynamic';
@@ -73,9 +74,9 @@ function escapeHtml(value: string) {
 
 function getUpdateEmailHtml(title: string, message: string, link: string) {
     const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://www.quickweds.site').replace(/\/+$/, '');
-    const normalizedLink = link.startsWith('/') ? link : '/' + link;
-    const href = appUrl + normalizedLink;
-    const supportHref = appUrl + '/support';
+    const normalizedLink = link.startsWith('/') && !link.startsWith('//') ? link : DEFAULT_LINK;
+    const href = escapeHtml(appUrl + normalizedLink);
+    const supportHref = escapeHtml(appUrl + '/support');
     const escapedTitle = escapeHtml(title);
     const paragraphs = message
         .split(/\n{2,}/)
@@ -118,9 +119,12 @@ async function listAllAuthUsers(db: any, limit?: number) {
 export async function POST(req: NextRequest) {
     const { user, error } = await getRequestUser(req);
     if (!user) return NextResponse.json({ error }, { status: 401 });
-    if (!isKnownAdminEmail(user.email)) {
+    if (!user.email_confirmed_at || !isKnownAdminEmail(user.email)) {
         return NextResponse.json({ error: 'Admin access required.' }, { status: 403 });
     }
+    const rateLimit = createRateLimitMiddleware('ADMIN_ACTION');
+    const limited = await rateLimit.check(`admin-broadcast:${user.id}`);
+    if (limited.limited) return limited.response;
 
     const body = await req.json().catch(() => ({})) as BroadcastBody;
     const dryRun = body.dryRun !== false;
@@ -128,23 +132,40 @@ export async function POST(req: NextRequest) {
     const skipInApp = body.skipInApp === true;
     const title = sanitizeText(body.title, DEFAULT_TITLE, 140);
     const message = sanitizeText(body.message, DEFAULT_MESSAGE, 1200);
-    const link = sanitizeText(body.link, DEFAULT_LINK, 300);
-    const limit = typeof body.limit === 'number' && body.limit > 0 ? Math.min(Math.floor(body.limit), 10000) : undefined;
+    const rawLink = sanitizeText(body.link, DEFAULT_LINK, 300);
+    const link = rawLink.startsWith('/') && !rawLink.startsWith('//') ? rawLink : DEFAULT_LINK;
+    const limit = typeof body.limit === 'number' && Number.isFinite(body.limit) && body.limit > 0 ? Math.min(Math.floor(body.limit), 10000) : undefined;
     const explicitRecipients = normalizeRecipients(body.recipients);
+    const explicitRecipientSet = new Set(explicitRecipients);
 
     try {
         const db = getSupabaseAdminClient() as any;
-        const users = (await listAllAuthUsers(db, limit))
+        const allUsers = (await listAllAuthUsers(db, limit))
             .filter((authUser) => authUser?.id && authUser?.email);
+        const targetUsers = explicitRecipients.length > 0
+            ? allUsers.filter((authUser) => explicitRecipientSet.has(String(authUser.email).trim().toLowerCase()))
+            : allUsers;
+
+        const { data: unsubscribedRows } = await db
+            .from('marketing_nurture_subscribers')
+            .select('email')
+            .eq('status', 'unsubscribed');
+        const unsubscribedEmails = new Set(
+            (unsubscribedRows || []).map((row: any) => String(row.email || '').trim().toLowerCase()).filter(Boolean)
+        );
+
         const emailRecipients = explicitRecipients.length > 0
-            ? explicitRecipients
-            : users.map((authUser) => String(authUser.email).trim().toLowerCase()).filter(Boolean);
+            ? explicitRecipients.filter((email) => !unsubscribedEmails.has(email))
+            : targetUsers
+                .filter((authUser) => Boolean(authUser.email_confirmed_at))
+                .map((authUser) => String(authUser.email).trim().toLowerCase())
+                .filter((email) => Boolean(email) && !unsubscribedEmails.has(email));
 
         if (dryRun) {
             return NextResponse.json({
                 success: true,
                 dryRun: true,
-                userCount: users.length,
+                userCount: targetUsers.length,
                 emailRecipientCount: emailRecipients.length,
                 sendEmail: sendEmailUpdates,
                 skipInApp,
@@ -156,7 +177,7 @@ export async function POST(req: NextRequest) {
 
         let notified = 0;
         if (!skipInApp) {
-            const notificationRows = users.map((authUser) => ({
+            const notificationRows = targetUsers.map((authUser) => ({
                 user_id: authUser.id,
                 title,
                 message,
@@ -201,7 +222,7 @@ export async function POST(req: NextRequest) {
             emailErrorCount: emailErrors.length,
         });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to broadcast update.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Admin broadcast update failed:', err);
+        return NextResponse.json({ error: 'Unable to broadcast update.' }, { status: 500 });
     }
 }

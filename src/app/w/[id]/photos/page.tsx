@@ -70,6 +70,7 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
     const [photos, setPhotos] = useState<SharedPhoto[]>([]);
     const [loading, setLoading] = useState(true);
     const [settings, setSettings] = useState<PortalSettings | null>(null);
+    const [photoUploadEnabled, setPhotoUploadEnabled] = useState(true);
     const [galleryHidden, setGalleryHidden] = useState(false);
     
     // Upload State
@@ -105,6 +106,9 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                 if (data.wedding) setWedding(data.wedding);
                 if (data.photos) setPhotos(data.photos);
                 if (data.settings) setSettings(data.settings);
+                if (typeof data.photoUploadEnabled === 'boolean') {
+                    setPhotoUploadEnabled(data.photoUploadEnabled);
+                }
                 setGalleryHidden(Boolean(data.galleryHidden));
             }
             setLoading(false);
@@ -128,7 +132,7 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
 
     useEffect(() => {
         const normalizedCode = form.code.trim().toUpperCase();
-        if (!normalizedCode) {
+        if (!normalizedCode || normalizedCode.length < 4 || !photoUploadEnabled) {
             setCodeStatus(null);
             return;
         }
@@ -188,7 +192,7 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
             controller.abort();
             window.clearTimeout(timeout);
         };
-    }, [form.code, weddingId]);
+    }, [form.code, weddingId, photoUploadEnabled]);
 
     useEffect(() => {
         return () => {
@@ -425,13 +429,22 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                     </p>
                     {disposableMode && (
                         <p className="mx-auto mt-3 max-w-2xl text-xs leading-5 text-text-secondary sm:text-sm">
-                            Let your guests capture candid wedding moments from their point of view. Photos stay hidden until your chosen reveal date, just like developing a real disposable camera.
+                            Capture candid moments from your point of view. Photos stay hidden until the couple&apos;s chosen reveal date, just like developing a real disposable camera.
                         </p>
                     )}
                 </motion.div>
 
                 {/* Upload Form Area */}
                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className={`relative overflow-hidden rounded-2xl border border-border bg-white p-4 soft-shadow sm:rounded-[2rem] sm:p-10 ${nostalgicUi ? 'border-stone-300 bg-[#fffdf7]' : ''}`}>
+                    {!photoUploadEnabled ? (
+                        <div className="py-12 text-center space-y-3">
+                            <Camera className="mx-auto h-10 w-10 text-text-secondary/50" />
+                            <h2 className="font-serif text-2xl font-bold text-foreground">Photo Uploads Are Closed</h2>
+                            <p className="mx-auto max-w-md text-sm text-text-secondary">
+                                The couple has temporarily paused new guest photo uploads. You can still browse approved wedding memories below.
+                            </p>
+                        </div>
+                    ) : (
                     <AnimatePresence mode="wait">
                         {submissionSuccess ? (
                             <motion.div 
@@ -674,6 +687,7 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                             </motion.form>
                         )}
                     </AnimatePresence>
+                    )}
                 </motion.div>
 
                 {/* Live Gallery Section */}

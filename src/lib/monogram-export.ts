@@ -24,24 +24,27 @@ export async function svgToCanvas(svg: SVGSVGElement, background: string | null)
     const source = new XMLSerializer().serializeToString(clone);
     const image = new Image();
     const sourceUrl = URL.createObjectURL(new Blob([source], { type: 'image/svg+xml;charset=utf-8' }));
-    await new Promise<void>((resolve, reject) => {
-        image.onload = () => resolve();
-        image.onerror = () => reject(new Error('Unable to prepare the monogram export.'));
-        image.src = sourceUrl;
-    });
+    try {
+        await new Promise<void>((resolve, reject) => {
+            image.onload = () => resolve();
+            image.onerror = () => reject(new Error('Unable to prepare the monogram export.'));
+            image.src = sourceUrl;
+        });
 
-    const canvas = document.createElement('canvas');
-    canvas.width = 1080;
-    canvas.height = 1080;
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('Your browser cannot create an image export.');
-    if (background) {
-        context.fillStyle = background;
-        context.fillRect(0, 0, canvas.width, canvas.height);
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1080;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Your browser cannot create an image export.');
+        if (background) {
+            context.fillStyle = background;
+            context.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        return canvas;
+    } finally {
+        URL.revokeObjectURL(sourceUrl);
     }
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    URL.revokeObjectURL(sourceUrl);
-    return canvas;
 }
 
 export async function downloadMonogramImage(svg: SVGSVGElement, format: 'png' | 'jpg', filenameBase: string) {
@@ -114,9 +117,10 @@ export async function createMonogramWebm(svg: SVGSVGElement, animation: string, 
     return completed;
 }
 
-export async function requestMonogramMp4(video: Blob, accessToken: string, filenameBase: string) {
+export async function requestMonogramMp4(video: Blob, accessToken: string, filenameBase: string, weddingId?: string) {
     const body = new FormData();
     body.append('video', video, `${filenameBase}.webm`);
+    if (weddingId) body.append('weddingId', weddingId);
     const response = await fetch('/api/monogram/export', {
         method: 'POST',
         headers: { Authorization: `Bearer ${accessToken}` },
@@ -124,10 +128,23 @@ export async function requestMonogramMp4(video: Blob, accessToken: string, filen
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || !payload.url) throw new Error(payload.error || 'Unable to create the MP4 export.');
+
+    // Fetch as blob so cross-origin download never navigates the user away from the Builder tab
+    try {
+        const mp4Res = await fetch(payload.url);
+        if (mp4Res.ok) {
+            const mp4Blob = await mp4Res.blob();
+            downloadBlob(mp4Blob, `${filenameBase}.mp4`);
+            return;
+        }
+    } catch {
+        // Fallback to opening in a new tab
+    }
     const anchor = document.createElement('a');
     anchor.href = payload.url;
     anchor.download = `${filenameBase}.mp4`;
-    anchor.rel = 'noopener';
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();

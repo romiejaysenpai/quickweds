@@ -148,7 +148,7 @@ test('unpublishing an external workspace revokes page, search, submission and an
     assert.equal(enabledPage.headers.get('x-robots-tag'), 'noindex, nofollow');
     const discovery = await (await api.search(searchRequest)).json();
     assert.equal(discovery.guests.length, 1);
-    assert.deepEqual(Object.keys(discovery.guests[0]).sort(), ['guestName', 'householdName', 'id', 'verificationAvailable']);
+    assert.deepEqual(Object.keys(discovery.guests[0]).sort(), ['guestName', 'householdName', 'id']);
     const recovery = { weddingId: privateWedding.id, rsvpId: receipt.rsvpId };
     assert.equal((await api.access(request(recovery))).status, 202);
     assert.equal(api.effects.accessEmails.length, 1);

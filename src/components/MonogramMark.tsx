@@ -69,7 +69,7 @@ export const MonogramMark = forwardRef<SVGSVGElement, MonogramMarkProps>(functio
     const soft = withAlpha(accent, inverted ? '38' : '16');
     const strong = withAlpha(accent, inverted ? '70' : '28');
     const width = dimensions[size];
-    const textStyle = { fontFamily: fontFamily || 'Georgia, serif' };
+    const textStyle = fontFamily ? { fontFamily } : undefined;
     const baseText = <text x="120" y="132" textAnchor="middle" className={fontClassName} style={textStyle} fill={accent} fontSize="38" letterSpacing="-1">{mark}</text>;
     const leaf = (x: number, y: number, rotate: number, key: string) => <ellipse key={key} cx={x} cy={y} rx="4" ry="10" transform={`rotate(${rotate} ${x} ${y})`} fill="none" stroke={line} strokeWidth="1.4" />;
 
@@ -83,7 +83,13 @@ export const MonogramMark = forwardRef<SVGSVGElement, MonogramMarkProps>(functio
         case 'crest': artwork = <><path d="M56 52h128v75c0 46-31 70-64 82-33-12-64-36-64-82V52Z" fill={soft} stroke={line} strokeWidth="2" /><path d="M78 70h84" stroke={strong} /><path d="M120 39l8 14h-16l8-14Z" fill={accent} />{baseText}</>; break;
         case 'laurel': artwork = <><circle cx="120" cy="120" r="68" fill={soft} stroke={strong} /><path d="M78 172c-30-24-35-66-17-96M162 172c30-24 35-66 17-96" fill="none" stroke={line} strokeWidth="2" />{[...Array(5)].flatMap((_, i) => [leaf(72 + i * 2, 151 - i * 17, -48 + i * 8, `l${i}`), leaf(168 - i * 2, 151 - i * 17, 48 - i * 8, `r${i}`)])}{baseText}</>; break;
         case 'editorial': artwork = <><path d="M36 72h168M36 170h168" stroke={line} strokeWidth="1.5" /><text x="120" y="55" textAnchor="middle" fill={accent} fontSize="10" letterSpacing="5">THE</text>{baseText}<text x="120" y="191" textAnchor="middle" fill={accent} fontSize="9" letterSpacing="3">WEDDING EDITION</text></>; break;
-        case 'intertwined': artwork = <><circle cx="120" cy="120" r="83" fill={soft} stroke={strong} /><text x="106" y="139" textAnchor="middle" style={textStyle} fill={accent} fontSize="74" fontStyle="italic">{mark[0] || 'A'}</text><text x="142" y="139" textAnchor="middle" style={textStyle} fill={accent} fontSize="74" fontStyle="italic">{mark.replace(/[^A-Za-z]/g, '')[1] || 'B'}</text><path d="M72 168h96" stroke={line} /></>; break;
+        case 'intertwined': {
+            const letters = mark.match(/\p{L}/gu) || [];
+            const firstLetter = letters[0] || mark[0] || 'A';
+            const secondLetter = letters[1] || 'B';
+            artwork = <><circle cx="120" cy="120" r="83" fill={soft} stroke={strong} /><text x="106" y="139" textAnchor="middle" className={fontClassName} style={textStyle} fill={accent} fontSize="74" fontStyle="italic">{firstLetter}</text><text x="142" y="139" textAnchor="middle" className={fontClassName} style={textStyle} fill={accent} fontSize="74" fontStyle="italic">{secondLetter}</text><path d="M72 168h96" stroke={line} /></>;
+            break;
+        }
         case 'wax-seal': artwork = <><path d="M120 26 134 34l16-3 11 12 16 3 5 16 13 10-2 16 8 14-8 14 2 16-13 10-5 16-16 3-11 12-16-3-14 8-14-8-16 3-11-12-16-3-5-16-13-10 2-16-8-14 8-14-2-16 13-10 5-16 16-3 11-12 16 3 14-8Z" fill={soft} stroke={line} strokeWidth="2" />{baseText}<circle cx="120" cy="120" r="64" fill="none" stroke={strong} /></>; break;
         case 'arched': artwork = <><path d="M47 202V113a73 73 0 0 1 146 0v89" fill={soft} stroke={line} strokeWidth="2" /><path d="M62 202V113a58 58 0 0 1 116 0v89" fill="none" stroke={strong} />{baseText}<path d="M85 169h70" stroke={line} /></>; break;
         case 'botanical-frame': artwork = <><rect x="43" y="43" width="154" height="154" rx="77" fill={soft} stroke={strong} />{[...Array(6)].flatMap((_, i) => [leaf(60 + i * 9, 157 - i * 18, -50 + i * 8, `bl${i}`), leaf(180 - i * 9, 157 - i * 18, 50 - i * 8, `br${i}`)])}{baseText}</>; break;

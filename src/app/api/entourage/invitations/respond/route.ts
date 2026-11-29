@@ -78,25 +78,43 @@ function enrichInvitationWithMemberConfig(invitation: any) {
             wedding_date: invitation.weddings.wedding_date,
             venue_name: invitation.weddings.venue_name,
         } : null,
-        proposalHeroImage: matchedMember?.proposalHeroImage || null,
+        proposalHeroImage: invitation.proposal_hero_image_url || matchedMember?.proposalHeroImage || null,
         requestAttireSize: matchedMember?.requestAttireSize !== undefined ? Boolean(matchedMember.requestAttireSize) : true,
         requestDietaryNotes: matchedMember?.requestDietaryNotes !== undefined ? Boolean(matchedMember.requestDietaryNotes) : true,
-        requestPhoneNumber: matchedMember?.requestPhoneNumber !== undefined ? Boolean(matchedMember.requestPhoneNumber) : true,
+        requestPhoneNumber: matchedMember?.requestPhoneNumber !== undefined ? Boolean(matchedMember.requestPhoneNumber) : false,
     };
+}
+
+const INVITATION_SELECT_FULL = 'id, wedding_id, member_key, name, email, role, message, template_key, card_theme, proposal_title, proposal_hero_image_url, status, sent_at, responded_at, response_details, weddings!inner(bride_name, groom_name, wedding_date, venue_name, wedding_party, deleted_at)';
+const INVITATION_SELECT_FALLBACK = 'id, wedding_id, member_key, name, email, role, message, template_key, card_theme, proposal_title, status, sent_at, responded_at, response_details, weddings!inner(bride_name, groom_name, wedding_date, venue_name, wedding_party, deleted_at)';
+
+function isMissingColumnError(error: any) {
+    const code = String(error?.code || '');
+    const msg = String(error?.message || '').toLowerCase();
+    return code === '42703' || code === 'PGRST204' || msg.includes('proposal_hero_image_url');
 }
 
 async function findInvitationByToken(token: string) {
     const db = getSupabaseAdminClient() as any;
     const tokenHash = hashToken(token);
-    const { data, error } = await db
+    let result = await db
         .from('entourage_invitations')
-        .select('id, wedding_id, member_key, name, email, role, message, template_key, card_theme, proposal_title, status, sent_at, responded_at, response_details, weddings!inner(bride_name, groom_name, wedding_date, venue_name, wedding_party, deleted_at)')
+        .select(INVITATION_SELECT_FULL)
         .eq('token_hash', tokenHash)
         .is('weddings.deleted_at', null)
         .maybeSingle();
 
-    if (error) throw error;
-    return enrichInvitationWithMemberConfig(data);
+    if (result.error && isMissingColumnError(result.error)) {
+        result = await db
+            .from('entourage_invitations')
+            .select(INVITATION_SELECT_FALLBACK)
+            .eq('token_hash', tokenHash)
+            .is('weddings.deleted_at', null)
+            .maybeSingle();
+    }
+
+    if (result.error) throw result.error;
+    return enrichInvitationWithMemberConfig(result.data);
 }
 
 export async function GET(req: NextRequest) {
@@ -116,8 +134,8 @@ export async function GET(req: NextRequest) {
 
         return NextResponse.json({ invitation }, { headers: { 'Cache-Control': 'no-store' } });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to load proposal.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Entourage proposal load error:', err);
+        return NextResponse.json({ error: 'Unable to load proposal.' }, { status: 500 });
     }
 }
 
@@ -135,6 +153,25 @@ export async function POST(req: NextRequest) {
         if (!existingInvitation) {
             return NextResponse.json({ error: 'Proposal link not found.' }, { status: 404 });
         }
+        if (existingInvitation.status === 'draft') {
+            return NextResponse.json({ error: 'This proposal is not active yet.' }, { status: 403 });
+        }
+        if (existingInvitation.status === 'accepted' || existingInvitation.status === 'declined') {
+            if (existingInvitation.status === parsed.data.response) {
+                return NextResponse.json(
+                    { invitation: existingInvitation },
+                    { status: 200, headers: { 'Cache-Control': 'no-store' } }
+                );
+            }
+            return NextResponse.json(
+                {
+                    error: 'Your response has already been recorded for this proposal.',
+                    invitation: existingInvitation,
+                },
+                { status: 409, headers: { 'Cache-Control': 'no-store' } }
+            );
+        }
+
         const db = getSupabaseAdminClient() as any;
         const tokenHash = hashToken(parsed.data.token);
 
@@ -156,22 +193,35 @@ export async function POST(req: NextRequest) {
             updateData.response_details = sanitizedDetails;
         }
 
-        const { data: invitation, error } = await db
+        let updateRes = await db
             .from('entourage_invitations')
             .update(updateData)
             .eq('token_hash', tokenHash)
-            .select('id, wedding_id, member_key, name, email, role, message, template_key, card_theme, proposal_title, status, sent_at, responded_at, response_details, weddings!inner(bride_name, groom_name, wedding_date, venue_name, wedding_party, deleted_at)')
+            .eq('status', 'sent')
+            .select(INVITATION_SELECT_FULL)
             .is('weddings.deleted_at', null)
             .maybeSingle();
 
+        if (updateRes.error && isMissingColumnError(updateRes.error)) {
+            updateRes = await db
+                .from('entourage_invitations')
+                .update(updateData)
+                .eq('token_hash', tokenHash)
+                .eq('status', 'sent')
+                .select(INVITATION_SELECT_FALLBACK)
+                .is('weddings.deleted_at', null)
+                .maybeSingle();
+        }
+
+        const { data: invitation, error } = updateRes;
         if (error) throw error;
         if (!invitation) {
-            return NextResponse.json({ error: 'Proposal link not found.' }, { status: 404 });
+            return NextResponse.json({ error: 'Your response has already been recorded or this proposal is no longer active.' }, { status: 409 });
         }
 
         return NextResponse.json({ invitation: enrichInvitationWithMemberConfig(invitation) }, { headers: { 'Cache-Control': 'no-store' } });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to save proposal response.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Entourage proposal response error:', err);
+        return NextResponse.json({ error: 'Unable to save proposal response.' }, { status: 500 });
     }
 }

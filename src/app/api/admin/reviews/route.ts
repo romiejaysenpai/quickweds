@@ -6,6 +6,7 @@ import { getRequestUser } from '@/lib/api-auth';
 import { isKnownAdminEmail } from '@/lib/admin';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { createRateLimitMiddleware } from '@/lib/rate-limit';
+import { clearServerCache } from '@/lib/server-cache';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,6 +41,7 @@ async function requireAdmin(req: NextRequest) {
 }
 
 function revalidateReviewPaths() {
+    clearServerCache('app_reviews:');
     try {
         revalidatePath('/');
         revalidatePath('/reviews');

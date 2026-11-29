@@ -104,6 +104,20 @@ export function parseSupplierList(value: string[] | string | null | undefined) {
         .filter(Boolean);
 }
 
+export function parseSupplierUrlList(value: string[] | string | null | undefined) {
+    if (Array.isArray(value)) {
+        return value.map((item) => item.trim()).filter(Boolean);
+    }
+
+    if (!value) return [];
+
+    // Split on newlines only so CDN/Cloudinary URLs containing commas are preserved intact.
+    return value
+        .split(/\r?\n/)
+        .map((item) => item.trim())
+        .filter(Boolean);
+}
+
 export function sanitizeSupplierUrl(value: string | null | undefined) {
     const trimmed = (value || '').trim();
     if (!trimmed) return null;
@@ -129,7 +143,7 @@ function normalizeSupplierEmail(value: string | null | undefined) {
 }
 
 export function normalizeSupplierProfileInput(input: SupplierProfileInput) {
-    const galleryImages = parseSupplierList(input.gallery_images)
+    const galleryImages = parseSupplierUrlList(input.gallery_images)
         .map(sanitizeSupplierUrl)
         .filter((url): url is string => Boolean(url));
 

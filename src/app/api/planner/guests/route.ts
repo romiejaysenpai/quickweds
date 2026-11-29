@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getRequestUser } from '@/lib/api-auth';
+import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { isKnownAdminEmail } from '@/lib/admin';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { FREE_PLAN_LIMITS, hasPlannerProAccess } from '@/lib/planner-limits';
@@ -45,19 +45,40 @@ function nullableEmail(value: unknown) {
 
 function normalizeStatus(value: unknown) {
     const status = String(value || 'pending');
-    return ['pending', 'confirmed', 'declined'].includes(status) ? status : 'pending';
+    return ['pending', 'confirmed', 'confirmed_manual', 'declined'].includes(status) ? status : 'pending';
 }
 
 function statusToAttendance(status: string) {
-    if (status === 'confirmed') return 'Yes';
+    if (status === 'confirmed' || status === 'confirmed_manual') return 'Yes';
     if (status === 'declined') return 'No';
     return null;
+}
+
+function normalizeBoundedCount(value: unknown, min: number, max: number, fallback: number) {
+    const parsed = Number(value);
+    if (!Number.isFinite(parsed)) return fallback;
+    return Math.min(max, Math.max(min, Math.floor(parsed)));
+}
+
+function normalizeIsoTimestamp(value: unknown): string {
+    if (typeof value === 'string' && value.trim()) {
+        const parsed = new Date(value.trim());
+        if (!Number.isNaN(parsed.getTime())) {
+            return parsed.toISOString();
+        }
+    }
+    return new Date().toISOString();
 }
 
 function normalizeGuestPayload(weddingId: string, input: Record<string, any>) {
     const rsvpStatus = normalizeStatus(input.rsvp_status);
     const invitationSent = Boolean(input.invitation_sent);
     const plusOneAllowed = Boolean(input.plus_one_allowed);
+    const numGuests = normalizeBoundedCount(input.num_guests ?? 1, 1, 50, 1);
+    const invitedGuestCount = Math.max(
+        normalizeBoundedCount(input.invited_guest_count ?? numGuests, 1, 50, numGuests),
+        plusOneAllowed ? 2 : 1,
+    );
 
     return {
         wedding_id: weddingId,
@@ -65,12 +86,12 @@ function normalizeGuestPayload(weddingId: string, input: Record<string, any>) {
         guest_email: nullableEmail(input.guest_email),
         rsvp_status: rsvpStatus,
         attendance: input.attendance === 'Yes' || input.attendance === 'No' ? input.attendance : statusToAttendance(rsvpStatus),
-        num_guests: Math.min(50, Math.max(1, Number(input.num_guests || 1))),
-        invited_guest_count: Math.min(50, Math.max(1, Math.floor(Number(input.invited_guest_count || input.num_guests || 1)), plusOneAllowed ? 2 : 1)),
+        num_guests: numGuests,
+        invited_guest_count: Math.min(50, invitedGuestCount),
         guest_group: nullableText(input.guest_group, 80),
         table_assignment: nullableText(input.table_assignment, 160),
         invitation_sent: invitationSent,
-        invitation_sent_at: invitationSent ? String(input.invitation_sent_at || new Date().toISOString()) : null,
+        invitation_sent_at: invitationSent ? normalizeIsoTimestamp(input.invitation_sent_at) : null,
         plus_one_allowed: plusOneAllowed,
         plus_one_name: nullableText(input.plus_one_name, 200),
         plus_one_email: nullableEmail(input.plus_one_email),
@@ -96,11 +117,15 @@ function normalizeUpdatePayload(input: Record<string, any>) {
         } else if (key === 'invited_guest_count') {
             const count = Number(value);
             if (Number.isFinite(count)) payload[key] = Math.min(50, Math.max(1, Math.floor(count)));
-        } else if (key === 'num_guests' || key === 'children_count') {
-            payload[key] = Math.max(key === 'children_count' ? 0 : 1, Number(value || 0));
+        } else if (key === 'num_guests') {
+            payload[key] = normalizeBoundedCount(value, 1, 50, 1);
+        } else if (key === 'children_count') {
+            payload[key] = normalizeBoundedCount(value, 0, 50, 0);
         } else if (key === 'invitation_sent') {
             payload.invitation_sent = Boolean(value);
             payload.invitation_sent_at = value ? new Date().toISOString() : null;
+        } else if (key === 'invitation_sent_at') {
+            payload.invitation_sent_at = value ? normalizeIsoTimestamp(value) : null;
         } else if (typeof value === 'string') {
             payload[key] = nullableText(value, 1000);
         } else {
@@ -123,8 +148,9 @@ async function persistWithCapacityFallback<T>(payload: T, persist: (value: T) =>
 }
 
 async function getContext(req: NextRequest, weddingId: string) {
-    const { user, error } = await getRequestUser(req);
-    if (!user) return { response: NextResponse.json({ error: error || 'Unauthorized' }, { status: 401 }) };
+    const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+    if (auth.response) return { response: auth.response };
+    const { user } = auth;
 
     const db = getSupabaseAdminClient() as any;
     const access = await getWeddingAccess(db, user, weddingId, {
@@ -147,7 +173,7 @@ async function getContext(req: NextRequest, weddingId: string) {
         user,
         wedding: access.wedding,
         hasPro: hasPlannerProAccess({
-            isAdmin: isKnownAdminEmail(user.email),
+            isAdmin: Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email)),
             wedding: access.wedding,
             accountProfile,
         }),
@@ -228,7 +254,12 @@ export async function POST(req: NextRequest) {
             if (rows.length === 0) return NextResponse.json({ error: 'No guests were provided.' }, { status: 400 });
             if (rows.length > 500) return NextResponse.json({ error: 'Import is limited to 500 guests per request.' }, { status: 400 });
 
-            const payload: Array<ReturnType<typeof normalizeGuestPayload>> = rows.map((row: Record<string, any>) => normalizeGuestPayload(weddingId, row));
+            const payload: Array<ReturnType<typeof normalizeGuestPayload>> = rows
+                .map((row: Record<string, any>) => normalizeGuestPayload(weddingId, row))
+                .filter((row: ReturnType<typeof normalizeGuestPayload>) => Boolean(row.guest_name));
+            if (payload.length === 0) {
+                return NextResponse.json({ error: 'At least one guest with a name is required to import.' }, { status: 400 });
+            }
             const incomingEmailCount = payload.filter((row: ReturnType<typeof normalizeGuestPayload>) => Boolean(row.guest_email)).length;
             const limitResponse = await enforceGuestEmailLimit(db, weddingId, hasPro, incomingEmailCount);
             if (limitResponse) return limitResponse;
@@ -250,8 +281,8 @@ export async function POST(req: NextRequest) {
         await invalidateDashboardCounters(weddingId);
         return NextResponse.json({ guest: data });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Unable to update guest list.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Planner guests API error:', err);
+        return NextResponse.json({ error: 'Unable to update guest list.' }, { status: 500 });
     }
 }
 

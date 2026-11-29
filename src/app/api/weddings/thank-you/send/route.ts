@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
         const [recipients, sentLogs, emailsUsed] = await Promise.all([
             getConfirmedThankYouRecipients(db, weddingId),
             getSentThankYouLogState(db, weddingId),
-            getUserTriggeredEmailUsage(db, weddingId, false),
+            getUserTriggeredEmailUsage(db, weddingId, true),
         ]);
 
         if (!sentLogs.schemaAvailable) {
@@ -157,7 +157,7 @@ export async function POST(req: NextRequest) {
             emailErrors,
         }, { headers: limited.headers });
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Failed to send thank-you emails.';
-        return NextResponse.json({ error: message }, { status: 500 });
+        console.error('Thank-you send error:', err);
+        return NextResponse.json({ error: 'Failed to send thank-you emails.' }, { status: 500 });
     }
 }

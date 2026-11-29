@@ -158,7 +158,7 @@ export default function SupplierProfileDashboard() {
     };
 
     const getGalleryImages = () => form.gallery_images
-        .split(/\n|,/)
+        .split(/\r?\n/)
         .map((item) => item.trim())
         .filter(Boolean);
 
@@ -442,7 +442,7 @@ export default function SupplierProfileDashboard() {
                                                 {uploadingLogo ? 'Uploading...' : 'Upload Logo'}
                                                 <input
                                                     type="file"
-                                                    accept="image/*"
+                                                    accept="image/jpeg,image/png,image/webp"
                                                     disabled={uploadingLogo}
                                                     onChange={(event) => {
                                                         void uploadBusinessLogo(event.target.files?.[0] || null);
@@ -472,7 +472,7 @@ export default function SupplierProfileDashboard() {
                                         <span className="text-xs font-medium leading-5 text-text-secondary">Select one or more photos. JPG, PNG, or WebP up to 8MB each.</span>
                                         <input
                                             type="file"
-                                            accept="image/*"
+                                            accept="image/jpeg,image/png,image/webp"
                                             multiple
                                             disabled={uploadingGallery}
                                             onChange={(event) => {

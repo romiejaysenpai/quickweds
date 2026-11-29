@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
+import { getWeddingAccess } from '@/lib/wedding-access';
 import { sanitizeWeddingId } from '@/lib/rate-limiter';
 import { isMissingPublicSlugColumnError, sanitizeWeddingSlug } from '@/lib/wedding-slugs';
 
@@ -51,9 +52,18 @@ export async function POST(req: NextRequest) {
             holders.set(row.public_slug, row);
         }
 
+        let canManageExistingWedding = false;
+        if (Array.from(holders.values()).some((holder) => holder.id === weddingId && holder.user_id !== user.id)) {
+            const access = await getWeddingAccess(db as any, user, weddingId, {
+                select: 'id, user_id',
+                collaboratorRoles: ['partner', 'coordinator'],
+            });
+            canManageExistingWedding = access.canManage;
+        }
+
         const slug = candidates.find((candidate) => {
             const holder = holders.get(candidate);
-            return !holder || (holder.id === weddingId && holder.user_id === user.id);
+            return !holder || (holder.id === weddingId && (holder.user_id === user.id || canManageExistingWedding));
         }) || null;
 
         return NextResponse.json({ slug });

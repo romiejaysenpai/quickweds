@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 
 import { useSectionActions } from '@/context/SectionContext';
 import { getSectionTitleStyle, getTemplateVisualProfile } from '@/lib/theme-engine';
+import { toSafeHttpUrl } from '@/lib/url-safety';
 import type { Wedding } from '@/types/wedding';
 import SafeWeddingImage from './SafeWeddingImage';
 
@@ -23,13 +24,15 @@ function getEmbedUrl(url: string, autoplay: boolean): string | null {
     const autoplayParam = autoplay ? '1' : '0';
     try {
         const parsed = new URL(url);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
         const host = parsed.hostname.replace(/^www\./, '');
         if (host === 'youtube.com' || host === 'm.youtube.com') {
             const v = parsed.searchParams.get('v');
             if (v) return `https://www.youtube.com/embed/${encodeURIComponent(v)}?autoplay=${autoplayParam}&rel=0`;
             const shorts = parsed.pathname.match(/^\/shorts\/([^/]+)/);
             if (shorts?.[1]) return `https://www.youtube.com/embed/${encodeURIComponent(shorts[1])}?autoplay=${autoplayParam}&rel=0`;
-            if (parsed.pathname.startsWith('/embed/')) return `${url}${url.includes('?') ? '&' : '?'}autoplay=${autoplayParam}`;
+            const embed = parsed.pathname.match(/^\/embed\/([^/?#]+)/);
+            if (embed?.[1]) return `https://www.youtube.com/embed/${encodeURIComponent(embed[1])}?autoplay=${autoplayParam}&rel=0`;
         }
         if (host === 'youtu.be') {
             const id = parsed.pathname.replace(/^\//, '').split('/')[0];
@@ -45,6 +48,13 @@ function getEmbedUrl(url: string, autoplay: boolean): string | null {
     return null;
 }
 
+function getSafeDirectVideoUrl(url?: string): string | null {
+    if (!url) return null;
+    const trimmed = url.trim();
+    if (trimmed.startsWith('blob:')) return trimmed;
+    return toSafeHttpUrl(trimmed);
+}
+
 export default function VideoSection({
     video,
     poster,
@@ -54,7 +64,8 @@ export default function VideoSection({
     wedding,
 }: VideoSectionProps) {
     const { registerSection, unregisterSection } = useSectionActions();
-    const [playing, setPlaying] = useState(false);
+    const [playingVideo, setPlayingVideo] = useState<string | null>(null);
+    const playing = Boolean(video && playingVideo === video);
 
     useEffect(() => {
         if (video) registerSection(id, 'Video');
@@ -66,6 +77,8 @@ export default function VideoSection({
     const visual = getTemplateVisualProfile(template || wedding?.template || 'classic', motifColor || wedding?.motif_color || '#D16C78', false, wedding?.card_style);
     const titleStyle = wedding ? getSectionTitleStyle(wedding, visual.headingClass) : { className: visual.headingClass, style: undefined };
     const embedUrl = getEmbedUrl(video, playing);
+    const safeDirectVideoUrl = getSafeDirectVideoUrl(video);
+    if (!embedUrl && !safeDirectVideoUrl) return null;
     const isSharp = visual.isSharp;
     const isDark = visual.isDark;
     const frameRadius = isSharp ? 'rounded-none' : 'rounded-3xl';
@@ -112,7 +125,7 @@ export default function VideoSection({
                             {!playing && poster ? (
                                 <button
                                     type="button"
-                                    onClick={() => setPlaying(true)}
+                                    onClick={() => setPlayingVideo(video)}
                                     aria-label="Play wedding teaser video"
                                     className="group relative block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                                 >
@@ -141,12 +154,13 @@ export default function VideoSection({
                                     src={embedUrl}
                                     title="Wedding teaser video"
                                     className="h-full w-full"
+                                    sandbox="allow-scripts allow-same-origin allow-presentation"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                     allowFullScreen
                                 />
                             ) : (
                                 <video
-                                    src={video}
+                                    src={safeDirectVideoUrl || undefined}
                                     className={`h-full w-full object-contain ${isDark ? '' : 'bg-black'}`}
                                     controls
                                     autoPlay={playing}
