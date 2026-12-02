@@ -41,12 +41,12 @@ export default function LoginPage() {
 
     const resolvePostAuthPath = async (token: string, nextPath: string) => {
         const safeNext = getSafeAppPath(nextPath, '/dashboard');
-        if (await getClientAdminStatus(token)) {
-            return safeNext.startsWith('/onboarding/account-type') ? '/dashboard' : safeNext;
-        }
-
         try {
+            const isAdmin = await getClientAdminStatus(token);
             const profile = await getClientAccountProfileForIntent(token, safeNext);
+            if (isAdmin && !profile?.has_weddings) {
+                return safeNext.startsWith('/onboarding/account-type') ? '/dashboard' : safeNext;
+            }
             return getPostLoginRedirect(profile, safeNext);
         } catch {
             // Let the dashboard retry loading the account instead of opening a new builder.

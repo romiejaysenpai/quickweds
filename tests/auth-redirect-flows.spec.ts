@@ -9,6 +9,8 @@ const user = {
 const storageKey = `sb-${new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://jioouyzzitvtlpzqqbkz.supabase.co').hostname.split('.')[0]}-auth-token`;
 
 const scenarios = [
+    { name: 'admin with an existing wedding also lands on dashboard', query: 'next=%2Fbuilder', next: '/builder', role: null, weddings: true, admin: true, expected: '/dashboard' },
+    { name: 'admin without weddings retains the requested destination', query: 'next=%2Fbuilder', next: '/builder', role: null, weddings: false, admin: true, expected: '/builder' },
     { name: 'existing wedding overrides builder next', query: 'next=%2Fbuilder', next: '/builder', role: 'couple', weddings: true, expected: '/dashboard' },
     { name: 'existing wedding overrides legacy builder returnTo', query: 'returnTo=builder', next: '/builder', role: 'couple', weddings: true, expected: '/dashboard' },
     { name: 'existing wedding overrides a wedding deep link', query: 'next=%2Fdashboard%2Fwedding-1%2Fplanner', next: '/dashboard/wedding-1/planner', role: 'couple', weddings: true, expected: '/dashboard' },
@@ -29,7 +31,7 @@ for (const flow of ['password', 'oauth callback'] as const) {
                 };
                 await page.route('**/api/**', async route => {
                     const path = new URL(route.request().url()).pathname;
-                    if (path === '/api/auth/check-admin') return route.fulfill({ json: { isAdmin: false } });
+                    if (path === '/api/auth/check-admin') return route.fulfill({ json: { isAdmin: 'admin' in scenario && scenario.admin } });
                     if (path === '/api/account/profile') {
                         if ('profileError' in scenario) return route.fulfill({ status: 500, json: { error: 'Profile unavailable' } });
                         return route.fulfill({ json: { profile: {

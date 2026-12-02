@@ -77,11 +77,11 @@ export default function AuthCallbackPage() {
         const resolvePostAuthPath = async (token: string, nextPath: string) => {
             const safeNext = getSafeAppPath(nextPath, '/dashboard');
             try {
-                if (await getClientAdminStatus(token)) {
+                const isAdmin = await getClientAdminStatus(token);
+                const profile = await getClientAccountProfileForIntent(token, safeNext);
+                if (isAdmin && !profile?.has_weddings) {
                     return safeNext.startsWith('/onboarding/account-type') ? '/dashboard' : safeNext;
                 }
-
-                const profile = await getClientAccountProfileForIntent(token, safeNext);
                 return getPostLoginRedirect(profile, safeNext);
             } catch {
                 return '/dashboard';
