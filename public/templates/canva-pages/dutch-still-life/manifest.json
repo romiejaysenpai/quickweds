@@ -1,0 +1,80 @@
+{
+  "id": "dutch-still-life",
+  "source": "https://democodastudio.my.canva.site/copy-of-wedding-website/",
+  "storefront": "https://www.etsy.com/listing/4587822575/save-the-date-website-template-canva",
+  "format": "save-the-date",
+  "pages": [
+    {
+      "url": "https://democodastudio.my.canva.site/copy-of-wedding-website/",
+      "title": "Copy of Wedding Website",
+      "sections": 1
+    },
+    {
+      "url": "https://democodastudio.my.canva.site/copy-of-wedding-website/#page-1",
+      "title": "Copy of Wedding Website",
+      "sections": 1
+    },
+    {
+      "url": "https://democodastudio.my.canva.site/copy-of-wedding-website/#page-2",
+      "title": "RSVP",
+      "sections": 1
+    }
+  ],
+  "assets": [
+    "/templates/canva-pages/reference-artwork/bfa8b64cf8edad06d6fda373.webp",
+    "/templates/canva-pages/reference-artwork/88c23654246a34dc4ec7aa26.webp",
+    "/templates/canva-pages/reference-artwork/0d644e27d5c661cc2ced8416.webp",
+    "/templates/canva-pages/reference-artwork/b299e501bad7d5017634bb1b.webp",
+    "/templates/canva-pages/reference-artwork/e03ee73d114e2e101dc2f590.webp",
+    "/templates/canva-pages/reference-artwork/6cd65da81366f93e38de3f42.webp",
+    "/templates/canva-pages/reference-artwork/d36821b495a9e8b875d0a055.webp",
+    "/templates/canva-pages/reference-artwork/5988d54aca25fb5b1297a752.webp",
+    "/templates/canva-pages/reference-artwork/c715a6fbd33376a7c6dd7ba8.webp",
+    "/templates/canva-pages/reference-artwork/9abb8cf5e5ad483e7279564f.webp",
+    "/templates/canva-pages/reference-artwork/66261e1c694b086f2bdb66b8.webp",
+    "/templates/canva-pages/reference-artwork/6d1ef7688f9ed3389dff1f05.webp",
+    "/templates/canva-pages/reference-artwork/61267b92d979bf3670a49a05.webp",
+    "/templates/canva-pages/reference-artwork/a5d7a4894a4ffbcdfb815e32.webp",
+    "/templates/canva-pages/reference-artwork/24ba7968119724bdc942561c.webp",
+    "/templates/canva-pages/reference-artwork/a223477dcf48fe6cc06686c4.webp",
+    "/templates/canva-pages/reference-artwork/326fa4e3c1abb1f20d9c89d2.webp",
+    "/templates/canva-pages/reference-artwork/d4072de5c8957c43e51d7dba.webp",
+    "/templates/canva-pages/reference-artwork/a3cd97aa0a3f024c17082311.webp",
+    "/templates/canva-pages/reference-artwork/4f8d884eea79a4433679bbb4.webp",
+    "/templates/canva-pages/reference-artwork/6b6bf8735e856c1788ceb795.webp",
+    "/templates/canva-pages/reference-artwork/500b9adac987d9bcf3c2fba8.webp",
+    "/templates/canva-pages/reference-artwork/50c614ad962506f69b024b90.webp",
+    "/templates/canva-pages/reference-artwork/f3da4001e47495be364145c7.webp",
+    "/templates/canva-pages/reference-artwork/fd942a9c4b759060a879ee47.webp",
+    "/templates/canva-pages/reference-artwork/17b084dd34aa58b5e6887a6c.webp",
+    "/templates/canva-pages/reference-artwork/70a32872a97fe28695dc74c5.webp"
+  ],
+  "panelAssets": [
+    "/templates/canva-pages/reference-artwork/bfa8b64cf8edad06d6fda373.webp",
+    "/templates/canva-pages/reference-artwork/88c23654246a34dc4ec7aa26.webp",
+    "/templates/canva-pages/reference-artwork/b299e501bad7d5017634bb1b.webp",
+    "/templates/canva-pages/reference-artwork/e03ee73d114e2e101dc2f590.webp",
+    "/templates/canva-pages/reference-artwork/5988d54aca25fb5b1297a752.webp",
+    "/templates/canva-pages/reference-artwork/c715a6fbd33376a7c6dd7ba8.webp",
+    "/templates/canva-pages/reference-artwork/66261e1c694b086f2bdb66b8.webp",
+    "/templates/canva-pages/reference-artwork/24ba7968119724bdc942561c.webp",
+    "/templates/canva-pages/reference-artwork/a223477dcf48fe6cc06686c4.webp",
+    "/templates/canva-pages/reference-artwork/d4072de5c8957c43e51d7dba.webp",
+    "/templates/canva-pages/reference-artwork/a3cd97aa0a3f024c17082311.webp",
+    "/templates/canva-pages/reference-artwork/4f8d884eea79a4433679bbb4.webp",
+    "/templates/canva-pages/reference-artwork/6b6bf8735e856c1788ceb795.webp",
+    "/templates/canva-pages/reference-artwork/500b9adac987d9bcf3c2fba8.webp",
+    "/templates/canva-pages/reference-artwork/50c614ad962506f69b024b90.webp",
+    "/templates/canva-pages/reference-artwork/70a32872a97fe28695dc74c5.webp"
+  ],
+  "fonts": [
+    "/templates/canva-pages/reference-fonts/636d5910f225b2605f242bfc.woff",
+    "/templates/canva-pages/reference-fonts/5e4d879716eebf361ddd9150.woff",
+    "/templates/canva-pages/reference-fonts/9e9e9929241a2a9b46ecdb93.woff",
+    "/templates/canva-pages/reference-fonts/5d01671e4eb833e8a87ae281.woff",
+    "/templates/canva-pages/reference-fonts/4ef073bc3101ffd67830f418.woff",
+    "/templates/canva-pages/reference-fonts/c0c33d6fa9052d03ecff6504.woff",
+    "/templates/canva-pages/reference-fonts/3a68508a16ad024959a81f7e.woff"
+  ],
+  "note": "Desktop and mobile geometry, local artwork and fonts measured from the live reference. Personal sample content and portraits are replaced with saved wedding data; guest forms use QuickWeds."
+}

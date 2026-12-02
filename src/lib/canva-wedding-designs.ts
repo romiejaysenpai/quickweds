@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { Wedding } from '@/types/wedding';
 
-export const CANVA_LAYOUT_REVISION = '2026-12-02-5-reference';
+export const CANVA_LAYOUT_REVISION = '2026-12-02-6-reference';
 
 /** Asset-based invitation collection; saved through existing template/style fields. */
 export const CANVA_WEDDING_DESIGNS = [
@@ -380,6 +380,138 @@ export const CANVA_WEDDING_DESIGNS = [
         "preview": "/templates/canva-pages/previews/italian-flatlay-terracotta-reference-20261202.webp"
     },
     {
+        "id": "disco-floral",
+        "name": "Disco Floral · Mirrorball Party",
+        "templateId": "wildflower",
+        "accent": "#d33987",
+        "paper": "#fffdf9",
+        "source": "https://ninety4studio1.my.canva.site/disco",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/disco-floral-reference.webp"
+    },
+    {
+        "id": "secret-garden-postcards",
+        "name": "Secret Garden · Postcard Journal",
+        "templateId": "garden",
+        "accent": "#7e8b57",
+        "paper": "#fcf8ed",
+        "source": "https://demo.laceandfound.com/secret-garden-website",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/secret-garden-postcards-reference.webp"
+    },
+    {
+        "id": "enchanted-garden-blue",
+        "name": "Enchanted Garden · Butterfly Blue",
+        "templateId": "romantic",
+        "accent": "#91a9be",
+        "paper": "#faf8f2",
+        "source": "https://demo.laceandfound.com/enchanted-garden-website",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/enchanted-garden-blue-reference.webp"
+    },
+    {
+        "id": "mocha-mousse",
+        "name": "Mocha Mousse · Linen & Wax",
+        "templateId": "vintage",
+        "accent": "#674b3e",
+        "paper": "#f5f0e7",
+        "source": "https://demo.laceandfound.com/mocha-mousse-website",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/mocha-mousse-reference.webp"
+    },
+    {
+        "id": "heirloom-navy",
+        "name": "Heirloom Navy · Etched Gold",
+        "templateId": "luxury",
+        "accent": "#263747",
+        "paper": "#f9f6ef",
+        "source": "https://demo.laceandfound.com/heirloom-navy-wedding-website",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/heirloom-navy-reference.webp"
+    },
+    {
+        "id": "coastal-shell-lace",
+        "name": "Coastal Beach · Shell & Lace",
+        "templateId": "pearl-coastal",
+        "accent": "#8399ac",
+        "paper": "#f8f7f2",
+        "source": "https://demo.laceandfound.com/coastal-beach-website",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/coastal-shell-lace-reference.webp"
+    },
+    {
+        "id": "burgundy-silver-tray",
+        "name": "Burgundy · Silver Tray Suite",
+        "templateId": "royal",
+        "accent": "#621b2c",
+        "paper": "#610d22",
+        "source": "https://studiohov.my.canva.site/03/",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/burgundy-silver-tray-reference.webp"
+    },
+    {
+        "id": "retro-checkered",
+        "name": "Retro Checkered · Burgundy Editorial",
+        "templateId": "editorial",
+        "accent": "#61262d",
+        "paper": "#f7f1e8",
+        "source": "https://oct19-wedding-template-1.my.canva.site/retro-checkered-wedding-website",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/retro-checkered-reference.webp"
+    },
+    {
+        "id": "indian-splendor",
+        "name": "Indian Splendor · Burgundy & Gold",
+        "templateId": "royal",
+        "accent": "#892c38",
+        "paper": "#fff8ee",
+        "source": "https://almaviamuse.my.canva.site/demo-splendor",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/indian-splendor-reference.webp"
+    },
+    {
+        "id": "yellow-floral-envelope",
+        "name": "Yellow Floral · Golden Envelope",
+        "templateId": "botanical-arch",
+        "accent": "#c7a435",
+        "paper": "#fffdf5",
+        "source": "https://sundayinmay.my.canva.site/yellow-wedding-floral",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/yellow-floral-envelope-reference.webp"
+    },
+    {
+        "id": "vintage-ivory-suite",
+        "name": "Vintage Ivory · Lace Stationery",
+        "templateId": "heirloom",
+        "accent": "#8d806e",
+        "paper": "#fbf8f1",
+        "source": "https://sevengridmilestones.my.canva.site/vintage-wedding-website",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/vintage-ivory-suite-reference.webp"
+    },
+    {
+        "id": "dutch-still-life",
+        "name": "Dutch Still Life · Floral Save the Date",
+        "templateId": "vintage",
+        "accent": "#6f2839",
+        "paper": "#f4efe3",
+        "source": "https://democodastudio.my.canva.site/copy-of-wedding-website/",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/dutch-still-life-reference.webp"
+    },
+    {
         "id": "amalfi-limoni",
         "name": "Amalfi Limoni · Capri Tile",
         "templateId": "coastal-vow",
@@ -544,6 +676,6 @@ export function getCanvaWeddingPageStyle(wedding: Wedding): CSSProperties & Reco
     if (!design || design.id === 'sofia-sand') return {};
     const backgrounds: Record<string, string> = { white: '#ffffff', cream: '#fff8f4', satin: '#fdf5e6', paper: '#f4f1ea', minimal: '#f9f9f9', rose: '#fff5f5', linen: '#faf9f6' };
     const paper = backgrounds[wedding.background_style || ''] || design.paper;
-    const isDarkPaper = paper.toLowerCase() === '#141826';
+    const isDarkPaper = ['#141826', '#610d22'].includes(paper.toLowerCase());
     return { '--builder-paper': paper, '--builder-ink': isDarkPaper ? '#f5f1e8' : '#3b342e', '--builder-border': 'color-mix(in srgb, currentColor 20%, transparent)', backgroundColor: paper };
 }

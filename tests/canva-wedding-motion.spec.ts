@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { CANVA_WEDDING_DESIGNS } from '../src/lib/canva-wedding-designs';
 import { mockWeddingPage } from './fixtures/wedding-preview';
 
-for (const width of [390, 1440]) test(`all 48 designs reveal and navigate with motion at ${width}`, async ({ page }) => {
+for (const width of [390, 1440]) test(`all 60 designs reveal and navigate with motion at ${width}`, async ({ page }) => {
     test.setTimeout(240_000);
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });

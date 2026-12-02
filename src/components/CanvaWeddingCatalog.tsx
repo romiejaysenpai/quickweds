@@ -29,6 +29,7 @@ function categoryForDesign(design: CanvaWeddingDesign): Exclude<FilterId, 'all'>
 }
 
 const WITHOUT_ENVELOPE = new Set([
+  'secret-garden-postcards', 'retro-checkered',
     'sofia-sand', 'beach', 'sofia-gold',
     'pearls-and-pears', 'tropical-aloha', 'italian-burgundy', 'garden-green-botanical',
     'beige-editorial-neutral', 'colorful-bloom-summer', 'western-desert-romance', 'lavender-sage-floral',

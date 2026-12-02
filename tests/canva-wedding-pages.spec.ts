@@ -50,12 +50,12 @@ test('saved custom styling and thank-you restrictions apply to the artwork rende
     await expect(page.locator('footer a[href="#rsvp"]')).toHaveCount(0);
 });
 
-test('sample collection has 48 previews and blocks RSVP writes', async ({ page }) => {
+test('sample collection has 60 previews and blocks RSVP writes', async ({ page }) => {
     const writes: string[] = [];
     await page.route('**/api/**', route => { if (route.request().method() === 'POST') writes.push(route.request().url()); return route.fulfill({ json: { entries: [] } }); });
     await page.goto('/templates/canva-style');
     await expect(page.getByRole('heading', { name: 'Canva-style Wedding Pages', exact: true })).toBeVisible();
-    await expect(page.locator('article')).toHaveCount(48);
+    await expect(page.locator('article')).toHaveCount(60);
     await page.goto('/preview/canva/azzurra#rsvp');
     const form = page.locator('#rsvp form');
     await expect(form).toBeVisible();
@@ -105,16 +105,17 @@ test('dark velvet contrast, QuickWeds calendar/save-the-date/scans/details nav, 
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
 
     await page.goto('/templates/canva-style');
-    await expect(page.locator('article')).toHaveCount(48);
+    await expect(page.locator('article')).toHaveCount(60);
     await page.getByRole('tab', { name: /Luxury & Evening/ }).click();
     const luxuryCount = await page.locator('article').count();
     expect(luxuryCount).toBeGreaterThan(0);
-    expect(luxuryCount).toBeLessThan(48);
+    expect(luxuryCount).toBeLessThan(60);
     await page.getByRole('tab', { name: /All designs/ }).click();
-    await expect(page.locator('article')).toHaveCount(48);
+    await expect(page.locator('article')).toHaveCount(60);
 });
 
-test('builder selects, saves and reloads a collection design without losing custom settings', async ({ page }) => {
+for (const designId of ['azzurra', 'coastal-shell-lace', 'burgundy-silver-tray', 'secret-garden-postcards']) test(`builder selects, saves and reloads ${designId} without losing custom settings`, async ({ page }) => {
+    const design = CANVA_WEDDING_DESIGNS.find(design => design.id === designId)!;
     test.setTimeout(90_000);
     const id = '11111111-1111-4111-8111-111111111111';
     const user = { id: '22222222-2222-4222-8222-222222222222', email: 'synthetic@example.test', aud: 'authenticated', role: 'authenticated', user_metadata: {}, app_metadata: {} };
@@ -134,15 +135,15 @@ test('builder selects, saves and reloads a collection design without losing cust
     page.on('dialog', dialog => dialog.accept());
     await page.goto(`/builder?edit=${id}`);
     await page.getByRole('button', { name: 'Layout', exact: true }).click();
-    await page.getByLabel('Canva-style Wedding Pages', { exact: true }).selectOption('azzurra');
+    await page.getByLabel('Canva-style Wedding Pages', { exact: true }).selectOption(design.id);
     await page.getByRole('button', { name: 'Save Changes', exact: true }).click();
     await expect.poll(() => writes.length).toBe(1);
-    expect(writes[0]).toMatchObject({ template: 'garden', template_style: 'azzurra', font_style: 'Modern', motif_color: '#123456', section_title_font_style: 'modern-sans', bride_name: wedding.bride_name });
+    expect(writes[0]).toMatchObject({ template: design.templateId, template_style: design.id, font_style: 'Modern', motif_color: '#123456', section_title_font_style: 'modern-sans', bride_name: wedding.bride_name });
     await page.reload();
     await page.getByRole('button', { name: 'Layout', exact: true }).click();
-    await expect(page.getByLabel('Canva-style Wedding Pages', { exact: true })).toHaveValue('azzurra');
-    await page.getByRole('button', { name: 'Use original Azzurra palette & fonts', exact: true }).click();
+    await expect(page.getByLabel('Canva-style Wedding Pages', { exact: true })).toHaveValue(design.id);
+    await page.getByRole('button', { name: `Use original ${design.name} palette & fonts`, exact: true }).click();
     await page.getByRole('button', { name: 'Save Changes', exact: true }).click();
     await expect.poll(() => writes.length).toBe(2);
-    expect(writes[1]).toMatchObject({ motif_color: '#536b85', font_style: 'Calligraphy', section_title_font_style: 'default', bride_name: wedding.bride_name, story: wedding.story });
+    expect(writes[1]).toMatchObject({ motif_color: design.accent, font_style: design.fontStyle, section_title_font_style: design.titleFontStyle, bride_name: wedding.bride_name, story: wedding.story });
 });

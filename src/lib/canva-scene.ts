@@ -1,9 +1,10 @@
 export type CanvaView = 'envelope' | 'invitation' | 'story' | 'details' | 'rsvp';
 export type CanvaRegionKind = 'scene' | 'story' | 'details' | 'travel' | 'stay' | 'gift' | 'attire' | 'timeline' | 'faq';
 export type CanvaLayer = {
-    kind: 'image' | 'text'; x: number; y: number; w: number; h: number; rotate?: number; flipY?: boolean; opacity?: number;
+    kind: 'image' | 'text' | 'video' | 'countdown' | 'map' | 'rsvp'; x: number; y: number; w: number; h: number; rotate?: number; flipY?: boolean; opacity?: number;
     leadingLines?: number;
-    src?: string; maskSrc?: string; photo?: number; binding?: string; text?: string; href?: string;
+    src?: string; poster?: string; maskSrc?: string; photo?: number; binding?: string; text?: string; href?: string;
+    photoFrame?: { src: string; x: number; y: number; w: number; h: number };
     content?: { field: string; range?: [number, number] };
     fit?: 'width' | 'box';
     font?: string; fontSize?: number; lineHeight?: number; color?: string; weight?: string;
@@ -117,6 +118,7 @@ export function resolveCanvaLayerMotion(
 ): CanvaMotionSpec | undefined {
     if (layer.motion) return layer.motion;
     if (region.kind !== 'scene') return undefined;
+    if (['countdown', 'map', 'rsvp'].includes(layer.kind)) return undefined;
 
     const opacity = layer.opacity ?? 1;
     const transformed = layer.clip || layer;

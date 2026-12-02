@@ -7,7 +7,7 @@ import { mockWeddingPage } from './fixtures/wedding-preview';
 const references = CANVA_WEDDING_DESIGNS.flatMap(design => {
     if (design.id === 'sofia-sand') return [];
     const scene: CanvaScene = JSON.parse(readFileSync(`public/templates/canva-pages/${design.id}/layout.json`, 'utf8'));
-    return scene.presentation === 'reference' ? [{ design, scene }] : [];
+    return scene.presentation === 'reference' && design.source.includes('ninety4studio.com/products/') ? [{ design, scene }] : [];
 });
 
 for (const width of [390, 1440]) test(`all 14 measured references retain artwork, saved content and working pages at ${width}`, async ({ page }) => {
@@ -86,7 +86,7 @@ test('single-page references omit unavailable envelopes and keep old bookmarks u
     const pearls = page.locator('article').filter({ has: page.getByRole('heading', { name: 'Pearls & Pears · Orchard Romance', exact: true }) });
     await expect(pearls.getByRole('link', { name: 'Envelope', exact: true })).toHaveCount(0);
     await page.goto('/templates');
-    await page.getByRole('button', { name: 'Show all 48 Canva-style suites', exact: true }).click();
+    await page.getByRole('button', { name: 'Show all 60 Canva-style suites', exact: true }).click();
     const mainPearls = page.locator('article').filter({ has: page.getByRole('heading', { name: 'Pearls & Pears · Orchard Romance', exact: true }) });
     await expect(mainPearls.getByRole('link', { name: 'Envelope', exact: true })).toHaveCount(0);
     await expect(mainPearls.getByText('Envelope Reveal', { exact: true })).toHaveCount(0);

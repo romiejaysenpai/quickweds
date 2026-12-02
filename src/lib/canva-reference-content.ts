@@ -24,6 +24,7 @@ export function referenceContent(layer: CanvaLayer, wedding: Wedding): string {
         case 'story': text = wedding.story || ''; break;
         case 'quote': text = wedding.quote || ''; break;
         case 'contact': text = wedding.contact_person || ''; break;
+        case 'faq': text = notes[Number(index)]?.[part === 'question' ? 'question' : 'answer'] || ''; break;
         case 'dressCode': text = wedding.dress_code ? parseDressCodeValue(wedding.dress_code, wedding.motif_color).guests.attire : ''; break;
         case 'children': text = notes.find(note => /child|kids|adults/i.test(note.question))?.answer || ''; break;
         case 'travel': {
@@ -66,6 +67,8 @@ export function referenceContent(layer: CanvaLayer, wedding: Wedding): string {
                 ? wedding.thank_you_message || 'Thank you for celebrating with us!'
                 : 'We would love to know if you can join us. Please use our reply form to confirm your attendance and share any dietary needs or allergies. Your response will help us prepare a wonderful celebration for everyone.';
             break;
+        case 'replyPrompt': text = wedding.is_thank_you_mode ? 'Thank you for celebrating with us' : 'Kindly let us know if you can join us'; break;
+        case 'replyCaption': text = wedding.is_thank_you_mode ? wedding.thank_you_message || '' : 'we would love to celebrate with you'; break;
         case 'closing': text = wedding.is_thank_you_mode ? wedding.thank_you_message || 'Thank you for celebrating with us!' : 'We look forward to celebrating with you!'; break;
     }
     if (!content.range) return text;

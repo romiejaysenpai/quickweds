@@ -16,11 +16,12 @@ const scenes = load('src/lib/canva-scene.ts');
 const dressCode = load('src/lib/dress-code.ts');
 const reference = load('src/lib/canva-reference-content.ts', { './dress-code': dressCode });
 
-test('all 48 collection designs are distinct saved styles within existing template families', () => {
-    assert.equal(collection.CANVA_WEDDING_DESIGNS.length, 48);
-    assert.equal(new Set(collection.CANVA_WEDDING_DESIGNS.map(d => d.id)).size, 48);
+test('all 60 collection designs are distinct saved styles within existing template families', () => {
+    assert.equal(collection.CANVA_WEDDING_DESIGNS.length, 60);
+    assert.equal(new Set(collection.CANVA_WEDDING_DESIGNS.map(d => d.id)).size, 60);
     assert.equal(catalog.TEMPLATES.length, 60);
     for (const design of collection.CANVA_WEDDING_DESIGNS) {
+        assert.ok(fs.existsSync(`public${design.preview}`), `${design.id}: catalog preview`);
         assert.ok(catalog.isTemplateStyleAvailable(design.templateId, design.id));
         assert.equal(collection.getCanvaWeddingDesign({ template: design.templateId, template_style: design.id }).id, design.id);
         assert.equal(collection.getCanvaWeddingDesign({ template: 'classic', template_style: design.id }), undefined);
@@ -49,7 +50,7 @@ test('responsive design definitions have local artwork, safe masks and dynamic w
                 for (const layer of region.layers) {
                     for (const key of ['x', 'y', 'w', 'h']) assert.ok(Number.isFinite(layer[key]), `${design.id}:${key}`);
                     if (layer.binding) fields.push(layer.binding);
-                    assert.ok(!layer.href || /^#(?:envelope|invitation|story|(?:page-)?details|(?:page-)?rsvp|gift|reference-[\w-]+)$/.test(layer.href));
+                    assert.ok(!layer.href || /^#(?:envelope|invitation|story|(?:page-)?details|(?:page-)?rsvp|gift|travel|gallery|faq|reference-[\w-]+)$/.test(layer.href));
                     assert.doesNotMatch(layer.text || '', /Amanda|Robert|St\. Augustine|Villa Aurelia|WEDDING2027|2026|2027/i);
                     for (const src of [layer.src, layer.maskSrc].filter(Boolean)) {
                         assert.ok(src.startsWith('/templates/canva-pages/'));
@@ -59,7 +60,7 @@ test('responsive design definitions have local artwork, safe masks and dynamic w
                 }
             }
             assert.ok(fields.some(field => ['names', 'firstNames', 'bride', 'brideFirst'].includes(field)), design.id);
-            assert.ok(fields.some(field => ['date', 'dateCompact', 'day'].includes(field)), design.id);
+            assert.ok(fields.some(field => ['date', 'dateCompact', 'dateNumeric', 'dateShort', 'dateVenue', 'day'].includes(field)), design.id);
         }
         for (const src of manifest.assets) assert.ok(fs.existsSync(`public${src}`), src);
     }
@@ -72,13 +73,14 @@ test('measured reference layouts retain distinct artwork and editable source con
         if (scene.presentation !== 'reference') continue;
         checked += 1;
         const manifest = JSON.parse(fs.readFileSync(`public/templates/canva-pages/${design.id}/manifest.json`, 'utf8'));
-        assert.ok(manifest.panelAssets.length > 0, `${design.id}: source panels`);
+        assert.ok(manifest.panelAssets.length > 0 || manifest.assets.length > 0, `${design.id}: source artwork`);
         for (const panel of manifest.panelAssets) assert.ok(fs.existsSync(`public${panel}`), panel);
         const anchors = new Set();
         for (const page of scene.variants.desktop) for (const region of page.sections) {
             if (region.anchor) { assert.ok(!anchors.has(region.anchor), design.id); anchors.add(region.anchor); }
             for (const layer of region.layers) {
                 assert.doesNotMatch(layer.text || '', /\bNick\b|\bKelly\b|\bJoey\b|\bMickey\b|Amsterdam|123455678|put the address here/i, design.id);
+                if (design.id === 'yellow-floral-envelope') assert.doesNotMatch(layer.text || '', /^[FA]$/, 'Fan monogram uses the saved initials');
                 if (layer.content?.range) {
                     assert.ok(layer.content.range[0] >= 0 && layer.content.range[1] <= 1);
                     assert.ok(layer.content.range[1] > layer.content.range[0]);
@@ -92,7 +94,7 @@ test('measured reference layouts retain distinct artwork and editable source con
         }
         assert.ok(fs.readFileSync(`public${scene.fonts}`, 'utf8').includes('@font-face'));
     }
-    assert.equal(checked, 14);
+    assert.equal(checked, 26);
 });
 
 test('reference copy uses saved story, itinerary, contact and attire without exposing notification email', () => {
@@ -181,6 +183,10 @@ test('motion preserves artwork transparency, clipped rotations and explicit chor
             if (region.kind !== 'scene') continue;
             for (const [index, layer] of region.layers.entries()) {
                 const motion = scenes.resolveCanvaLayerMotion(layer, region, page.view, index);
+                if (['rsvp', 'map', 'countdown'].includes(layer.kind)) {
+                    assert.equal(motion, undefined, `${design.id}: guest tools stay steady`);
+                    continue;
+                }
                 assert.ok(motion.duration > 0 && motion.duration <= 1000, design.id);
                 assert.ok(motion.delay <= 440, design.id);
                 assert.equal(motion.keyframes.at(-1).opacity, layer.opacity ?? 1, design.id);

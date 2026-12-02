@@ -91,9 +91,10 @@ interface SharedNewSectionsProps {
     wedding: Wedding;
     isExpired: boolean;
     id: string;
+    showRsvp?: boolean;
 }
 
-export function SharedNewSections({ wedding, isExpired, id }: SharedNewSectionsProps) {
+export function SharedNewSections({ wedding, isExpired, id, showRsvp = true }: SharedNewSectionsProps) {
     const partyMembers = parseWeddingParty(wedding);
     const visual = getTemplateVisualProfile(wedding.template || 'classic', wedding.motif_color || '#D16C78', false, wedding.card_style);
 
@@ -150,7 +151,7 @@ export function SharedNewSections({ wedding, isExpired, id }: SharedNewSectionsP
                 </div>
             )}
             {/* If thank you mode is on, the celebration has ended; omit active RSVP form */}
-            {!wedding.is_thank_you_mode && (
+            {!wedding.is_thank_you_mode && showRsvp && (
                 <RSVPSection wedding={wedding} isExpired={isExpired} />
             )}
         </div>
