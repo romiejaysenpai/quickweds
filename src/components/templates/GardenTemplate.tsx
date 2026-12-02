@@ -59,7 +59,7 @@ export default function GardenTemplate({ wedding, gallery, isExpired }: Template
                         {/* Bespoke Wildflower Meadow Crest */}
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                            src={TEMPLATE_ELEMENT_ASSETS.meadowWreath}
+                            src={TEMPLATE_ELEMENT_ASSETS.gardenMeadow}
                             alt=""
                             aria-hidden="true"
                             className="mx-auto w-44 sm:w-52 -mt-6 opacity-90 drop-shadow-sm"
@@ -94,7 +94,7 @@ export default function GardenTemplate({ wedding, gallery, isExpired }: Template
                                 wedding={wedding}
                                 gallery={gallery}
                                 src={portrait}
-                                ornamentSrc={TEMPLATE_ELEMENT_ASSETS.meadowWreath}
+                                ornamentSrc={TEMPLATE_ELEMENT_ASSETS.gardenMeadow}
                                 className="h-full w-full"
                             />
                         </div>

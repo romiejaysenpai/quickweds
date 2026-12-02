@@ -115,7 +115,8 @@ export default function GiftSection({ wedding, invert = false, id }: GiftSection
 
     return (
         <section data-wedding-section="gift" id={id} className={`py-16 md:py-24 relative z-10 overflow-x-clip ${visual.sectionClass}`} style={visual.sectionStyle}>
-            <div className="max-w-5xl mx-auto px-4 md:px-8">
+            <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="corner-top-right" />
+            <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8">
                 <motion.div
                     initial={{ opacity: 0, y: 36 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -132,7 +133,7 @@ export default function GiftSection({ wedding, invert = false, id }: GiftSection
                     <p className={`text-base md:text-lg leading-relaxed max-w-2xl mx-auto opacity-85 break-words px-4 ${visual.bodyClass}`}>
                         Your presence is our greatest joy. If you wish to honor us with a gift, our registries and wishes are shared below.
                     </p>
-                    <div data-wedding-divider="true" className={`mx-auto mt-6 ${visual.dividerClass}`} />
+                    <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="divider" className="mt-4" />
                 </motion.div>
 
                 <div className="flex flex-col lg:flex-row gap-6 md:gap-8 items-start">
@@ -198,7 +199,7 @@ export default function GiftSection({ wedding, invert = false, id }: GiftSection
                                             </div>
                                         )}
                                         {wedding.gift_account_number && (
-                                            <div data-wedding-card="true" className={`p-4 sm:p-5 border ${insetClass} ${isSharp ? 'rounded-none' : 'rounded-2xl'}`}>
+                                            <div data-gift-account="true" className="border-t border-current/10 pt-5">
                                                 <p className={`text-[11px] uppercase tracking-[0.24em] font-medium mb-2 ${labelClass}`}>Account Number</p>
                                                 <div className="flex flex-wrap items-center justify-between gap-3">
                                                     <p className="font-mono text-base md:text-lg select-all font-medium [overflow-wrap:anywhere]">
@@ -231,7 +232,7 @@ export default function GiftSection({ wedding, invert = false, id }: GiftSection
 
                         {/* Gift Registry Links */}
                         {registryLinks.length > 0 && (
-                            <motion.div data-wedding-card="true"
+                            <motion.div data-wedding-card="true" data-gift-list="true"
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
@@ -270,7 +271,7 @@ export default function GiftSection({ wedding, invert = false, id }: GiftSection
                         )}
 
                         {paymentLinks.length > 0 && (
-                            <motion.div data-wedding-card="true"
+                            <motion.div data-wedding-card="true" data-gift-list="true"
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
@@ -305,7 +306,7 @@ export default function GiftSection({ wedding, invert = false, id }: GiftSection
                         )}
 
                         {cashFunds.length > 0 && (
-                            <motion.div data-wedding-card="true"
+                            <motion.div data-wedding-card="true" data-gift-list="true"
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
@@ -367,16 +368,14 @@ export default function GiftSection({ wedding, invert = false, id }: GiftSection
                                 </div>
 
                                 <div className="relative z-10 mx-auto mt-7 max-w-[220px]">
-                                    <div data-wedding-overlay="true" className={`bg-white p-3 shadow-[0_14px_40px_rgba(0,0,0,0.14)] ${isSharp ? 'rounded-none' : 'rounded-2xl'}`}>
-                                        <div className={`bg-white p-2.5 ring-1 ring-black/10 ${isSharp ? 'rounded-none' : 'rounded-xl'}`}>
-                                            <img
-                                                src={wedding.gift_qr_image}
-                                                alt="Payment QR code for digital gifting"
-                                                className="aspect-square h-auto w-full bg-white object-contain opacity-100"
-                                                loading="lazy"
-                                                decoding="async"
-                                            />
-                                        </div>
+                                    <div data-wedding-overlay="true" data-gift-qr="true" className={`border border-black/10 bg-white p-4 ${isSharp ? 'rounded-none' : 'rounded-lg'}`}>
+                                        <img
+                                            src={wedding.gift_qr_image}
+                                            alt="Payment QR code for digital gifting"
+                                            className="aspect-square h-auto w-full bg-white object-contain opacity-100"
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
                                     </div>
                                     <div className="mt-4 flex justify-center">
                                         <button

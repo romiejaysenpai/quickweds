@@ -67,7 +67,7 @@ export default function VelureEditorialTemplate({ wedding, gallery, isExpired }:
         {/* Bespoke silk chiffon & peony accent corner on desktop */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+          src={TEMPLATE_ELEMENT_ASSETS.velureOlive}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -top-4 -right-6 hidden w-44 rotate-6 object-contain opacity-65 sm:block md:w-52"
@@ -126,7 +126,7 @@ export default function VelureEditorialTemplate({ wedding, gallery, isExpired }:
               wedding={wedding}
               gallery={gallery}
               src={heroImage}
-              ornamentSrc={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+              ornamentSrc={TEMPLATE_ELEMENT_ASSETS.velureOlive}
               imgClassName="h-full w-full object-cover"
             />
             {heroImage ? (

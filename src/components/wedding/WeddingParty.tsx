@@ -7,6 +7,9 @@ import { getSectionTitleStyle, getTemplateVisualProfile } from '@/lib/theme-engi
 import { motion } from 'framer-motion';
 import SafeWeddingImage from './SafeWeddingImage';
 import { SectionTemplateElement } from './SectionTemplateElement';
+import TemplateFrame from '@/components/templates/TemplateFrame';
+import { getTemplateDesignFamily, usesQuietSectionOrnaments } from '@/lib/template-design';
+import { TEMPLATE_FINISH_ASSETS } from '@/lib/template-finish-assets';
 
 interface WeddingPartySectionProps {
     members: WeddingPartyMember[];
@@ -35,7 +38,7 @@ export default function WeddingPartySection({ members, wedding }: WeddingPartySe
     const visual = getTemplateVisualProfile(wedding.template || 'classic', wedding.motif_color || '#D16C78', false, wedding.card_style);
     const titleStyle = getSectionTitleStyle(wedding, visual.headingClass);
     const motifColor = wedding.motif_color || '#D16C78';
-    const invitationStyle = getEntourageInvitationStyle(visual, motifColor, wedding.template || 'classic');
+    const invitationStyle = getEntourageInvitationStyle(visual, motifColor);
     const hasPhotos = visibleMembers.some((member) => Boolean(member.photo));
     const roleGroups = Array.from(new Set(visibleMembers.map((member) => member.role || 'Wedding Party')));
 
@@ -88,16 +91,20 @@ export default function WeddingPartySection({ members, wedding }: WeddingPartySe
     return (
         <section data-wedding-section="entourage" id="entourage" className={`relative px-4 py-16 sm:px-5 md:py-24 ${visual.sectionClass}`} style={visual.sectionStyle}>
             <div className={`pointer-events-none absolute inset-0 overflow-hidden ${invitationStyle.overlayClass}`}>
-                <div className={invitationStyle.cornerTopClass} style={{ borderColor: `${motifColor}55` }} />
-                <div className={invitationStyle.cornerBottomClass} style={{ borderColor: `${motifColor}55` }} />
                 <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="corner-top-right" />
                 <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="corner-bottom-left" />
             </div>
 
             <div className="relative mx-auto max-w-5xl">
-                <div data-wedding-card="true" className={`relative mx-auto overflow-hidden px-5 py-14 text-center sm:px-10 md:px-14 md:py-16 ${invitationStyle.paperClass}`} style={invitationStyle.paperStyle}>
-                    <div className="pointer-events-none absolute inset-x-8 top-7 h-px opacity-70" style={{ background: invitationStyle.ruleGradient }} />
-                    <div className="pointer-events-none absolute inset-x-8 bottom-7 h-px opacity-70" style={{ background: invitationStyle.ruleGradient }} />
+                <div data-wedding-card="true" className={`relative isolate mx-auto overflow-hidden px-5 py-14 text-center sm:px-10 md:px-14 md:py-16 ${invitationStyle.paperClass} wedding-family-card`} style={invitationStyle.paperStyle}>
+                    {invitationStyle.paperTexture && (
+                        <span aria-hidden="true" data-template-finish="entourageMaterial" className="pointer-events-none absolute inset-0 -z-10" style={{ backgroundImage: `url("${invitationStyle.paperTexture}")`, backgroundSize: '256px 256px', opacity: invitationStyle.textureOpacity }} />
+                    )}
+                    {(!wedding.card_style || wedding.card_style === 'default') && !usesQuietSectionOrnaments(wedding.template) && (
+                        <TemplateFrame variant={getTemplateDesignFamily(wedding.template) === 'gilded' ? wedding.template === 'artdeco' ? 'deco' : 'gilded' : 'ink'} className="inset-3 opacity-40" />
+                    )}
+                    <div data-entourage-rule="true" className="pointer-events-none absolute inset-x-8 top-7 h-px opacity-70" style={{ background: invitationStyle.ruleGradient }} />
+                    <div data-entourage-rule="true" className="pointer-events-none absolute inset-x-8 bottom-7 h-px opacity-70" style={{ background: invitationStyle.ruleGradient }} />
 
                     <div className="relative mx-auto mb-11 max-w-3xl">
                         <div className="mb-5 flex items-center justify-center gap-4">
@@ -158,51 +165,34 @@ export default function WeddingPartySection({ members, wedding }: WeddingPartySe
 type EntourageInvitationStyle = {
     paperClass: string;
     paperStyle?: CSSProperties;
+    paperTexture?: string;
+    textureOpacity?: number;
     overlayClass: string;
     introClass: string;
     roleClass: string;
     nameClass: string;
     bioClass: string;
     listFrameClass: string;
-    secondColumnClass: string;
     dividerClass: string;
-    lineClass: string;
     footerClass: string;
-    centerMarkClass: string;
-    centerGlyph: string;
-    ornamentGlyph: string;
-    ornamentOneClass: string;
-    ornamentTwoClass: string;
-    cornerTopClass: string;
-    cornerBottomClass: string;
     ruleGradient: string;
 };
 
-function getEntourageInvitationStyle(visual: ReturnType<typeof getTemplateVisualProfile>, motifColor: string, template: string): EntourageInvitationStyle {
-    const normalizedTemplate = template.toLowerCase();
-    const baseCorner = 'absolute h-24 w-24 opacity-70';
+function getEntourageInvitationStyle(visual: ReturnType<typeof getTemplateVisualProfile>, motifColor: string): EntourageInvitationStyle {
 
     if (visual.mood === 'dark') {
         return {
             paperClass: 'border border-primary/35 bg-black/30 text-white shadow-[0_30px_90px_rgba(0,0,0,0.42)] backdrop-blur-xl',
-            paperStyle: { backgroundImage: `linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)), radial-gradient(circle at 50% 0%, ${motifColor}22, transparent 38%)` },
+            paperTexture: TEMPLATE_FINISH_ASSETS.silk.src,
+            textureOpacity: .06,
             overlayClass: 'opacity-80',
             introClass: 'text-white/72',
             roleClass: 'text-primary/85',
             nameClass: 'text-white',
             bioClass: 'text-white/62',
             listFrameClass: 'border-y border-primary/25 py-4',
-            secondColumnClass: 'md:border-l md:border-primary/20 md:pl-12',
             dividerClass: 'border-white/14',
-            lineClass: 'py-5',
             footerClass: 'text-white/55',
-            centerMarkClass: 'font-serif text-xl',
-            centerGlyph: normalizedTemplate === 'artdeco' ? '◇' : '✧',
-            ornamentGlyph: normalizedTemplate === 'artdeco' ? '◆' : '♛',
-            ornamentOneClass: 'absolute left-[8%] top-16 text-5xl opacity-20',
-            ornamentTwoClass: 'absolute bottom-14 right-[9%] text-6xl opacity-20',
-            cornerTopClass: `${baseCorner} left-6 top-6 border-l border-t`,
-            cornerBottomClass: `${baseCorner} bottom-6 right-6 border-b border-r`,
             ruleGradient: `linear-gradient(90deg, transparent, ${motifColor}99, transparent)`,
         };
     }
@@ -210,24 +200,17 @@ function getEntourageInvitationStyle(visual: ReturnType<typeof getTemplateVisual
     if (visual.mood === 'editorial') {
         return {
             paperClass: 'rounded-none border-y border-black/15 bg-white text-neutral-950 shadow-none',
-            paperStyle: { backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.035) 1px, transparent 1px), linear-gradient(180deg, #ffffff 0%, ${motifColor}08 100%)`, backgroundSize: '54px 54px, auto' },
+            paperStyle: { backgroundImage: `linear-gradient(180deg, #ffffff 0%, ${motifColor}08 100%)` },
+            paperTexture: TEMPLATE_FINISH_ASSETS.grid.src,
+            textureOpacity: .035,
             overlayClass: 'opacity-60',
             introClass: 'text-neutral-600',
             roleClass: 'text-neutral-500',
             nameClass: 'text-neutral-950',
             bioClass: 'text-neutral-500',
             listFrameClass: 'border-y border-black/10 py-3',
-            secondColumnClass: 'md:border-l md:border-black/10 md:pl-12',
             dividerClass: 'border-black/10',
-            lineClass: 'py-4',
             footerClass: 'text-neutral-500',
-            centerMarkClass: 'font-serif text-xl',
-            centerGlyph: '—',
-            ornamentGlyph: 'No.',
-            ornamentOneClass: 'absolute left-[6%] top-20 font-serif text-7xl opacity-10',
-            ornamentTwoClass: 'absolute bottom-16 right-[7%] font-serif text-5xl opacity-10',
-            cornerTopClass: `${baseCorner} left-7 top-7 border-l border-t`,
-            cornerBottomClass: `${baseCorner} bottom-7 right-7 border-b border-r`,
             ruleGradient: 'linear-gradient(90deg, transparent, rgba(0,0,0,0.28), transparent)',
         };
     }
@@ -235,24 +218,16 @@ function getEntourageInvitationStyle(visual: ReturnType<typeof getTemplateVisual
     if (visual.mood === 'cinematic') {
         return {
             paperClass: 'rounded-none border border-white/15 bg-[#101010]/82 text-white shadow-[0_30px_100px_rgba(0,0,0,0.45)]',
-            paperStyle: { backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0.04) 0%, transparent 42%), repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 18px)` },
+            paperTexture: TEMPLATE_FINISH_ASSETS.filmGrain.src,
+            textureOpacity: .09,
             overlayClass: 'opacity-70',
             introClass: 'text-white/70',
             roleClass: 'text-primary/90',
             nameClass: 'text-white',
             bioClass: 'text-white/58',
             listFrameClass: 'border-y border-white/15 py-4',
-            secondColumnClass: 'md:border-l md:border-white/10 md:pl-12',
             dividerClass: 'border-white/12',
-            lineClass: 'py-5',
             footerClass: 'text-white/55',
-            centerMarkClass: 'font-serif text-xl',
-            centerGlyph: '◌',
-            ornamentGlyph: '●',
-            ornamentOneClass: 'absolute left-[10%] top-20 text-5xl opacity-15',
-            ornamentTwoClass: 'absolute bottom-16 right-[10%] text-5xl opacity-15',
-            cornerTopClass: `${baseCorner} left-6 top-6 border-l border-t`,
-            cornerBottomClass: `${baseCorner} bottom-6 right-6 border-b border-r`,
             ruleGradient: `linear-gradient(90deg, transparent, ${motifColor}88, transparent)`,
         };
     }
@@ -267,17 +242,8 @@ function getEntourageInvitationStyle(visual: ReturnType<typeof getTemplateVisual
             nameClass: 'text-[#403837]',
             bioClass: 'text-[#7c6d69]',
             listFrameClass: 'py-2',
-            secondColumnClass: 'md:border-l md:border-primary/12 md:pl-12',
             dividerClass: 'border-primary/12',
-            lineClass: 'py-5',
             footerClass: 'text-[#7c6d69]',
-            centerMarkClass: 'font-serif text-2xl',
-            centerGlyph: visual.ornament === 'tropical' ? '✺' : '❦',
-            ornamentGlyph: visual.ornament === 'tropical' ? '✹' : '❧',
-            ornamentOneClass: 'absolute left-[7%] top-14 rotate-[-12deg] text-7xl opacity-15',
-            ornamentTwoClass: 'absolute bottom-12 right-[8%] rotate-12 text-7xl opacity-15',
-            cornerTopClass: `${baseCorner} left-6 top-6 rounded-tl-[2rem] border-l border-t`,
-            cornerBottomClass: `${baseCorner} bottom-6 right-6 rounded-br-[2rem] border-b border-r`,
             ruleGradient: `linear-gradient(90deg, transparent, ${motifColor}66, transparent)`,
         };
     }
@@ -292,17 +258,8 @@ function getEntourageInvitationStyle(visual: ReturnType<typeof getTemplateVisual
             nameClass: 'text-[#483a31]',
             bioClass: 'text-[#826f63]',
             listFrameClass: 'border-y border-[#8f7766]/20 py-4',
-            secondColumnClass: 'md:border-l md:border-[#8f7766]/18 md:pl-12',
             dividerClass: 'border-[#8f7766]/18',
-            lineClass: 'py-5',
             footerClass: 'text-[#826f63]',
-            centerMarkClass: 'font-serif text-2xl',
-            centerGlyph: '✥',
-            ornamentGlyph: '✤',
-            ornamentOneClass: 'absolute left-[7%] top-16 text-6xl opacity-15',
-            ornamentTwoClass: 'absolute bottom-12 right-[8%] text-6xl opacity-15',
-            cornerTopClass: `${baseCorner} left-6 top-6 border-l border-t`,
-            cornerBottomClass: `${baseCorner} bottom-6 right-6 border-b border-r`,
             ruleGradient: 'linear-gradient(90deg, transparent, rgba(143,119,102,0.45), transparent)',
         };
     }
@@ -316,17 +273,8 @@ function getEntourageInvitationStyle(visual: ReturnType<typeof getTemplateVisual
         nameClass: 'text-[#4A4444]',
         bioClass: 'text-[#81716e]',
         listFrameClass: 'py-2',
-        secondColumnClass: 'md:border-l md:border-primary/12 md:pl-12',
         dividerClass: 'border-primary/12',
-        lineClass: 'py-5',
         footerClass: 'text-[#81716e]',
-        centerMarkClass: 'font-serif text-2xl',
-        centerGlyph: '✧',
-        ornamentGlyph: '✦',
-        ornamentOneClass: 'absolute left-[8%] top-16 text-6xl opacity-15',
-        ornamentTwoClass: 'absolute bottom-14 right-[8%] text-6xl opacity-15',
-        cornerTopClass: `${baseCorner} left-6 top-6 rounded-tl-[1.5rem] border-l border-t`,
-        cornerBottomClass: `${baseCorner} bottom-6 right-6 rounded-br-[1.5rem] border-b border-r`,
         ruleGradient: `linear-gradient(90deg, transparent, ${motifColor}66, transparent)`,
     };
 }

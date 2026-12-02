@@ -55,7 +55,7 @@ export default function CelestialTemplate({ wedding, gallery, isExpired }: Templ
             {!hasBackgroundChoice && (
                 <>
                     <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/10 via-indigo-950/20 to-slate-950" />
-                    <div className="fixed inset-0 pointer-events-none opacity-40 bg-[radial-gradient(#fde047_1px,transparent_1px)] [background-size:48px_48px]" />
+                    <div aria-hidden="true" className="qw-star-field fixed inset-0 pointer-events-none opacity-20" />
                 </>
             )}
 

@@ -100,6 +100,22 @@
 }
 .theme.theme [data-wedding-navigation] :where(span, svg) { color: inherit !important; }
 .theme.theme [data-wedding-footer] { border-color: var(--invitation-border); }
+.theme.theme > :is([data-wedding-section], [data-wedding-footer]) {
+    width: calc(100% - 32px);
+    max-width: 520px;
+}
+.theme.theme > [data-wedding-footer] {
+    border-end-start-radius: var(--section-top-radius);
+    border-end-end-radius: var(--section-top-radius);
+    border-bottom: var(--section-rule-width) var(--section-rule-style) var(--invitation-border);
+    margin-bottom: 24px;
+}
+@media (min-width: 768px) {
+    .theme.theme > :is([data-wedding-section], [data-wedding-footer]) { max-width: 860px; }
+}
+@media (min-width: 1024px) {
+    .theme.theme > :is([data-wedding-section], [data-wedding-footer]) { max-width: 1080px; }
+}
 .theme.theme [data-wedding-footer] :where(p, a) { color: var(--invitation-ink) !important; }
 @media(max-width:540px) { .theme.theme > [data-wedding-section], .theme.theme > [data-wedding-footer] { max-width: 100%; } }
 
@@ -110,7 +126,7 @@
 .theme.theme [data-wedding-media-control] :where(p, span):not([data-wedding-overlay] *) { color: var(--invitation-ink) !important; }
 .theme.theme [data-wedding-media-control] [data-wedding-overlay] { background: var(--invitation-action) !important; color: var(--invitation-on-action) !important; }
 
-.theme.theme [data-wedding-footer] img { filter: grayscale(1) brightness(.3) !important; }
+.theme.theme [data-wedding-footer] img[data-quickweds-brand] { filter: grayscale(1) brightness(.3) !important; }
 .theme.theme h2[class~='text-transparent'] { color: transparent !important; }
 
 .theme.theme :where([data-wedding-control='primary'], [data-wedding-control='secondary']) { min-height: 44px; }
@@ -211,37 +227,8 @@
     border-start-start-radius: var(--section-top-radius);
     border-start-end-radius: var(--section-top-radius);
 }
-.theme.theme [data-wedding-section] h2::after {
-    content: '';
-    display: block;
-    width: var(--section-ornament-width);
-    height: 7px;
-    margin: 18px auto 0;
-    border-block: 1px solid var(--invitation-border);
-    border-radius: var(--section-ornament-radius);
-    pointer-events: none;
-}
-.theme[data-invitation-decoration='leaves'] [data-wedding-section] h2::after {
-    width: 34px;
-    height: 12px;
-    border-radius: 100% 0 100% 0;
-    background: color-mix(in srgb, var(--invitation-motif) 10%, transparent);
-}
-.theme[data-invitation-decoration='flowers'] [data-wedding-section] h2::after {
-    width: 52px;
-    height: 10px;
-    border: 0;
-    background: radial-gradient(circle at 50% 50%, var(--invitation-motif) 0 2px, transparent 2.5px), linear-gradient(var(--invitation-border), var(--invitation-border)) left center / 18px 1px no-repeat, linear-gradient(var(--invitation-border), var(--invitation-border)) right center / 18px 1px no-repeat;
-}
-.theme[data-invitation-decoration='none'] [data-wedding-section] h2::after,
-.theme[data-invitation-theme='editorial'] [data-wedding-section] h2::after,
-.theme[data-invitation-theme='monochrome-collage'] [data-wedding-section] h2::after {
-    height: 1px;
-    width: 32px;
-    border: 0;
-    border-radius: 0;
-    background: var(--invitation-border);
-}
+/* Shared headings already render a template divider; do not stack another
+   pseudo-element ornament beneath the same heading. */
 
 /* Progressive enhancement: visible content remains usable without scroll timelines.
    Only headings move, so form focus, maps and photo dialogs retain stable geometry. */

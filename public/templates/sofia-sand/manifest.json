@@ -1,0 +1,216 @@
+{
+  "source": "https://studiocreativethings.my.canva.site/sofia-website-16-01-multipage-sand/home",
+  "note": "Decorative layers and font files from the user-provided published reference. Names, dates, photos, wedding copy, and RSVP are rendered from builder data.",
+  "assets": [
+    {
+      "key": "worldMap",
+      "src": "/templates/sofia-sand/world-map.webp",
+      "original": "home-00.jpg",
+      "bytes": 39476
+    },
+    {
+      "key": "compass",
+      "src": "/templates/sofia-sand/compass.svg",
+      "original": "home-01.svg",
+      "bytes": 8559
+    },
+    {
+      "key": "suitcaseHeart",
+      "src": "/templates/sofia-sand/suitcase-heart.svg",
+      "original": "home-02.svg",
+      "bytes": 688
+    },
+    {
+      "key": "stripeDivider",
+      "src": "/templates/sofia-sand/stripe-divider.webp",
+      "original": "home-03.png",
+      "bytes": 235718
+    },
+    {
+      "key": "flightDivider",
+      "src": "/templates/sofia-sand/flight-divider.svg",
+      "original": "home-04.svg",
+      "bytes": 1110
+    },
+    {
+      "key": "paper",
+      "src": "/templates/sofia-sand/paper.webp",
+      "original": "home-05.jpg",
+      "bytes": 184412
+    },
+    {
+      "key": "envelopeBack",
+      "src": "/templates/sofia-sand/envelope-back.webp",
+      "original": "home-06.png",
+      "bytes": 29074
+    },
+    {
+      "key": "passportShadow",
+      "src": "/templates/sofia-sand/passport-shadow.webp",
+      "original": "home-07.png",
+      "bytes": 110216
+    },
+    {
+      "key": "passportCover",
+      "src": "/templates/sofia-sand/passport-cover.webp",
+      "original": "home-08.png",
+      "bytes": 79712
+    },
+    {
+      "key": "italy",
+      "src": "/templates/sofia-sand/italy.svg",
+      "original": "home-09.svg",
+      "bytes": 28251
+    },
+    {
+      "key": "flightHeart",
+      "src": "/templates/sofia-sand/flight-heart.svg",
+      "original": "home-10.svg",
+      "bytes": 16057
+    },
+    {
+      "key": "stampPack",
+      "src": "/templates/sofia-sand/stamp-pack.svg",
+      "original": "home-11.svg",
+      "bytes": 20975
+    },
+    {
+      "key": "stampInvited",
+      "src": "/templates/sofia-sand/stamp-invited.webp",
+      "original": "home-12.png",
+      "bytes": 80856
+    },
+    {
+      "key": "stampHeart",
+      "src": "/templates/sofia-sand/stamp-heart.webp",
+      "original": "home-13.png",
+      "bytes": 59558
+    },
+    {
+      "key": "envelopeFront",
+      "src": "/templates/sofia-sand/envelope-front.webp",
+      "original": "home-14.png",
+      "bytes": 8030
+    },
+    {
+      "key": "waxSeal",
+      "src": "/templates/sofia-sand/wax-seal.webp",
+      "original": "home-15.png",
+      "bytes": 154212
+    },
+    {
+      "key": "passportOpen",
+      "src": "/templates/sofia-sand/passport-open.webp",
+      "original": "home-16.png",
+      "bytes": 176266
+    },
+    {
+      "key": "fingerprint",
+      "src": "/templates/sofia-sand/fingerprint.webp",
+      "original": "home-18.png",
+      "bytes": 158864
+    },
+    {
+      "key": "boardingPass",
+      "src": "/templates/sofia-sand/boarding-pass.webp",
+      "original": "home-19.png",
+      "bytes": 33020
+    },
+    {
+      "key": "stampSuitcase",
+      "src": "/templates/sofia-sand/stamp-suitcase.webp",
+      "original": "home-20.png",
+      "bytes": 61558
+    },
+    {
+      "key": "landscapeFrame",
+      "src": "/templates/sofia-sand/landscape-frame.webp",
+      "original": "home-21.png",
+      "bytes": 35210
+    },
+    {
+      "key": "heartDivider",
+      "src": "/templates/sofia-sand/heart-divider.svg",
+      "original": "home-23.svg",
+      "bytes": 664
+    },
+    {
+      "key": "portraitFrame",
+      "src": "/templates/sofia-sand/portrait-frame.webp",
+      "original": "home-25.png",
+      "bytes": 31488
+    },
+    {
+      "key": "tornNote",
+      "src": "/templates/sofia-sand/torn-note.webp",
+      "original": "home-28.png",
+      "bytes": 32380
+    },
+    {
+      "key": "luggageTag",
+      "src": "/templates/sofia-sand/luggage-tag.webp",
+      "original": "home-29.png",
+      "bytes": 99380
+    },
+    {
+      "key": "ceremony",
+      "src": "/templates/sofia-sand/ceremony.svg",
+      "original": "details-01.svg",
+      "bytes": 6036
+    },
+    {
+      "key": "reception",
+      "src": "/templates/sofia-sand/reception.svg",
+      "original": "details-02.svg",
+      "bytes": 11577
+    },
+    {
+      "key": "gift",
+      "src": "/templates/sofia-sand/gift.svg",
+      "original": "details-04.svg",
+      "bytes": 2173
+    },
+    {
+      "key": "glasses",
+      "src": "/templates/sofia-sand/glasses.svg",
+      "original": "details-06.svg",
+      "bytes": 3892
+    },
+    {
+      "key": "script",
+      "src": "/templates/sofia-sand/script.woff",
+      "source": "https://studiocreativethings.my.canva.site/sofia-website-16-01-multipage-sand/_assets/fonts/2bdc6fc1da475ddf3092b291a55f70c0.woff",
+      "bytes": 83092
+    },
+    {
+      "key": "serif",
+      "src": "/templates/sofia-sand/serif.woff2",
+      "source": "https://studiocreativethings.my.canva.site/sofia-website-16-01-multipage-sand/_assets/fonts/5ff8dda107f94f00944ba9a5d6988867.woff2",
+      "bytes": 51276
+    },
+    {
+      "key": "sans",
+      "src": "/templates/sofia-sand/sans.woff2",
+      "source": "https://studiocreativethings.my.canva.site/sofia-website-16-01-multipage-sand/_assets/fonts/881b8da5ad9b82b143ab37dcdf069c4c.woff2",
+      "bytes": 89932
+    },
+    {
+      "key": "mono",
+      "src": "/templates/sofia-sand/mono.woff2",
+      "source": "https://studiocreativethings.my.canva.site/sofia-website-16-01-multipage-sand/_assets/fonts/3a529a8c7ecb05f327ae96f3e0fb1912.woff2",
+      "bytes": 74808
+    },
+    {
+      "key": "serifBold",
+      "src": "/templates/sofia-sand/serif-bold.woff2",
+      "source": "https://studiocreativethings.my.canva.site/sofia-website-16-01-multipage-sand/_assets/fonts/2969256c22fb5b634191a3801b8b99cc.woff2",
+      "bytes": 52180
+    },
+    {
+      "key": "sansBold",
+      "src": "/templates/sofia-sand/sans-bold.woff2",
+      "source": "https://studiocreativethings.my.canva.site/sofia-website-16-01-multipage-sand/_assets/fonts/527cd5a6be21d4e008281f52ae03e6de.woff2",
+      "bytes": 90080
+    }
+  ]
+}

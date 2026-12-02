@@ -1,0 +1,227 @@
+@font-face { font-family: 'Sofia Script'; src: url('/templates/sofia-sand/script.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Sofia Serif'; src: url('/templates/sofia-sand/serif.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Sofia Sans'; src: url('/templates/sofia-sand/sans.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Sofia Serif'; src: url('/templates/sofia-sand/serif-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Sofia Sans'; src: url('/templates/sofia-sand/sans-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Sofia Mono'; src: url('/templates/sofia-sand/mono.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+
+.root { background: var(--builder-paper); color: var(--builder-ink); font-family: var(--builder-body-font); overflow-wrap: anywhere; --sofia-script: var(--builder-title-font, 'Sofia Script', cursive); }
+.root [hidden] { display: none !important; }
+.root :is(a, button) { -webkit-tap-highlight-color: transparent; }
+.root :is(a, button):focus-visible { outline: 2px solid var(--builder-link); outline-offset: 5px; }
+.root :is(p, h1, h2, h3, dd) { overflow-wrap: anywhere; }
+.root h2 { font-weight: 400; }
+.root.root section { min-height: 0; }
+.root :global([data-sofia-artwork]) { display: block; pointer-events: none; user-select: none; object-fit: contain; }
+.skipLink { position: absolute; left: 16px; top: -80px; z-index: 100; padding: 12px; background: var(--builder-paper); }
+.skipLink:focus { top: 12px; }
+.hero.hero { background: var(--builder-paper) url('/templates/sofia-sand/world-map.webp') center / cover no-repeat; padding: 75px 20px 40px; min-height: 0; height: auto; text-align: center; }
+.compass { position: relative; width: min(456px, 90%); margin: auto; aspect-ratio: 457 / 494; }
+.compass > img { width: 100%; height: 100%; }
+.initials { position: absolute; inset: 34% 30% 32%; display: grid; place-items: center; color: var(--sofia-logo-ink); }
+.initials > span { display: block; font: 46px/1.7 var(--builder-heading-font); text-align: center; max-width: 100%; }
+.initials .letterMonogram { position: relative; width: 100%; height: 100%; }
+.letterMonogram i { position: absolute; font-style: normal; }
+.letterMonogram i:first-child { left: 15%; top: -5%; }
+.letterMonogram i:last-child { right: 28%; bottom: -5%; }
+.letterMonogram small { position: absolute; right: 10%; top: 28%; font-size: 22px; }
+.names { margin: -8px auto 0; max-width: 1150px; font: 400 88px/1.36 var(--builder-heading-font); color: var(--builder-ink); text-wrap: balance; }
+.ampersand { white-space: pre; }
+.heroDate { margin: 26px auto 0; max-width: 90%; font: 700 18.667px/1.4 var(--font-serif); text-transform: uppercase; letter-spacing: .3em; opacity: .68; }
+.heroReply { display: inline-grid; place-items: center; width: 64px; min-height: 44px; margin-top: 45px; opacity: .65; transition: opacity 180ms ease; }
+.heroReply > img { width: 54px; height: 31px; }
+.heroReply:hover { opacity: 1; }
+.welcome { text-align: center; padding: 70px 24px 24px; }
+.welcome h2 { max-width: 1000px; margin: auto; font: 400 clamp(23px, 2.1vw, 30px)/1.5 var(--font-serif); text-transform: uppercase; letter-spacing: .12em; }
+.welcome > p { max-width: 780px; margin: 44px auto 0; font-size: 20px; line-height: 1.5; }
+.welcome .destinationLine { font: 400 24px/1.5 var(--font-serif); letter-spacing: .03em; }
+.flightDivider { width: 254px; height: 41px; margin: 60px auto 0; }
+.replyButton { display: inline-flex; align-items: center; justify-content: center; margin-top: 52px; min-height: 44px; min-width: 156px; padding: 9px 28px; background: var(--builder-action); color: var(--builder-on-action); border-radius: 999px; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; }
+.stripeDivider { width: min(100%, 940px); height: 52px; margin: 52px auto 0; object-fit: fill !important; }
+.passportSpread { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 36px; padding: 180px max(24px, calc((100% - 1240px) / 2)) 170px; background: url('/templates/sofia-sand/paper.webp') center / cover no-repeat; }
+.envelope { position: relative; min-width: 0; height: 870px; }
+.envelopeBack { position: absolute; width: 100%; bottom: 18px; z-index: 0; }
+.passportCover { position: absolute; width: 85%; left: 6%; top: 0; aspect-ratio: 601 / 799; transform: rotate(-6deg); z-index: 1; filter: drop-shadow(-5px 5px 4px #45362a3b); }
+.coverPaper { position: absolute; inset: 0; width: 100%; height: 100%; }
+.coverCopy { position: absolute; inset: 5% 8% 10%; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.coverCopy h2 { position: relative; z-index: 2; flex-shrink: 0; font: 700 25px/1.7 var(--font-serif); text-transform: uppercase; letter-spacing: .3em; }
+.coverCopy small { font-size: 20px; }
+.countryMap { width: 75%; min-height: 0; flex: 1; margin: 20px 0; }
+.coverCopy p { position: relative; z-index: 2; flex-shrink: 0; font: 400 17px/1.5 var(--font-serif); text-transform: uppercase; letter-spacing: .18em; }
+.coverStamp { position: absolute; width: 27%; top: 10%; right: -3%; opacity: .5; }
+.envelopeFront { position: absolute; width: 100%; bottom: 18px; z-index: 2; }
+.waxSeal { position: absolute; width: 21%; bottom: 125px; left: 40%; z-index: 3; transform: rotate(-8deg); }
+.invitedStamp { position: absolute; width: 30%; bottom: 0; left: -7%; z-index: 4; transform: rotate(-15deg); }
+.openPassport { background: url('/templates/sofia-sand/passport-open.webp') center / 100% 100% no-repeat; min-height: 850px; padding: 8% 6% 7%; text-align: center; display: flex; flex-direction: column; min-width: 0; }
+.passportTop { min-height: 345px; padding: 0 10px 28px; }
+.eyebrow { font: 700 18px/1.5 var(--font-serif); letter-spacing: .12em; text-transform: uppercase; }
+.passportNames { font: 400 57px/1.6 var(--builder-heading-font); margin-top: 12px; }
+.passportNames small { display: block; font: 400 15px/1 var(--builder-body-font); }
+.passportTop > p:last-child { font-size: 16px; line-height: 1.5; margin-top: 12px; }
+.passportBottom { padding-top: 25px; }
+.passportBottom h2 { font: 700 20px/1.4 var(--font-serif); letter-spacing: .18em; text-transform: uppercase; }
+.passportRecord { display: grid; grid-template-columns: .85fr 1fr; gap: 24px; margin-top: 20px; text-align: left; align-items: start; }
+.passportPhoto { aspect-ratio: 3 / 4; overflow: hidden; }
+.passportPhoto > :is(img, div) { width: 100%; height: 100%; object-fit: cover; }
+.passportRecord dl > div + div { margin-top: 12px; }
+.passportRecord dt { text-transform: uppercase; font: 400 11px/1.5 var(--font-serif); letter-spacing: .13em; }
+.passportRecord dd { margin-top: 3px; font-size: 14px; line-height: 1.55; }
+.passportCode { margin-top: 24px; font: 400 12px/1.6 'Sofia Mono', monospace; letter-spacing: .03em; opacity: .7; }
+.keepsakes { position: relative; max-width: 960px; margin: 35px auto 10px; padding: 20px 32px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; }
+.keepsakes > a { position: relative; display: block; min-width: 0; }
+.storyCard { padding-bottom: 65px; transform: rotate(-5deg); }
+.portraitKeepsake { position: relative; aspect-ratio: 662 / 799; }
+.portraitKeepsake > :is(img, div):first-child { position: absolute; left: 7%; top: 6%; width: 86%; height: 75%; object-fit: cover; }
+.portraitKeepsake > img:last-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+.note { display: flex; position: absolute; left: 3%; right: -4%; bottom: 5%; min-height: 130px; flex-direction: column; justify-content: center; text-align: center; transform: rotate(4deg); }
+.note > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill !important; }
+.note > :is(small, strong) { position: relative; }
+.note small, .detailsCard small { font-size: 13px; letter-spacing: .25em; text-transform: uppercase; }
+.note strong, .detailsCard strong { display: block; font: 400 64px/1.5 var(--sofia-script); }
+.storyStamp { position: absolute; width: 42%; right: -16%; top: -6%; z-index: 2; transform: rotate(15deg); }
+.tag { width: 100%; height: auto; }
+.detailsCard > span { position: absolute; inset: 34% 12% 18%; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.boardingPass { display: grid; grid-template-columns: 1fr 20%; gap: 20px; align-items: center; max-width: 700px; min-height: 310px; margin: 30px auto 90px; padding: 55px 35px 25px; background: url('/templates/sofia-sand/boarding-pass.webp') center / 100% 100% no-repeat; text-align: center; }
+.boardingPass small { font: 400 13px/1.5 var(--font-serif); letter-spacing: .18em; text-transform: uppercase; }
+.boardingPass strong { display: block; font: 400 60px/1.6 var(--sofia-script); }
+.boardingPass p { font: 400 11px/1.7 'Sofia Mono', monospace; text-transform: uppercase; margin: 4px 0; }
+.ticketStub { border-left: 1px dashed var(--builder-border); padding-left: 18px; }
+.ticketStub > span { display: block; margin-top: 14px; font: 400 18px/1.6 var(--font-serif); }
+.pageHeader { min-height: 200px; background: url('/templates/sofia-sand/world-map.webp') center / cover no-repeat; display: grid; place-items: start center; }
+.backLink { display: block; padding: 12px 28px; background: var(--builder-paper); text-align: center; font: 400 23px/1.45 var(--font-serif); text-transform: uppercase; letter-spacing: .14em; min-height: 76px; }
+.backLink span { display: block; font: 400 15px/1.7 var(--builder-body-font); letter-spacing: .3em; }
+.story { max-width: 1000px; margin: auto; padding: 70px 28px 50px; text-align: center; }
+.story h2, .detailsHeading h2, .invitationImages h2 { font: 400 clamp(58px, 7.4vw, 106px)/1.8 var(--sofia-script); margin: 0; }
+.story blockquote { font: 400 24px/1.7 var(--font-serif); max-width: 750px; margin: 35px auto; }
+.storyText { max-width: 750px; margin: 40px auto 0; font-size: 20px; line-height: 1.9; white-space: pre-line; }
+.storyPortrait { max-width: 640px; margin: 55px auto 0; padding: 18px 18px 48px; background: #fff; box-shadow: 0 5px 18px #45362a12; transform: rotate(-2deg); }
+.storyPortrait > img { width: 100%; max-height: 620px; object-fit: cover; }
+.detailsHeading { padding: 65px 24px 25px; text-align: center; }
+.venueSection { max-width: 1200px; padding: 50px 28px 70px; margin: auto; text-align: center; }
+.venueSection > h2 { font: 400 40px/1.4 var(--font-serif); text-transform: uppercase; letter-spacing: .2em; }
+.dateLine { margin: 28px auto 50px; font-size: 20px; }
+.venueCards { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px; }
+.venueCard { flex: 1 1 360px; max-width: 540px; padding: 35px; display: flex; flex-direction: column; align-items: center; background: #ffffffa3; border: 1px solid var(--builder-border); border-radius: 28px; }
+.venueCard > img { width: 77px; height: 77px; margin-bottom: 22px; }
+.venueCard h3 { font: 700 19px/1.5 var(--font-serif); letter-spacing: .08em; text-transform: uppercase; }
+.venueCard p { margin-top: 16px; line-height: 1.7; font-size: 17px; }
+.venueCard .venueName { font-size: 21px; font-weight: 600; }
+.venueActions { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.venueActions > :is(a, button) { min-height: 44px; padding: 10px 16px; text-transform: uppercase; letter-spacing: .12em; font-size: 11px; }
+.venueActions > button { opacity: .8; }
+.invitationImages { max-width: 1000px; margin: auto; padding: 40px 28px; text-align: center; }
+.invitationImages a { display: block; margin: 25px auto; }
+.invitationImages img { max-width: 100%; max-height: 900px; margin: auto; object-fit: contain; }
+.travel { padding: 65px 28px; background: url('/templates/sofia-sand/world-map.webp') center / cover no-repeat; }
+.travel > h2 { margin: 0 0 35px; text-align: center; font: 400 clamp(50px, 6vw, 85px)/1.8 var(--sofia-script); }
+.travelLayout { max-width: 1050px; margin: auto; display: grid; grid-template-columns: .7fr 1fr; gap: 65px; align-items: center; }
+.travelKeepsake { position: relative; width: 100%; max-width: 310px; margin: auto; transform: rotate(-5deg); }
+.travelKeepsake > img { width: 100%; }
+.travelKeepsake > div { position: absolute; inset: 32% 10% 10%; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 15px; }
+.travelKeepsake p { font: 400 15px/1.6 var(--font-serif); }
+.travelKeepsake .travelInitials { font: 400 42px/1.8 var(--builder-heading-font); }
+.travelKeepsake small { font-size: 13px; font-style: italic; }
+.travelNotes article + article { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--builder-border); }
+.travelNotes h3 { font: 400 24px/1.6 var(--font-serif); text-transform: uppercase; letter-spacing: .12em; }
+.travelNotes article p { margin-top: 15px; white-space: pre-line; font-size: 17px; line-height: 1.8; }
+.travelNotes a { display: inline-block; min-height: 44px; padding-block: 10px; text-decoration: underline; }
+.travelContact { margin-top: 30px; font-size: 14px; line-height: 1.8; }
+
+/* Functional sections use the reference's paper, ink and typography. Explicit
+   builder card/font/title choices remain authoritative. */
+.shared { max-width: 1400px; margin: auto; }
+.root .shared :global([data-wedding-section]) { background: var(--builder-paper) !important; background-image: none !important; color: var(--builder-ink) !important; padding-block: clamp(45px, 6vw, 85px); border-top: 0; }
+.root .shared :global([data-wedding-section]) :is(p, label, h3, h4, summary):not(:global([data-wedding-status]), :global([data-wedding-status]) *, :global([data-wedding-overlay]) *, :global([data-wedding-control]) *) { color: var(--builder-ink); }
+.root .shared :global([data-wedding-section]) h2 { font-family: var(--sofia-script) !important; font-size: clamp(46px, 5vw, 70px); line-height: 1.7; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.root .shared :global([data-section-ornament][data-decoration-source='template']), .root .shared :global([data-wedding-badge]), .root .shared :global([data-wedding-divider]) { display: none; }
+.root .shared :global([data-wedding-section='rsvp']) h2 { margin-bottom: 12px; }
+.root[data-sofia-card='default'] :global([data-wedding-card]) { border: 1px solid var(--builder-border) !important; background: #ffffff8c !important; border-radius: 26px !important; box-shadow: none !important; backdrop-filter: none; }
+.root .shared :global([data-gift-qr]) { background: #fff !important; }
+.root .shared :global([data-wedding-section='timeline']) { max-width: 1000px; margin: auto; }
+.pageActions { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; padding: 35px 24px 20px; }
+.pageActions > a { min-height: 44px; padding: 12px; text-transform: uppercase; font-size: 12px; letter-spacing: .15em; text-decoration: underline; text-underline-offset: 5px; }
+.footer { padding: 35px 24px 60px; text-align: center; }
+.heartDivider { width: 229px; height: 37px; margin: 0 auto 25px; }
+.footerNames { font: 400 clamp(30px, 3.4vw, 48px)/1.8 var(--sofia-script); max-width: 1000px; margin: auto; }
+.footer > p:not(.footerNames) { font-size: 12px; letter-spacing: .08em; }
+.hashtag { margin: 12px auto 0; padding: 10px; min-height: 44px; font-size: 14px; }
+.footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 18px auto 12px; }
+.footer nav a { min-height: 44px; padding-block: 12px; font-size: 11px; text-transform: uppercase; letter-spacing: .13em; }
+.footer nav a[aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+.brand { display: inline-block; min-height: 44px; padding: 12px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+.copyStatus { position: fixed; bottom: 20px; left: 50%; translate: -50% 0; z-index: 80; max-width: calc(100% - 32px); background: var(--builder-paper); color: var(--builder-ink); padding: 12px 20px; border: 1px solid var(--builder-border); border-radius: 10px; font-size: 14px; box-shadow: 0 3px 15px #0001; }
+.copyStatus:empty { display: none; }
+.root[data-sofia-font='custom'] .names { font-size: clamp(36px, 6vw, 76px); }
+.root[data-sofia-title='modern-sans'] h2 { font-weight: 900; text-transform: uppercase; letter-spacing: .02em; }
+.root[data-sofia-title='editorial-serif'] h2 { font-weight: 400; text-transform: uppercase; letter-spacing: .08em; }
+.root[data-sofia-title='romantic-script'] h2 { font-style: italic; text-transform: none; }
+@media (max-width: 767px) {
+    .hero.hero { padding-top: 54px; padding-bottom: 25px; }
+    .compass { width: min(330px, 90vw); }
+    .initials > span { font-size: 34px; }
+    .names { font-size: clamp(48px, 15.38vw, 60px); line-height: 1.55; max-width: 100%; padding-inline: 10px; display: flex; flex-wrap: wrap; justify-content: center; }
+    .names > span:last-child { width: 100%; }
+    .heroDate { font-size: 14px; margin-top: 24px; letter-spacing: .22em; }
+    .heroReply { margin-top: 26px; }
+    .welcome { padding: 58px 26px 20px; }
+    .welcome h2 { font-size: 22px; }
+    .welcome > p { font-size: 16px; margin-top: 32px; }
+    .welcome .destinationLine { font-size: 20px; }
+    .flightDivider { width: 210px; margin-top: 35px; }
+    .replyButton { margin-top: 30px; }
+    .stripeDivider { margin-top: 38px; height: 28px; }
+    .passportSpread { grid-template-columns: minmax(0, 1fr); padding: 65px 22px; gap: 45px; }
+    .envelope { height: auto; aspect-ratio: 580 / 870; max-width: 560px; width: 100%; margin: auto; }
+    .coverCopy h2 { font-size: 18px; }
+    .coverCopy small { font-size: 14px; }
+    .coverCopy p { font-size: 12px; }
+    .countryMap { margin: 8px 0; }
+    .waxSeal { bottom: 16%; }
+    .openPassport { min-height: 760px; padding: 10% 7% 8%; max-width: 560px; width: 100%; margin: auto; }
+    .passportTop { min-height: 310px; padding-inline: 0; }
+    .eyebrow { font-size: 13px; }
+    .passportNames { font-size: 46px; }
+    .passportTop > p:last-child { font-size: 13px; }
+    .passportBottom { padding-top: 25px; }
+    .passportBottom h2 { font-size: 16px; }
+    .passportRecord { gap: 14px; grid-template-columns: .7fr 1fr; }
+    .passportRecord dd { font-size: 12px; }
+    .passportRecord dt { font-size: 9px; }
+    .passportRecord dl > div + div { margin-top: 9px; }
+    .passportCode { font-size: 9px; }
+    .keepsakes { padding: 25px 30px 0; gap: 28px; grid-template-columns: minmax(0, 1fr); max-width: 490px; margin-top: 0; }
+    .storyCard { width: calc(100% - 24px); margin-inline: auto; }
+    .storyStamp { right: -5%; width: 32%; }
+    .detailsCard { max-width: 300px; width: 100%; margin: auto; }
+    .boardingPass { min-height: 265px; margin: 30px 15px 55px; padding: 44px 18px 24px; grid-template-columns: 1fr 24%; gap: 10px; }
+    .boardingPass strong { font-size: 44px; }
+    .boardingPass small, .boardingPass p { font-size: 9px; }
+    .ticketStub { padding-left: 8px; }
+    .ticketStub > span { font-size: 13px; }
+    .pageHeader { min-height: 150px; }
+    .backLink { font-size: 18px; }
+    .story { padding: 35px 26px; }
+    .story h2, .detailsHeading h2, .invitationImages h2 { font-size: 55px; }
+    .story blockquote { font-size: 20px; margin-top: 22px; }
+    .storyText { font-size: 16px; margin-top: 25px; }
+    .storyPortrait { padding: 10px 10px 30px; }
+    .detailsHeading { padding-top: 32px; }
+    .venueSection { padding-inline: 24px; }
+    .venueSection > h2 { font-size: 28px; }
+    .dateLine { font-size: 17px; margin-bottom: 30px; }
+    .venueCards { gap: 24px; }
+    .venueCard { padding: 28px 20px; }
+    .venueCard h3 { font-size: 17px; }
+    .travelLayout { grid-template-columns: minmax(0, 1fr); gap: 35px; }
+    .travelKeepsake { max-width: 230px; }
+    .travelKeepsake > div { gap: 8px; }
+    .travelKeepsake .travelInitials { font-size: 33px; }
+    .travelKeepsake p { font-size: 12px; }
+    .travelNotes article p { font-size: 16px; }
+    .root .shared :global([data-wedding-section]) h2 { font-size: 43px; }
+    .footer { padding-bottom: 35px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .root *, .root *::before, .root *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

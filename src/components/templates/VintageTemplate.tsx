@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateFrame from './TemplateFrame';
+
 import { motion } from 'framer-motion';
 
 import {
@@ -45,7 +47,7 @@ export default function VintageTemplate({ wedding, gallery, isExpired }: Templat
         >
             <div className="qw-paper-grain fixed inset-0 pointer-events-none opacity-[0.16] z-0" />
             <section className="min-h-screen py-16 sm:py-20 md:py-24 flex flex-col items-center justify-center px-4 sm:px-6 text-center relative overflow-hidden z-10">
-                <div className="absolute inset-8 border-[0.5px] border-current/20 pointer-events-none rounded-[2rem]" />
+                <TemplateFrame className="inset-8 opacity-40" />
                 <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}

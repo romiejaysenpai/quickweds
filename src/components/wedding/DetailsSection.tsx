@@ -11,6 +11,7 @@ import { toSafeHttpUrl } from '@/lib/url-safety';
 import { useCallback, useEffect, useState } from 'react';
 import { Lightbox } from './GallerySection';
 import SafeWeddingImage from './SafeWeddingImage';
+import { SectionTemplateElement } from './SectionTemplateElement';
 
 function formatDetailDate(dateValue?: string | null) {
     if (!dateValue) return 'Setting Date';
@@ -216,8 +217,10 @@ export default function DetailsSection({ wedding, invert = false, id }: DetailsS
     const inviteImages = parseInvitationImages(wedding.invitation_image);
 
     return (
-        <section data-wedding-section="details" id={id} className={`py-16 sm:py-24 relative z-10 ${visual.sectionClass}`} style={visual.sectionStyle}>
-            <div className={visual.containerClass}>
+        <section data-wedding-section="details" id={id} className={`py-16 sm:py-24 relative z-10 overflow-x-clip ${visual.sectionClass}`} style={visual.sectionStyle}>
+            <SectionTemplateElement wedding={wedding} isDark={isDark} placement="corner-top-right" />
+            <SectionTemplateElement wedding={wedding} isDark={isDark} placement="corner-bottom-left" />
+            <div className={`relative z-10 ${visual.containerClass}`}>
                 <motion.div
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -230,10 +233,10 @@ export default function DetailsSection({ wedding, invert = false, id }: DetailsS
                         </span>
                     </div>
                     <h2 className={`text-4xl md:text-6xl ${titleStyle.className}`} style={titleStyle.style}>{visual.detailTitle}</h2>
-                    <div data-wedding-divider="true" className={`mx-auto mt-6 ${visual.dividerClass}`} />
+                    <SectionTemplateElement wedding={wedding} isDark={isDark} placement="divider" className="mt-4" />
                 </motion.div>
             </div>
-            <div className={`${visual.containerClass} max-w-5xl`}>
+            <div className={`relative z-10 ${visual.containerClass} max-w-5xl`}>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6">
                     <DetailCard
                         delay={0}

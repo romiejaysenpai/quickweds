@@ -6,6 +6,7 @@ import { useSectionActions } from '@/context/SectionContext';
 import { getSectionTitleStyle, getTemplateVisualProfile } from '@/lib/theme-engine';
 import type { Wedding } from '@/types/wedding';
 import { buildSmartCalendarLinks } from './SmartCalendar';
+import { SectionTemplateElement } from './SectionTemplateElement';
 
 const subscribeToClient = () => () => {};
 const getClientSnapshot = () => true;
@@ -84,7 +85,7 @@ function MiniWeddingCalendar({
     return (
         <div
             data-wedding-card="true"
-            className={`mx-auto mt-8 max-w-[17rem] border px-5 py-4 ${
+            className={`wedding-family-card mx-auto mt-6 max-w-[17rem] border px-5 py-4 ${
                 isDark
                     ? 'border-white/15 bg-white/[0.04] text-white'
                     : 'border-current/15 bg-white/75 text-current'
@@ -224,16 +225,18 @@ export default function CountdownTimer({
         <section
             data-wedding-section="CountdownTimer"
             id={id}
-            className={`px-4 py-12 sm:px-6 sm:py-16 ${visual.sectionClass} ${className}`}
+            className={`relative overflow-x-clip px-4 py-12 sm:px-6 sm:py-16 ${visual.sectionClass} ${className}`}
             style={visual.sectionStyle}
         >
-            <div className={`mx-auto text-center ${isEditorial ? 'max-w-4xl' : 'max-w-3xl'}`}>
+            <SectionTemplateElement wedding={wedding} template={template} motifColor={motifColor} isDark={isDark} placement="corner-top-right" />
+            <div className={`relative z-10 mx-auto text-center ${isEditorial ? 'max-w-4xl' : 'max-w-3xl'}`}>
                 <p className={`mb-2 text-[11px] font-medium uppercase tracking-[0.28em] opacity-75 ${visual.eyebrowClass}`}>
                     {isMounted && isPast ? 'Celebrating Forever' : 'Save the Date'}
                 </p>
                 <h2 className={`text-2xl sm:text-3xl md:text-4xl ${titleStyle.className}`} style={titleStyle.style}>
                     {isMounted && isPast ? 'Our wedding day has arrived' : <>Counting down <span className={isEditorial ? '' : 'italic'}>to forever</span></>}
                 </h2>
+                <SectionTemplateElement wedding={wedding} template={template} motifColor={motifColor} isDark={isDark} placement="divider" className="mt-4" />
 
                 <div
                     role="timer"

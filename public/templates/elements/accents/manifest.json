@@ -1,0 +1,185 @@
+{
+  "transparent_background": true,
+  "processing": "WebP derivatives, preserved alpha; 512px accents and up to 112px dividers. Tint uses isolated color blending; foil and dividers use alpha masks.",
+  "assets": [
+    {
+      "id": "olive",
+      "file": "public/templates/elements/accents/olive-v1.webp",
+      "publicPath": "/templates/elements/accents/olive-v1.webp",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: transparent wedding stationery decorative accent. Primary request: a single delicate olive branch with realistic watercolor sage-green leaves, fine woody stem and two small olives. Graceful upward diagonal curve, isolated, centered in square with generous transparent space, fully contained. Natural painterly detail, restrained premium invitation design. No paper, no background, no drop shadow, no text, no border, no extra objects. Genuine alpha transparency; foliage and stem only.",
+      "width": 512,
+      "height": 512,
+      "bytes": 55680
+    },
+    {
+      "id": "eucalyptus",
+      "file": "public/templates/elements/accents/eucalyptus-v1.webp",
+      "publicPath": "/templates/elements/accents/eucalyptus-v1.webp",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: transparent wedding stationery accent. Primary request: a single graceful silver-dollar eucalyptus sprig with rounded sage-green leaves on thin stems, realistic botanical watercolor. One isolated decorative composition centered on a square canvas, fully contained with transparent margin, refined restrained premium invitation artwork with realistic material detail. No paper, no background, no cast shadow, no text, no letters, no border or additional objects. Genuine alpha transparency.",
+      "width": 512,
+      "height": 512,
+      "bytes": 46492
+    },
+    {
+      "id": "pampas",
+      "file": "public/templates/elements/accents/pampas-v1.webp",
+      "publicPath": "/templates/elements/accents/pampas-v1.webp",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: transparent wedding stationery accent. Primary request: three softly curved feathery pampas grass stems, delicate airy plumes, warm ivory and champagne beige, realistic fine watercolor fibers. One isolated decorative composition centered on a square canvas, fully contained with transparent margin, refined restrained premium invitation artwork with realistic material detail. No paper, no background, no cast shadow, no text, no letters, no border or additional objects. Genuine alpha transparency.",
+      "width": 512,
+      "height": 512,
+      "bytes": 78342
+    },
+    {
+      "id": "pearls",
+      "file": "public/templates/elements/accents/pearls-v1.webp",
+      "publicPath": "/templates/elements/accents/pearls-v1.webp",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: transparent wedding stationery accent. Primary request: an elegant oval loop of small lustrous ivory freshwater pearls, realistic nacre highlights and gentle irregularity, clear empty center, facing straight forward. One isolated decorative composition centered on a square canvas, fully contained with transparent margin, refined restrained premium invitation artwork with realistic material detail. No paper, no background, no cast shadow, no text, no letters, no border or additional objects. Genuine alpha transparency.",
+      "width": 512,
+      "height": 512,
+      "bytes": 36360
+    },
+    {
+      "id": "gold-arch",
+      "file": "public/templates/elements/accents/gold-arch-v1.webp",
+      "publicPath": "/templates/elements/accents/gold-arch-v1.webp",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: transparent raster ink ornament for a wedding invitation. A very simple thin double-line rounded arch drawn only in matte black ink. Two separate narrow continuous strokes rise vertically then curve in semicircles over an empty open center. Square canvas, arch fully inside margins. Absolutely no fill inside the arch. Flat black strokes ONLY, no gold, no lighting, no highlight, no glow, no grey wash, no paper, no gradient, no shadow, no background, no text. Every pixel except the thin black arch strokes must have zero alpha. This is an isolated flat black ink shape on genuinely transparent background.",
+      "width": 512,
+      "height": 512,
+      "bytes": 10520
+    },
+    {
+      "id": "sparkles",
+      "file": "public/templates/elements/accents/sparkles-v1.webp",
+      "publicPath": "/templates/elements/accents/sparkles-v1.webp",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: transparent wedding stationery accent. Primary request: a sparse airy cluster of five delicate golden four-point glints and tiny gold dust flecks, fine metallic foil texture, varied sizes, no glow haze. One isolated decorative composition centered on a square canvas, fully contained with transparent margin, refined restrained premium invitation artwork with realistic material detail. No paper, no background, no cast shadow, no text, no letters, no border or additional objects. Genuine alpha transparency.",
+      "width": 512,
+      "height": 512,
+      "bytes": 18522
+    },
+    {
+      "id": "petals",
+      "file": "public/templates/elements/accents/petals-v1.webp",
+      "publicPath": "/templates/elements/accents/petals-v1.webp",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: transparent wedding stationery accent. Primary request: five separated softly curled blush rose petals drifting diagonally, delicate watercolor translucency, visible silky veining, no stems or flowers. One isolated decorative composition centered on a square canvas, fully contained with transparent margin, refined restrained premium invitation artwork with realistic material detail. No paper, no background, no cast shadow, no text, no letters, no border or additional objects. Genuine alpha transparency.",
+      "width": 512,
+      "height": 512,
+      "bytes": 31990
+    },
+    {
+      "id": "dots",
+      "file": "public/templates/elements/accents/dots-v1.webp",
+      "publicPath": "/templates/elements/accents/dots-v1.webp",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: transparent wedding stationery accent. Primary request: a sparse scattering of tiny round champagne-gold foil confetti pieces, few blush pieces, varied subtle sizes, natural torn foil texture, generous transparent gaps. One isolated decorative composition centered on a square canvas, fully contained with transparent margin, refined restrained premium invitation artwork with realistic material detail. No paper, no background, no cast shadow, no text, no letters, no border or additional objects. Genuine alpha transparency.",
+      "width": 512,
+      "height": 512,
+      "bytes": 23920
+    },
+    {
+      "id": "coastal",
+      "file": "public/templates/elements/accents/coastal-v1.webp",
+      "publicPath": "/templates/elements/accents/coastal-v1.webp",
+      "source": "public/templates/elements/element-coastal-shells.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 32310
+    },
+    {
+      "id": "deco",
+      "file": "public/templates/elements/accents/deco-v1.webp",
+      "publicPath": "/templates/elements/accents/deco-v1.webp",
+      "source": "public/templates/elements/element-deco-crest.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 75976
+    },
+    {
+      "id": "ribbon",
+      "file": "public/templates/elements/accents/ribbon-v1.webp",
+      "publicPath": "/templates/elements/accents/ribbon-v1.webp",
+      "source": "public/templates/elements/element-ribbon-velvet.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 42484
+    },
+    {
+      "id": "monstera",
+      "file": "public/templates/elements/accents/monstera-v1.webp",
+      "publicPath": "/templates/elements/accents/monstera-v1.webp",
+      "source": "public/templates/elements/element-tropical-monstera.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 48510
+    },
+    {
+      "id": "sakura",
+      "file": "public/templates/elements/accents/sakura-v1.webp",
+      "publicPath": "/templates/elements/accents/sakura-v1.webp",
+      "source": "public/templates/elements/element-sakura-branch.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 43672
+    },
+    {
+      "id": "divider-floral",
+      "file": "public/templates/elements/accents/divider-floral-v1.webp",
+      "publicPath": "/templates/elements/accents/divider-floral-v1.webp",
+      "source": "public/templates/elements/element-meadow-wreath.webp",
+      "width": 112,
+      "height": 62,
+      "bytes": 4640
+    },
+    {
+      "id": "divider-botanical",
+      "file": "public/templates/elements/accents/divider-botanical-v1.webp",
+      "publicPath": "/templates/elements/accents/divider-botanical-v1.webp",
+      "source": "public/templates/elements/accents/olive-v1.webp",
+      "width": 80,
+      "height": 80,
+      "bytes": 2964
+    },
+    {
+      "id": "divider-coastal",
+      "file": "public/templates/elements/accents/divider-coastal-v1.webp",
+      "publicPath": "/templates/elements/accents/divider-coastal-v1.webp",
+      "source": "public/templates/elements/element-coastal-shells.webp",
+      "width": 112,
+      "height": 36,
+      "bytes": 3466
+    },
+    {
+      "id": "divider-crest",
+      "file": "public/templates/elements/accents/divider-crest-v1.webp",
+      "publicPath": "/templates/elements/accents/divider-crest-v1.webp",
+      "source": "public/templates/elements/element-deco-crest.webp",
+      "width": 112,
+      "height": 78,
+      "bytes": 7402
+    },
+    {
+      "id": "divider-stars",
+      "file": "public/templates/elements/accents/divider-stars-v1.webp",
+      "publicPath": "/templates/elements/accents/divider-stars-v1.webp",
+      "source": "public/templates/elements/accents/sparkles-v1.webp",
+      "width": 80,
+      "height": 80,
+      "bytes": 1308
+    },
+    {
+      "id": "divider-nordic",
+      "file": "public/templates/elements/accents/divider-nordic-v1.webp",
+      "publicPath": "/templates/elements/accents/divider-nordic-v1.webp",
+      "source": "public/templates/elements/element-nordic-pine.webp",
+      "width": 85,
+      "height": 80,
+      "bytes": 2754
+    }
+  ]
+}

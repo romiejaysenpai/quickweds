@@ -12,6 +12,7 @@ import {
     GallerySection, 
     GiftSection,
     AttireSection,
+    SectionTemplateElement,
 } from '../wedding';
 import {
     formatWeddingDate,
@@ -46,6 +47,7 @@ export default function EditorialTemplate({ wedding, gallery, isExpired }: Templ
             >
                 <div className="qw-paper-grain fixed inset-0 pointer-events-none z-0 opacity-[0.12]" />
                 <section className="relative z-10 min-h-screen overflow-hidden px-5 py-10 md:px-10">
+                    <SectionTemplateElement wedding={wedding} isDark={false} placement="corner-top-right" />
                     <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-7xl grid-cols-1 md:grid-cols-2 gap-8 lg:grid-cols-[1.08fr_0.92fr]">
                         <motion.div
                             initial={{ opacity: 0, y: 18 }}
@@ -58,7 +60,7 @@ export default function EditorialTemplate({ wedding, gallery, isExpired }: Templ
                                 gallery={gallery}
                                 src={heroImage}
                                 dark
-                                ornamentSrc={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+                                ornamentSrc={TEMPLATE_ELEMENT_ASSETS.editorialEucalyptus}
                                 className="h-full w-full"
                                 imgClassName="opacity-90"
                             />
@@ -164,6 +166,7 @@ export default function EditorialTemplate({ wedding, gallery, isExpired }: Templ
                     <p className="rotate-90 whitespace-nowrap">{copy.eyebrow}</p>
                 </div>
                 <div className="col-span-1 lg:col-span-11 flex flex-col justify-end px-4 sm:px-6 md:px-12 lg:px-32 py-12 sm:py-16 md:py-24 lg:py-32 relative overflow-hidden group">
+                    <SectionTemplateElement wedding={wedding} isDark={false} placement="corner-top-right" />
                     <motion.div
                         initial={{ scale: 1.1, filter: 'blur(20px)' }}
                         animate={{ scale: 1, filter: 'blur(0px)' }}
@@ -175,7 +178,7 @@ export default function EditorialTemplate({ wedding, gallery, isExpired }: Templ
                             gallery={gallery}
                             src={heroImage}
                             dark
-                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.editorialEucalyptus}
                             className="h-full w-full"
                             imgClassName="brightness-[0.6] group-hover:scale-105 transition-transform duration-1000"
                         />

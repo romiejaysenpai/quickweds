@@ -71,6 +71,9 @@ test('public page gradient cannot paint over an explicit builder background', ()
     'framer-motion': { MotionConfig: ({ children }) => children },
     '@/components/wedding/SectionTemplateElement': { WeddingAccentProvider: ({ children }) => children },
     '@/lib/invitation-theme': presentation, './InvitationTheme.module.css': { default: {} },
+    '@/lib/template-design': load('src/lib/template-design.ts'),
+    '@/lib/canva-wedding-designs': load('src/lib/canva-wedding-designs.ts'),
+    '@/lib/sofia-sand': load('src/lib/sofia-sand.ts'),
     '@/lib/reference-invitations': references, '@/lib/theme-engine': engine,
     '@/components/WeddingFontProvider': { FONT_STYLE_OVERRIDES: {}, getWeddingFontStyleVariables: () => ({}) },
   });

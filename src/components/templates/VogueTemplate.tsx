@@ -12,6 +12,7 @@ import {
     GallerySection,
     GiftSection,
     AttireSection,
+    SectionTemplateElement,
 } from '../wedding';
 import {
     formatWeddingDate,
@@ -51,13 +52,14 @@ export default function VogueTemplate({ wedding, gallery, isExpired }: TemplateP
                         wedding={wedding}
                         gallery={gallery}
                         src={heroImage}
-                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.decoCrest}
+                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.vogueRibbon}
                         className="h-full w-full"
                         imgClassName="contrast-[1.06] saturate-[0.85] z-0"
                     />
                     <div className="absolute inset-0 bg-white/10 mix-blend-overlay pointer-events-none" />
                 </div>
-                <div className="flex flex-col justify-between px-4 sm:px-6 md:px-20 py-12 sm:py-16 md:py-24 order-1 md:order-2">
+                <div className="relative flex flex-col justify-between px-4 sm:px-6 md:px-20 py-12 sm:py-16 md:py-24 order-1 md:order-2 overflow-hidden">
+                    <SectionTemplateElement wedding={wedding} isDark={false} placement="corner-top-right" />
                     <div className="flex justify-between items-start gap-2">
                         <span className="text-[10px] font-black uppercase tracking-widest border-b-2 border-current pb-1">{copy.eyebrow}</span>
                         {copy.year ? <span className="text-[10px] font-black uppercase tracking-widest">{copy.year}</span> : null}
@@ -129,7 +131,7 @@ export default function VogueTemplate({ wedding, gallery, isExpired }: TemplateP
                             wedding={wedding}
                             gallery={gallery}
                             src={secondaryPhoto}
-                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.vogueRibbon}
                             className="h-full w-full relative z-10"
                             imgClassName="grayscale hover:grayscale-0 transition-all duration-700"
                         />

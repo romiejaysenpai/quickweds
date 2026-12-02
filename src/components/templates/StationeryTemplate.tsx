@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateIllustration from './TemplateIllustration';
+
 import type { CSSProperties } from 'react';
 import type { TemplateProps } from '@/types/wedding';
 import { BioSection, CountdownTimer, DetailsSection, GallerySection, GiftSection, TimelineSection, VideoSection, AttireSection, SafeWeddingImage } from '@/components/wedding';
@@ -22,7 +24,7 @@ const THEMES = {
 } as const;
 
 function Bow() {
-    return <svg viewBox="0 0 240 100" className={styles.bow} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M120 44C88 6 24 8 42 39S103 65 120 44C152 6 216 8 198 39S137 65 120 44ZM116 48C104 67 95 80 73 91L79 72L61 73M124 48C136 67 145 80 167 91L161 72L179 73"/><ellipse cx="120" cy="45" rx="7" ry="9"/></svg>;
+    return <TemplateIllustration asset="bow" mode="tint" className={styles.bow} />;
 }
 
 /** Three original stationery compositions, using the established guest sections. */
@@ -56,7 +58,9 @@ export default function StationeryTemplate({ wedding, gallery, isExpired }: Temp
     return <div className={`${styles.page} ${styles[id] || ''} ${nativeStyles.native} relative overflow-x-clip`} data-stationery={id} data-native-card-custom={wedding.card_style && wedding.card_style !== 'default' ? 'true' : undefined} style={{ '--native-paper': 'var(--stationery-paper)', '--native-ink': 'var(--stationery-ink)', '--stationery-ink': hasBackgroundChoice ? 'var(--builder-ink)' : theme.ink, '--stationery-paper': hasBackgroundChoice ? 'var(--builder-paper)' : theme.paper, '--stationery-accent': wedding.motif_color || theme.accent } as CSSProperties}>
         <div aria-hidden="true" data-native-grain className="pointer-events-none absolute inset-0 z-0 opacity-[0.11]" />
         <section className={`${styles.hero} relative z-10`} aria-label="Wedding invitation">
-            {id === 'butter-blue' ? <div data-native-card className={styles.postcard}>
+            {id === 'butter-blue' ? <div data-native-card className={`${styles.postcard} relative overflow-hidden`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={TEMPLATE_ELEMENT_ASSETS.butterBlueDaisies} alt="" aria-hidden="true" className="pointer-events-none absolute -top-4 -right-4 hidden w-36 opacity-35 sm:block" />
                 <div className={styles.postcardPhoto}>{portrait}<span className={styles.photoCaption}>{wedding.is_thank_you_mode ? 'With heartfelt gratitude' : 'With love, from us'}</span></div>
                 <div className={styles.postcardCopy}><p className={styles.eyebrow}>{wedding.is_thank_you_mode ? copy.eyebrow : 'You are warmly invited'}</p><span className={styles.stamp} aria-hidden="true">{monogram}</span>{names}{details}{actions}</div>
             </div> : id === 'ribbon-romance' ? <div data-native-card className={`${styles.ribbonCard} relative overflow-hidden`}>

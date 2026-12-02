@@ -10,6 +10,7 @@ import {
   TimelineSection,
   VideoSection,
   AttireSection,
+  SectionTemplateElement,
 } from '../wedding';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import {
@@ -53,7 +54,8 @@ export default function MonochromeTemplate({ wedding, gallery, isExpired }: Temp
       <div className="h-[2px] w-full bg-current/90" />
 
       {/* Hero: High-Fashion Architectural Minimal */}
-      <section className="relative min-h-[90vh] flex flex-col justify-between px-6 sm:px-12 lg:px-20 py-16 lg:py-24 max-w-7xl mx-auto border-b border-current/10">
+      <section className="relative min-h-[90vh] flex flex-col justify-between px-6 sm:px-12 lg:px-20 py-16 lg:py-24 max-w-7xl mx-auto border-b border-current/10 overflow-hidden">
+        <SectionTemplateElement wedding={wedding} isDark={false} placement="corner-top-right" />
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-current/15 pb-6 text-[10px] sm:text-xs font-mono uppercase tracking-[0.35em] opacity-65">
           <span>{copy.eyebrow}</span>
           {formattedDate && <span>{formattedDate}</span>}
@@ -108,7 +110,7 @@ export default function MonochromeTemplate({ wedding, gallery, isExpired }: Temp
             wedding={wedding}
             gallery={gallery}
             src={heroImage}
-            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.decoCrest}
+            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.monochromeInk}
             className="h-full w-full"
             imgClassName="grayscale contrast-110 transition-all duration-[1.5s] group-hover:scale-105 group-hover:grayscale-0"
           />

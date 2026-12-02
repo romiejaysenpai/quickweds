@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateFrame from './TemplateFrame';
+
 import { motion } from 'framer-motion';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import type { TemplateProps } from '@/types/wedding';
@@ -75,7 +77,7 @@ export default function RoyalTemplate({ wedding, gallery, isExpired }: TemplateP
                         gallery={gallery}
                         src={heroImage}
                         dark
-                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.decoCrest}
+                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.royalCrown}
                         className="absolute inset-0 opacity-30"
                         imgClassName="grayscale brightness-50"
                     />
@@ -85,15 +87,16 @@ export default function RoyalTemplate({ wedding, gallery, isExpired }: TemplateP
                 <motion.div
                     initial={false}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="z-10 text-center max-w-5xl w-full px-4 sm:px-8 md:px-12 py-12 sm:py-16 border-[3px] border-[#f2d0a4]/30 m-4 sm:m-8 bg-black/50 backdrop-blur-sm relative text-[#f2d0a4]"
+                    className="z-10 text-center max-w-5xl w-full px-4 sm:px-8 md:px-12 py-12 sm:py-16 m-4 sm:m-8 bg-black/50 backdrop-blur-sm relative text-[#f2d0a4]"
                 >
+                    <TemplateFrame variant="gilded" className="inset-2 opacity-60" />
                     <div className="mb-6 flex justify-center">
                         <WeddingMonogram wedding={{ ...wedding, logo_color: wedding.logo_color || motifColor }} />
                     </div>
 
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src={TEMPLATE_ELEMENT_ASSETS.decoCrest}
+                        src={TEMPLATE_ELEMENT_ASSETS.royalCrown}
                         alt=""
                         aria-hidden="true"
                         className="mx-auto mb-5 w-16 opacity-85"

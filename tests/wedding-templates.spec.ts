@@ -23,7 +23,10 @@ test.describe('complete wedding design catalogue', () => {
             for (const id of ['details', 'rsvp', 'timeline', 'gallery', 'gift', 'faq', 'guestbook', 'venue', 'entourage', 'attire']) {
               await expect(page.locator(`#${id}`), `${template}/${style.id}: unique ${id}`).toHaveCount(1);
             }
-            await expect(page.locator('.wedding-signature')).toHaveCount(1);
+            const footer = page.locator('[data-wedding-footer]');
+            await expect(footer).toHaveCount(1);
+            await expect(footer).toContainText('Amelia');
+            await expect(footer).toContainText('Mateo');
             // Do not let hidden horizontal overflow conceal broken component geometry.
             const overflow = await page.evaluate(() => {
               const root = document.querySelector('.wedding-template')!;
@@ -31,7 +34,7 @@ test.describe('complete wedding design catalogue', () => {
             });
             expect(overflow, `${template}/${style.id}: no horizontal overflow`).toBeLessThanOrEqual(2);
             expect(await page.locator('.wedding-page').evaluate(el => getComputedStyle(el).getPropertyValue('--color-white').trim())).toBe('#FFFFFF');
-            await expect(page.locator('.wedding-template h1').first()).toBeVisible();
+            await expect(page.locator('.wedding-template h1, [data-canva-wedding], [data-sofia-sand]').first()).toBeVisible();
           });
         }
       });
@@ -114,7 +117,7 @@ test.describe('complete wedding design catalogue', () => {
     await page.route('**/api/analytics/track', route => route.fulfill({ json: { ok: true } }));
     const rsvp = page.locator('#rsvp');
     await rsvp.getByPlaceholder('Enter your full name').fill('Guest Example');
-    await rsvp.getByPlaceholder('For your RSVP confirmation').fill('guest@example.com');
+    await rsvp.locator('input[type="email"]').fill('guest@example.com');
     await rsvp.getByRole('button', { name: 'Submit RSVP', exact: true }).click();
     await expect(rsvp.getByRole('heading', { name: 'Thank You!' })).toBeVisible();
   });
@@ -125,7 +128,7 @@ test.describe('complete wedding design catalogue', () => {
       await mockWeddingPage(page, template, { hero_image: '', couple_photo: '' });
       await expect(page.locator('.wedding-composition')).toHaveAttribute('data-composition', 'v5');
       await expect(page.locator('.wedding-composed-hero h1')).toContainText('Amelia Rose');
-      await expect(page.locator('.wedding-composed-hero img')).toHaveCount(0);
+      await expect(page.locator('.wedding-composed-hero .wedding-composed-photo')).toHaveCount(0);
     }
   });
 

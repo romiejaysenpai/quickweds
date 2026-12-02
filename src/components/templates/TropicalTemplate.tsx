@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateFrame from './TemplateFrame';
+
 import { motion } from 'framer-motion';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import type { TemplateProps } from '@/types/wedding';
@@ -107,7 +109,7 @@ export default function TropicalTemplate({ wedding, gallery, isExpired }: Templa
             <section className="py-16 sm:py-24 px-4 sm:px-6">
                 <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 sm:gap-12 md:gap-16 items-center">
                     <div className="w-full md:w-1/2 relative aspect-[4/5]">
-                        <div className="absolute -inset-4 border-2 border-current/15 rounded-[4rem] rotate-3 -z-10" />
+                        <TemplateFrame className="-inset-4 z-0 rotate-3 opacity-30" />
                         <WeddingHeroVisual
                             wedding={wedding}
                             gallery={gallery}

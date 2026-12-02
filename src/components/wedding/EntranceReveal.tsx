@@ -4,6 +4,11 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Heart, Plane, Sparkles, Volume2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import DecorativeLayer from '@/components/DecorativeLayer';
+import DecorativeArtwork from '@/components/DecorativeArtwork';
+import TemplateIllustration from '@/components/templates/TemplateIllustration';
+import { TEMPLATE_ILLUSTRATIONS } from '@/lib/template-illustrations';
+import { TEMPLATE_FINISH_ASSETS } from '@/lib/template-finish-assets';
+import { getReferenceArtwork } from '@/lib/reference-artwork';
 import { MonogramMark } from '@/components/MonogramMark';
 import { getBuilderTheme, getInvitationTheme } from '@/lib/invitation-theme';
 import type { ReferenceInvitation } from '@/lib/reference-invitations';
@@ -30,103 +35,16 @@ interface EntranceRevealProps {
     wedding?: Wedding;
 }
 
-const TORN_CLIP =
-    'polygon(0% 1.5%, 4% 0%, 9% 2%, 15% 0.5%, 22% 2%, 29% 0%, 36% 1.5%, 44% 0.5%, 51% 2%, 59% 0%, 67% 1.5%, 75% 0.5%, 83% 2%, 91% 0%, 96% 1.5%, 100% 0.5%, 99% 14%, 100% 28%, 98.5% 43%, 100% 58%, 99% 73%, 100% 87%, 99% 98.5%, 93% 100%, 85% 98%, 77% 100%, 69% 98.5%, 60% 100%, 52% 98%, 43% 100%, 35% 98.5%, 27% 100%, 19% 98%, 11% 100%, 5% 98.5%, 0% 100%, 1% 86%, 0% 71%, 1.5% 56%, 0% 41%, 1% 26%, 0% 12%)';
-
-/** Fine-line botanical, coastal, ribbon, and architectural vector ornaments matching the invitation suite. */
+/** Cached image ornaments share the invitation's artwork and motif tint. */
 function FineOrnament({ kind, className = '' }: { kind: OrnamentStyle; className?: string }) {
     if (kind === 'none') return null;
-
-    if (kind === 'bow') {
-        return (
-            <svg viewBox="0 0 240 100" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                <path d="M120 44C88 6 24 8 42 39S103 65 120 44C152 6 216 8 198 39S137 65 120 44ZM116 48C104 67 95 80 73 91L79 72L61 73M124 48C136 67 145 80 167 91L161 72L179 73" />
-                <ellipse cx="120" cy="45" rx="7" ry="9" fill="currentColor" fillOpacity="0.18" />
-            </svg>
-        );
-    }
-
-    if (kind === 'coastal') {
-        return (
-            <svg viewBox="0 0 180 150" className={className} fill="none" stroke="currentColor" strokeWidth="1.1" aria-hidden="true">
-                <path
-                    d="M56 130C39 112-7 69 19 38C30 20 47 30 48 25C50 5 79 3 90 17C101 3 130 5 132 25C133 30 150 20 161 38C187 69 141 112 124 130L111 143H69Z"
-                    fill="currentColor"
-                    fillOpacity="0.08"
-                />
-                {[20, 44, 67, 90, 113, 136, 160].map((x) => (
-                    <path key={x} d={`M${x} 36Q${x} 80 90 132`} />
-                ))}
-            </svg>
-        );
-    }
-
-    if (kind === 'calla') {
-        return (
-            <svg viewBox="0 0 130 240" className={className} fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
-                <path d="M28 230Q94 152 79 63M45 207Q20 165 12 133Q49 143 59 183" />
-                <path d="M79 106C79 48 19 50 18 14C66 26 82 2 116 0C97 36 124 74 79 106Z" fill="currentColor" fillOpacity="0.12" />
-                <path d="M78 71L68 32" strokeWidth="4" strokeLinecap="round" opacity="0.6" />
-            </svg>
-        );
-    }
-
-    if (kind === 'pearls') {
-        return (
-            <svg viewBox="0 0 360 90" className={className} fill="none" stroke="currentColor" aria-hidden="true">
-                {Array.from({ length: 19 }, (_, i) => (
-                    <circle
-                        key={i}
-                        cx={18 + i * 18}
-                        cy={14 + Math.sin((i / 18) * Math.PI) * 52}
-                        r="4"
-                        fill="currentColor"
-                        fillOpacity="0.18"
-                        strokeOpacity="0.45"
-                    />
-                ))}
-            </svg>
-        );
-    }
-
-    if (kind === 'pavilion') {
-        return (
-            <svg viewBox="0 0 320 150" className={className} fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
-                <path d="M48 84L160 22L272 84ZM66 84V142H254V84M92 84V142M120 84V142M200 84V142M228 84V142M108 142V104Q160 66 212 104V142" />
-            </svg>
-        );
-    }
-
-    // Botanical branch + optional blossoms
-    const withFlowers = kind === 'flowers';
-    return (
-        <svg viewBox="0 0 280 200" className={className} fill="none" stroke="currentColor" strokeWidth="1.1" aria-hidden="true">
-            <path d="M12 185Q121 152 250 18M60 166Q81 117 93 70M131 120Q178 127 230 104" />
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-                <g key={i} transform={`translate(${48 + i * 34} ${172 - i * 25}) rotate(${i % 2 ? 32 : -36})`}>
-                    <path d="M0 0Q-49-44-48-11Q-35 8 0 0Z" fill="currentColor" fillOpacity={kind === 'linework' ? '0' : '0.2'} />
-                    <path d="M0 0Q3-50 29-45Q39-24 0 0Z" fill="currentColor" fillOpacity={kind === 'linework' ? '0' : '0.13'} />
-                </g>
-            ))}
-            {withFlowers &&
-                [0, 1, 2].map((i) => (
-                    <g key={i} transform={`translate(${85 + i * 52} ${132 - i * 33})`} strokeWidth="0.7">
-                        {[0, 72, 144, 216, 288].map((angle) => (
-                            <ellipse
-                                key={angle}
-                                cy="-15"
-                                rx="11"
-                                ry="19"
-                                transform={`rotate(${angle})`}
-                                fill="currentColor"
-                                fillOpacity="0.12"
-                            />
-                        ))}
-                        <circle r="5" fill="currentColor" fillOpacity="0.5" />
-                    </g>
-                ))}
-        </svg>
-    );
+    const assets = {
+        flowers: 'flowers', leaves: 'foliage', bow: 'bow', coastal: 'shell',
+        calla: 'calla', pearls: 'pearlSwag', lights: 'lights', winter: 'snow',
+        pavilion: 'pavilion', linework: 'linework',
+    } as const;
+    const natural = ['coastal', 'calla', 'pearls', 'lights'].includes(kind);
+    return <TemplateIllustration asset={assets[kind]} mode={natural ? 'natural' : kind === 'linework' || kind === 'winter' ? 'mask' : 'tint'} className={className} />;
 }
 
 interface EntranceRecipe {
@@ -267,6 +185,7 @@ function deriveEntranceRecipe(
 
     const isSplitMonogram = ['split-monogram', 'rose-monogram'].includes(layout);
     const isPhotoFirst = ['hydrangea-coast', 'monochrome-collage', 'sea-glass', 'navy-celebration', 'pearl-ballroom', 'coastal-silver', 'torn', 'coastal', 'western', 'gold', 'forest'].includes(layout);
+    const selectedArtwork = getReferenceArtwork(reference?.id);
 
     return {
         variant,
@@ -274,7 +193,7 @@ function deriveEntranceRecipe(
         ornamentKind,
         ruleStyle,
         ruleWidth,
-        artworkUrl: reference?.artwork,
+        artworkUrl: reference?.artwork || (selectedArtwork ? TEMPLATE_ILLUSTRATIONS[selectedArtwork].src : undefined),
         isSplitMonogram,
         isPhotoFirst,
         accentType,
@@ -471,7 +390,6 @@ export default function EntranceReveal({
     const flapBottomTone = `color-mix(in srgb, ${effectiveMotif} 26%, ${paperColor})`;
     const doorTone = `color-mix(in srgb, ${effectiveMotif} 76%, #141913)`;
     const doorRule = `color-mix(in srgb, ${effectiveMotif} 46%, #f5e7c9)`;
-    const sealGradient = `radial-gradient(circle at 30% 28%, color-mix(in srgb, ${effectiveMotif} 91%, white), ${effectiveMotif} 62%, color-mix(in srgb, ${effectiveMotif} 89%, black))`;
 
     // Dynamic Plaque Silhouette Styles
     const plaqueRadius =
@@ -487,7 +405,7 @@ export default function EntranceReveal({
                     ? '0px'
                     : 'var(--invitation-card-radius, var(--builder-card-radius, 20px))';
 
-    const plaqueClipPath = recipe.plaqueShape === 'torn' ? TORN_CLIP : undefined;
+    const plaqueMask = recipe.plaqueShape === 'torn' ? `url("${TEMPLATE_FINISH_ASSETS.tornSheet.src}")` : undefined;
 
     // Shared Composable Inner Invitation Card Content
     const renderPortraitCameo = (compact = false) => {
@@ -536,20 +454,11 @@ export default function EntranceReveal({
                 aria-label="Open wedding invitation"
                 className="group relative flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full shadow-2xl transition-transform duration-300 hover:scale-105 active:scale-95"
                 style={{
-                    background: sealGradient,
-                    boxShadow: '0 12px 30px rgba(0,0,0,0.28), inset 0 2px 5px rgba(255,255,255,0.38)',
-                    outline: `2px ${recipe.ruleStyle === 'dotted' ? 'dotted' : 'double'} rgba(255,255,255,0.45)`,
-                    outlineOffset: '-6px',
+                    backgroundColor: 'transparent',
+                    boxShadow: '0 12px 30px rgba(0,0,0,0.28)',
                 }}
             >
-                <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -inset-2 rounded-full border opacity-45 transition-transform duration-500 group-hover:scale-110"
-                    style={{
-                        borderColor: effectiveMotif,
-                        borderStyle: recipe.ruleStyle,
-                    }}
-                />
+                <DecorativeArtwork src="/templates/elements/element-wax-seal.webp" color={effectiveMotif} className="absolute inset-0 h-full w-full" />
                 <MonogramMark
                     initials={initials}
                     brideName={brideName}
@@ -558,6 +467,7 @@ export default function EntranceReveal({
                     color={onAction}
                     fontFamily={monogramFont}
                     inverted
+                    className="relative z-10 h-12 w-12 sm:h-14 sm:w-14"
                     animation={wedding?.logo_animation || 'bloom'}
                     size="sm"
                 />
@@ -641,12 +551,14 @@ export default function EntranceReveal({
                     backgroundColor: paperColor,
                     color: inkColor,
                     borderRadius: plaqueRadius,
-                    clipPath: plaqueClipPath,
+                    maskImage: plaqueMask,
+                    WebkitMaskImage: plaqueMask,
+                    maskSize: '100% 100%',
+                    WebkitMaskSize: '100% 100%',
                     border:
                         recipe.plaqueShape === 'torn'
                             ? 'none'
                             : `${recipe.ruleWidth}px ${recipe.ruleStyle} ${borderTone}`,
-                    backgroundImage: `radial-gradient(ellipse at 50% 0%, ${softTone}, transparent 70%), repeating-linear-gradient(116deg, transparent 0 3px, color-mix(in srgb, ${inkColor} 4%, transparent) 4px, transparent 5px)`,
                 } as CSSProperties
             }
             className={`relative z-20 mx-auto flex w-full flex-col items-center overflow-hidden text-center shadow-[0_28px_80px_rgba(0,0,0,0.22)] ${
@@ -655,6 +567,7 @@ export default function EntranceReveal({
                     : 'max-w-md px-6 pt-8 pb-6 sm:max-w-lg sm:px-10 sm:pt-10 sm:pb-8'
             }`}
         >
+            <span aria-hidden="true" data-template-finish="paper" className="pointer-events-none absolute inset-0 -z-10 opacity-[0.12] mix-blend-multiply" style={{ backgroundImage: `url("${TEMPLATE_FINISH_ASSETS.paper.src}")`, backgroundSize: '360px 360px' }} />
             {/* Optional Reference Watercolour Artwork Header */}
             {recipe.artworkUrl && (
                 <div
@@ -664,7 +577,7 @@ export default function EntranceReveal({
                 />
             )}
 
-            {/* Fine-Line Botanical / Coastal / Architectural Corner Ornaments */}
+            {/* Image Botanical / Coastal / Architectural Corner Ornaments */}
             {!recipe.artworkUrl && recipe.ornamentKind !== 'none' && (
                 <>
                     <div
@@ -896,9 +809,10 @@ export default function EntranceReveal({
                                 transformOrigin: 'top center',
                                 backgroundColor: flapOuterTone,
                                 backgroundImage: recipe.artworkUrl
-                                    ? `linear-gradient(to bottom, color-mix(in srgb, ${flapOuterTone} 68%, transparent), color-mix(in srgb, ${flapOuterTone} 84%, transparent)), url("${recipe.artworkUrl}")`
-                                    : `radial-gradient(circle at 50% 20%, ${softTone}, ${flapOuterTone})`,
+                                    ? `url("${recipe.artworkUrl}"), url("${TEMPLATE_FINISH_ASSETS.paper.src}")`
+                                    : `url("${TEMPLATE_FINISH_ASSETS.paper.src}")`,
                                 backgroundSize: 'cover',
+                                backgroundBlendMode: 'multiply',
                                 clipPath: 'polygon(0 0, 100% 0, 50% 56%)',
                             }}
                             className="pointer-events-none absolute inset-0 z-10 drop-shadow-[0_14px_28px_rgba(0,0,0,0.16)]"
@@ -928,7 +842,8 @@ export default function EntranceReveal({
                                 borderColor: doorRule,
                                 backfaceVisibility: 'hidden',
                                 transformOrigin: 'left center',
-                                backgroundImage: `radial-gradient(ellipse at 100% 45%, color-mix(in srgb, ${effectiveMotif} 62%, transparent), transparent 72%), repeating-linear-gradient(34deg, transparent 0 3px, #fff1da14 4px, transparent 5px)`,
+                                backgroundImage: `url("${TEMPLATE_FINISH_ASSETS.linen.src}")`,
+                                backgroundBlendMode: 'multiply',
                             }}
                             className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/2 overflow-hidden border-r shadow-[16px_0_50px_rgba(0,0,0,0.18)]"
                         >
@@ -984,7 +899,8 @@ export default function EntranceReveal({
                                 borderColor: doorRule,
                                 backfaceVisibility: 'hidden',
                                 transformOrigin: 'right center',
-                                backgroundImage: `radial-gradient(ellipse at 0% 45%, color-mix(in srgb, ${effectiveMotif} 62%, transparent), transparent 72%), repeating-linear-gradient(34deg, transparent 0 3px, #fff1da14 4px, transparent 5px)`,
+                                backgroundImage: `url("${TEMPLATE_FINISH_ASSETS.linen.src}")`,
+                                backgroundBlendMode: 'multiply',
                             }}
                             className="pointer-events-none absolute inset-y-0 right-0 z-10 w-1/2 overflow-hidden border-l shadow-[-16px_0_50px_rgba(0,0,0,0.18)]"
                         >

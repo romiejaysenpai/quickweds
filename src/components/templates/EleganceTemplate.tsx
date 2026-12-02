@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateFrame from './TemplateFrame';
+
 import { motion } from 'framer-motion';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import type { TemplateProps } from '@/types/wedding';
@@ -43,12 +45,11 @@ export default function EleganceTemplate({ wedding, gallery, isExpired }: Templa
                 <div className="qw-paper-grain absolute top-0 left-0 w-full h-full opacity-[0.14] pointer-events-none" />
                 
                 <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.5 }} data-wedding-card="true" className="z-10 bg-white/65 backdrop-blur-sm p-8 sm:p-12 md:p-16 lg:p-20 shadow-2xl border border-white relative max-w-3xl w-full">
-                    <div className="absolute -top-6 -left-6 w-12 sm:w-16 h-12 sm:h-16 border-t-2 border-l-2 rounded-tl-3xl" style={{ borderColor: `${motifColor}66` }} />
-                    <div className="absolute -bottom-6 -right-6 w-12 sm:w-16 h-12 sm:h-16 border-b-2 border-r-2 rounded-br-3xl" style={{ borderColor: `${motifColor}66` }} />
+                    <TemplateFrame className="-inset-3 opacity-40" />
 
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+                        src={TEMPLATE_ELEMENT_ASSETS.eleganceCalla}
                         alt=""
                         aria-hidden="true"
                         className="mx-auto mb-5 w-28 opacity-85"

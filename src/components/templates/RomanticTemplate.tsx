@@ -59,7 +59,7 @@ export default function RomanticTemplate({ wedding, gallery, isExpired }: Templa
                             )}
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
-                                src={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+                                src={TEMPLATE_ELEMENT_ASSETS.romanticPeonies}
                                 alt=""
                                 aria-hidden="true"
                                 className="mx-auto lg:mx-0 mb-6 w-28 opacity-85"
@@ -96,7 +96,7 @@ export default function RomanticTemplate({ wedding, gallery, isExpired }: Templa
                                     wedding={wedding}
                                     gallery={gallery}
                                     src={heroImage}
-                                    ornamentSrc={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+                                    ornamentSrc={TEMPLATE_ELEMENT_ASSETS.romanticPeonies}
                                     className="h-full w-full rounded-t-full overflow-hidden"
                                     imgClassName="rounded-t-full object-[center_20%]"
                                 />
@@ -159,7 +159,7 @@ export default function RomanticTemplate({ wedding, gallery, isExpired }: Templa
                     )}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+                        src={TEMPLATE_ELEMENT_ASSETS.romanticPeonies}
                         alt=""
                         aria-hidden="true"
                         className="mx-auto mb-6 w-32 opacity-85"

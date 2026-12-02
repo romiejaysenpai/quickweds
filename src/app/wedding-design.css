@@ -1,3 +1,6 @@
+@import './wedding-finishes.css';
+@import './wedding-sections.css';
+
 /* Wedding pages are invitations: their chosen palette is independent of app dark mode. */
 .wedding-page {
   isolation: isolate;
@@ -19,16 +22,6 @@
 .wedding-template section:has(h1) img { object-position: 50% 35%; }
 .wedding-template section:has(h1) a { position: relative; min-height: 48px; }
 .wedding-page .template-lower-sections > section::before { box-shadow: none; opacity: .2; }
-.wedding-page .template-lower-sections > section::after {
-  content: '';
-  display: block;
-  width: 3rem;
-  height: 1px;
-  margin: 2rem auto 0;
-  background: currentColor;
-  opacity: .16;
-  pointer-events: none;
-}
 .wedding-composed-hero {
   position: relative;
   margin-inline: auto;
@@ -103,3 +96,7 @@
 @media (prefers-reduced-motion: reduce) {
   .wedding-page *, .wedding-page *::before, .wedding-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* A shared section may request both original corner slots; custom placement renders each corner once. */
+[data-section-ornament="corner-top-right"] ~ [data-section-ornament="corner-top-right"],
+[data-section-ornament="corner-bottom-left"] ~ [data-section-ornament="corner-bottom-left"] { display: none; }

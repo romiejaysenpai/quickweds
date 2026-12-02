@@ -21,6 +21,7 @@ import {
     GiftSection,
     CountdownTimer,
     AttireSection,
+    SectionTemplateElement,
 } from '../wedding';
 import type { TemplateProps } from '@/types/wedding';
 
@@ -44,13 +45,15 @@ export default function RSVPFocusTemplate({ wedding, gallery, isExpired }: Templ
         >
             <section className="min-h-[85vh] flex items-center justify-center relative overflow-hidden">
                 <div className="qw-paper-grain absolute inset-0 opacity-[0.14] pointer-events-none" />
+                <SectionTemplateElement wedding={wedding} isDark={false} placement="corner-top-right" />
+                <SectionTemplateElement wedding={wedding} isDark={false} placement="corner-bottom-left" />
                 {heroImage && (
                     <div className="absolute inset-0 opacity-12 pointer-events-none">
                         <WeddingHeroVisual
                             wedding={wedding}
                             gallery={gallery}
                             src={heroImage}
-                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.waxSeal}
+                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.rsvpSwallows}
                             className="h-full w-full"
                         />
                     </div>

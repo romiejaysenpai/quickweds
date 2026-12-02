@@ -13,7 +13,7 @@
 .photo { width: 100%; height: 100%; object-fit: cover; }
 .monogram { display: grid; place-items: center; min-height: 18rem; height: 100%; font-family: var(--font-serif); font-size: clamp(3rem, 8vw, 6rem); overflow-wrap: anywhere; background: var(--stationery-paper); }
 .letterSpread { max-width: 1120px; margin: auto; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 3rem; width: 100%; }
-.love-letter .hero { background: repeating-linear-gradient(0deg, var(--builder-border, #e8dfd0) 0, var(--builder-border, #e8dfd0) 1px, var(--builder-subtle, #eee7da) 1px, var(--builder-subtle, #eee7da) 5px); }
+.love-letter .hero { background: var(--qw-paper-texture) center / 360px 360px, var(--builder-subtle, #eee7da); background-blend-mode: multiply; }
 .letter { background: var(--stationery-paper); padding: clamp(1.5rem, 4vw, 3.5rem); text-align: center; box-shadow: 0 12px 40px #563b2e15; border: 1px solid var(--builder-border, #d9cbbb); position: relative; }
 .handwritten { font-family: var(--builder-heading-font, var(--font-dancing)), cursive; font-size: 1.5rem; line-height: 1.5; }
 .note { max-width: 25rem; margin: auto; font-family: var(--font-serif); font-style: italic; line-height: 1.7; }
@@ -21,13 +21,13 @@
 .keepsake > .photo, .keepsake > .monogram { aspect-ratio: 4/5; height: auto; min-height: 0; }
 .keepsake > .monogram { min-height: 20rem; }
 .keepsake p { padding-top: 1rem; }
-.seal { display: grid; place-items: center; margin: 2rem auto 0; width: 3.75rem; height: 3.75rem; border: 3px double var(--builder-border, #b58367); border-radius: 50%; font-family: var(--font-serif); font-style: italic; background: var(--builder-subtle, #ead3bf); }
-.butter-blue .hero { background: repeating-linear-gradient(90deg, var(--stationery-paper) 0, var(--stationery-paper) 32px, var(--builder-subtle, #dce5ef) 32px, var(--builder-subtle, #dce5ef) 64px); }
+.seal { display: grid; place-items: center; margin: 2rem auto 0; width: 3.75rem; height: 3.75rem; font-family: var(--font-serif); font-style: italic; background: url('/templates/elements/element-wax-seal.webp') center / contain no-repeat; color: #fff8ef; }
+.butter-blue .hero { background: var(--qw-striped-texture) center / 256px 256px, var(--builder-subtle, #dce5ef); background-blend-mode: multiply; }
 .postcard { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 1200px; margin: auto; background: var(--stationery-paper); padding: clamp(1rem, 2.5vw, 2rem); border: 1px solid var(--builder-border, #193a8840); box-shadow: 0 16px 40px #193a8815; }
 .postcardPhoto { min-height: 35rem; position: relative; }
 .photoCaption { position: absolute; bottom: 1rem; left: 1rem; right: 1rem; text-align: center; background: var(--stationery-paper); padding: .75rem; font-family: var(--builder-heading-font, var(--font-dancing)), cursive; font-size: 1.4rem; }
 .postcardCopy { padding: 2rem; text-align: center; position: relative; border-left: 1px dashed var(--builder-border, #193a8850); margin-left: 1.5rem; }
-.stamp { display: inline-grid; place-items: center; border: 3px double currentColor; width: 3rem; height: 3.5rem; margin-top: 1rem; font-family: var(--font-serif); }
+.stamp { display: inline-grid; place-items: center; border: 6px solid transparent; border-image: url('/templates/elements/finishes/frame-ink-v1.webp') 144 / 6px stretch; width: 3rem; height: 3.5rem; margin-top: 1rem; font-family: var(--font-serif); }
 .ribbon-romance .hero { background: var(--builder-subtle, #efdbdf); }
 .ribbonCard { background: var(--stationery-paper); text-align: center; padding: clamp(1.5rem, 4vw, 4rem); max-width: 900px; width: 100%; margin: auto; border: 1px solid var(--stationery-accent); outline: 1px solid var(--builder-border, #82334b55); outline-offset: -10px; border-radius: 45% 45% 2px 2px / 9% 9% 2px 2px; }
 .bow { width: 180px; max-width: 70%; height: 85px; margin: 0 auto 1rem; color: var(--stationery-accent); }
@@ -55,13 +55,13 @@
 .actions a:hover { box-shadow: 0 3px 12px color-mix(in srgb, var(--stationery-accent) 15%, transparent); }
 .love-letter .hero { padding-block: clamp(3rem, 6vw, 6rem); }
 .letter { box-shadow: 0 2px 4px #563b2e0a, 0 20px 50px #563b2e14; }
-.letter::before { content: ''; position: absolute; inset: 12px; border: 1px solid var(--builder-border, #d9cbbb); pointer-events: none; opacity: .65; }
+.letter::before { content: ''; position: absolute; inset: 12px; border: 12px solid transparent; border-image: var(--qw-ink-frame) 144 / 12px stretch; pointer-events: none; opacity: .4; }
 .letter .names { margin-block: 2rem; }
 .letter .note { font-family: var(--builder-body-font, var(--font-serif)); font-size: .9rem; line-height: 1.8; text-wrap: pretty; }
 .keepsake { padding: .85rem .85rem 1.75rem; }
 .keepsake .photo { object-position: center 40%; }
 .keepsake .handwritten { font-size: clamp(1.1rem, 2.2vw, 1.5rem); }
-.seal { width: 4.25rem; height: 4.25rem; box-shadow: inset 0 0 0 3px var(--stationery-paper), 0 4px 10px #563b2e12; }
+.seal { width: 4.25rem; height: 4.25rem; }
 .butter-blue .hero { padding-block: clamp(2rem, 5vw, 5rem); }
 .postcard { padding: clamp(1rem, 2.8vw, 2.5rem); }
 .postcardPhoto { min-height: 34rem; overflow: hidden; }
@@ -69,7 +69,7 @@
 .photoCaption { bottom: 1.25rem; left: 1.25rem; right: 1.25rem; padding: .9rem .5rem; border: 1px solid var(--builder-border, #193a8840); }
 .postcardCopy { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.25rem 1.5rem; }
 .postcardCopy .names { font-size: clamp(2.3rem, 4.5vw, 4rem); letter-spacing: -.045em; margin-block: 1.25rem; }
-.postcardCopy .stamp { align-self: flex-end; border-style: dotted; transform: rotate(8deg); margin-block: .75rem 0; }
+.postcardCopy .stamp { align-self: flex-end; transform: rotate(8deg); margin-block: .75rem 0; }
 .postcardCopy .when { border-block: 1px solid var(--builder-border, #193a8840); padding-block: 1rem; margin-block: .5rem 1.25rem; width: 100%; }
 .postcardCopy .actions { margin-block: .5rem 0; }
 .ribbon-romance .hero { padding-block: clamp(2.5rem, 6vw, 5rem); background-image: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--stationery-paper) 65%, transparent), transparent 70%); }
@@ -95,7 +95,7 @@
   .actions a { padding-inline: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .actions a { transition: none; } }
-.love-letter .hero { background-image: repeating-linear-gradient(0deg, var(--stationery-paper) 0, var(--stationery-paper) 4px, color-mix(in srgb, var(--builder-border, #d9cbbb) 18%, var(--stationery-paper)) 4px, color-mix(in srgb, var(--builder-border, #d9cbbb) 18%, var(--stationery-paper)) 5px); }
+.love-letter .hero { background-image: var(--qw-paper-texture); }
 
 /* Carry each stationery edge through the lower page without replacing custom cards. */
 .page {
@@ -120,19 +120,19 @@
 .butter-blue:not([data-native-card-custom='true']) [data-wedding-section]::after {
   height: .7rem;
   border: 0;
-  background: radial-gradient(circle, var(--stationery-accent) 1px, transparent 2px) center / .6rem .6rem repeat-x;
+  background: url('/templates/elements/heroes/single-pearl-v1.webp') center / .6rem .6rem repeat-x;
   opacity: .55;
 }
 .ribbon-romance:not([data-native-card-custom='true']) [data-wedding-section]::after {
   width: 2.5rem;
   height: 1rem;
-  border: 1px solid var(--builder-border);
-  border-radius: 50%;
-  background: linear-gradient(90deg, transparent 46%, var(--builder-border) 46%, var(--builder-border) 54%, transparent 54%);
-  clip-path: polygon(0 0, 50% 30%, 100% 0, 100% 100%, 50% 70%, 0 100%);
+  border: 0;
+  background: var(--stationery-accent);
+  mask: url('/templates/elements/heroes/silk-bow-v1.webp') center / contain no-repeat;
+  -webkit-mask: url('/templates/elements/heroes/silk-bow-v1.webp') center / contain no-repeat;
 }
 .love-letter [data-wedding-section='CountdownTimer'] [role='timer'] { border: 3px double var(--builder-border); border-radius: 2px; background: color-mix(in srgb, var(--stationery-accent) 4%, var(--stationery-paper)); }
-.butter-blue [data-wedding-section='CountdownTimer'] [role='timer'] { border: 1px dashed var(--builder-border); border-radius: 18px; background: repeating-linear-gradient(90deg, transparent 0 24px, color-mix(in srgb, var(--stationery-accent) 5%, transparent) 24px 48px); }
+.butter-blue [data-wedding-section='CountdownTimer'] [role='timer'] { border: 1px dashed var(--builder-border); border-radius: 18px; background: var(--qw-striped-texture) center / 192px 192px, color-mix(in srgb, var(--stationery-accent) 5%, var(--stationery-paper)); background-blend-mode: multiply; }
 .ribbon-romance [data-wedding-section='CountdownTimer'] [role='timer'] { border: 1px solid var(--builder-border); border-radius: 50% 50% 4px 4px / 18px 18px 4px 4px; background: color-mix(in srgb, var(--stationery-accent) 6%, var(--stationery-paper)); }
 .page [data-wedding-section='CountdownTimer'] [role='timer'] > div + div { border-left-color: var(--builder-border); }
 .page:not([data-native-card-custom='true']) .keepsake { border: 1px solid var(--builder-border); }

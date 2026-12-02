@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import type { TemplateProps } from '@/types/wedding';
+import TemplateIllustration from './TemplateIllustration';
 import {
     VideoSection,
     BioSection,
@@ -47,7 +48,7 @@ export default function WhimsicalTemplate({ wedding, gallery, isExpired }: Templ
             {/* Bespoke Sakura Floral Accents */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-                src={TEMPLATE_ELEMENT_ASSETS.sakuraBranch}
+                src={TEMPLATE_ELEMENT_ASSETS.whimsicalSongbird}
                 alt=""
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-4 -right-6 w-48 sm:w-64 opacity-85 drop-shadow-md z-0"
@@ -61,7 +62,7 @@ export default function WhimsicalTemplate({ wedding, gallery, isExpired }: Templ
                                 wedding={wedding}
                                 gallery={gallery}
                                 src={portrait}
-                                ornamentSrc={TEMPLATE_ELEMENT_ASSETS.sakuraBranch}
+                                ornamentSrc={TEMPLATE_ELEMENT_ASSETS.whimsicalSongbird}
                                 className="h-full w-full"
                                 imgClassName="scale-110"
                             />
@@ -119,7 +120,7 @@ export default function WhimsicalTemplate({ wedding, gallery, isExpired }: Templ
                         {wedding.story || "A tale of two souls becoming one, captured in a beauty that never fades."}
                     </p>
                     <div className="flex gap-2 sm:gap-3 justify-center">
-                        {[1, 2, 3].map(i => <div key={i} className="w-3 h-3 rounded-full bg-primary/20" />)}
+                        {[1, 2, 3].map(i => <TemplateIllustration key={i} asset="pearl" className="w-3 opacity-60" />)}
                     </div>
                 </div>
             </section>

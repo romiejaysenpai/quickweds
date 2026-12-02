@@ -25,11 +25,12 @@ test('section borders and ornaments follow a changed builder motif', async ({ pa
         const expected = getComputedStyle(probe).color;
         probe.remove();
         const heading = element.querySelector('h2')!;
-        return { border: style.borderTopColor, expected, width: parseFloat(style.borderTopWidth), ornament: getComputedStyle(heading, '::after').content, animation: getComputedStyle(heading).animationName };
+        return { border: style.borderTopColor, expected, width: parseFloat(style.borderTopWidth), ornament: getComputedStyle(heading, '::after').content, dividers: element.querySelectorAll('[data-section-ornament="divider"]').length, animation: getComputedStyle(heading).animationName };
       });
       expect(result.width, id).toBeGreaterThan(0);
       expect(result.border, id).toBe(result.expected);
-      expect(result.ornament, id).toBe('""');
+      expect(result.ornament, `${id}: no duplicate procedural ornament`).toBe('none');
+      expect(result.dividers, `${id}: shared section divider remains available`).toBeGreaterThan(0);
       expect(result.animation, `${id} reduced motion`).toBe('none');
       samples.push(result.border);
     }

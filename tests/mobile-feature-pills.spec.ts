@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('mobile feature pills begin below the hero and fall below the Core Features heading', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('[data-qw-pill-driver-ready="true"]')).toBeAttached();
@@ -10,14 +11,16 @@ test('mobile feature pills begin below the hero and fall below the Core Features
       document.documentElement.style.scrollBehavior = 'auto';
       window.scrollTo(0, nextScrollY);
     }, scrollY);
-    await page.waitForTimeout(50);
+    await page.evaluate(() => new Promise<void>(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    }));
 
     return page.evaluate(() => {
       const pills = Array.from(document.querySelectorAll<HTMLElement>('[data-qw-feature-pill]'));
       const hero = document.querySelector<HTMLElement>('main section');
       const eyebrow = document.querySelector<HTMLElement>('#features p');
       const heading = document.querySelector<HTMLElement>('#features h2');
-      const firstCard = document.querySelector<HTMLElement>('.sticky-feature-stack article');
+      const firstContent = document.querySelector<HTMLElement>('#features video');
       const firstPillStyle = pills[0] ? getComputedStyle(pills[0]) : null;
 
       return {
@@ -26,7 +29,7 @@ test('mobile feature pills begin below the hero and fall below the Core Features
         eyebrowTop: eyebrow?.getBoundingClientRect().top ?? null,
         headingTop: heading?.getBoundingClientRect().top ?? null,
         headingBottom: heading?.getBoundingClientRect().bottom ?? null,
-        firstCardTop: firstCard?.getBoundingClientRect().top ?? null,
+        firstContentTop: firstContent?.getBoundingClientRect().top ?? null,
         animationName: firstPillStyle?.animationName ?? null,
         animationRange: firstPillStyle?.getPropertyValue('animation-range') ?? null,
         pills: pills.map((pill) => {
@@ -55,8 +58,8 @@ test('mobile feature pills begin below the hero and fall below the Core Features
   expect(Math.max(...initial.pills.map((pill) => pill.bottom))).toBeLessThan(initial.eyebrowTop ?? 0);
   expect(falling.pills[0].top).toBeGreaterThan(initial.pills[0].top);
   expect(Math.min(...settled.pills.map((pill) => pill.top))).toBeGreaterThan(settled.headingBottom ?? 0);
-  expect((settled.firstCardTop ?? 0) - Math.max(...settled.pills.map((pill) => pill.bottom))).toBeLessThan(160);
-  expect((settled.firstCardTop ?? 0) - Math.max(...settled.pills.map((pill) => pill.bottom))).toBeGreaterThan(40);
+  expect((settled.firstContentTop ?? 0) - Math.max(...settled.pills.map((pill) => pill.bottom))).toBeLessThan(160);
+  expect((settled.firstContentTop ?? 0) - Math.max(...settled.pills.map((pill) => pill.bottom))).toBeGreaterThan(16);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 

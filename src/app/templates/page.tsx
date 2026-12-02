@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { landingTemplatePreviews } from '@/lib/landing-templates';
+import { CANVA_WEDDING_DESIGNS } from '@/lib/canva-wedding-designs';
 import { templateMatchesFilter, type TemplateFilter } from '@/lib/template-catalog';
 import {
   buildBreadcrumbJsonLd,
@@ -23,10 +24,18 @@ const CATALOG_FILTERS: { id: TemplateFilter; label: string }[] = [
   { id: 'bold', label: 'Bold' },
 ];
 
+const WITHOUT_ENVELOPE = new Set([
+  'sofia-sand', 'beach', 'sofia-gold',
+  'pearls-and-pears', 'tropical-aloha', 'italian-burgundy', 'garden-green-botanical',
+  'beige-editorial-neutral', 'colorful-bloom-summer', 'western-desert-romance', 'lavender-sage-floral',
+]);
+
 export default function TemplatesPage() {
   const { user } = useAuth();
   const [selectedFilter, setSelectedFilter] = useState<TemplateFilter>('all');
+  const [showAllCanva, setShowAllCanva] = useState(false);
 
+  const visibleCanvaDesigns = showAllCanva ? CANVA_WEDDING_DESIGNS : CANVA_WEDDING_DESIGNS.slice(0, 8);
   const filteredTemplates = landingTemplatePreviews.filter((t) =>
     templateMatchesFilter(t.id, selectedFilter)
   );
@@ -78,11 +87,90 @@ export default function TemplatesPage() {
             Wedding website <span className="text-primary">templates</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-text-secondary sm:text-lg">
-            Start with a polished layout, then make it entirely your own with your story, photos, schedule, and RSVP details. Browse our collection of {landingTemplatePreviews.length} handcrafted designs.
+            Start with an interactive envelope stationery suite or a classic QuickWeds layout, then make it entirely your own with your story, photos, schedule, and RSVP details.
           </p>
+        </div>
 
+        {/* Featured Highlight: Canva-style Interactive Wedding Pages (Top of /templates) */}
+        <section aria-labelledby="canva-featured-heading" className="mb-14 rounded-3xl border border-primary/20 bg-white p-5 shadow-[0_20px_54px_rgba(87,55,62,0.08)] sm:mb-16 sm:p-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-primary">
+                <Sparkles className="h-3 w-3" />
+                <span>Featured · Interactive Stationery &amp; Envelope Suites</span>
+              </div>
+              <h2 id="canva-featured-heading" className="mt-2.5 font-serif text-2xl font-bold text-foreground sm:text-3xl">
+                Canva-style Wedding Pages ({CANVA_WEDDING_DESIGNS.length})
+              </h2>
+              <p className="mt-1.5 max-w-2xl text-sm text-text-secondary">
+                Illustrated envelopes, animated stationery cards, editorial broadsheets, and travel keepsakes — ready to preview instantly and connected directly to QuickWeds RSVP, maps, dress code, and calendar.
+              </p>
+            </div>
+            <Link
+              href="/templates/canva-style"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover"
+            >
+              Browse full collection
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {visibleCanvaDesigns.map((design) => {
+              const invitationHref = design.id === 'sofia-sand' ? '/preview/sofia-sand' : `/preview/canva/${design.id}#invitation`;
+              const hasEnvelope = !WITHOUT_ENVELOPE.has(design.id);
+              return (
+                <article
+                  key={design.id}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-lg"
+                >
+                  <Link href={invitationHref} aria-label={`Preview ${design.name}`} className="block">
+                    <div className="relative aspect-[4/5] overflow-hidden" style={{ backgroundColor: design.paper }}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={design.preview}
+                        alt={`${design.name} invitation design`}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                      {hasEnvelope && (
+                        <span className="absolute left-2.5 top-2.5 rounded-full bg-white/92 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.14em] text-primary shadow-sm">
+                          Envelope Reveal
+                        </span>
+                      )}
+                    </div>
+                  </Link>
+                  <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
+                    <h3 className="font-serif text-sm font-bold leading-snug text-foreground sm:text-base">{design.name}</h3>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-text-secondary">
+                      <Link href={invitationHref} className="font-semibold text-primary hover:underline">Preview invitation →</Link>
+                      {hasEnvelope && (
+                        <Link href={`/preview/canva/${design.id}#envelope`} className="underline underline-offset-4 hover:text-foreground">Envelope</Link>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => setShowAllCanva((prev) => !prev)}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-primary/25 bg-white px-5 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary/5"
+            >
+              {showAllCanva ? 'Show fewer Canva-style suites' : `Show all ${CANVA_WEDDING_DESIGNS.length} Canva-style suites`}
+            </button>
+          </div>
+        </section>
+
+        <div className="mb-8 text-center">
+          <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
+            Classic QuickWeds Templates ({landingTemplatePreviews.length})
+          </h2>
           {/* Category Filter Tabs */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
             {CATALOG_FILTERS.map((filter) => {
               const isActive = selectedFilter === filter.id;
               const count =
@@ -117,6 +205,8 @@ export default function TemplatesPage() {
             })}
           </div>
         </div>
+
+        <div className="mb-6 flex justify-end"><Link href="/templates/review" className="inline-flex min-h-11 items-center rounded-xl border border-border bg-white px-4 text-sm font-semibold text-primary">Compare live mobile &amp; desktop layouts</Link></div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {filteredTemplates.map((template, index) => (

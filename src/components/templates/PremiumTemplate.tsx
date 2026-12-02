@@ -1,6 +1,9 @@
 'use client';
 
+import TemplateIllustration from './TemplateIllustration';
+
 import { TemplateElementProvider } from '@/components/wedding/SectionTemplateElement';
+import { resolveTemplateElementTheme } from '@/lib/template-elements';
 
 import { motion } from 'framer-motion';
 
@@ -19,7 +22,6 @@ import { getSectionTitleStyle } from '@/lib/theme-engine';
 
 import {
     SharedNewSections,
-    TEMPLATE_ELEMENT_ASSETS,
     TemplateHeroActions,
     WeddingHeroVisual,
     WeddingMonogram,
@@ -74,69 +76,27 @@ function formatDate(date?: string | null) {
 function Ornament({ theme }: { theme: PremiumTheme }) {
     const color = theme.primary;
 
-    if (theme.ornament === 'star') {
-        return (
-            <svg viewBox="0 0 400 260" className="pointer-events-none absolute inset-x-0 top-0 h-56 w-full opacity-45" fill="none" aria-hidden="true">
-                {[[65, 48, 1], [150, 26, 0.8], [240, 56, 1.2], [335, 34, 0.9], [110, 120, 0.7], [295, 110, 0.85]].map(([x, y, s], i) => (
-                    <path key={i} d={`M${x} ${y - 9 * s} L${x + 2 * s} ${y - 2 * s} L${x + 9 * s} ${y} L${x + 2 * s} ${y + 2 * s} L${x} ${y + 9 * s} L${x - 2 * s} ${y + 2 * s} L${x - 9 * s} ${y} L${x - 2 * s} ${y - 2 * s} Z`} fill={color} />
-                ))}
-                <circle cx="200" cy="40" r="18" stroke={color} strokeWidth="0.7" strokeDasharray="2 3" opacity="0.55" />
-            </svg>
-        );
-    }
-
     if (theme.ornament === 'grid') {
         return (
             <div
-                className="pointer-events-none absolute inset-0 opacity-25"
+                className="qw-grid-artwork pointer-events-none absolute inset-0 opacity-10"
                 aria-hidden="true"
                 style={{
-                    backgroundImage: `linear-gradient(${color}22 1px, transparent 1px), linear-gradient(90deg, ${color}22 1px, transparent 1px)`,
-                    backgroundSize: '44px 44px',
-                    maskImage: 'linear-gradient(to bottom, black, transparent 78%)',
+                    color,
                 }}
             />
         );
     }
 
-    if (theme.ornament === 'arch') {
-        return (
-            <svg viewBox="0 0 320 420" className="pointer-events-none absolute -right-12 top-6 h-[24rem] w-auto opacity-30 sm:right-6" fill="none" stroke={color} aria-hidden="true">
-                <path d="M40 410V170A120 120 0 0 1 280 170V410" strokeWidth="1.5" />
-                <path d="M58 410V170A102 102 0 0 1 262 170V410" strokeWidth="0.8" strokeDasharray="3 4" />
-            </svg>
-        );
-    }
-
-    if (theme.ornament === 'sun') {
-        return (
-            <svg viewBox="0 0 240 240" className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 opacity-30" fill="none" stroke={color} aria-hidden="true">
-                <circle cx="120" cy="120" r="46" strokeWidth="1.2" />
-                <circle cx="120" cy="120" r="68" strokeWidth="0.8" strokeDasharray="2 5" />
-                {Array.from({ length: 12 }, (_, i) => (
-                    <line key={i} x1="120" y1="22" x2="120" y2="42" strokeWidth="1.1" transform={`rotate(${i * 30} 120 120)`} />
-                ))}
-            </svg>
-        );
-    }
-
-    if (theme.ornament === 'ribbon') {
-        return (
-            <svg viewBox="0 0 360 180" className="pointer-events-none absolute -right-10 top-6 h-40 w-auto opacity-25" fill="none" stroke={color} aria-hidden="true">
-                <path d="M10 140C90 30 220 160 350 25" strokeWidth="1.4" />
-                <path d="M10 155C105 45 235 175 350 42" strokeWidth="0.7" strokeDasharray="3 3" />
-            </svg>
-        );
-    }
-
-    return (
-        <svg viewBox="0 0 260 220" className="pointer-events-none absolute -left-8 -top-6 h-52 w-auto opacity-30" fill="none" stroke={color} strokeWidth="1.1" aria-hidden="true">
-            <path d="M20 200Q95 140 210 24M68 156Q88 106 100 62M130 108Q174 114 218 94" />
-            {[0, 1, 2, 3].map((i) => (
-                <ellipse key={i} cx={64 + i * 36} cy={146 - i * 28} rx="8" ry="18" transform={`rotate(${i % 2 ? 32 : -36} ${64 + i * 36} ${146 - i * 28})`} fill={color} fillOpacity="0.16" />
-            ))}
-        </svg>
-    );
+    const ornaments = {
+        star: { asset: 'stars', className: 'absolute inset-x-0 top-0 h-56 w-full opacity-45' },
+        arch: { asset: 'arch', className: 'absolute -right-12 top-6 h-[24rem] w-[18rem] opacity-30 sm:right-6' },
+        sun: { asset: 'sun', className: 'absolute -right-16 -top-16 h-64 w-64 opacity-30' },
+        ribbon: { asset: 'bow', className: 'absolute -right-10 top-6 h-40 w-80 opacity-25' },
+        botanical: { asset: 'foliage', className: 'absolute -left-8 -top-6 h-52 w-64 opacity-30' },
+    } as const;
+    const ornament = ornaments[theme.ornament];
+    return <TemplateIllustration {...ornament} mode={theme.ornament === 'ribbon' || theme.ornament === 'botanical' ? 'tint' : 'mask'} color={color} />;
 }
 
 const DARK_PREMIUM_TEMPLATES = new Set([
@@ -148,49 +108,8 @@ const DARK_PREMIUM_TEMPLATES = new Set([
     'winter-rose',
 ]);
 
-function resolvePremiumAsset(templateId: string, ornament: PremiumTheme['ornament']) {
-    switch (templateId) {
-        case 'heirloom':
-            return TEMPLATE_ELEMENT_ASSETS.meadowWreath;
-        case 'petal-note':
-        case 'orchid-noir':
-            return TEMPLATE_ELEMENT_ASSETS.sakuraBranch;
-        case 'wildflower':
-        case 'saffron':
-        case 'marigold-house':
-        case 'sunset-ceremony':
-            return TEMPLATE_ELEMENT_ASSETS.terracottaFlorals;
-        case 'coastal-vow':
-            return TEMPLATE_ELEMENT_ASSETS.coastalShells;
-        case 'estate':
-        case 'the-weekend':
-            return TEMPLATE_ELEMENT_ASSETS.waxSeal;
-        case 'regency':
-            return TEMPLATE_ELEMENT_ASSETS.decoCrest;
-        case 'moonlit':
-        case 'celestial':
-        case 'cinema-noir':
-            return TEMPLATE_ELEMENT_ASSETS.celestialAstrolabe;
-        case 'modern-vow':
-            return TEMPLATE_ELEMENT_ASSETS.nordicPine;
-        case 'papercut':
-            return TEMPLATE_ELEMENT_ASSETS.vintageCameo;
-        case 'lovescript':
-        case 'winter-rose':
-        case 'atelier':
-        case 'gallery':
-            return TEMPLATE_ELEMENT_ASSETS.ribbonVelvet;
-        default:
-            return ornament === 'star'
-                ? TEMPLATE_ELEMENT_ASSETS.celestialAstrolabe
-                : ornament === 'sun'
-                  ? TEMPLATE_ELEMENT_ASSETS.terracottaFlorals
-                  : ornament === 'arch'
-                    ? TEMPLATE_ELEMENT_ASSETS.waxSeal
-                    : ornament === 'ribbon'
-                      ? TEMPLATE_ELEMENT_ASSETS.ribbonVelvet
-                      : TEMPLATE_ELEMENT_ASSETS.meadowWreath;
-    }
+function resolvePremiumAsset(templateId: string) {
+    return resolveTemplateElementTheme(templateId).assetSrc;
 }
 
 function PremiumHero({
@@ -213,7 +132,7 @@ function PremiumHero({
         wedding.logo_initials || (wedding.logo_shape && wedding.logo_shape !== 'minimal')
     );
     const copy = resolveTemplateCopy(wedding);
-    const ornamentSrc = resolvePremiumAsset(wedding.template, theme.ornament);
+    const ornamentSrc = resolvePremiumAsset(wedding.template);
     const eyebrow = wedding.is_thank_you_mode || wedding.is_save_the_date ? copy.eyebrow : theme.eyebrow;
 
     const title = <><span className="block">{wedding.bride_name}</span><span className="my-1 block text-[0.42em] italic font-light" style={{ color: theme.primary }}>&amp;</span><span className="block">{wedding.groom_name}</span></>;

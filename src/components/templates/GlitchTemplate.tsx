@@ -12,6 +12,7 @@ import {
     GallerySection,
     GiftSection,
     AttireSection,
+    SectionTemplateElement,
 } from '../wedding';
 import {
     formatWeddingDate,
@@ -51,10 +52,11 @@ export default function GlitchTemplate({ wedding, gallery, isExpired }: Template
             }}
         >
             {!hasBackgroundChoice && (
-                <div className="fixed inset-0 pointer-events-none opacity-25 z-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.4)_50%),linear-gradient(90deg,rgba(0,255,150,0.06),rgba(0,180,255,0.04),rgba(255,0,150,0.06))] bg-[length:100%_4px,4px_100%]" />
+                <div aria-hidden="true" className="qw-grid-artwork fixed inset-0 pointer-events-none opacity-10 z-0 text-cyan-300" />
             )}
 
             <section className="min-h-screen flex flex-col justify-center px-4 sm:px-6 lg:px-24 py-16 relative overflow-hidden">
+                <SectionTemplateElement wedding={wedding} isDark={!hasBackgroundChoice} placement="corner-top-right" />
                 <div className="max-w-5xl z-10 space-y-8">
                     <motion.div
                         initial={{ x: -30, opacity: 0 }}
@@ -125,7 +127,7 @@ export default function GlitchTemplate({ wedding, gallery, isExpired }: Template
                             gallery={gallery}
                             src={heroImage}
                             dark
-                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.celestialAstrolabe}
+                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.glitchPrism}
                             className="h-full w-full"
                             imgClassName="filter contrast-150 grayscale"
                         />

@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateIllustration from './TemplateIllustration';
+
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import nativeStyles from './NativeTemplate.module.css';
@@ -67,9 +69,11 @@ export default function EnvelopeWaxSealTemplate({ wedding, gallery, isExpired }:
       {/* ── TOP ENVELOPE FLAP WITH BESPOKE 3D WAX SEAL ── */}
       <div data-native-envelope data-native-accent-panel className="relative z-10 w-full bg-[var(--native-action)] px-4 pt-8 pb-16 text-center text-[var(--native-on-action)] shadow-md">
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-10"
+          aria-hidden="true"
+          data-template-finish="envelopeFlap"
+          className="qw-envelope-material pointer-events-none absolute inset-x-0 bottom-0 h-10"
           style={{
-            background: 'linear-gradient(to bottom right, var(--native-action) 49%, var(--native-paper) 51%)',
+            backgroundColor: 'var(--native-action)',
           }}
         />
 
@@ -107,21 +111,7 @@ export default function EnvelopeWaxSealTemplate({ wedding, gallery, isExpired }:
       {/* ── MAIN INVITATION STATIONERY CARD ── */}
       <section data-native-composition data-native-hero className="relative z-10 mx-auto max-w-3xl overflow-hidden px-4 pt-20 pb-12 text-center sm:px-8">
         <div className="mb-6 flex justify-center">
-          <svg
-            viewBox="0 0 240 60"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-auto w-48 text-[var(--native-ink)] opacity-75 sm:w-60"
-            aria-hidden="true"
-          >
-            <path d="M12 50C40 20 80 14 120 14C160 14 200 20 228 50" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.6" />
-            <path d="M40 30C35 22 42 12 52 16C54 24 48 30 40 30Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1" />
-            <path d="M70 20C68 10 78 4 86 9C87 18 80 23 70 20Z" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="1" />
-            <path d="M104 15C106 6 116 3 120 11C119 19 112 21 104 15Z" fill="currentColor" fillOpacity="0.32" stroke="currentColor" strokeWidth="1" />
-            <path d="M136 15C128 21 121 19 120 11C124 3 134 6 136 15Z" fill="currentColor" fillOpacity="0.32" stroke="currentColor" strokeWidth="1" />
-            <path d="M170 20C160 23 153 18 154 9C162 4 172 10 170 20Z" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="1" />
-            <path d="M200 30C192 30 186 24 188 16C198 12 205 22 200 30Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1" />
-          </svg>
+          <TemplateIllustration asset="floralArch" mode="mask" color="var(--native-ink)" className="w-48 opacity-75 sm:w-60" />
         </div>
 
         <h1
@@ -219,11 +209,15 @@ export default function EnvelopeWaxSealTemplate({ wedding, gallery, isExpired }:
       {/* ── ACCENT BAND: COUPLE NOTE, COUNTDOWN & WEDDING MONTH CALENDAR ── */}
       <section id={hasStory ? 'bio' : undefined} data-native-accent-panel className="relative z-10 overflow-hidden bg-[var(--native-action)] px-4 py-16 text-[var(--native-on-action)] sm:px-8">
         <div
+          aria-hidden="true"
+          data-template-finish="scallopEdge"
           className="pointer-events-none absolute inset-x-0 top-0 h-8 opacity-20"
           style={{
-            backgroundImage:
-              'radial-gradient(circle at 50% 0%, var(--native-paper) 35%, transparent 36%)',
-            backgroundSize: '32px 16px',
+            backgroundColor: 'var(--native-paper)',
+            maskImage: 'var(--qw-scallop-edge)',
+            WebkitMaskImage: 'var(--qw-scallop-edge)',
+            maskSize: '192px 32px',
+            WebkitMaskSize: '192px 32px',
           }}
         />
 

@@ -1,0 +1,48 @@
+/* Image finishes are scoped to invitations; product pages retain their own styling. */
+.wedding-page {
+  --qw-paper-texture: url('/templates/elements/texture-paper-deckle.webp');
+  --qw-deco-texture: url('/templates/elements/finishes/deco-pattern-v1.webp');
+  --qw-film-texture: url('/templates/elements/finishes/film-grain-v1.webp');
+  --qw-silk-texture: url('/templates/elements/finishes/silk-texture-v1.webp');
+  --qw-linen-texture: url('/templates/elements/finishes/linen-texture-v1.webp');
+  --qw-striped-texture: url('/templates/elements/finishes/striped-cotton-v1.webp');
+  --qw-torn-edge: url('/templates/elements/finishes/torn-edge-v1.webp');
+  --qw-torn-sheet: url('/templates/elements/finishes/torn-sheet-v1.webp');
+  --qw-scallop-edge: url('/templates/elements/finishes/scallop-edge-v1.webp');
+  --qw-lace-edge: url('/templates/elements/finishes/lace-edge-v1.webp');
+  --qw-envelope-flap: url('/templates/elements/finishes/envelope-flap-v1.webp');
+  --qw-ink-frame: url('/templates/elements/finishes/frame-ink-v1.webp');
+  --qw-gilded-frame: url('/templates/elements/finishes/frame-gilded-v1.webp');
+  --qw-deco-frame: url('/templates/elements/finishes/frame-deco-v1.webp');
+  --qw-pearl: url('/templates/elements/heroes/single-pearl-v1.webp');
+}
+.wedding-page .paper-texture::after { background-size: 360px 360px; }
+.wedding-page .noise-overlay { background-image: var(--qw-film-texture); background-size: 256px 256px; }
+.qw-film-perforations {
+  background-image: url('/templates/elements/finishes/film-perforations-v1.webp');
+  background-size: 320px 40px; background-repeat: repeat-x;
+}
+.qw-star-field {
+  background-image: url('/templates/elements/accents/sparkles-v1.webp');
+  background-size: 240px 240px; background-repeat: repeat;
+}
+.qw-grid-artwork {
+  background-color: currentColor;
+  mask-image: url('/templates/elements/finishes/architectural-grid-v1.webp');
+  -webkit-mask-image: url('/templates/elements/finishes/architectural-grid-v1.webp');
+  mask-size: 176px 176px; -webkit-mask-size: 176px 176px;
+  mask-repeat: repeat; -webkit-mask-repeat: repeat;
+}
+.qw-torn-edge {
+  background: currentColor;
+  mask-image: var(--qw-torn-edge); -webkit-mask-image: var(--qw-torn-edge);
+  mask-size: 100% 100%; -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
+}
+.qw-envelope-material {
+  background-image: var(--qw-envelope-flap); background-size: 100% 100%;
+  background-repeat: no-repeat; background-blend-mode: multiply;
+  mask-image: var(--qw-envelope-flap); -webkit-mask-image: var(--qw-envelope-flap);
+  mask-size: 100% 100%; -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
+}

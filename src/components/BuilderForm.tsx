@@ -1,5 +1,10 @@
 'use client';
 
+import AttireArtworkEditor from '@/components/AttireArtworkEditor';
+import DecorationControls from '@/components/DecorationControls';
+import { DEFAULT_DECORATION_SETTINGS, parseDecorationSettings, serializeDecorationSettings } from '@/lib/decoration-settings';
+import type { AttireArtworkByGroup, AttireGroup } from '@/lib/dress-code';
+
 import { memo, useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, Calendar, MapPin, Palette, CheckCircle2, ArrowRight, ArrowLeft, Send, Camera, Image as ImageIcon, Video, X, Layout, Sparkles, Plus, Trash2, Link as LinkIcon, DollarSign, Music, Shirt, Undo2, Redo2, ChevronDown, Eye, Smartphone, Clock, HelpCircle, FileSpreadsheet, Upload, AlertCircle, Download, Lock, Play, Save } from 'lucide-react';
@@ -13,6 +18,7 @@ import UpgradeButton from './UpgradeButton';
 import UpgradeModal from './UpgradeModal';
 import LivePreview from './LivePreview';
 import { REFERENCE_INVITATIONS } from '@/lib/reference-invitations';
+import { CANVA_WEDDING_DESIGNS, getCanvaWeddingDesign } from '@/lib/canva-wedding-designs';
 import { UNCUSTOMIZED_DESIGN, PRESERVED_DESIGN, selectBuilderReference, getBuilderRecapSettings, readBuilderDesignCustomization } from '@/lib/builder-design-selection';
 import { BUILDER_DRAFT_STORAGE_KEY } from '@/lib/builder-storage';
 import { builderDraftKey, readLegacyBuilderDraft, loadBuilderDraft, saveBuilderDraft, deleteBuilderDraft, type BuilderDraftSnapshot } from '@/lib/builder-drafts';
@@ -409,6 +415,10 @@ const INITIAL_FORM_DATA = {
     bridesmaidDressCodeColors: [] as string[],
     bridesmaidDressCodeNotes: '',
     includeBridesmaidAttire: false,
+    groomsmenDressCode: 'Formal Suit',
+    groomsmenSuitColor: '#1D2330',
+    groomsmenDressCodeNotes: '',
+    includeGroomsmenAttire: false,
     rsvpAllowPlusOnes: true,
     rsvpAllowChildren: true,
     rsvpSearchGuestList: true,
@@ -442,6 +452,8 @@ const INITIAL_FORM_DATA = {
     showGuestbookInThankYouMode: true,
     photoRecapStyle: 'polaroid' as 'polaroid' | 'grid',
     accentStyle: 'none',
+    decorationSettings: { ...DEFAULT_DECORATION_SETTINGS },
+    attireArtwork: {} as AttireArtworkByGroup,
 };
 
 function readArrayField(value: unknown) {
@@ -652,6 +664,10 @@ export default function BuilderForm() {
         invitationImages: File[];
         galleryImages: File[];
         receptionVenuePhotos: File[];
+        sponsorsAttireReference: File | null;
+        guestsAttireReference: File | null;
+        bridesmaidsAttireReference: File | null;
+        groomsmenAttireReference: File | null;
     }>({
         heroImage: null,
         couplePhoto: null,
@@ -661,6 +677,10 @@ export default function BuilderForm() {
         invitationImages: [],
         galleryImages: [],
         receptionVenuePhotos: [],
+        sponsorsAttireReference: null,
+        guestsAttireReference: null,
+        bridesmaidsAttireReference: null,
+        groomsmenAttireReference: null,
     });
 
     const [previews, setPreviews] = useState<{
@@ -672,6 +692,10 @@ export default function BuilderForm() {
         invitationImages: string[];
         galleryImages: string[];
         receptionVenuePhotos: string[];
+        sponsorsAttireReference: string;
+        guestsAttireReference: string;
+        bridesmaidsAttireReference: string;
+        groomsmenAttireReference: string;
     }>({
         heroImage: '',
         couplePhoto: '',
@@ -681,6 +705,10 @@ export default function BuilderForm() {
         invitationImages: [],
         galleryImages: [],
         receptionVenuePhotos: [],
+        sponsorsAttireReference: '',
+        guestsAttireReference: '',
+        bridesmaidsAttireReference: '',
+        groomsmenAttireReference: '',
     });
     const previewObjectUrlsRef = useRef(new Set<string>());
     const importedLegacyRef = useRef(false);
@@ -694,7 +722,7 @@ export default function BuilderForm() {
         importedLegacyRef.current = Boolean(draft.legacyImport);
         initializeFormData({ ...INITIAL_FORM_DATA, ...draft.formData, designCustomization: readBuilderDesignCustomization(draft.formData.designCustomization) });
         setCurrentStep(draft.currentStep);
-        setMediaFiles(draft.mediaFiles as typeof mediaFiles);
+        setMediaFiles(previous => ({ ...previous, ...draft.mediaFiles } as typeof mediaFiles));
         const restored = { ...draft.previews };
         for (const [key, value] of Object.entries(draft.mediaFiles)) {
             const files = Array.isArray(value) ? value : value ? [value] : [];
@@ -704,7 +732,7 @@ export default function BuilderForm() {
                 ? [...(Array.isArray(restored[key]) ? (restored[key] as string[]).filter(url => !url.startsWith('blob:')) : []), ...urls]
                 : urls[0];
         }
-        setPreviews(restored as typeof previews);
+        setPreviews(previous => ({ ...previous, ...restored } as typeof previews));
         setDraftDismissed(true);
         setDraftStatus('Recovered local draft. Save to update your invitation.');
     }, [initializeFormData]);
@@ -958,6 +986,10 @@ export default function BuilderForm() {
                         bridesmaidDressCodeColors: dressCodeSettings.bridesmaids?.colors || ['#9B1D20'],
                         bridesmaidDressCodeNotes: dressCodeSettings.bridesmaids?.notes || 'Garnet Red Only',
                         includeBridesmaidAttire: Boolean(dressCodeSettings.bridesmaids),
+                        groomsmenDressCode: dressCodeSettings.groomsmen?.attire || 'Formal Suit',
+                        groomsmenSuitColor: dressCodeSettings.groomsmen?.suitColor || dressCodeSettings.groomsmen?.color || '#1D2330',
+                        groomsmenDressCodeNotes: dressCodeSettings.groomsmen?.notes || '',
+                        includeGroomsmenAttire: Boolean(dressCodeSettings.groomsmen),
                         rsvpAllowPlusOnes: data.rsvp_allow_plus_ones !== false,
                         rsvpAllowChildren: data.rsvp_allow_children !== false,
                         rsvpSearchGuestList: data.rsvp_search_guest_list !== false,
@@ -990,7 +1022,9 @@ export default function BuilderForm() {
                         showPhotosInThankYouMode: data.show_photos_in_thank_you_mode !== false,
                         showGuestbookInThankYouMode: data.show_guestbook_in_thank_you_mode !== false,
                         photoRecapStyle: (data.photo_recap_style === 'grid' ? 'grid' : 'polaroid') as 'polaroid' | 'grid',
-                        accentStyle: data.accent_style || 'none',
+                        accentStyle: parseDecorationSettings(data.accent_style).accent,
+                        decorationSettings: parseDecorationSettings(data.accent_style),
+                        attireArtwork: { sponsors: dressCodeSettings.sponsors.artwork, guests: dressCodeSettings.guests.artwork, bridesmaids: dressCodeSettings.bridesmaids?.artwork, groomsmen: dressCodeSettings.groomsmen?.artwork },
                     });
                     let inviteImages: string[] = [];
                     try {
@@ -1012,6 +1046,11 @@ export default function BuilderForm() {
                         invitationImages: inviteImages,
                         galleryImages: readArrayField(data.gallery_images) as string[],
                         receptionVenuePhotos: readArrayField(data.reception_venue_photos) as string[],
+                        sponsorsAttireReference: dressCodeSettings.sponsors.artwork?.referenceImage || '',
+                        guestsAttireReference: dressCodeSettings.guests.artwork?.referenceImage || '',
+                        bridesmaidsAttireReference: dressCodeSettings.bridesmaids?.artwork?.referenceImage || '',
+                        groomsmenAttireReference: dressCodeSettings.groomsmen?.artwork?.referenceImage || '',
+
                     });
 
                     setLoadedEditId(editId);
@@ -1269,7 +1308,18 @@ export default function BuilderForm() {
         const files = e.target.files;
         if (!files || files.length === 0) return;
 
-        if (field === 'galleryImages') {
+        if (field.endsWith('AttireReference')) {
+            const file = files[0];
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 6 * 1024 * 1024) {
+                alert('Choose a JPG, PNG or WebP image up to 6 MB.');
+                e.target.value = '';
+                return;
+            }
+            releaseLocalPreview(previews[field as keyof typeof previews] as string);
+            setMediaFiles(previous => ({ ...previous, [field]: file }));
+            setPreviews(previous => ({ ...previous, [field]: createLocalPreview(file) }));
+            e.target.value = '';
+        } else if (field === 'galleryImages') {
             const newFiles = Array.from(files);
             if (!validateImageFiles(newFiles)) return;
             if (!isPremium && (mediaFiles.galleryImages.length + newFiles.length) > 12) {
@@ -1506,7 +1556,15 @@ export default function BuilderForm() {
             const galleryPromises = mediaFiles.galleryImages.map((file, i) => uploadToSupabase(file, `gallery-${i}`));
             const receptionVenuePromises = mediaFiles.receptionVenuePhotos.map((file, i) => uploadToSupabase(file, `reception-venue-${i}`));
 
-            const [heroUrl, coupleUrl, giftQrUrl, invitationUrls, videoUrl, musicUrl, galleryUrls, receptionVenueUrls] = await Promise.all([
+            const referenceKeys = ['sponsors', 'guests', 'bridesmaids', 'groomsmen'] as const;
+            const referencesPromise = Promise.all(referenceKeys.map(async group => {
+                if ((group === 'bridesmaids' && !formData.includeBridesmaidAttire) || (group === 'groomsmen' && !formData.includeGroomsmenAttire)) return [group, undefined] as const;
+                const key = `${group}AttireReference` as const;
+                const file = mediaFiles[key];
+                return [group, file ? await uploadToSupabase(file, `attire-${group}`) : (isPersistedMediaUrl(previews[key]) ? previews[key] : undefined)] as const;
+            }));
+
+            const [heroUrl, coupleUrl, giftQrUrl, invitationUrls, videoUrl, musicUrl, galleryUrls, receptionVenueUrls, referenceUploads] = await Promise.all([
                 heroPromise,
                 couplePromise,
                 giftQrPromise,
@@ -1514,8 +1572,11 @@ export default function BuilderForm() {
                 videoPromise,
                 musicPromise,
                 Promise.all(galleryPromises),
-                Promise.all(receptionVenuePromises)
+                Promise.all(receptionVenuePromises),
+                referencesPromise,
             ]);
+
+            const attireReferenceUrls = Object.fromEntries(referenceUploads);
 
             const normalizedWeddingParty = (formData.weddingParty || []).map(normalizeWeddingPartyMember);
 
@@ -1547,6 +1608,7 @@ export default function BuilderForm() {
                         suitColor: formData.sponsorDressCodeSuitColor,
                         colors: formData.sponsorDressCodeColors?.length ? formData.sponsorDressCodeColors : [formData.sponsorDressCodeColor],
                         notes: formData.sponsorDressCodeNotes,
+                        artwork: { ...formData.attireArtwork?.sponsors, referenceImage: attireReferenceUrls.sponsors },
                     },
                     guests: {
                         attire: formData.dressCode,
@@ -1554,12 +1616,22 @@ export default function BuilderForm() {
                         suitColor: formData.dressCodeSuitColor,
                         colors: formData.dressCodeColors?.length ? formData.dressCodeColors : [formData.dressCodeColor],
                         notes: formData.dressCodeNotes,
+                        artwork: { ...formData.attireArtwork?.guests, referenceImage: attireReferenceUrls.guests },
                     },
                     bridesmaids: formData.includeBridesmaidAttire ? {
                         attire: formData.bridesmaidDressCode,
                         color: formData.bridesmaidDressCodeColor,
                         colors: formData.bridesmaidDressCodeColors?.length ? formData.bridesmaidDressCodeColors : [formData.bridesmaidDressCodeColor],
                         notes: formData.bridesmaidDressCodeNotes,
+                        artwork: { ...formData.attireArtwork?.bridesmaids, referenceImage: attireReferenceUrls.bridesmaids },
+                    } : undefined,
+                    groomsmen: formData.includeGroomsmenAttire ? {
+                        attire: formData.groomsmenDressCode,
+                        color: formData.groomsmenSuitColor,
+                        suitColor: formData.groomsmenSuitColor,
+                        colors: [formData.groomsmenSuitColor],
+                        notes: formData.groomsmenDressCodeNotes,
+                        artwork: { ...formData.attireArtwork?.groomsmen, referenceImage: attireReferenceUrls.groomsmen },
                     } : undefined,
                 }),
                 rsvp_allow_plus_ones: formData.rsvpAllowPlusOnes !== false,
@@ -1592,7 +1664,7 @@ export default function BuilderForm() {
                 thank_you_message: formData.thankYouMessage,
                 photo_album_link: formData.photoAlbumLink,
                 ...getBuilderRecapSettings(formData),
-                accent_style: formData.accentStyle,
+                accent_style: serializeDecorationSettings({ ...formData.decorationSettings, accent: formData.accentStyle }),
             };
 
             if (mediaFiles.heroImage || editId) payload.hero_image = heroUrl || (isPersistedMediaUrl(previews.heroImage) ? previews.heroImage : '');
@@ -1784,6 +1856,10 @@ export default function BuilderForm() {
                 invitationImages: finalInvitationImages,
                 galleryImages: payload.gallery_images ?? existingGalleryImages,
                 receptionVenuePhotos: payload.reception_venue_photos ?? existingReceptionVenuePhotos,
+                sponsorsAttireReference: attireReferenceUrls.sponsors || '',
+                guestsAttireReference: attireReferenceUrls.guests || '',
+                bridesmaidsAttireReference: attireReferenceUrls.bridesmaids || '',
+                groomsmenAttireReference: attireReferenceUrls.groomsmen || '',
             };
             baselineRef.current = JSON.stringify({ formData, previews: updatedPreviews, files: Object.keys(mediaFiles).sort().map(key => [key, []]) });
             setPreviews(updatedPreviews);
@@ -1796,6 +1872,10 @@ export default function BuilderForm() {
                 backgroundMusic: null,
                 galleryImages: [],
                 receptionVenuePhotos: [],
+                sponsorsAttireReference: null,
+                guestsAttireReference: null,
+                bridesmaidsAttireReference: null,
+                groomsmenAttireReference: null,
             });
             previewObjectUrlsRef.current.forEach((url) => {
                 try {
@@ -2046,6 +2126,7 @@ export default function BuilderForm() {
                     </div>
                 );
             case 1: {
+                const selectedCanvaDesign = getCanvaWeddingDesign({ template: formData.template, template_style: formData.templateStyle });
                 const styleVariants = getTemplateStyleVariants(formData.template);
                 const selectedStyleAvailable = isTemplateStyleAvailable(formData.template, formData.templateStyle);
                 const activeTemplateMeta = TEMPLATES.find((tmpl) => tmpl.id === formData.template);
@@ -2076,6 +2157,19 @@ export default function BuilderForm() {
                                     return <option key={reference.id} value={reference.id} disabled={locked}>{String(reference.reference).padStart(2, '0')} · {reference.name}{locked ? ' · Premium' : ''}</option>;
                                 })}
                             </select>
+                        </div>
+                        <div className="rounded-2xl border border-border bg-white p-4">
+                            <label htmlFor="canva-wedding-design" className="block text-sm font-bold text-foreground">Canva-style Wedding Pages</label>
+                            <p className="mt-1 text-xs leading-5 text-text-secondary">Artwork-led envelopes, invitations and wedding pages. Your saved content and custom design settings are preserved.</p>
+                            <select id="canva-wedding-design" value={selectedCanvaDesign?.id || ''} onChange={event => {
+                                const design = CANVA_WEDDING_DESIGNS.find(item => item.id === event.target.value);
+                                if (!design || (!isPremium && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]))) return;
+                                setFormData((previous: typeof formData) => selectBuilderReference(previous, design));
+                            }} className="mt-3 min-h-12 w-full rounded-xl border border-border bg-neutral px-3 text-sm">
+                                <option value="">Browse {CANVA_WEDDING_DESIGNS.length} wedding page designs</option>
+                                {CANVA_WEDDING_DESIGNS.map(design => { const locked = !isPremium && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} disabled={locked}>{design.name}{locked ? ' · Premium' : ''}</option>; })}
+                            </select>
+                            <a href="/templates/canva-style" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Preview all Canva-style Wedding Pages</a>
                         </div>
                         {/* ── Mobile: Collapsible Template List ── */}
                         <div className="sm:hidden space-y-1">
@@ -2304,6 +2398,13 @@ export default function BuilderForm() {
                                     />
                                 )}
                             </div>
+                            {selectedCanvaDesign && (
+                                <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-neutral/40 p-4 text-sm">
+                                    <p>Your custom colours and fonts are preserved.</p>
+                                    <button type="button" className="min-h-11 rounded-lg border border-primary/30 px-4 py-2 text-primary" onClick={() => setFormData((prev: typeof INITIAL_FORM_DATA) => ({ ...prev, motifColor: selectedCanvaDesign.accent, fontStyle: selectedCanvaDesign.fontStyle, sectionTitleFontStyle: selectedCanvaDesign.titleFontStyle, designCustomization: { ...UNCUSTOMIZED_DESIGN } }))}>Use original {selectedCanvaDesign.name} palette &amp; fonts</button>
+                                    <a href={selectedCanvaDesign.id === 'sofia-sand' ? '/preview/sofia-sand' : `/preview/canva/${selectedCanvaDesign.id}`} target="_blank" rel="noopener noreferrer" className="min-h-11 py-3 underline underline-offset-4">Preview {selectedCanvaDesign.name}</a>
+                                </div>
+                            )}
                             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                                 {styleVariants.map((variant) => {
                                     const isSelected = formData.templateStyle === variant.id || (!formData.templateStyle && (variant.id === DEFAULT_TEMPLATE_STYLE || variant.id === 'classic_v1'));
@@ -2312,7 +2413,7 @@ export default function BuilderForm() {
                                             key={variant.id}
                                             type="button"
                                             onClick={() => {
-                                                const reference = REFERENCE_INVITATIONS.find(item => item.id === variant.id);
+                                                const reference = CANVA_WEDDING_DESIGNS.find(item => item.id === variant.id) || REFERENCE_INVITATIONS.find(item => item.id === variant.id);
                                                 setFormData((prev: any) => reference ? selectBuilderReference(prev, reference) : { ...prev, templateStyle: variant.id });
                                             }}
                                             className={`group relative rounded-2xl border p-4 text-left transition-all ${
@@ -2323,7 +2424,7 @@ export default function BuilderForm() {
                                         >
                                             <div className="flex items-center justify-between gap-2 mb-1.5">
                                                 <span className="text-[9px] font-black uppercase tracking-[0.22em] text-primary">
-                                                    {variant.id.startsWith('reference-') ? `Reference ${variant.id.slice(-2)}` : `Variation ${variant.variationKey?.toUpperCase() || 'V1'}`}
+                                                    {CANVA_WEDDING_DESIGNS.some(item => item.id === variant.id) ? 'Canva-style Wedding Pages' : variant.id.startsWith('reference-') ? `Reference ${variant.id.slice(-2)}` : `Variation ${variant.variationKey?.toUpperCase() || 'V1'}`}
                                                 </span>
                                                 {isSelected && (
                                                     <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 text-[9px] font-bold text-white">
@@ -2569,6 +2670,7 @@ export default function BuilderForm() {
                                     </button>
                                 ))}
                             </div>
+                            <DecorationControls value={{ ...formData.decorationSettings, accent: formData.accentStyle }} onChange={value => setFormData(previous => ({ ...previous, accentStyle: value.accent, decorationSettings: value }))} />
                         </div>
                     </div>
                 );
@@ -3299,7 +3401,7 @@ export default function BuilderForm() {
                                         {notesValue && <p className="mt-0.5 text-xs italic text-text-secondary">{notesValue}</p>}
                                     </div>
                                     <div className="relative flex flex-1 items-center justify-center py-2">
-                                        <AttireIllustration color={colorValue} suitColor={suitColorValue} variant={group.variant} className="max-w-[280px]" />
+                                        <AttireIllustration color={colorValue} suitColor={suitColorValue} variant={group.variant} artwork={{ ...formData.attireArtwork[group.id], referenceImage: previews[`${group.id}AttireReference`] }} className="max-w-[360px]" />
                                     </div>
                                     {paletteColors.length > 0 && (
                                         <div className="relative flex flex-wrap items-center justify-center gap-1.5 pt-2 border-t border-border/40">
@@ -3431,8 +3533,8 @@ export default function BuilderForm() {
                                     <div className="relative flex flex-1 items-center justify-center py-2">
                                         <AttireIllustration
                                             color={formData.bridesmaidDressCodeColor || '#9B1D20'}
-                                            variant="bridesmaids"
-                                            className="max-w-[280px]"
+                                            variant="bridesmaids" artwork={{ ...formData.attireArtwork.bridesmaids, referenceImage: previews.bridesmaidsAttireReference }}
+                                            className="max-w-[380px]"
                                         />
                                     </div>
                                     <div className="relative flex items-center justify-center gap-2 pt-2 border-t border-border/40">
@@ -3444,6 +3546,81 @@ export default function BuilderForm() {
                         </div>
                     )}
                 </section>
+
+                <section className="overflow-hidden rounded-xl border border-border bg-white p-3 sm:rounded-[1.75rem] sm:p-5">
+                    <div className="mb-4 flex items-center justify-between gap-4">
+                        <div>
+                            <p className="text-[10px] font-black uppercase tracking-[0.22em] text-primary">Groomsmen Attire</p>
+                            <p className="mt-1 text-sm leading-6 text-text-secondary">Add a separate suit color and attire instructions for your groomsmen.</p>
+                        </div>
+                        <button
+                            type="button"
+                            role="switch"
+                            aria-checked={formData.includeGroomsmenAttire}
+                            aria-label="Toggle groomsmen attire"
+                            onClick={() => setFormData((prev: typeof INITIAL_FORM_DATA) => ({ ...prev, includeGroomsmenAttire: !prev.includeGroomsmenAttire }))}
+                            className={`grid h-11 w-[88px] shrink-0 grid-cols-2 rounded-lg border p-0.5 text-[10px] font-bold uppercase tracking-widest ${formData.includeGroomsmenAttire ? 'border-primary/40 bg-primary/10 text-primary' : 'border-border bg-white text-text-secondary'}`}
+                        >
+                            <span className={`flex items-center justify-center rounded-md ${!formData.includeGroomsmenAttire ? 'bg-neutral text-foreground shadow-sm' : ''}`}>Off</span>
+                            <span className={`flex items-center justify-center rounded-md ${formData.includeGroomsmenAttire ? 'bg-primary text-white shadow-sm' : ''}`}>On</span>
+                        </button>
+                    </div>
+                    {formData.includeGroomsmenAttire && (
+                        <div className="grid gap-6 border-t border-border pt-4 lg:grid-cols-2">
+                            <div className="space-y-4">
+                                <div className="space-y-2">
+                                    <label htmlFor="groomsmenDressCode" className="text-xs font-bold uppercase tracking-widest text-text-secondary">Attire Type</label>
+                                    <input id="groomsmenDressCode" name="groomsmenDressCode" value={formData.groomsmenDressCode} onChange={handleChange} placeholder="e.g. Three-piece suit" className="w-full rounded-xl border border-border bg-white px-4 py-3 outline-none focus:border-primary" />
+                                </div>
+                                <div className="space-y-2">
+                                    <label htmlFor="groomsmenDressCodeNotes" className="text-xs font-bold uppercase tracking-widest text-text-secondary">Attire Notes</label>
+                                    <input id="groomsmenDressCodeNotes" name="groomsmenDressCodeNotes" value={formData.groomsmenDressCodeNotes} onChange={handleChange} placeholder="e.g. White shirt and black shoes" className="w-full rounded-xl border border-border bg-white px-4 py-3 outline-none focus:border-primary" />
+                                </div>
+                                <div className="space-y-2">
+                                    <label htmlFor="groomsmenSuitColor" className="text-xs font-bold uppercase tracking-widest text-text-secondary">Suit Color</label>
+                                    <div className="flex items-center gap-3">
+                                        <input type="color" name="groomsmenSuitColor" value={formData.groomsmenSuitColor || '#1D2330'} onChange={handleChange} aria-label="Pick groomsmen suit color" className="h-11 w-11 shrink-0 cursor-pointer rounded-xl border border-border bg-transparent p-0" />
+                                        <input id="groomsmenSuitColor" name="groomsmenSuitColor" value={formData.groomsmenSuitColor} onChange={handleChange} placeholder="#1D2330" className="min-h-11 min-w-0 flex-1 rounded-xl border border-border bg-white px-4 py-2 font-mono text-sm outline-none focus:border-primary" />
+                                    </div>
+                                    <div className="flex flex-wrap gap-2 pt-2">
+                                        {[{ name: 'Midnight Navy', hex: '#1D2330' }, { name: 'Charcoal', hex: '#36363A' }, { name: 'Forest Green', hex: '#2D4D38' }, { name: 'Warm Sand', hex: '#D8C3A5' }].map(preset => (
+                                            <button key={preset.hex} type="button" onClick={() => setFormData((prev: typeof INITIAL_FORM_DATA) => ({ ...prev, groomsmenSuitColor: preset.hex }))} aria-pressed={formData.groomsmenSuitColor.toLowerCase() === preset.hex.toLowerCase()} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs text-text-secondary hover:border-primary">
+                                                <span aria-hidden="true" className="h-3 w-3 rounded-full border border-white" style={{ backgroundColor: preset.hex }} />{preset.name}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="flex min-h-[280px] flex-col justify-between rounded-xl border border-border bg-neutral p-4 sm:rounded-2xl">
+                                <div>
+                                    <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-secondary">Live preview · Groomsmen</p>
+                                    <p className="mt-1 font-serif text-xl font-bold text-foreground">{formData.groomsmenDressCode || 'Formal Suit'}</p>
+                                    {formData.groomsmenDressCodeNotes && <p className="mt-1 text-xs italic text-text-secondary">{formData.groomsmenDressCodeNotes}</p>}
+                                </div>
+                                <AttireIllustration suitColor={formData.groomsmenSuitColor || '#1D2330'} variant="groomsmen" artwork={{ ...formData.attireArtwork.groomsmen, referenceImage: previews.groomsmenAttireReference }} className="my-4 max-w-[380px]" />
+                                <p className="border-t border-border/40 pt-2 text-center font-mono text-xs text-text-secondary">{formData.groomsmenSuitColor || '#1D2330'}</p>
+                            </div>
+                        </div>
+                    )}
+                </section>
+                <div className="space-y-3 border-t border-border pt-6">
+                    <h3 className="font-serif text-xl">Personalize your attire artwork</h3>
+                    {(['sponsors', 'guests', ...(formData.includeBridesmaidAttire ? ['bridesmaids'] : []), ...(formData.includeGroomsmenAttire ? ['groomsmen'] : [])] as AttireGroup[]).map(group => {
+                        const key = `${group}AttireReference` as const;
+                        const dressColor = group === 'sponsors' ? formData.sponsorDressCodeColor : group === 'bridesmaids' ? formData.bridesmaidDressCodeColor : formData.dressCodeColor;
+                        const suitColor = group === 'sponsors' ? formData.sponsorDressCodeSuitColor : group === 'groomsmen' ? formData.groomsmenSuitColor : formData.dressCodeSuitColor;
+                        const palette = group === 'sponsors' ? formData.sponsorDressCodeColors : group === 'bridesmaids' ? formData.bridesmaidDressCodeColors : formData.dressCodeColors;
+                        return <AttireArtworkEditor key={group} group={group} label={{ sponsors: 'Sponsors', guests: 'Guests', bridesmaids: 'Bridesmaids', groomsmen: 'Groomsmen' }[group]} value={formData.attireArtwork[group]} dressColor={dressColor} suitColor={suitColor} palette={palette} reference={previews[key]}
+                            onChange={value => setFormData(previous => ({ ...previous, attireArtwork: { ...previous.attireArtwork, [group]: value } }))}
+                            onUpload={event => handleFileChange(event, key)}
+                            onRemove={() => {
+                                releaseLocalPreview(previews[key]);
+                                setMediaFiles(previous => ({ ...previous, [key]: null }));
+                                setPreviews(previous => ({ ...previous, [key]: '' }));
+                                setFormData(previous => ({ ...previous, attireArtwork: { ...previous.attireArtwork, [group]: { ...previous.attireArtwork[group], referenceImage: undefined, referenceCaption: undefined } } }));
+                            }} />;
+                    })}
+                </div>
             </div>
         </div>
     );
@@ -3851,12 +4028,13 @@ export default function BuilderForm() {
                     <div>
                         <h3 className="font-serif text-2xl font-bold text-foreground">Optional FAQs</h3>
                         <p className="mt-2 text-sm leading-6 text-text-secondary">
-                            Recommended style: a clean two-column accordion with soft cards, question icons, and airy spacing. It only appears on the landing page when you add completed questions and answers.
+                            {CANVA_WEDDING_DESIGNS.some(item => item.id === formData.templateStyle) ? 'Add your guests’ questions here. Questions titled Flights or Accommodation appear in Travel + Stay; other completed questions appear in the FAQ section.' : 'Recommended style: a clean two-column accordion with soft cards, question icons, and airy spacing. It only appears on the landing page when you add completed questions and answers.'}
                         </p>
                     </div>
                 </div>
             </div>
 
+            {CANVA_WEDDING_DESIGNS.some(item => item.id === formData.templateStyle) && <button type="button" className="min-h-11 rounded-xl border border-border px-4 py-3 text-sm" onClick={() => setFormData((prev: typeof INITIAL_FORM_DATA) => ({ ...prev, faqItems: [...prev.faqItems, ...['Flights', 'Accommodation'].filter(question => !prev.faqItems.some((item: { question?: string }) => item.question?.trim().toLowerCase() === question.toLowerCase())).map(question => ({ question, answer: '' }))] }))}>Add flight &amp; hotel notes</button>}
             <div className="flex items-center justify-between gap-3">
                 <h4 className="text-sm font-bold text-foreground">Guest Questions</h4>
                 <button

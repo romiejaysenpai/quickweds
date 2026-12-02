@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateFrame from './TemplateFrame';
+
 import { motion } from 'framer-motion';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import type { TemplateProps } from '@/types/wedding';
@@ -53,8 +55,7 @@ export default function ArtDecoTemplate({ wedding, gallery, isExpired }: Templat
 
             <section className="min-h-screen py-16 sm:py-24 flex items-center justify-center px-4 sm:px-6 relative">
                 {/* 1920s Art Deco Double Border Frame */}
-                <div className="absolute inset-4 sm:inset-8 border-[3px] border-current/40 pointer-events-none" />
-                <div className="absolute inset-7 sm:inset-11 border border-current/25 pointer-events-none" />
+                <TemplateFrame variant="deco" className="inset-4 opacity-60 sm:inset-8" />
 
                 <motion.div
                     initial={{ opacity: 0, scale: 0.94, y: 20 }}

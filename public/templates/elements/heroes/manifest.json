@@ -1,0 +1,139 @@
+{
+  "generator": "built-in image_gen",
+  "transparent_background": true,
+  "processing": "Trim transparent margins, fit into fixed-ratio canvases, preserve alpha, and encode WebP (quality 85). Full-color and engraved materials retain shading; ink silhouettes use motif-colored alpha masks.",
+  "assets": [
+    {
+      "id": "silk-bow",
+      "file": "public/templates/elements/heroes/silk-bow-v1.webp",
+      "publicPath": "/templates/elements/heroes/silk-bow-v1.webp",
+      "width": 640,
+      "height": 280,
+      "bytes": 27672,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: One elegant ivory silk ribbon tied into a wide symmetrical bow with two gently trailing tails, realistic woven satin folds and soft pearl luster. Centered horizontal composition. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent."
+    },
+    {
+      "id": "swallows",
+      "file": "public/templates/elements/heroes/swallows-v1.webp",
+      "publicPath": "/templates/elements/heroes/swallows-v1.webp",
+      "width": 400,
+      "height": 160,
+      "bytes": 11772,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: Two small swallows in graceful flight, viewed in side silhouette with outstretched forked wings and tails, dark charcoal botanical ink engraving, horizontal composition, separated birds. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent."
+    },
+    {
+      "id": "pine-treeline",
+      "file": "public/templates/elements/heroes/pine-treeline-v1.webp",
+      "publicPath": "/templates/elements/heroes/pine-treeline-v1.webp",
+      "width": 1200,
+      "height": 180,
+      "bytes": 78096,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: A low horizontal row of slender pine and fir trees of varied heights, watercolor forest illustration in muted sage and deep evergreen. Tree trunks all end at the same baseline, visible individual needles and branches, no land or sky. Very wide panoramic composition. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent."
+    },
+    {
+      "id": "scallop-shell",
+      "file": "public/templates/elements/heroes/scallop-shell-v1.webp",
+      "publicPath": "/templates/elements/heroes/scallop-shell-v1.webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 15240,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: One delicate ivory scallop shell viewed from above, fan-shaped ridges, subtle blush and champagne mineral highlights, refined realistic watercolor with nacre detail. Centered. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent.",
+      "editPrompt": "Use case: background-extraction. Production transparent wedding illustration edit. Preserve the scallop shell itself exactly. Remove the broad beige glow and every background pixel around its silhouette. The shell must be a crisp isolated cutout with natural ridges and blush nacre; no lighting aura, no blurred edge wash, no shadow. Every pixel outside the actual shell boundary must be fully transparent. TRUE alpha transparency, no paper, no vignette, no text, no extra objects."
+    },
+    {
+      "id": "single-pearl",
+      "file": "public/templates/elements/heroes/single-pearl-v1.webp",
+      "publicPath": "/templates/elements/heroes/single-pearl-v1.webp",
+      "width": 96,
+      "height": 96,
+      "bytes": 3442,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: One single round ivory freshwater pearl, close-up realistic nacre with soft highlights and subtle natural irregularity. The pearl is isolated without any cast shadow, base, setting or jewellery. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent."
+    },
+    {
+      "id": "calla-lily",
+      "file": "public/templates/elements/heroes/calla-lily-v1.webp",
+      "publicPath": "/templates/elements/heroes/calla-lily-v1.webp",
+      "width": 300,
+      "height": 640,
+      "bytes": 23916,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: One graceful long-stemmed ivory calla lily with a curling sculptural bloom, tiny warm-gold spadix and one slender sage leaf. Botanical watercolor, vertical composition. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent.",
+      "editPrompt": "Use case: background-extraction. Production transparent wedding illustration edit. Preserve the calla bloom, stem and leaf exactly. Remove ALL broad white, gold and green haze surrounding the flower. Isolate only the actual botanical specimen with precise clean edges. All space around and between the stem, bloom and leaf must be completely transparent; no glow, no wash, no shadow. TRUE alpha transparency, no paper, no vignette, no text, no extra objects."
+    },
+    {
+      "id": "snowflakes",
+      "file": "public/templates/elements/heroes/snowflakes-v1.webp",
+      "publicPath": "/templates/elements/heroes/snowflakes-v1.webp",
+      "width": 640,
+      "height": 400,
+      "bytes": 58412,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: An airy scattered arrangement of seven separated crystalline six-point snowflakes of varied sizes, delicate silver-grey watercolor ink and fine detailed branches, no snow dust or sky. Wide composition with generous clear gaps. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent.",
+      "editPrompt": "Use case: background-extraction. Production transparent wedding illustration edit. Convert to seven fine, flat matte BLACK INK snowflake drawings with intricate thin branches. Preserve the arrangement but remove every broad glow and grey/white wash. Black ink strokes only; no solid white crystal bodies, no lighting, no shading, no filled background. All space around and between branches must be fully transparent. TRUE alpha transparency, no paper, no vignette, no text, no extra objects."
+    },
+    {
+      "id": "string-lights",
+      "file": "public/templates/elements/heroes/string-lights-v1.webp",
+      "publicPath": "/templates/elements/heroes/string-lights-v1.webp",
+      "width": 900,
+      "height": 300,
+      "bytes": 55212,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: Three delicate gently sagging strands of tiny champagne fairy lights, fine charcoal wires and warm ivory bulbs, realistic miniature wedding string lights. Wide horizontal composition. No light bloom or haze, illuminated bulb surfaces only. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent."
+    },
+    {
+      "id": "pearl-swag",
+      "file": "public/templates/elements/heroes/pearl-swag-v1.webp",
+      "publicPath": "/templates/elements/heroes/pearl-swag-v1.webp",
+      "width": 900,
+      "height": 300,
+      "bytes": 87818,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: Two shallow scalloped swags made of small lustrous ivory pearls joined at the center by a petite champagne silk bow, realistic nacre and satin detail. Very wide horizontal composition, swags hanging downward, no jewellery clasp. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent.",
+      "editPrompt": "Use case: background-extraction. Production transparent wedding illustration edit. Preserve the pearls and central bow. Remove ALL soft white/grey backdrop and shadow surrounding and between the pearls and the bow tails. Only individual pearls, string and silk may remain. Precise alpha cutout, no glow, no wash, fully transparent gaps. TRUE alpha transparency, no paper, no vignette, no text, no extra objects."
+    },
+    {
+      "id": "villa-engraving",
+      "file": "public/templates/elements/heroes/villa-engraving-v1.webp",
+      "publicPath": "/templates/elements/heroes/villa-engraving-v1.webp",
+      "width": 480,
+      "height": 260,
+      "bytes": 69146,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: A small elegant Italian country villa with arched central doorway, two symmetrical windows, terracotta hip roof and two slender cypress trees beside it. Original detailed fine charcoal ink engraving, horizontal composition, architectural ornament only, no scenery or labels. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent.",
+      "editPrompt": "Use case: background-extraction. Production transparent wedding illustration edit. Convert this villa illustration into a pure thin BLACK PEN LINE DRAWING. Preserve building shape, windows, doorway and cypresses. Remove all opaque white fills and all broad grey/beige background glow. Only fine black contour strokes and sparse fine black hatching may remain; every gap between ink strokes, and all space outside the drawing, must be fully transparent. No shading wash, no face fills, no halo. TRUE alpha transparency, no paper, no vignette, no text, no extra objects."
+    },
+    {
+      "id": "songbird-engraving",
+      "file": "public/templates/elements/heroes/songbird-engraving-v1.webp",
+      "publicPath": "/templates/elements/heroes/songbird-engraving-v1.webp",
+      "width": 480,
+      "height": 240,
+      "bytes": 38104,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: One small songbird perched on a gently curved leafy twig, original delicate charcoal ink engraving with fine feather hatching, horizontal composition, no surrounding scenery. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent."
+    },
+    {
+      "id": "pavilion-engraving",
+      "file": "public/templates/elements/heroes/pavilion-engraving-v1.webp",
+      "publicPath": "/templates/elements/heroes/pavilion-engraving-v1.webp",
+      "width": 512,
+      "height": 380,
+      "bytes": 69224,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: One elegant European garden pavilion with pitched roof, small cupola, open columns and arched central entrance, original fine charcoal ink engraving, restrained classical architectural detail, front elevation, no scenery or labels. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent.",
+      "editPrompt": "Use case: background-extraction. Production transparent wedding illustration edit. Convert this pavilion into a pure thin BLACK PEN LINE DRAWING. Preserve roof, cupola, columns and arch structure. Remove all opaque white fills and every broad grey background halo. Only black contours and sparse fine black hatching remain. Every gap between ink strokes, interior openings, and all space outside the drawing, must be fully transparent. No lighting, no grey wash, no background, no filled walls. TRUE alpha transparency, no paper, no vignette, no text, no extra objects."
+    },
+    {
+      "id": "sun-engraving",
+      "file": "public/templates/elements/heroes/sun-engraving-v1.webp",
+      "publicPath": "/templates/elements/heroes/sun-engraving-v1.webp",
+      "width": 384,
+      "height": 384,
+      "bytes": 46206,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative wedding invitation illustration. Primary request: One circular antique sun medallion with fine short alternating rays and gently textured charcoal ink hatching, original detailed engraving, empty round center with no face. Centered. Restrained premium stationery artwork, fully contained with clear margins. The artwork alone on TRUE ALPHA TRANSPARENCY. No paper or rectangular background, no gradient background, no glow, no halo, no vignette, no cast shadow, no text, no letters, no watermark, no border. Every pixel outside the subject must be fully transparent."
+    },
+    {
+      "id": "botanical-engraving",
+      "file": "public/templates/elements/heroes/botanical-engraving-v1.webp",
+      "publicPath": "/templates/elements/heroes/botanical-engraving-v1.webp",
+      "width": 400,
+      "height": 160,
+      "bytes": 25204,
+      "prompt": "Use case: stylized-concept. Asset type: transparent decorative botanical engraving for wedding stationery. One delicate olive sprig with gracefully curved thin woody stem, eight narrow elongated leaves with fine open charcoal ink hatching and visible veins rather than solid silhouettes. A horizontal 5:2 composition, branch almost horizontal, fully contained. Refined original antique botanical copperplate engraving, fine dark charcoal strokes only. Absolutely no paper, no rectangular background, no wash, no grey halo, no glow, no shadow, no border, no text. TRUE ALPHA TRANSPARENCY: every pixel outside the ink strokes must be completely transparent."
+    }
+  ]
+}

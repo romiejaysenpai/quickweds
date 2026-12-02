@@ -1,10 +1,12 @@
 'use client';
 
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { Fragment, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Link from 'next/link';
 import { Heart } from 'lucide-react';
 import DecorativeLayer from '@/components/DecorativeLayer';
 import WeddingFontProvider from '@/components/WeddingFontProvider';
+import { getCanvaWeddingDesign } from '@/lib/canva-wedding-designs';
 import WeddingFooter from '@/components/wedding/WeddingFooter';
 import {
     EntranceReveal,
@@ -18,11 +20,29 @@ import type { Wedding } from '@/types/wedding';
 
 const PREVIEW_STORAGE_KEY = 'quickweds-builder-preview';
 
+function StaticReview({ children }: { children: ReactNode }) {
+    return <MotionConfig isStatic reducedMotion="always"><AnimatePresence initial={false}>{children}</AnimatePresence></MotionConfig>;
+}
+
 export default function PreviewPage() {
     const [wedding, setWedding] = useState<Wedding | null>(null);
+    const [reviewMode] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('review') === '1');
     const [gallery, setGallery] = useState<string[]>([]);
     const [waitingTimedOut, setWaitingTimedOut] = useState(false);
     const latestPreviewRevisionRef = useRef(-1);
+
+    useEffect(() => {
+        if (!wedding || !reviewMode) return;
+        const section = new URLSearchParams(window.location.search).get('section') || 'top';
+        const scroll = () => {
+            // Review frames can be outside the parent viewport; show complete artwork.
+            document.querySelectorAll('img').forEach(image => { image.loading = 'eager'; });
+            if (section === 'top') window.scrollTo(0, 0);
+            else document.getElementById(section)?.scrollIntoView({ block: 'start' });
+        };
+        const timers = [200, 700, 1500].map(delay => window.setTimeout(scroll, delay));
+        return () => timers.forEach(window.clearTimeout);
+    }, [wedding, reviewMode]);
 
     useEffect(() => {
         if (wedding) return;
@@ -152,12 +172,14 @@ export default function PreviewPage() {
     const template = wedding.template || 'classic';
     const { className: invitationThemeClass, ...invitationThemeAttributes } = getWeddingThemeAttributes(wedding);
     const pageStyle = getWeddingPageStyle(wedding, { includeGradient: true });
+    const ReviewWrapper = reviewMode ? StaticReview : Fragment;
 
     return (
+        <ReviewWrapper>
         <WeddingFontProvider fontStyle={wedding.font_style} logoFont={wedding.logo_font}>
-            <div className={`wedding-page min-h-screen relative selection-dynamic ${invitationThemeClass} template-${template} overflow-x-clip`} style={pageStyle} {...invitationThemeAttributes}>
+            <div inert={reviewMode} className={`wedding-page min-h-screen relative selection-dynamic ${invitationThemeClass} template-${template} overflow-x-clip`} style={pageStyle} {...invitationThemeAttributes}>
 
-                <EntranceReveal
+                {!reviewMode && <EntranceReveal
                     weddingId={wedding.id}
                     initials={wedding.logo_initials || (`${wedding.bride_name?.trim()?.[0] || ''}${wedding.groom_name?.trim()?.[0] || ''}` || 'QW')}
                     motifColor={wedding.motif_color}
@@ -167,7 +189,7 @@ export default function PreviewPage() {
                     heroImage={wedding.hero_image || wedding.couple_photo}
                     template={template}
                     wedding={wedding}
-                />
+                />}
 
                 {wedding.voice_greeting_url && (
                     <VoiceGreeting
@@ -190,11 +212,13 @@ export default function PreviewPage() {
                     {renderWeddingTemplate({ wedding, gallery, isExpired })}
                 </Suspense>
 
-                <FAQSection id="faq" faqItems={wedding.faq_items} wedding={wedding} />
-                <TemplateNavigation wedding={wedding} />
-
-                <WeddingFooter wedding={wedding} />
+                {!getCanvaWeddingDesign(wedding) && <>
+                    <FAQSection id="faq" faqItems={wedding.faq_items} wedding={wedding} />
+                    <TemplateNavigation wedding={wedding} />
+                    <WeddingFooter wedding={wedding} />
+                </>}
             </div>
         </WeddingFontProvider>
+        </ReviewWrapper>
     );
 }

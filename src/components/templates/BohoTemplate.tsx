@@ -50,7 +50,7 @@ export default function BohoTemplate({ wedding, gallery, isExpired }: TemplatePr
                 {/* Bespoke Terracotta Floral Sprig */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                    src={TEMPLATE_ELEMENT_ASSETS.terracottaFlorals}
+                    src={TEMPLATE_ELEMENT_ASSETS.bohoPampas}
                     alt=""
                     aria-hidden="true"
                     className="pointer-events-none absolute -top-2 -right-4 w-48 sm:w-64 opacity-85 drop-shadow-md z-0"
@@ -121,7 +121,7 @@ export default function BohoTemplate({ wedding, gallery, isExpired }: TemplatePr
                                     wedding={wedding}
                                     gallery={gallery}
                                     src={heroImage}
-                                    ornamentSrc={TEMPLATE_ELEMENT_ASSETS.terracottaFlorals}
+                                    ornamentSrc={TEMPLATE_ELEMENT_ASSETS.bohoPampas}
                                     className="h-full w-full"
                                     imgClassName="group-hover:scale-105 transition-transform duration-[5s]"
                                 />

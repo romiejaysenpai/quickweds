@@ -69,7 +69,7 @@ export default function BotanicalArchTemplate({ wedding, gallery, isExpired }: T
             {/* Bespoke Botanical Crest crowning the arch */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={TEMPLATE_ELEMENT_ASSETS.meadowWreath}
+              src={TEMPLATE_ELEMENT_ASSETS.botanicalEucalyptus}
               alt=""
               aria-hidden="true"
               className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 w-56 sm:w-64 z-20 drop-shadow-md"
@@ -80,7 +80,7 @@ export default function BotanicalArchTemplate({ wedding, gallery, isExpired }: T
                   wedding={wedding}
                   gallery={gallery}
                   src={heroImage}
-                  ornamentSrc={TEMPLATE_ELEMENT_ASSETS.meadowWreath}
+                  ornamentSrc={TEMPLATE_ELEMENT_ASSETS.botanicalEucalyptus}
                   className="h-full w-full"
                   imgClassName="transition-transform duration-[10s] hover:scale-105"
                 />

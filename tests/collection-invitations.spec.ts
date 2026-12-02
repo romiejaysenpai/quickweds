@@ -52,7 +52,7 @@ test('new collection retains photo viewing and real RSVP submission', async ({ p
   await page.route('**/api/analytics/track', route => route.fulfill({ json: { ok: true } }));
   const rsvp = page.locator('#rsvp');
   await rsvp.getByPlaceholder('Enter your full name').fill('Collection Guest');
-  await rsvp.getByPlaceholder('For your RSVP confirmation').fill('guest@example.com');
+  await rsvp.locator('input[type="email"]').fill('guest@example.com');
   await rsvp.getByRole('button', { name: 'Submit RSVP', exact: true }).click();
   await expect(rsvp.getByRole('heading', { name: 'Thank You!' })).toBeVisible();
 });

@@ -1,0 +1,100 @@
+{
+  "generator": "built-in imagegen",
+  "sources": [
+    {
+      "id": "filipiniana",
+      "file": "exec-89984e69-7b4d-4121-9410-b0f1216683ff.png",
+      "kind": "dress"
+    },
+    {
+      "id": "barong",
+      "file": "exec-50241f1f-e309-4f60-b8b2-13972e3847e1.png",
+      "kind": "suit"
+    },
+    {
+      "id": "modest",
+      "file": "exec-4b5f8a2c-96b9-4e9d-9459-eb6e2573cc86.png",
+      "kind": "dress"
+    }
+  ],
+  "export": "960x480 WebP. Alpha component cleanup; keyed fabric neutralization and aligned alpha masks. Mixed lineups exported from fashion-sheet columns. Color region boundaries measured from garment coverage.",
+  "assets": [
+    {
+      "src": "/templates/elements/attire/attire-filipiniana-base-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 138946
+    },
+    {
+      "src": "/templates/elements/attire/attire-filipiniana-dress-mask-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 39346
+    },
+    {
+      "src": "/templates/elements/attire/attire-barong-base-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 165570
+    },
+    {
+      "src": "/templates/elements/attire/attire-barong-suit-mask-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 54962
+    },
+    {
+      "src": "/templates/elements/attire/attire-modest-base-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 134648
+    },
+    {
+      "src": "/templates/elements/attire/attire-modest-dress-mask-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 42394
+    },
+    {
+      "src": "/templates/elements/attire/attire-filipino-guests-base-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 151740
+    },
+    {
+      "src": "/templates/elements/attire/attire-filipino-guests-dress-mask-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 26400
+    },
+    {
+      "src": "/templates/elements/attire/attire-filipino-guests-suit-mask-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 35844
+    },
+    {
+      "src": "/templates/elements/attire/attire-modest-guests-base-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 133134
+    },
+    {
+      "src": "/templates/elements/attire/attire-modest-guests-dress-mask-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 26362
+    },
+    {
+      "src": "/templates/elements/attire/attire-modest-guests-suit-mask-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 21316
+    }
+  ],
+  "prompts": {
+    "filipiniana": "Use case: illustration-story. Asset: transparent watercolor fashion lineup for a wedding website. Create EXACTLY SIX adult Filipina women in elegant Filipiniana terno gowns with distinctive butterfly sleeves, floor-length full skirts, modest necklines, varied flattering silhouettes. Six distinct natural Filipino faces, varied warm skin tones and hairstyles. Full body including shoes, standing front-facing. Editorial watercolor and fine pencil illustration, delicate realistic fabric folds, soft clean linework, consistent human proportions like the reference. CRITICAL layout: wide 2:1 canvas, six separate equal-width columns, each figure centered at 8.33%,25%,41.67%,58.33%,75%,91.67% of image width. Each woman completely confined to her column, no touching or overlap, tiny gaps; heads 4% from top, shoes 96% from top, equal standing scale. All garment fabric MUST be a flat distinctive light mint aqua #7AD4C4 with subtle watercolor shading for later color-mask export. Skin and hair natural, shoes neutral. No flowers, objects, writing, labels, jewelry props, shadows outside figures. Genuinely transparent background.",
+    "barong": "Use case: illustration-story. Create a transparent watercolor and fine pencil fashion illustration for a wedding attire selector: EXACTLY SIX adult Filipino men wearing traditional elegant long-sleeved embroidered Barong Tagalog, untucked over neutral charcoal tailored trousers with dark leather shoes. Natural varied Filipino faces, warm skin tones, distinct short hairstyles, no jackets or ties. Six full-body front-facing figures, equal height, each wholly contained in one of SIX equal-width columns on a WIDE 2:1 transparent canvas; centers x8.33%,25%,41.67%,58.33%,75%,91.67%, heads y4%, shoes y96%, no overlap, slim whitespace between columns. Delicate realistic editorial watercolor and pencil rendering matching reference. CRITICAL all BARONG fabric pale periwinkle blue #8B9EE8 for later color masking, shading and beautiful embroidery preserved. Trousers charcoal, skin and hair natural, no blue elsewhere. No objects, no text, no labels, no outside shadows. Genuine transparent background.",
+    "modest": "Use case: illustration-story. Create exactly SIX distinct adult women in modest formal wedding guest gowns with covered shoulders, long sleeves, high necklines and full-length skirts, no slits, no exposed chest or midriff. One woman may wear an elegantly matching headscarf. Diverse natural warm skin tones and hairstyles. Match the reference's beautiful light watercolor fashion illustration and fine pencil details. Full body from head to shoes, each person wholly within one of six evenly spaced equal-width columns, no overlapping or touching, all front-facing, equal standing scale, centers at x8.33%,25%,41.67%,58.33%,75%,91.67%, heads y4%, shoes y96%. Wide 2:1 canvas with genuine transparent background. CRITICAL all dress fabric and headscarf light mint aqua #7AD4C4 with delicate watercolor folds for precise later color-mask extraction. Skin, hair and shoes natural neutral colors; no aqua elsewhere. No text, no props, no bouquets, no background or floor shadows."
+  }
+}

@@ -21,6 +21,7 @@ const custom = {
     sponsors: { attire: 'Sponsor evening attire', color: '#657a54', colors: ['#657a54'], notes: 'Sponsor custom notes' },
     guests: { attire: 'Guest garden attire', color: '#c87892', colors: ['#c87892'], notes: 'Guest custom notes' },
     bridesmaids: { attire: 'Bridesmaid silk dresses', color: '#8b5575', colors: ['#8b5575'], notes: 'Bridesmaid custom notes' },
+    groomsmen: { attire: 'Groomsmen three-piece suits', color: '#2d4d38', suitColor: '#2d4d38', colors: ['#2d4d38'], notes: 'Groomsmen white shirts and dark shoes' },
   }),
 };
 
@@ -66,6 +67,7 @@ async function checkContract(page: Page, template: string, templateStyle = 'defa
       'Custom orchard ceremony', 'Custom conservatory dinner',
       'Guest garden attire', 'Sponsor evening attire', 'Bridesmaid silk dresses',
       'Guest custom notes', 'Sponsor custom notes', 'Bridesmaid custom notes',
+      'Groomsmen three-piece suits', 'Groomsmen white shirts and dark shoes',
       'Home Registry', 'Honeymoon Fund', 'Lena Park']) {
       await expect(root, `${template}/${templateStyle} preserves ${value}`).toContainText(value);
     }

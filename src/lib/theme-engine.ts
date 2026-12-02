@@ -906,8 +906,9 @@ export function getTemplateVisualProfile(
             '--wedding-heading': rawProfile.isDark ? '#FFF8F0' : '#352C2C',
             '--wedding-ink': rawProfile.isDark ? '#F1EAE2' : '#463D3B',
         } as CSSProperties,
-        cardClass: rawProfile.cardClass,
-        accentCardClass: rawProfile.accentCardClass,
+        cardClass: `${rawProfile.cardClass} wedding-family-card`,
+        accentCardClass: `${rawProfile.accentCardClass} wedding-family-card`,
+        imageFrameClass: `${rawProfile.imageFrameClass} wedding-family-image`,
         badgeStyleClass: rawProfile.badgeStyleClass,
         badgePrefix: rawProfile.badgePrefix,
     };

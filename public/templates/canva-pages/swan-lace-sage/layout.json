@@ -1,0 +1,770 @@
+{
+  "version": 1,
+  "id": "swan-lace-sage",
+  "entry": "envelope",
+  "fonts": "/templates/canva-pages/azzurra/fonts.css",
+  "variants": {
+    "desktop": [
+      {
+        "view": "envelope",
+        "sections": [
+          {
+            "id": "env-1",
+            "width": 1440,
+            "height": 810,
+            "background": "#f8faf6",
+            "kind": "scene",
+            "layers": [
+              {
+                "kind": "image",
+                "x": 0,
+                "y": 0,
+                "w": 1440,
+                "h": 810,
+                "src": "/templates/canva-pages/swan-lace-sage/envelope.webp"
+              },
+              {
+                "kind": "text",
+                "x": 320,
+                "y": 44,
+                "w": 800,
+                "h": 42,
+                "text": "You are invited",
+                "href": "#invitation",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 26,
+                "lineHeight": 36,
+                "color": "#334034",
+                "align": "center",
+                "letterSpacing": 4,
+                "textTransform": "uppercase"
+              },
+              {
+                "kind": "text",
+                "x": 260,
+                "y": 92,
+                "w": 920,
+                "h": 64,
+                "binding": "firstNames",
+                "href": "#invitation",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 48,
+                "lineHeight": 58,
+                "color": "rgb(109, 128, 104)",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "x": 520,
+                "y": 694,
+                "w": 400,
+                "h": 40,
+                "text": "Click to open…",
+                "href": "#invitation",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 15,
+                "lineHeight": 26,
+                "color": "#334034",
+                "align": "center",
+                "letterSpacing": 3,
+                "textTransform": "uppercase"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "view": "invitation",
+        "sections": [
+          {
+            "id": "inv-1",
+            "width": 1440,
+            "height": 1420,
+            "background": "#f8faf6",
+            "kind": "scene",
+            "layers": [
+              {
+                "kind": "image",
+                "x": 230,
+                "y": 40,
+                "w": 980,
+                "h": 1320,
+                "src": "/templates/canva-pages/swan-lace-sage/invitation-frame.webp"
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 250,
+                "w": 660,
+                "h": 34,
+                "text": "LOVE & HERITAGE",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 13,
+                "lineHeight": 22,
+                "color": "#334034",
+                "align": "center",
+                "letterSpacing": 3.5,
+                "textTransform": "uppercase"
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 292,
+                "w": 700,
+                "h": 80,
+                "binding": "bride",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 62,
+                "lineHeight": 72,
+                "color": "rgb(109, 128, 104)",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "x": 610,
+                "y": 374,
+                "w": 220,
+                "h": 42,
+                "text": "&",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 34,
+                "lineHeight": 38,
+                "color": "#334034",
+                "align": "center",
+                "fontStyle": "italic"
+              },
+              {
+                "kind": "text",
+                "x": 370,
+                "y": 416,
+                "w": 700,
+                "h": 80,
+                "binding": "groom",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 62,
+                "lineHeight": 72,
+                "color": "rgb(109, 128, 104)",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 508,
+                "w": 620,
+                "h": 34,
+                "text": "Joyfully invite you to celebrate their marriage",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 15,
+                "lineHeight": 24,
+                "color": "#334034",
+                "align": "center",
+                "letterSpacing": 1.5
+              },
+              {
+                "kind": "image",
+                "x": 570,
+                "y": 560,
+                "w": 300,
+                "h": 356,
+                "photo": 0,
+                "clip": {
+                  "x": 570,
+                  "y": 560,
+                  "w": 300,
+                  "h": 356,
+                  "radius": "180px 180px 14px 14px"
+                }
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 948,
+                "w": 660,
+                "h": 46,
+                "binding": "date",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 34,
+                "lineHeight": 42,
+                "color": "rgb(109, 128, 104)",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "x": 430,
+                "y": 1000,
+                "w": 580,
+                "h": 28,
+                "binding": "time",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 16,
+                "lineHeight": 24,
+                "color": "#334034",
+                "align": "center",
+                "letterSpacing": 2
+              },
+              {
+                "kind": "text",
+                "x": 390,
+                "y": 1040,
+                "w": 660,
+                "h": 36,
+                "binding": "venue",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 24,
+                "lineHeight": 32,
+                "color": "#334034",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "x": 410,
+                "y": 1080,
+                "w": 620,
+                "h": 30,
+                "binding": "address",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 15,
+                "lineHeight": 24,
+                "color": "#334034",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "x": 420,
+                "y": 1146,
+                "w": 180,
+                "h": 48,
+                "text": "Our Story",
+                "href": "#story",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 14,
+                "lineHeight": 48,
+                "color": "rgb(109, 128, 104)",
+                "align": "center",
+                "letterSpacing": 2.5,
+                "textTransform": "uppercase",
+                "weight": "600"
+              },
+              {
+                "kind": "text",
+                "x": 630,
+                "y": 1146,
+                "w": 180,
+                "h": 48,
+                "text": "Details",
+                "href": "#details",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 14,
+                "lineHeight": 48,
+                "color": "rgb(109, 128, 104)",
+                "align": "center",
+                "letterSpacing": 2.5,
+                "textTransform": "uppercase",
+                "weight": "600"
+              },
+              {
+                "kind": "text",
+                "x": 840,
+                "y": 1146,
+                "w": 180,
+                "h": 48,
+                "text": "RSVP",
+                "href": "#rsvp",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 14,
+                "lineHeight": 48,
+                "color": "rgb(109, 128, 104)",
+                "align": "center",
+                "letterSpacing": 3,
+                "textTransform": "uppercase",
+                "weight": "700"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "view": "story",
+        "sections": [
+          {
+            "id": "story-1",
+            "width": 1440,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "story",
+            "heading": "Our Story",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          }
+        ]
+      },
+      {
+        "view": "details",
+        "sections": [
+          {
+            "id": "det-1",
+            "width": 1440,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "details",
+            "heading": "Wedding Details",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          },
+          {
+            "id": "det-2",
+            "width": 1440,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "travel",
+            "heading": "Travel + Stay",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          },
+          {
+            "id": "det-3",
+            "width": 1440,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "gift",
+            "heading": "Gifts & Registry",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          },
+          {
+            "id": "det-4",
+            "width": 1440,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "timeline",
+            "heading": "Order of Events",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          },
+          {
+            "id": "det-5",
+            "width": 1440,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "attire",
+            "heading": "Dress Code",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          },
+          {
+            "id": "det-6",
+            "width": 1440,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "faq",
+            "heading": "Frequently Asked Questions",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          }
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "view": "envelope",
+        "sections": [
+          {
+            "id": "env-1",
+            "width": 390,
+            "height": 660,
+            "background": "#f8faf6",
+            "kind": "scene",
+            "layers": [
+              {
+                "kind": "image",
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 660,
+                "src": "/templates/canva-pages/swan-lace-sage/envelope.webp"
+              },
+              {
+                "kind": "text",
+                "x": 30,
+                "y": 42,
+                "w": 330,
+                "h": 36,
+                "text": "You are invited",
+                "href": "#invitation",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 22,
+                "lineHeight": 30,
+                "color": "#334034",
+                "align": "center",
+                "letterSpacing": 2,
+                "textTransform": "uppercase"
+              },
+              {
+                "kind": "text",
+                "x": 24,
+                "y": 84,
+                "w": 342,
+                "h": 48,
+                "binding": "firstNames",
+                "href": "#invitation",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 30,
+                "lineHeight": 40,
+                "color": "rgb(109, 128, 104)",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "x": 60,
+                "y": 550,
+                "w": 270,
+                "h": 36,
+                "text": "Click to open…",
+                "href": "#invitation",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 13,
+                "lineHeight": 24,
+                "color": "#334034",
+                "align": "center",
+                "letterSpacing": 2,
+                "textTransform": "uppercase"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "view": "invitation",
+        "sections": [
+          {
+            "id": "inv-1",
+            "width": 390,
+            "height": 900,
+            "background": "#f8faf6",
+            "kind": "scene",
+            "layers": [
+              {
+                "kind": "image",
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 900,
+                "src": "/templates/canva-pages/swan-lace-sage/invitation-frame.webp"
+              },
+              {
+                "kind": "text",
+                "x": 46,
+                "y": 102,
+                "w": 298,
+                "h": 28,
+                "text": "LOVE & HERITAGE",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 10,
+                "lineHeight": 16,
+                "color": "#334034",
+                "align": "center",
+                "letterSpacing": 2,
+                "textTransform": "uppercase"
+              },
+              {
+                "kind": "text",
+                "x": 46,
+                "y": 134,
+                "w": 298,
+                "h": 46,
+                "binding": "bride",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 32,
+                "lineHeight": 40,
+                "color": "rgb(109, 128, 104)",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "x": 46,
+                "y": 180,
+                "w": 298,
+                "h": 28,
+                "text": "&",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 22,
+                "lineHeight": 26,
+                "color": "#334034",
+                "align": "center",
+                "fontStyle": "italic"
+              },
+              {
+                "kind": "text",
+                "x": 46,
+                "y": 208,
+                "w": 298,
+                "h": 46,
+                "binding": "groom",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 32,
+                "lineHeight": 40,
+                "color": "rgb(109, 128, 104)",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "x": 52,
+                "y": 262,
+                "w": 286,
+                "h": 32,
+                "text": "Joyfully invite you to celebrate their marriage",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 11,
+                "lineHeight": 18,
+                "color": "#334034",
+                "align": "center",
+                "letterSpacing": 1
+              },
+              {
+                "kind": "image",
+                "x": 105,
+                "y": 304,
+                "w": 180,
+                "h": 220,
+                "photo": 0,
+                "clip": {
+                  "x": 105,
+                  "y": 304,
+                  "w": 180,
+                  "h": 220,
+                  "radius": "180px 180px 14px 14px"
+                }
+              },
+              {
+                "kind": "text",
+                "x": 48,
+                "y": 546,
+                "w": 294,
+                "h": 34,
+                "binding": "date",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 20,
+                "lineHeight": 28,
+                "color": "rgb(109, 128, 104)",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "x": 48,
+                "y": 582,
+                "w": 294,
+                "h": 24,
+                "binding": "time",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 12,
+                "lineHeight": 18,
+                "color": "#334034",
+                "align": "center",
+                "letterSpacing": 1.5
+              },
+              {
+                "kind": "text",
+                "x": 48,
+                "y": 612,
+                "w": 294,
+                "h": 30,
+                "binding": "venue",
+                "font": "var(--font-serif), Georgia, serif",
+                "fontSize": 16,
+                "lineHeight": 24,
+                "color": "#334034",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "x": 48,
+                "y": 642,
+                "w": 294,
+                "h": 26,
+                "binding": "address",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 11,
+                "lineHeight": 16,
+                "color": "#334034",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "x": 42,
+                "y": 716,
+                "w": 98,
+                "h": 44,
+                "text": "Our Story",
+                "href": "#story",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 11,
+                "lineHeight": 44,
+                "color": "rgb(109, 128, 104)",
+                "align": "center",
+                "letterSpacing": 1.5,
+                "textTransform": "uppercase",
+                "weight": "600"
+              },
+              {
+                "kind": "text",
+                "x": 146,
+                "y": 716,
+                "w": 98,
+                "h": 44,
+                "text": "Details",
+                "href": "#details",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 11,
+                "lineHeight": 44,
+                "color": "rgb(109, 128, 104)",
+                "align": "center",
+                "letterSpacing": 1.5,
+                "textTransform": "uppercase",
+                "weight": "600"
+              },
+              {
+                "kind": "text",
+                "x": 250,
+                "y": 716,
+                "w": 98,
+                "h": 44,
+                "text": "RSVP",
+                "href": "#rsvp",
+                "font": "var(--font-sans), system-ui, sans-serif",
+                "fontSize": 11,
+                "lineHeight": 44,
+                "color": "rgb(109, 128, 104)",
+                "align": "center",
+                "letterSpacing": 2,
+                "textTransform": "uppercase",
+                "weight": "700"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "view": "story",
+        "sections": [
+          {
+            "id": "story-1",
+            "width": 390,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "story",
+            "heading": "Our Story",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          }
+        ]
+      },
+      {
+        "view": "details",
+        "sections": [
+          {
+            "id": "det-1",
+            "width": 390,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "details",
+            "heading": "Wedding Details",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          },
+          {
+            "id": "det-2",
+            "width": 390,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "travel",
+            "heading": "Travel + Stay",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          },
+          {
+            "id": "det-3",
+            "width": 390,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "gift",
+            "heading": "Gifts & Registry",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          },
+          {
+            "id": "det-4",
+            "width": 390,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "timeline",
+            "heading": "Order of Events",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          },
+          {
+            "id": "det-5",
+            "width": 390,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "attire",
+            "heading": "Dress Code",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          },
+          {
+            "id": "det-6",
+            "width": 390,
+            "height": 640,
+            "background": "#f8faf6",
+            "kind": "faq",
+            "heading": "Frequently Asked Questions",
+            "headingFont": "var(--font-serif), Georgia, serif",
+            "headingColor": "#6d8068",
+            "bodyFont": "var(--font-sans), system-ui, sans-serif",
+            "bodyColor": "#334034",
+            "layers": []
+          }
+        ]
+      }
+    ]
+  }
+}

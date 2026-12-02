@@ -12,6 +12,7 @@ import {
     GallerySection,
     GiftSection,
     AttireSection,
+    SectionTemplateElement,
 } from '../wedding';
 import {
     formatWeddingDate,
@@ -47,7 +48,8 @@ export default function CinematicTemplate({ wedding, gallery, isExpired }: Templ
             <div className="fixed top-0 left-0 right-0 h-6 sm:h-10 bg-black z-40 pointer-events-none border-b border-white/10" />
             <div className="fixed bottom-0 left-0 right-0 h-6 sm:h-10 bg-black z-40 pointer-events-none border-t border-white/10" />
 
-            <section className="min-h-screen relative flex items-center justify-center pt-10 pb-10">
+            <section className="min-h-screen relative flex items-center justify-center pt-10 pb-10 overflow-hidden">
+                <SectionTemplateElement wedding={wedding} isDark placement="corner-top-right" />
                 <motion.div
                     initial={{ opacity: 0, scale: 1.05 }}
                     animate={{ opacity: 0.72, scale: 1 }}
@@ -59,7 +61,7 @@ export default function CinematicTemplate({ wedding, gallery, isExpired }: Templ
                         gallery={gallery}
                         src={heroImage}
                         dark
-                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.celestialAstrolabe}
+                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.cinematicSpotlight}
                         className="h-full w-full"
                         imgClassName="brightness-75 contrast-125 saturate-90"
                     />

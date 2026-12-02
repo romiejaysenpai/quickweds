@@ -1,0 +1,511 @@
+{
+  "checkedAt": "2026-12-02",
+  "category": "Canva-style Wedding Pages",
+  "collectionDesignCount": 48,
+  "referenceDesignCount": 14,
+  "purplePreviewDiscovery": {
+    "url": "https://ninety4studio1.my.canva.site/purple-flowers",
+    "source": "https://www.etsy.com/listing/4555025072/floral-wedding-website-template-purple",
+    "matched": "Designer listing and live floral hero, olive envelope and scalloped invitation"
+  },
+  "captureWidths": [
+    1440,
+    390
+  ],
+  "notes": [
+    "Existing saved template and style IDs and collection order are preserved. No database changes.",
+    "Measured scenes use local artwork and font files. Simple source panels are exported as image assets.",
+    "Names, dates, portraits, venues, story, itinerary, RSVP and public contact information use saved wedding data. Notification email is excluded.",
+    "QuickWeds guest tools remain reachable through footer navigation, source hotspots and the RSVP page.",
+    "Source finite animation timing was not exposed by the public demos; existing QuickWeds entrance choreography is retained and respects reduced motion. Exact animation parity is not asserted.",
+    "Different wedding content and guest tools necessarily alter text wrapping and page length. No claim of universal pixel-perfect parity."
+  ],
+  "designs": [
+    {
+      "id": "pearls-and-pears",
+      "source": "https://ninety4studio1.my.canva.site/pearwedding",
+      "entry": "invitation",
+      "pages": 1,
+      "desktopSections": 9,
+      "artwork": 46,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Pinyon Script"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 26,
+      "photoMaskCount": 4,
+      "mobileSections": 9,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/pearwedding",
+          "title": "Wedding website",
+          "sections": 9
+        }
+      ]
+    },
+    {
+      "id": "tropical-aloha",
+      "source": "https://ninety4studio1.my.canva.site/hawaii-site",
+      "entry": "invitation",
+      "pages": 3,
+      "desktopSections": 11,
+      "artwork": 65,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Luxurious Script",
+        "Pinyon Script"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 36,
+      "photoMaskCount": 4,
+      "mobileSections": 11,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/hawaii-site",
+          "title": "Wedding website",
+          "sections": 9
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/hawaii-site/#page-5",
+          "title": "Details",
+          "sections": 1
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/hawaii-site/#page-6",
+          "title": "Rsvp",
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "italian-burgundy",
+      "source": "https://ninety4studio1.my.canva.site/burgundy-wedding",
+      "entry": "invitation",
+      "pages": 1,
+      "desktopSections": 9,
+      "artwork": 58,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Luxurious Script",
+        "Pinyon Script"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 33,
+      "photoMaskCount": 2,
+      "mobileSections": 9,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/burgundy-wedding",
+          "title": "Wedding website",
+          "sections": 9
+        }
+      ]
+    },
+    {
+      "id": "garden-green-botanical",
+      "source": "https://ninety4studio1.my.canva.site/wedding9",
+      "entry": "invitation",
+      "pages": 1,
+      "desktopSections": 9,
+      "artwork": 50,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Luxurious Script",
+        "Pinyon Script"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 31,
+      "photoMaskCount": 2,
+      "mobileSections": 9,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/wedding9",
+          "title": "Wedding website",
+          "sections": 9
+        }
+      ]
+    },
+    {
+      "id": "beige-editorial-neutral",
+      "source": "https://ninety4studio1.my.canva.site/wedding7",
+      "entry": "invitation",
+      "pages": 1,
+      "desktopSections": 9,
+      "artwork": 52,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Pinyon Script"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 32,
+      "photoMaskCount": 4,
+      "mobileSections": 9,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/wedding7",
+          "title": "Wedding website",
+          "sections": 9
+        }
+      ]
+    },
+    {
+      "id": "colorful-bloom-summer",
+      "source": "https://ninety4studio1.my.canva.site/wedding6",
+      "entry": "invitation",
+      "pages": 1,
+      "desktopSections": 9,
+      "artwork": 48,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Pinyon Script"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 28,
+      "photoMaskCount": 4,
+      "mobileSections": 9,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/wedding6",
+          "title": "Wedding website",
+          "sections": 9
+        }
+      ]
+    },
+    {
+      "id": "western-desert-romance",
+      "source": "https://ninety4studio1.my.canva.site/wedding3",
+      "entry": "invitation",
+      "pages": 1,
+      "desktopSections": 9,
+      "artwork": 49,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Pinyon Script"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 28,
+      "photoMaskCount": 4,
+      "mobileSections": 9,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/wedding3",
+          "title": "Details",
+          "sections": 9
+        }
+      ]
+    },
+    {
+      "id": "lavender-sage-floral",
+      "source": "https://ninety4studio1.my.canva.site/purple-flowers",
+      "entry": "invitation",
+      "pages": 3,
+      "desktopSections": 11,
+      "artwork": 70,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Luxurious Script",
+        "Pinyon Script"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 40,
+      "photoMaskCount": 4,
+      "mobileSections": 11,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/purple-flowers",
+          "title": "Wedding website",
+          "sections": 9
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/purple-flowers/#page-5",
+          "title": "Details",
+          "sections": 1
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/purple-flowers/#page-6",
+          "title": "Rsvp",
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "floral-romance-sketch",
+      "source": "https://ninety4studio1.my.canva.site/flowers",
+      "entry": "envelope",
+      "pages": 4,
+      "desktopSections": 17,
+      "artwork": 71,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Beth Ellen",
+        "Gotham"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 41,
+      "photoMaskCount": 4,
+      "mobileSections": 17,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/flowers",
+          "title": "Welcome Page",
+          "sections": 2
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/flowers/#page-1",
+          "title": "Invitation Flatlay",
+          "sections": 2
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/flowers/#page-3",
+          "title": "RSVP",
+          "sections": 3
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/flowers/#page-2",
+          "title": "Details",
+          "sections": 10
+        }
+      ]
+    },
+    {
+      "id": "fine-art-garden",
+      "source": "https://ninety4studio1.my.canva.site/ninety4-studio-9-template",
+      "entry": "envelope",
+      "pages": 4,
+      "desktopSections": 17,
+      "artwork": 78,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Parfumerie Script Old Style"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 46,
+      "photoMaskCount": 6,
+      "mobileSections": 17,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-9-template",
+          "title": "Welcome Page",
+          "sections": 2
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-9-template/#page-1",
+          "title": "Invitation Flatlay",
+          "sections": 2
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-9-template/#page-3",
+          "title": "RSVP",
+          "sections": 3
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-9-template/#page-2",
+          "title": "Details",
+          "sections": 10
+        }
+      ]
+    },
+    {
+      "id": "old-money-monogram",
+      "source": "https://ninety4studio1.my.canva.site/ninety4-studio-8-template",
+      "entry": "envelope",
+      "pages": 4,
+      "desktopSections": 17,
+      "artwork": 80,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Parfumerie Script Old Style",
+        "Homemade Apple"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 48,
+      "photoMaskCount": 6,
+      "mobileSections": 17,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-8-template",
+          "title": "Welcome Page",
+          "sections": 2
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-8-template/#page-1",
+          "title": "Invitation Flatlay",
+          "sections": 2
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-8-template/#page-3",
+          "title": "RSVP",
+          "sections": 3
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-8-template/#page-2",
+          "title": "Details",
+          "sections": 10
+        }
+      ]
+    },
+    {
+      "id": "petal-sage-preppy",
+      "source": "https://ninety4studio1.my.canva.site/ninety4-studio-7-template",
+      "entry": "envelope",
+      "pages": 4,
+      "desktopSections": 17,
+      "artwork": 85,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Beth Ellen",
+        "Homemade Apple"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 45,
+      "photoMaskCount": 6,
+      "mobileSections": 17,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-7-template",
+          "title": "Welcome Page",
+          "sections": 2
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-7-template/#page-1",
+          "title": "Invitation Flatlay",
+          "sections": 2
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-7-template/#page-3",
+          "title": "RSVP",
+          "sections": 3
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-7-template/#page-2",
+          "title": "Details",
+          "sections": 10
+        }
+      ]
+    },
+    {
+      "id": "delft-blue-coastal",
+      "source": "https://ninety4studio1.my.canva.site/ninety4-studio-6-template",
+      "entry": "envelope",
+      "pages": 4,
+      "desktopSections": 17,
+      "artwork": 89,
+      "fontNames": [
+        "Arimo",
+        "The Seasons",
+        "Beth Ellen",
+        "Homemade Apple"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 47,
+      "photoMaskCount": 6,
+      "mobileSections": 17,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-6-template",
+          "title": "Welcome Page",
+          "sections": 2
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-6-template/#page-1",
+          "title": "Invitation Flatlay",
+          "sections": 2
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-6-template/#page-3",
+          "title": "RSVP",
+          "sections": 3
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-6-template/#page-2",
+          "title": "Details",
+          "sections": 10
+        }
+      ]
+    },
+    {
+      "id": "italian-flatlay-terracotta",
+      "source": "https://ninety4studio1.my.canva.site/ninety4-studio-4-template",
+      "entry": "envelope",
+      "pages": 4,
+      "desktopSections": 17,
+      "artwork": 84,
+      "fontNames": [
+        "Arimo",
+        "Luxurious Script",
+        "The Seasons",
+        "Homemade Apple",
+        "Gotham"
+      ],
+      "mobileWidth": 390,
+      "desktopWidth": 1440,
+      "panelAssetCount": 52,
+      "photoMaskCount": 6,
+      "mobileSections": 17,
+      "sourcePages": [
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-4-template",
+          "title": "Welcome Page",
+          "sections": 2
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-4-template/#page-1",
+          "title": "Invitation Flatlay",
+          "sections": 2
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-4-template/#page-3",
+          "title": "RSVP",
+          "sections": 3
+        },
+        {
+          "url": "https://ninety4studio1.my.canva.site/ninety4-studio-4-template/#page-2",
+          "title": "Details",
+          "sections": 10
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "typecheck": "PASS (npx tsc --noEmit)",
+    "unitTests": "PASS (123 tests)",
+    "referenceBrowserChecks": "PASS (5 tests; all 14 designs at 390 and 1440 px, keyboard navigation, thank-you mode, bookmarks and masked-frame motion)",
+    "collectionRegression": "PASS (12 tests; collection navigation, motion, builder save and reload)",
+    "localSectionCaptures": "PASS (all 14 at 390 and 1440 px; no page errors or horizontal overflow)",
+    "productionBuild": "PASS (npm run build; production build and standalone assets prepared)",
+    "lint": "PASS (0 errors; 755 existing repository warnings)",
+    "reactReview": "PASS (effect and request cleanup, component scope, keyboard menu, safe text and local image loading reviewed)",
+    "diffCheck": "PASS (git diff --check)"
+  },
+  "sourcePageCount": 36,
+  "capturedPageCount": 72,
+  "desktopSectionCount": 178,
+  "mobileSectionCount": 178,
+  "personalizedSourcePortraitCount": 8
+}

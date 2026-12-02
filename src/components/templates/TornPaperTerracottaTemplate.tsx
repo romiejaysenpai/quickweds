@@ -34,24 +34,7 @@ function TornPaperDivider({
       }}
       aria-hidden="true"
     >
-      <svg
-        viewBox="0 0 1200 60"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="none"
-        className="h-8 w-full text-[var(--native-paper)] sm:h-12"
-      >
-        <path
-          d="M0 0L30 18L70 8L110 24L160 12L200 20L250 8L300 22L360 10L420 25L470 14L520 22L580 8L640 24L700 12L760 20L820 6L880 22L940 10L1000 24L1060 12L1120 20L1160 8L1200 18V60H0V0Z"
-          fill="currentColor"
-        />
-        <path
-          d="M0 0L30 18L70 8L110 24L160 12L200 20L250 8L300 22L360 10L420 25L470 14L520 22L580 8L640 24L700 12L760 20L820 6L880 22L940 10L1000 24L1060 12L1120 20L1160 8L1200 18"
-          stroke="#D6C6B6"
-          strokeWidth="1.5"
-          opacity="0.4"
-        />
-      </svg>
+      <span data-template-finish="tornEdge" className="qw-torn-edge block h-8 w-full text-[var(--native-paper)] sm:h-12" />
     </div>
   );
 }

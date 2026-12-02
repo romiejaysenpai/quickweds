@@ -122,16 +122,16 @@ test('shared invitation sections retain readable headings and touch fields', asy
       expect(size, `${id} ${section} heading`).toBeGreaterThanOrEqual(28);
       expect(size, `${id} ${section} heading`).toBeLessThanOrEqual(38);
       if (section === 'details') {
-        const divider = page.locator('#details [data-wedding-divider]').first();
+        const divider = page.locator('#details [data-section-ornament="divider"] > span').first();
         await expect(divider).toHaveCount(1);
-        const colors = await divider.evaluate(element => {
+        const colors = await divider.evaluate((element, motif) => {
           const probe = document.createElement('span');
-          probe.style.setProperty('background-color', 'var(--invitation-border)', 'important');
+          probe.style.setProperty('background-color', motif, 'important');
           element.parentElement!.append(probe);
           const result = { expected: getComputedStyle(probe).backgroundColor, actual: getComputedStyle(element).backgroundColor };
           probe.remove();
           return result;
-        });
+        }, reference.accent);
         expect(colors.actual, `${id}: divider follows the invitation palette`).toBe(colors.expected);
         await expect(divider).toHaveCSS('background-image', 'none');
       }

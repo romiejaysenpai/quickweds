@@ -114,14 +114,16 @@
   width: 3.5rem;
   height: .5rem;
   border: 0;
-  background: radial-gradient(circle, var(--native-accent) 2px, transparent 3px) center / .7rem .5rem repeat-x;
+  background: url('/templates/elements/heroes/single-pearl-v1.webp') center / .5rem .5rem repeat-x;
   opacity: .5;
 }
 .native[data-native-template='WatercolorMeadow']:not([data-native-card-custom='true']) :is([data-native-composition]:not([data-native-hero]), [data-wedding-section])::after {
   width: 2.5rem;
   height: .75rem;
-  border-radius: 100% 0 100% 0;
-  background: color-mix(in srgb, var(--native-accent) 12%, transparent);
+  border-radius: 0;
+  background: var(--native-accent);
+  mask: url('/templates/elements/accents/divider-botanical-v1.webp') center / contain no-repeat;
+  -webkit-mask: url('/templates/elements/accents/divider-botanical-v1.webp') center / contain no-repeat;
   border: 1px solid var(--native-border);
   transform: rotate(-12deg);
 }

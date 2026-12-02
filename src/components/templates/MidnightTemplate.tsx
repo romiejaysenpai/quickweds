@@ -10,6 +10,7 @@ import {
     GallerySection,
     GiftSection,
     AttireSection,
+    SectionTemplateElement,
 } from '../wedding';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import type { TemplateProps } from '@/types/wedding';
@@ -49,8 +50,9 @@ export default function MidnightTemplate({ wedding, gallery, isExpired }: Templa
                 style={{ background: `radial-gradient(circle at center, ${motifColor}0D 0%, transparent 70%)` }}
             />
 
-            <section className="min-h-screen grid grid-cols-1 lg:grid-cols-2 relative">
-                <div className="flex flex-col justify-center px-4 sm:px-6 md:px-12 lg:px-24 py-12 sm:py-16 md:py-20 lg:py-24 border-r border-current/15 bg-gradient-to-b from-[#0f0f0f] to-[#151515] text-white">
+            <section className="min-h-screen grid grid-cols-1 lg:grid-cols-2 relative overflow-hidden">
+                <div className="relative flex flex-col justify-center px-4 sm:px-6 md:px-12 lg:px-24 py-12 sm:py-16 md:py-20 lg:py-24 border-r border-current/15 bg-gradient-to-b from-[#0f0f0f] to-[#151515] text-white">
+                    <SectionTemplateElement wedding={wedding} isDark placement="corner-top-right" />
                     <motion.div initial={false} animate={{ opacity: 1, y: 0 }}>
                         {hasCustomMonogram && (
                             <div className="mb-6">
@@ -96,7 +98,7 @@ export default function MidnightTemplate({ wedding, gallery, isExpired }: Templa
                         gallery={gallery}
                         src={heroImage}
                         dark
-                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.celestialAstrolabe}
+                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.midnightCrescent}
                         className="h-full w-full"
                         imgClassName="grayscale brightness-75 hover:grayscale-0 transition-all duration-1000 z-0"
                     />

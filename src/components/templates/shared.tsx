@@ -19,20 +19,7 @@ import { getTemplateVisualProfile } from '@/lib/theme-engine';
 import { toSafeHttpUrl } from '@/lib/url-safety';
 import type { Wedding, WeddingPartyMember } from '@/types/wedding';
 
-export const TEMPLATE_ELEMENT_ASSETS = {
-    waxSeal: '/templates/elements/element-wax-seal.webp',
-    coastalShells: '/templates/elements/element-coastal-shells.webp',
-    meadowWreath: '/templates/elements/element-meadow-wreath.webp',
-    terracottaFlorals: '/templates/elements/element-terracotta-florals.webp',
-    ribbonVelvet: '/templates/elements/element-ribbon-velvet.webp',
-    sakuraBranch: '/templates/elements/element-sakura-branch.webp',
-    tropicalMonstera: '/templates/elements/element-tropical-monstera.webp',
-    celestialAstrolabe: '/templates/elements/element-celestial-astrolabe.webp',
-    decoCrest: '/templates/elements/element-deco-crest.webp',
-    nordicPine: '/templates/elements/element-nordic-pine.webp',
-    vintageCameo: '/templates/elements/element-vintage-cameo.webp',
-    paperDeckle: '/templates/elements/texture-paper-deckle.webp',
-} as const;
+export { TEMPLATE_ELEMENT_PATHS as TEMPLATE_ELEMENT_ASSETS } from '@/lib/template-elements';
 
 export function formatWeddingDate(
     weddingDate: string | null | undefined,
@@ -122,13 +109,15 @@ export function SharedNewSections({ wedding, isExpired, id }: SharedNewSectionsP
                 <PostWeddingMemories wedding={wedding} />
             ) : null}
             <WeddingPartySection members={partyMembers} wedding={wedding} />
-            <VenueMap
-                venueName={wedding.venue_name}
-                venueAddress={wedding.venue_address}
-                mapsLink={wedding.maps_link}
-                wedding={wedding}
-            />
-            <VenueDetailsSection wedding={wedding} />
+            <div className="wedding-venue-chapter">
+                <VenueMap
+                    venueName={wedding.venue_name}
+                    venueAddress={wedding.venue_address}
+                    mapsLink={wedding.maps_link}
+                    wedding={wedding}
+                />
+                <VenueDetailsSection wedding={wedding} />
+            </div>
             {/* If thank you mode is on and guestbook is already rendered in PostWeddingMemories, avoid duplicate */}
             {!wedding.is_thank_you_mode && (
                 <GuestBook weddingId={wedding.id} wedding={wedding} />

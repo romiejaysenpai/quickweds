@@ -12,6 +12,7 @@ import {
 } from '@/components/wedding';
 import { getWeddingPageStyle, getWeddingThemeAttributes, hasInlineMusicPlayer, renderWeddingTemplate } from '@/components/templates/TemplateRenderer';
 import WeddingFontProvider from '@/components/WeddingFontProvider';
+import { getCanvaWeddingDesign } from '@/lib/canva-wedding-designs';
 import type { Wedding } from '@/types/wedding';
 import { trackWeddingEvent } from '@/lib/wedding-features';
 
@@ -124,11 +125,11 @@ export default function WeddingPageClient({
                     {renderWeddingTemplate({ wedding, gallery, isExpired })}
                 </Suspense>
 
-                <FAQSection id="faq" faqItems={wedding.faq_items} wedding={wedding} />
-
-                <TemplateNavigation wedding={wedding} />
-
-                <WeddingFooter wedding={wedding} />
+                {!getCanvaWeddingDesign(wedding) && <>
+                    <FAQSection id="faq" faqItems={wedding.faq_items} wedding={wedding} />
+                    <TemplateNavigation wedding={wedding} />
+                    <WeddingFooter wedding={wedding} />
+                </>}
             </div>
         </WeddingFontProvider>
     );

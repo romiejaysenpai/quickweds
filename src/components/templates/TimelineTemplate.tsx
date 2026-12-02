@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateFrame from './TemplateFrame';
+
 import { motion } from 'framer-motion';
 import { 
     VideoSection, 
@@ -36,8 +38,7 @@ export default function TimelineTemplate({ wedding, gallery, isExpired }: Templa
             <section className="min-h-[90vh] flex items-center justify-center relative overflow-hidden">
                 <div className="qw-paper-grain absolute inset-0 opacity-[0.14] pointer-events-none" />
                 
-                <div className="absolute top-12 left-12 w-16 h-16 border-t-2 border-l-2" style={{ borderColor: motifColor + '40' }} />
-                <div className="absolute bottom-12 right-12 w-16 h-16 border-b-2 border-r-2" style={{ borderColor: motifColor + '40' }} />
+                <TemplateFrame className="inset-6 opacity-30 sm:inset-10" />
                 
                 <div className="relative text-center z-10 px-4 sm:px-6 md:px-12 max-w-4xl">
                     <motion.div

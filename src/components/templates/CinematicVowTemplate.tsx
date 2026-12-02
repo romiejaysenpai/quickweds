@@ -10,6 +10,7 @@ import {
   TimelineSection,
   VideoSection,
   AttireSection,
+  SectionTemplateElement,
 } from '../wedding';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import {
@@ -73,7 +74,8 @@ export default function CinematicVowTemplate({ wedding, gallery, isExpired }: Te
         </div>
 
         {/* Hero Visual Frame */}
-        <div className="relative flex-1 min-h-[70vh] flex items-end px-4 sm:px-8 lg:px-16 py-16 sm:py-24">
+        <div className="relative flex-1 min-h-[70vh] flex items-end px-4 sm:px-8 lg:px-16 py-16 sm:py-24 overflow-hidden">
+          <SectionTemplateElement wedding={wedding} isDark placement="corner-top-right" />
           <motion.div
             initial={{ scale: 1.08, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -85,7 +87,7 @@ export default function CinematicVowTemplate({ wedding, gallery, isExpired }: Te
               gallery={gallery}
               src={heroImage}
               dark
-              ornamentSrc={TEMPLATE_ELEMENT_ASSETS.celestialAstrolabe}
+              ornamentSrc={TEMPLATE_ELEMENT_ASSETS.cinematicVowRings}
               className="h-full w-full"
               imgClassName="brightness-[0.55] contrast-[1.08] saturate-[0.9]"
             />

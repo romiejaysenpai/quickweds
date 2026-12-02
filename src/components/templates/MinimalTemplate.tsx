@@ -11,7 +11,7 @@ import {
     TimelineSection,
     VideoSection,
     AttireSection,
-
+    SectionTemplateElement,
 } from '@/components/wedding';
 import type { TemplateProps } from '@/types/wedding';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
@@ -43,6 +43,8 @@ export default function MinimalTemplate({ wedding, gallery, isExpired }: Templat
         >
             <section className="min-h-[90vh] flex items-center justify-center relative overflow-hidden">
                 <div className="qw-paper-grain absolute inset-0 opacity-[0.14] pointer-events-none" />
+                <SectionTemplateElement wedding={wedding} isDark={false} placement="corner-top-right" />
+                <SectionTemplateElement wedding={wedding} isDark={false} placement="corner-bottom-left" />
                 
                 <div className="max-w-4xl text-center px-4 sm:px-6 md:px-12 relative z-10">
                     <motion.div 

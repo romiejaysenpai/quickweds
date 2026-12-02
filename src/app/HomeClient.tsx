@@ -56,7 +56,13 @@ const defaultCoreFeatureImageUrl = 'https://jioouyzzitvtlpzqqbkz.supabase.co/sto
 const newFeaturesImageUrl = 'https://jioouyzzitvtlpzqqbkz.supabase.co/storage/v1/object/public/quickweds/landing_page_images/079f3b98-6106-45fe-8d55-407f65fe4d9f.png';
 
 import { landingTemplatePreviews } from '@/lib/landing-templates';
+import { CANVA_WEDDING_DESIGNS } from '@/lib/canva-wedding-designs';
 import { templateMatchesFilter, type TemplateFilter } from '@/lib/template-catalog';
+
+const featuredCanvaIds = ['amalfi-limoni', 'wedding-gazette', 'villa-toscana', 'midnight-velvet'] as const;
+const featuredCanvaDesigns = featuredCanvaIds
+  .map((id) => CANVA_WEDDING_DESIGNS.find((design) => design.id === id))
+  .filter((design): design is (typeof CANVA_WEDDING_DESIGNS)[number] => Boolean(design));
 
 const featureCards = [
   {
@@ -163,17 +169,17 @@ const featureCards = [
 ];
 
 const fallingFeaturePills = [
-  { title: 'Wedding Website', icon: LayoutDashboard, startX: -28, startY: 0, mobileStartX: -47, mobileStartY: 0, endX: -27, endY: 528, mobileEndX: -47, mobileEndY: 438, drift: 6, rotate: -8, delay: 0, tone: 'rose' },
-  { title: 'RSVP Manager', icon: MailCheck, startX: -9, startY: 0, mobileStartX: -23, mobileStartY: 0, endX: -9, endY: 528, mobileEndX: -23, mobileEndY: 438, drift: -6, rotate: 7, delay: 0.04, tone: 'ivory' },
-  { title: 'QR Invitations', icon: QrCode, startX: 9, startY: 0, mobileStartX: 1, mobileStartY: 0, endX: 9, endY: 528, mobileEndX: 1, mobileEndY: 438, drift: 6, rotate: -5, delay: 0.08, tone: 'gold' },
-  { title: 'Seating Planner', icon: UsersRound, startX: 28, startY: 0, mobileStartX: 25, mobileStartY: 0, endX: 27, endY: 528, mobileEndX: 25, mobileEndY: 438, drift: -6, rotate: 9, delay: 0.12, tone: 'rose' },
-  { title: 'Budget Tracker', icon: CircleDollarSign, startX: -28, startY: 62, mobileStartX: -47, mobileStartY: 38, endX: -27, endY: 590, mobileEndX: -47, mobileEndY: 478, drift: 6, rotate: 6, delay: 0.16, tone: 'ivory' },
-  { title: 'Guest List', icon: UserCheck, startX: -9, startY: 62, mobileStartX: -23, mobileStartY: 38, endX: -9, endY: 590, mobileEndX: -23, mobileEndY: 478, drift: -6, rotate: -7, delay: 0.2, tone: 'gold' },
-  { title: 'Vendor Management', icon: Phone, startX: 9, startY: 62, mobileStartX: 1, mobileStartY: 38, endX: 9, endY: 590, mobileEndX: 1, mobileEndY: 478, drift: 6, rotate: 5, delay: 0.24, tone: 'rose' },
-  { title: 'Checklist', icon: ClipboardCheck, startX: 28, startY: 62, mobileStartX: 25, mobileStartY: 38, endX: 27, endY: 590, mobileEndX: 25, mobileEndY: 478, drift: -6, rotate: -9, delay: 0.28, tone: 'ivory' },
-  { title: 'Wedding Day Mode', icon: PartyPopper, startX: -18, startY: 124, mobileStartX: -35, mobileStartY: 76, endX: -18, endY: 652, mobileEndX: -35, mobileEndY: 518, drift: 5, rotate: 8, delay: 0.32, tone: 'gold' },
-  { title: 'Photo Sharing', icon: Camera, startX: 0, startY: 124, mobileStartX: -11, mobileStartY: 76, endX: 0, endY: 652, mobileEndX: -11, mobileEndY: 518, drift: -5, rotate: -6, delay: 0.36, tone: 'rose' },
-  { title: 'Thank You Cards', icon: Heart, startX: 18, startY: 124, mobileStartX: 13, mobileStartY: 76, endX: 18, endY: 652, mobileEndX: 13, mobileEndY: 518, drift: 5, rotate: 7, delay: 0.4, tone: 'ivory' },
+  { title: 'Wedding Website', icon: LayoutDashboard, startX: -28, startY: 0, mobileStartX: -47, mobileStartY: 0, endX: -27, endY: 528, mobileEndX: -47, mobileEndY: 478, drift: 6, rotate: -8, delay: 0, tone: 'rose' },
+  { title: 'RSVP Manager', icon: MailCheck, startX: -9, startY: 0, mobileStartX: -23, mobileStartY: 0, endX: -9, endY: 528, mobileEndX: -23, mobileEndY: 478, drift: -6, rotate: 7, delay: 0.04, tone: 'ivory' },
+  { title: 'QR Invitations', icon: QrCode, startX: 9, startY: 0, mobileStartX: 1, mobileStartY: 0, endX: 9, endY: 528, mobileEndX: 1, mobileEndY: 478, drift: 6, rotate: -5, delay: 0.08, tone: 'gold' },
+  { title: 'Seating Planner', icon: UsersRound, startX: 28, startY: 0, mobileStartX: 25, mobileStartY: 0, endX: 27, endY: 528, mobileEndX: 25, mobileEndY: 478, drift: -6, rotate: 9, delay: 0.12, tone: 'rose' },
+  { title: 'Budget Tracker', icon: CircleDollarSign, startX: -28, startY: 62, mobileStartX: -47, mobileStartY: 38, endX: -27, endY: 590, mobileEndX: -47, mobileEndY: 518, drift: 6, rotate: 6, delay: 0.16, tone: 'ivory' },
+  { title: 'Guest List', icon: UserCheck, startX: -9, startY: 62, mobileStartX: -23, mobileStartY: 38, endX: -9, endY: 590, mobileEndX: -23, mobileEndY: 518, drift: -6, rotate: -7, delay: 0.2, tone: 'gold' },
+  { title: 'Vendor Management', icon: Phone, startX: 9, startY: 62, mobileStartX: 1, mobileStartY: 38, endX: 9, endY: 590, mobileEndX: 1, mobileEndY: 518, drift: 6, rotate: 5, delay: 0.24, tone: 'rose' },
+  { title: 'Checklist', icon: ClipboardCheck, startX: 28, startY: 62, mobileStartX: 25, mobileStartY: 38, endX: 27, endY: 590, mobileEndX: 25, mobileEndY: 518, drift: -6, rotate: -9, delay: 0.28, tone: 'ivory' },
+  { title: 'Wedding Day Mode', icon: PartyPopper, startX: -18, startY: 124, mobileStartX: -35, mobileStartY: 76, endX: -18, endY: 652, mobileEndX: -35, mobileEndY: 558, drift: 5, rotate: 8, delay: 0.32, tone: 'gold' },
+  { title: 'Photo Sharing', icon: Camera, startX: 0, startY: 124, mobileStartX: -11, mobileStartY: 76, endX: 0, endY: 652, mobileEndX: -11, mobileEndY: 558, drift: -5, rotate: -6, delay: 0.36, tone: 'rose' },
+  { title: 'Thank You Cards', icon: Heart, startX: 18, startY: 124, mobileStartX: 13, mobileStartY: 76, endX: 18, endY: 652, mobileEndX: 13, mobileEndY: 558, drift: 5, rotate: 7, delay: 0.4, tone: 'ivory' },
 ];
 
 type FallingFeaturePillStyle = MotionStyle & {
@@ -1520,8 +1526,63 @@ export default function Home({ initialReviews }: { initialReviews?: AppReview[] 
                 Find the design that feels <Accent>like your day.</Accent>
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-7 text-text-secondary sm:mt-5 sm:text-lg sm:leading-8">
-                Start with a polished layout, then make it entirely your own with your story, photos, schedule, and RSVP details. Browse our collection of {landingTemplatePreviews.length} handcrafted designs.
+                Start with a polished layout, then make it entirely your own with your story, photos, schedule, and RSVP details. Browse our collection of {landingTemplatePreviews.length} handcrafted designs plus {CANVA_WEDDING_DESIGNS.length} interactive stationery &amp; envelope suites.
               </p>
+
+              {/* Featured Interactive Stationery & Envelope Suites Spotlight */}
+              <div className="mt-8 rounded-[1.75rem] border border-primary/15 bg-white/85 p-4 text-left shadow-[0_20px_54px_rgba(87,55,62,0.09)] backdrop-blur-sm sm:mt-10 sm:p-6">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-primary">
+                      <Sparkles className="h-3 w-3" />
+                      New · Interactive Envelope &amp; Stationery
+                    </span>
+                    <h3 className="mt-2 font-serif text-xl font-bold text-foreground sm:text-2xl">
+                      Canva-Style Multi-Page Wedding Suites
+                    </h3>
+                    <p className="mt-1 max-w-xl text-xs leading-relaxed text-text-secondary sm:text-sm">
+                      Clickable wax-sealed envelopes, editorial broadsheets, and animated stationery cards — synced directly with QuickWeds RSVP, maps, attire, and calendar.
+                    </p>
+                  </div>
+                  <Link
+                    href="/templates/canva-style"
+                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover sm:px-5 sm:text-sm"
+                  >
+                    Explore all {CANVA_WEDDING_DESIGNS.length} suites
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+
+                <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                  {featuredCanvaDesigns.map((design) => (
+                    <Link
+                      key={design.id}
+                      href={`/preview/canva/${design.id}#envelope`}
+                      aria-label={`Preview ${design.name} interactive envelope suite`}
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-white transition duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_18px_40px_rgba(87,55,62,0.14)]"
+                    >
+                      <div className="relative aspect-[4/5] overflow-hidden" style={{ backgroundColor: design.paper }}>
+                        <Image
+                          src={design.preview}
+                          alt={`${design.name} interactive wedding stationery preview`}
+                          fill
+                          sizes="(max-width: 639px) calc(50vw - 2rem), 280px"
+                          className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                        />
+                        <span className="absolute left-2 top-2 rounded-full bg-white/92 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.14em] text-primary shadow-sm sm:left-3 sm:top-3">
+                          Envelope Reveal
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 p-3 sm:p-4">
+                        <div className="min-w-0">
+                          <h4 className="truncate font-serif text-xs font-bold text-foreground sm:text-base">{design.name}</h4>
+                          <p className="mt-0.5 text-[10px] font-semibold text-primary sm:text-xs">Open envelope →</p>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
 
               {/* Category Filter Pills */}
               <div className="mt-8 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 sm:pb-0">

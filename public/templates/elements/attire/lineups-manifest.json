@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "generator": "OpenAI built-in imagegen",
+  "description": "Six guests and six groomsmen with independently recolorable garment layers. Sponsors and bridesmaids artwork retained.",
+  "preparation": "Exported from color-key masters: edge-connected white background removed; mint dress and periwinkle suit pixels selected into aligned alpha masks; selected fabric neutralized while preserving luminance and outlines; identical full canvases resized to 960×480. Existing v2 URLs retained for cached clients.",
+  "colorKeys": {
+    "dress": "#7AD4C4",
+    "suit": "#8B9EE8"
+  },
+  "prompts": {
+    "guests": {
+      "generation": "Use case: illustration-story. Asset type: transparent watercolor attire lineup for a wedding website. The attached six-bridesmaids illustration is a STYLE REFERENCE only. Create a NEW wide 2:1 landscape illustration containing exactly SIX adult wedding GUESTS standing side by side, evenly spaced, full bodies from head to shoes visible, all on the same baseline. Left to right: woman, man, woman, man, woman, man. Three elegant women wear varied guest dresses (midi A-line sleeveless, floor-length draped one-shoulder, modest flutter-sleeve midi); three men wear tailored formal suits with varied understated lapels. All dresses, suit jackets, waistcoats and trousers are neutral white/ivory with soft grey watercolor folds so the website can recolor them. Shirts remain white; shoes and ties may be charcoal. Natural varied skin tones and hair, tasteful hand-painted fashion illustration, delicate ink contours matching the reference. Hands relaxed, no bouquets, no accessories obscuring large clothing areas, no overlapping people. Fit all six figures within a wide 2:1 canvas with a narrow transparent margin and empty transparent gaps between people. Genuinely transparent background, no ground, no backdrop, no shadows outside the figures, no text, labels, typography, logo, checkerboard pattern, or watermark. Preserve the reference's polished watercolor style, but this must depict guests rather than bridesmaids.",
+      "colorKeyEdit": "Use case: precise-object-edit. This six-guests illustration is the EDIT TARGET. Preserve every person's exact position, body silhouette, face, hair, hands, shoes, clothing geometry and watercolor ink detail. Change ONLY the following: recolor ALL fabric of the three women's dresses to a clearly distinguishable pastel aqua-mint #7AD4C4, and recolor ALL three men's suit jackets, lapels, waistcoats and trousers to pastel periwinkle-blue #8B9EE8, preserving the original folds and watercolor shading. Keep men's shirts pure white, ties/shoes dark charcoal, skin and hair their existing natural colors. No dress or suit fabric should remain ivory/white except true fabric highlights. Place the exact unchanged lineup on a FLAT PURE WHITE #FFFFFF background. Clean away every stray fleck, paper texture, patch, watercolor splash or fragment outside the six figures. No shadows on the background. Output a clean professional clip-art master for exact color-key mask extraction. Retain original 2:1 framing and full-body head-to-shoe crop with six people, do not recenter or resize individuals. No text or watermark."
+    },
+    "groomsmen": {
+      "generation": "Use case: illustration-story. Asset type: transparent watercolor six-groomsmen attire lineup for a wedding website. Attached bridesmaids artwork is a STYLE REFERENCE only. Generate a new wide 2:1 landscape lineup of exactly SIX adult GROOMSMEN, evenly spaced side by side, full bodies visible from heads to shoes, same baseline. Different natural faces, hair styles and skin tones, relaxed formal standing poses. Tailored wedding suits with understated variations (single-breasted two-button, three-piece waistcoat, double-breasted, shawl lapel, classic notch lapel, peak lapel). Suit jackets, waistcoats and trousers must all be neutral white/ivory with soft grey watercolor folds for live website recoloring. Crisp white shirts, dark charcoal ties and shoes; do not use colored suits. Keep hands clear of torsos, no bouquets, no overlapping people. Delicate hand-painted watercolor fashion illustration and fine ink contours matching the reference, realistic elegant adult proportions. All six figures fit inside a wide 2:1 canvas with small transparent margins and clear transparent gaps between each person. Genuinely transparent background, no ground or scenic backdrop, no shadow beyond the figures. No text, initials, logo, watermark or checkerboard.",
+      "colorKeyEdit": "Use case: precise-object-edit. The attached six-groomsmen illustration is the EDIT TARGET. Keep the exact composition, six men, poses, faces, natural skin and hair, hands, silhouettes and fabric folds unchanged. Recolor ONLY all suit fabric (every jacket, lapel, waistcoat and trouser) to clearly distinguishable pastel periwinkle-blue #8B9EE8, retaining watercolor folds and ink details. Shirts, shirt collars and pocket squares stay crisp white; ties and shoes stay charcoal. Skin and hands must keep their natural original colors. Do not alter anatomy or geometry. Change the background to perfectly FLAT PURE WHITE #FFFFFF and REMOVE all stray paper texture, scraps, paint flecks or translucent fragments outside the six actual figures. No background shadows. This is a technical color-key master that will be used to derive a neutral recolorable base and perfectly aligned garment alpha masks. Preserve the wide 2:1 framing with all six full bodies and shoes visible. No lettering, logo, checkerboard or watermark."
+    }
+  },
+  "assets": [
+    {
+      "src": "/templates/elements/attire/attire-groomsmen-base-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 124164,
+      "transparent": true
+    },
+    {
+      "src": "/templates/elements/attire/attire-groomsmen-suit-mask-v1.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 31820,
+      "transparent": true
+    },
+    {
+      "src": "/templates/elements/attire/attire-guests-base-v3.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 114522,
+      "transparent": true
+    },
+    {
+      "src": "/templates/elements/attire/attire-guests-dress-mask-v3.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 11324,
+      "transparent": true
+    },
+    {
+      "src": "/templates/elements/attire/attire-guests-suit-mask-v3.webp",
+      "width": 960,
+      "height": 480,
+      "bytes": 16542,
+      "transparent": true
+    }
+  ]
+}

@@ -171,7 +171,9 @@ export default function TemplateNavigation({ wedding }: TemplateNavigationProps)
         const element = document.getElementById(id);
         if (element) {
             const offset = window.innerWidth >= 768 ? 88 : 80;
-            const elementPosition = element.getBoundingClientRect().top;
+            // Put the reply heading and form in view even when its section has a tall frame.
+            const target = id === 'rsvp' ? element.querySelector('h2') || element : element;
+            const elementPosition = target.getBoundingClientRect().top;
             const offsetPosition = elementPosition + window.pageYOffset - offset;
 
             window.scrollTo({
@@ -286,6 +288,7 @@ export default function TemplateNavigation({ wedding }: TemplateNavigationProps)
                                             data-wedding-control="navigation"
                                             type="button"
                                             aria-expanded={desktopMoreOpen}
+                                            aria-controls="wedding-navigation-desktop-more"
                                             onClick={() => setDesktopMoreOpen((open) => !open)}
                                             className={`inline-flex min-h-10 items-center gap-1 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.2em] opacity-70 transition-opacity hover:opacity-100 ${
                                                 isSharp ? 'rounded-none' : 'rounded-full'
@@ -296,6 +299,7 @@ export default function TemplateNavigation({ wedding }: TemplateNavigationProps)
                                         </button>
                                         {desktopMoreOpen && (
                                             <div
+                                                id="wedding-navigation-desktop-more"
                                                 data-wedding-navigation="true"
                                                 className={`absolute right-0 top-full mt-2.5 min-w-[11rem] border p-1.5 shadow-xl backdrop-blur-xl ${
                                                     isSharp ? 'rounded-none' : 'rounded-2xl'

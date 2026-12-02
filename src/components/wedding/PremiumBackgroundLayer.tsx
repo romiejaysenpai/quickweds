@@ -72,7 +72,7 @@ export default function PremiumBackgroundLayer({ wedding }: { wedding: Wedding }
             <div className="absolute inset-0 shadow-[inset_0_0_300px_rgba(0,0,0,0.05)]" />
             
             {/* Subtle Grid / Structural Overlay for Modern Vibe */}
-            <div className="absolute inset-0 opacity-[0.01] bg-[length:40px_40px] [background-image:linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)]" />
+            <div aria-hidden="true" data-template-finish="grid" className="qw-grid-artwork absolute inset-0 text-black opacity-[0.01]" />
         </div>
     );
 }

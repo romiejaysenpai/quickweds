@@ -12,6 +12,7 @@ import {
     GallerySection,
     GiftSection,
     AttireSection,
+    SectionTemplateElement,
 } from '../wedding';
 import {
     formatWeddingDate,
@@ -44,12 +45,13 @@ export default function ElopementTemplate({ wedding, gallery, isExpired }: Templ
             }}
         >
             <section className="min-h-screen py-20 flex items-center justify-center relative overflow-hidden">
+                <SectionTemplateElement wedding={wedding} isDark={false} placement="corner-top-right" />
                 <div className="absolute inset-0 opacity-60 transition-opacity z-0">
                     <WeddingHeroVisual
                         wedding={wedding}
                         gallery={gallery}
                         src={heroImage}
-                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.nordicPine}
+                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.elopementFerns}
                         className="h-full w-full"
                     />
                 </div>

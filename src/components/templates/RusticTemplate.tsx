@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateFrame from './TemplateFrame';
+
 import { motion } from 'framer-motion';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import type { TemplateProps } from '@/types/wedding';
@@ -47,12 +49,11 @@ export default function RusticTemplate({ wedding, gallery, isExpired }: Template
             <div className="qw-paper-grain-overlay opacity-[0.16]" />
 
             <section className="min-h-screen flex items-center justify-center px-4 sm:px-6 relative py-20 overflow-hidden">
-                <div className="absolute inset-4 sm:inset-6 border-[2px] border-current/25 pointer-events-none rounded-lg" />
-                <div className="absolute inset-7 sm:inset-9 border border-current/15 pointer-events-none rounded-lg" />
+                <TemplateFrame className="inset-4 opacity-40 sm:inset-6" />
                 {/* Bespoke Terracotta Floral Accent */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                    src={TEMPLATE_ELEMENT_ASSETS.terracottaFlorals}
+                    src={TEMPLATE_ELEMENT_ASSETS.rusticDahlias}
                     alt=""
                     aria-hidden="true"
                     className="pointer-events-none absolute -top-2 -right-4 w-48 sm:w-64 opacity-85 drop-shadow-md z-0"
@@ -122,7 +123,7 @@ export default function RusticTemplate({ wedding, gallery, isExpired }: Template
                             wedding={wedding}
                             gallery={gallery}
                             src={portrait}
-                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.terracottaFlorals}
+                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.rusticDahlias}
                             className="h-full w-full"
                             imgClassName="sepia-[0.15]"
                         />

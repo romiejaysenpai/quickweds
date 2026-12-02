@@ -11,7 +11,7 @@ interface FAQItem {
     answer: string;
 }
 
-function parseFAQItems(value: unknown): FAQItem[] {
+export function parseFAQItems(value: unknown): FAQItem[] {
     if (Array.isArray(value)) {
         return value
             .map((item) => ({
@@ -56,7 +56,8 @@ export default function FAQSection({ faqItems, wedding, id = 'faq' }: { faqItems
             className={`relative z-10 overflow-x-clip px-4 py-16 sm:px-6 sm:py-24 ${visual.sectionClass}`}
             style={visual.sectionStyle}
         >
-            <div className="mx-auto max-w-5xl grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+            <SectionTemplateElement wedding={wedding} isDark={isDark} placement="corner-top-right" />
+            <div className="relative z-10 mx-auto max-w-5xl grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -74,7 +75,6 @@ export default function FAQSection({ faqItems, wedding, id = 'faq' }: { faqItems
                     <h2 className={`text-3xl sm:text-4xl md:text-5xl leading-tight ${titleStyle.className}`} style={titleStyle.style}>
                         Questions &amp; Details
                     </h2>
-                    <div data-wedding-divider="true" className={`mx-auto mt-5 lg:mx-0 ${visual.dividerClass}`} />
                     <p className={`mt-5 text-sm leading-7 sm:text-base ${isDark ? 'text-white/70' : 'text-[#4A4444]/72'}`}>
                         Everything you need to plan your visit and celebrate comfortably with us.
                     </p>

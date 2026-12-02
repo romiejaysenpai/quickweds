@@ -9,6 +9,7 @@ import { getSectionTitleStyle, getTemplateVisualProfile } from '@/lib/theme-engi
 import { toSafeHttpUrl } from '@/lib/url-safety';
 import type { Wedding } from '@/types/wedding';
 import SafeWeddingImage from './SafeWeddingImage';
+import { SectionTemplateElement } from './SectionTemplateElement';
 
 interface VideoSectionProps {
     video?: string;
@@ -98,7 +99,8 @@ export default function VideoSection({
             className={`relative overflow-hidden py-16 sm:py-24 ${visual.sectionClass}`}
             style={visual.sectionStyle}
         >
-            <div className={`relative mx-auto max-w-5xl px-4 sm:px-6 md:px-8`}>
+            <SectionTemplateElement wedding={wedding} template={template} motifColor={motifColor} isDark={isDark} placement="corner-top-right" />
+            <div className={`relative z-10 mx-auto max-w-5xl px-4 sm:px-6 md:px-8`}>
                 <motion.div
                     initial={{ opacity: 0, y: 22 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -118,9 +120,10 @@ export default function VideoSection({
                             {titleText}
                         </h2>
                         <div data-wedding-divider="true" className={`mx-auto mt-6 ${visual.dividerClass}`} />
+                        <SectionTemplateElement wedding={wedding} template={template} motifColor={motifColor} isDark={isDark} placement="divider" className="mt-4" />
                     </div>
 
-                    <div data-wedding-card="true" className={`relative mx-auto max-w-4xl overflow-hidden p-2 sm:p-3 ${frameRadius} ${visual.cardClass}`}>
+                    <div data-wedding-card="true" data-wedding-media-frame="video" className={`relative mx-auto max-w-4xl overflow-hidden p-2 sm:p-3 ${frameRadius} ${visual.cardClass}`}>
                         <div className={`relative aspect-video w-full overflow-hidden bg-black ${mediaRadius}`}>
                             {!playing && poster ? (
                                 <button

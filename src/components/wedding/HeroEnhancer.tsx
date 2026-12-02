@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ChevronDown, Sparkles } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import TemplateIllustration from '@/components/templates/TemplateIllustration';
 import type { Wedding } from '@/types/wedding';
 import { useMemo } from 'react';
 
@@ -50,7 +51,7 @@ export default function HeroEnhancer({ wedding }: { wedding: Wedding }) {
                         ease: "easeInOut"
                     }}
                 >
-                    <Sparkles className="w-3 h-3 md:w-5 md:h-5 text-white/50 drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
+                    <TemplateIllustration asset="stars" mode="mask" color="white" className="w-3 md:w-5 opacity-50 drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
                 </motion.div>
             ))}
 

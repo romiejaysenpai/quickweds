@@ -1,0 +1,624 @@
+{
+  "category": "Canva-style Wedding Pages",
+  "collectionSource": "https://www.studiocreativethings.com/collections/best-canva-wedding-website-templates-for-modern-couples",
+  "designCount": 20,
+  "notes": [
+    "19 published collection demos and the separately requested Old Money Black invitation.",
+    "Decorative assets and font files are local. Source sample wedding names, portraits, dates, travel claims and registry links are replaced by builder content.",
+    "Recorded desktop and mobile artwork compositions are separate. Text fitting accommodates saved names and wedding fields.",
+    "Variable guest-information sections reflow around real content and reuse QuickWeds RSVP, gift, attire, timeline and FAQ components. Their dimensions adapt to content rather than freezing the reference sample copy.",
+    "Finite entrance animations were not exposed during the public demo animation inspection. Source SVG artwork is retained; page navigation and keyboard focus use the local renderer.",
+    "Pixel-perfect parity of every variable-content section is not asserted."
+  ],
+  "designs": [
+    {
+      "id": "sofia-sand",
+      "name": "Sofia Sand",
+      "source": "https://studiocreativethings.my.canva.site/sofia-website-16-01-multipage-sand",
+      "renderer": "SofiaSandTemplate",
+      "pages": [
+        "Invitation",
+        "Story",
+        "Finer details"
+      ]
+    },
+    {
+      "id": "azzurra",
+      "name": "Azzurra",
+      "source": "https://studiocreativethings.my.canva.site/azzura-website-17-02",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/azzura-website-17-02",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/azzura-website-17-02/#page-1",
+          "desktopSections": 4,
+          "mobileSections": 4
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/azzura-website-17-02/#page-3",
+          "desktopSections": 2,
+          "mobileSections": 2
+        },
+        {
+          "title": "Finer details",
+          "url": "https://studiocreativethings.my.canva.site/azzura-website-17-02/#page-2",
+          "desktopSections": 8,
+          "mobileSections": 8
+        }
+      ],
+      "artworkCount": 84,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "old-money-black",
+      "name": "Old Money Black",
+      "source": "https://studiocreativethings.my.canva.site/old-money-black-website-54-02",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/old-money-black-website-54-02",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/old-money-black-website-54-02/#page-1",
+          "desktopSections": 5,
+          "mobileSections": 5
+        },
+        {
+          "title": "Details",
+          "url": "https://studiocreativethings.my.canva.site/old-money-black-website-54-02/#page-2",
+          "desktopSections": 10,
+          "mobileSections": 10
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/old-money-black-website-54-02/#page-3",
+          "desktopSections": 3,
+          "mobileSections": 3
+        }
+      ],
+      "artworkCount": 58,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "old-money-olive",
+      "name": "Old Money Olive",
+      "source": "https://studiocreativethings.my.canva.site/old-money-olive-website-54-02",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/old-money-olive-website-54-02",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/old-money-olive-website-54-02/#page-1",
+          "desktopSections": 5,
+          "mobileSections": 5
+        },
+        {
+          "title": "Details",
+          "url": "https://studiocreativethings.my.canva.site/old-money-olive-website-54-02/#page-2",
+          "desktopSections": 10,
+          "mobileSections": 10
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/old-money-olive-website-54-02/#page-3",
+          "desktopSections": 3,
+          "mobileSections": 3
+        }
+      ],
+      "artworkCount": 49,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "old-money-burgundy",
+      "name": "Old Money Burgundy",
+      "source": "https://studiocreativethings.my.canva.site/old-money-website-54-02",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/old-money-website-54-02",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/old-money-website-54-02/#page-1",
+          "desktopSections": 5,
+          "mobileSections": 5
+        },
+        {
+          "title": "Details",
+          "url": "https://studiocreativethings.my.canva.site/old-money-website-54-02/#page-2",
+          "desktopSections": 10,
+          "mobileSections": 10
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/old-money-website-54-02/#page-3",
+          "desktopSections": 3,
+          "mobileSections": 3
+        }
+      ],
+      "artworkCount": 49,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "flora-burgundy",
+      "name": "Flora Burgundy & Olive",
+      "source": "https://studiocreativethings.my.canva.site/flora-website-06-03-olive-burgundy",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/flora-website-06-03-olive-burgundy",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/flora-website-06-03-olive-burgundy/#page-1",
+          "desktopSections": 2,
+          "mobileSections": 2
+        },
+        {
+          "title": "Details",
+          "url": "https://studiocreativethings.my.canva.site/flora-website-06-03-olive-burgundy/#page-2",
+          "desktopSections": 8,
+          "mobileSections": 8
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/flora-website-06-03-olive-burgundy/#page-3",
+          "desktopSections": 2,
+          "mobileSections": 2
+        }
+      ],
+      "artworkCount": 86,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "dora",
+      "name": "Dora",
+      "source": "https://studiocreativethings.my.canva.site/dora-website-14-01-wedding-website",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/dora-website-14-01-wedding-website",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/dora-website-14-01-wedding-website/#page-1",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Details",
+          "url": "https://studiocreativethings.my.canva.site/dora-website-14-01-wedding-website/#page-2",
+          "desktopSections": 7,
+          "mobileSections": 7
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/dora-website-14-01-wedding-website/#page-3",
+          "desktopSections": 2,
+          "mobileSections": 2
+        }
+      ],
+      "artworkCount": 64,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "ambra",
+      "name": "Ambra",
+      "source": "https://studiocreativethings.my.canva.site/ambra-website-15-01-website",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/ambra-website-15-01-website",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/ambra-website-15-01-website/#page-1",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/ambra-website-15-01-website/#page-3",
+          "desktopSections": 2,
+          "mobileSections": 2
+        },
+        {
+          "title": "Details",
+          "url": "https://studiocreativethings.my.canva.site/ambra-website-15-01-website/#page-2",
+          "desktopSections": 7,
+          "mobileSections": 7
+        }
+      ],
+      "artworkCount": 76,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "sofia-card",
+      "name": "Sofia Travel Cards",
+      "source": "https://studiocreativethings.my.canva.site/sofia-website-16-02-card",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/sofia-website-16-02-card",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/sofia-website-16-02-card/#page-0",
+          "desktopSections": 3,
+          "mobileSections": 3
+        },
+        {
+          "title": "our story",
+          "url": "https://studiocreativethings.my.canva.site/sofia-website-16-02-card/#page-2",
+          "desktopSections": 3,
+          "mobileSections": 3
+        },
+        {
+          "title": "details",
+          "url": "https://studiocreativethings.my.canva.site/sofia-website-16-02-card/#page-1",
+          "desktopSections": 8,
+          "mobileSections": 8
+        }
+      ],
+      "artworkCount": 109,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "isla",
+      "name": "Isla",
+      "source": "https://studiocreativethings.my.canva.site/isla-website-03-02",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/isla-website-03-02",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/isla-website-03-02/#page-1",
+          "desktopSections": 3,
+          "mobileSections": 3
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/isla-website-03-02/#page-3",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Finer details",
+          "url": "https://studiocreativethings.my.canva.site/isla-website-03-02/#page-2",
+          "desktopSections": 7,
+          "mobileSections": 7
+        }
+      ],
+      "artworkCount": 88,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "ella",
+      "name": "Ella",
+      "source": "https://studiocreativethings.my.canva.site/ella-website-50-01-website",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/ella-website-50-01-website",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/ella-website-50-01-website/#page-1",
+          "desktopSections": 3,
+          "mobileSections": 3
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/ella-website-50-01-website/#page-3",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Finer details",
+          "url": "https://studiocreativethings.my.canva.site/ella-website-50-01-website/#page-2",
+          "desktopSections": 7,
+          "mobileSections": 7
+        }
+      ],
+      "artworkCount": 89,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "sofia-gold",
+      "name": "Sofia Gold",
+      "source": "https://studiocreativethings.my.canva.site/sofia-website-16-02-gold",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "SOFIA Passport Wedding Website - Gold",
+          "url": "https://studiocreativethings.my.canva.site/sofia-website-16-02-gold",
+          "desktopSections": 10,
+          "mobileSections": 10
+        }
+      ],
+      "artworkCount": 102,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "flora",
+      "name": "Flora",
+      "source": "https://studiocreativethings.my.canva.site/flora-website-06-02-website",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/flora-website-06-02-website",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/flora-website-06-02-website/#page-1",
+          "desktopSections": 2,
+          "mobileSections": 2
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/flora-website-06-02-website/#page-3",
+          "desktopSections": 3,
+          "mobileSections": 3
+        },
+        {
+          "title": "details",
+          "url": "https://studiocreativethings.my.canva.site/flora-website-06-02-website/#page-2",
+          "desktopSections": 8,
+          "mobileSections": 8
+        }
+      ],
+      "artworkCount": 80,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "fiorella",
+      "name": "Fiorella",
+      "source": "https://studiocreativethings.my.canva.site/fiorella-website-08-02-webiste",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/fiorella-website-08-02-webiste",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/fiorella-website-08-02-webiste/#page-1",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Details",
+          "url": "https://studiocreativethings.my.canva.site/fiorella-website-08-02-webiste/#page-2",
+          "desktopSections": 8,
+          "mobileSections": 8
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/fiorella-website-08-02-webiste/#page-3",
+          "desktopSections": 2,
+          "mobileSections": 2
+        }
+      ],
+      "artworkCount": 67,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "luisa",
+      "name": "Luisa",
+      "source": "https://studiocreativethings.my.canva.site/luisa-website-23-01",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/luisa-website-23-01",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/luisa-website-23-01/#page-1",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Details",
+          "url": "https://studiocreativethings.my.canva.site/luisa-website-23-01/#page-2",
+          "desktopSections": 7,
+          "mobileSections": 7
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/luisa-website-23-01/#page-3",
+          "desktopSections": 2,
+          "mobileSections": 2
+        }
+      ],
+      "artworkCount": 49,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "marisol",
+      "name": "Marisol",
+      "source": "https://studiocreativethings.my.canva.site/marisol-website-21-09",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/marisol-website-21-09",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/marisol-website-21-09/#page-1",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "details",
+          "url": "https://studiocreativethings.my.canva.site/marisol-website-21-09/#page-2",
+          "desktopSections": 7,
+          "mobileSections": 7
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/marisol-website-21-09/#page-3",
+          "desktopSections": 2,
+          "mobileSections": 2
+        }
+      ],
+      "artworkCount": 73,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "laurel",
+      "name": "Laurel",
+      "source": "https://studiocreativethings.my.canva.site/laurel-website-36-02-wedding-website",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/laurel-website-36-02-wedding-website",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home-Invitation",
+          "url": "https://studiocreativethings.my.canva.site/laurel-website-36-02-wedding-website/#page-1",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/laurel-website-36-02-wedding-website/#page-3",
+          "desktopSections": 2,
+          "mobileSections": 2
+        },
+        {
+          "title": "Details",
+          "url": "https://studiocreativethings.my.canva.site/laurel-website-36-02-wedding-website/#page-2",
+          "desktopSections": 7,
+          "mobileSections": 7
+        }
+      ],
+      "artworkCount": 80,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "cloe",
+      "name": "Cloe",
+      "source": "https://studiocreativethings.my.canva.site/cloe-online-53-02-wedding-invitation",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/cloe-online-53-02-wedding-invitation",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home-Invitation",
+          "url": "https://studiocreativethings.my.canva.site/cloe-online-53-02-wedding-invitation/#page-1",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Our Story",
+          "url": "https://studiocreativethings.my.canva.site/cloe-online-53-02-wedding-invitation/#page-3",
+          "desktopSections": 2,
+          "mobileSections": 2
+        },
+        {
+          "title": "Details",
+          "url": "https://studiocreativethings.my.canva.site/cloe-online-53-02-wedding-invitation/#page-2",
+          "desktopSections": 7,
+          "mobileSections": 7
+        }
+      ],
+      "artworkCount": 84,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "beach",
+      "name": "Beach",
+      "source": "https://studiocreativethings.my.canva.site/beach",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Beach themed Wedding Website",
+          "url": "https://studiocreativethings.my.canva.site/beach",
+          "desktopSections": 10,
+          "mobileSections": 10
+        }
+      ],
+      "artworkCount": 62,
+      "observedFiniteAnimations": 0
+    },
+    {
+      "id": "old-money-black-invitation",
+      "name": "Old Money Black · Invitation",
+      "source": "https://studiocreativethings.my.canva.site/old-money-black-online-54-02-wedding-invitation",
+      "renderer": "CanvaWeddingTemplate",
+      "pages": [
+        {
+          "title": "Envelope",
+          "url": "https://studiocreativethings.my.canva.site/old-money-black-online-54-02-wedding-invitation",
+          "desktopSections": 1,
+          "mobileSections": 1
+        },
+        {
+          "title": "Home - invitation",
+          "url": "https://studiocreativethings.my.canva.site/old-money-black-online-54-02-wedding-invitation/#page-1",
+          "desktopSections": 9,
+          "mobileSections": 9
+        }
+      ],
+      "artworkCount": 43,
+      "observedFiniteAnimations": 0
+    }
+  ]
+}

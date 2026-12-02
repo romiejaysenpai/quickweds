@@ -111,7 +111,7 @@ export default function TimelineSection({ timeline, wedding, id }: TimelineSecti
             style={visual.sectionStyle}
         >
             {visual.ornament === 'film' && (
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-6 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.1)_0_10px,transparent_10px_24px)]" />
+                <div aria-hidden="true" data-template-finish="filmPerforations" className="qw-film-perforations pointer-events-none absolute inset-x-0 top-0 h-6 opacity-20" />
             )}
 
             <div className="relative mx-auto max-w-4xl px-4 sm:px-6 md:px-8">

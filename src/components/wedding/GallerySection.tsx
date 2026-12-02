@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Download, ImageOff } from 'lucide-react';
 import { getTypography, BENTO_PRESETS, getSectionTitleStyle, getTemplateVisualProfile } from '@/lib/theme-engine';
 import { useSectionActions } from '@/context/SectionContext';
+import { SectionTemplateElement } from './SectionTemplateElement';
 import type { Wedding } from '@/types/wedding';
 
 interface GallerySectionProps {
@@ -377,6 +378,7 @@ export default function GallerySection({ gallery, masonry = false, template = 'c
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ delay: Math.min(i * 0.05, 0.3), duration: 0.5 }}
+            data-wedding-media-frame="gallery"
             className={`group cursor-pointer overflow-hidden text-left transition-transform duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${itemRadiusClass} ${modeClass}`}
             onClick={() => setLightboxIndex(i)}
             aria-label={`Open wedding gallery image ${i + 1}`}
@@ -409,8 +411,9 @@ export default function GallerySection({ gallery, masonry = false, template = 'c
 
     return (
         <>
-            <section data-wedding-section="GallerySection" id={id} className={`py-20 sm:py-28 ${visual.sectionClass}`} style={visual.sectionStyle}>
-                <div className={visual.containerClass}>
+            <section data-wedding-section="GallerySection" id={id} className={`relative overflow-x-clip py-20 sm:py-28 ${visual.sectionClass}`} style={visual.sectionStyle}>
+                <SectionTemplateElement wedding={wedding} template={template} motifColor={motifColor} isDark={visual.isDark} placement="corner-bottom-left" />
+                <div className={`relative z-10 ${visual.containerClass}`}>
                     <motion.div
                         initial={{ opacity: 0, y: 24 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -426,7 +429,7 @@ export default function GallerySection({ gallery, masonry = false, template = 'c
                         <h2 className={`text-4xl sm:text-5xl md:text-6xl ${typography.heading} ${titleStyle.className}`} style={titleStyle.style}>
                             {visual.galleryTitle}
                         </h2>
-                        <div data-wedding-divider="true" className={`mx-auto mt-6 ${visual.dividerClass}`} />
+                        <SectionTemplateElement wedding={wedding} template={template} motifColor={motifColor} isDark={visual.isDark} placement="divider" className="mt-4" />
                         <p className={`mt-5 text-xs tracking-wide ${visual.bodyClass}`}>
                             {validGallery.length === 1 ? 'Select the photo to view it' : `Explore ${validGallery.length} photos`}
                         </p>

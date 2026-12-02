@@ -8,6 +8,7 @@ import { copyToClipboard } from '@/lib/client-clipboard';
 import { getSectionTitleStyle, getTemplateVisualProfile } from '@/lib/theme-engine';
 import { toSafeHttpUrl } from '@/lib/url-safety';
 import SafeWeddingImage from './SafeWeddingImage';
+import { SectionTemplateElement } from './SectionTemplateElement';
 import type { Wedding } from '@/types/wedding';
 
 function parseVenuePhotos(value: Wedding['reception_venue_photos']): string[] {
@@ -92,7 +93,8 @@ export default function VenueDetailsSection({ wedding, id = 'reception-venue' }:
 
     return (
         <section data-wedding-section="reception-venue" id={id} className={`relative z-10 overflow-x-clip py-16 md:py-24 ${visual.sectionClass}`} style={visual.sectionStyle}>
-            <div className={visual.containerClass}>
+            <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="corner-top-right" />
+            <div className={`relative z-10 ${visual.containerClass}`}>
                 <motion.div
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -109,6 +111,7 @@ export default function VenueDetailsSection({ wedding, id = 'reception-venue' }:
                         The Venue
                     </h2>
                     <div data-wedding-divider="true" className={`mx-auto mt-5 ${visual.dividerClass}`} />
+                    <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="divider" className="mt-4" />
                     <p className={`mx-auto mt-5 max-w-2xl font-serif text-lg italic leading-8 md:text-xl ${visual.bodyClass}`}>
                         {venueName}
                     </p>

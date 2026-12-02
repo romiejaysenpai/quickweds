@@ -65,7 +65,7 @@ export default function RivieraTemplate({ wedding, gallery, isExpired }: Templat
                     {/* Bespoke Coastal Shells & Olive Vignette */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src={TEMPLATE_ELEMENT_ASSETS.coastalShells}
+                        src={TEMPLATE_ELEMENT_ASSETS.rivieraSeaGlass}
                         alt=""
                         aria-hidden="true"
                         className="mx-auto w-56 sm:w-64 opacity-90 drop-shadow-sm"
@@ -117,7 +117,7 @@ export default function RivieraTemplate({ wedding, gallery, isExpired }: Templat
                             wedding={wedding}
                             gallery={gallery}
                             src={heroImage}
-                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.coastalShells}
+                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.rivieraSeaGlass}
                             className="h-full w-full"
                             imgClassName="contrast-[1.02] saturate-[1.05]"
                         />

@@ -12,6 +12,7 @@ import {
     GallerySection,
     GiftSection,
     AttireSection,
+    SectionTemplateElement,
 } from '../wedding';
 import {
     formatWeddingDate,
@@ -49,6 +50,7 @@ export default function LuxuryTemplate({ wedding, gallery, isExpired }: Template
             >
                 <section className="relative min-h-screen overflow-hidden">
                     <div className="qw-paper-grain-overlay opacity-[0.14]" />
+                    <SectionTemplateElement wedding={wedding} isDark={false} placement="corner-top-right" />
                     <div className="relative z-10 mx-auto grid min-h-screen max-w-7xl grid-cols-1 items-center gap-10 px-6 py-16 lg:grid-cols-[0.92fr_1.08fr] lg:px-10">
                         <motion.div
                             initial={false}
@@ -102,7 +104,7 @@ export default function LuxuryTemplate({ wedding, gallery, isExpired }: Template
                                     wedding={wedding}
                                     gallery={gallery}
                                     src={heroImage}
-                                    ornamentSrc={TEMPLATE_ELEMENT_ASSETS.decoCrest}
+                                    ornamentSrc={TEMPLATE_ELEMENT_ASSETS.luxuryDeco}
                                     className="h-full w-full"
                                 />
                                 {copy.year ? (
@@ -150,7 +152,8 @@ export default function LuxuryTemplate({ wedding, gallery, isExpired }: Template
             }}
         >
             <section className="min-h-screen grid grid-cols-1 md:grid-cols-12 relative overflow-hidden">
-                <div className="md:col-span-5 flex flex-col justify-center px-4 sm:px-6 md:px-16 py-12 sm:py-16 md:py-24 bg-black text-white z-10 border-r border-[#C5A059]/10">
+                <div className="relative md:col-span-5 flex flex-col justify-center px-4 sm:px-6 md:px-16 py-12 sm:py-16 md:py-24 bg-black text-white z-10 border-r border-[#C5A059]/10 overflow-hidden">
+                    <SectionTemplateElement wedding={wedding} isDark placement="corner-top-right" />
                     <motion.div initial={false} animate={{ opacity: 1, x: 0 }}>
                         {hasCustomMonogram && (
                             <div className="mb-6">
@@ -183,7 +186,7 @@ export default function LuxuryTemplate({ wedding, gallery, isExpired }: Template
                         gallery={gallery}
                         src={heroImage}
                         dark
-                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.decoCrest}
+                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.luxuryDeco}
                         className="h-full w-full"
                         imgClassName="contrast-[1.04] brightness-[0.82] saturate-[0.9] group-hover:scale-105 transition-transform duration-[10s]"
                     />

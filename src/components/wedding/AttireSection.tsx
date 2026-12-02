@@ -7,7 +7,7 @@ import { useSectionActions } from '@/context/SectionContext';
 import { getSectionTitleStyle, getTemplateVisualProfile } from '@/lib/theme-engine';
 import { SectionTemplateElement } from './SectionTemplateElement';
 import AttireIllustration from '@/components/AttireIllustration';
-import { describeWeddingColor, parseDressCodeValue } from '@/lib/dress-code';
+import { describeWeddingColor, getAttirePalette, parseDressCodeValue } from '@/lib/dress-code';
 
 function ColorSwatchStrip({
     colors,
@@ -26,7 +26,7 @@ function ColorSwatchStrip({
 
     return (
         <div className="flex flex-col items-center gap-3">
-            <div className="flex items-center justify-center -space-x-2">
+            <div className="flex flex-wrap items-center justify-center gap-2">
                 {uniqueColors.map((swatch, idx) => {
                     const shadeName = describeWeddingColor(swatch);
                     return (
@@ -61,16 +61,17 @@ export default function AttireSection({ wedding, id = 'attire', embedded = false
     }, [id, registerSection, unregisterSection]);
 
     const dressCodes = parseDressCodeValue(wedding.dress_code, wedding.motif_color);
-    const { sponsors, guests, bridesmaids } = dressCodes;
+    const { sponsors, guests, bridesmaids, groomsmen } = dressCodes;
     const visual = getTemplateVisualProfile(wedding.template || 'classic', wedding.motif_color || guests.color, false, wedding.card_style);
     const titleStyle = getSectionTitleStyle(wedding, visual.headingClass);
     const isDark = visual.isDark;
 
-    // Collect all swatches across sponsors, guests, and bridesmaids
+    // Keep the palette in sync with every enabled attire group.
     const allSwatches = Array.from(new Set([
-        ...(sponsors.colors || [sponsors.color]),
-        ...(guests.colors || [guests.color]),
-        ...(bridesmaids ? (bridesmaids.colors || [bridesmaids.color]) : []),
+        ...getAttirePalette(sponsors),
+        ...getAttirePalette(guests),
+        ...(bridesmaids ? getAttirePalette(bridesmaids) : []),
+        ...(groomsmen ? getAttirePalette(groomsmen) : []),
     ])).filter(Boolean);
 
     const cardGroups = [
@@ -79,7 +80,6 @@ export default function AttireSection({ wedding, id = 'attire', embedded = false
             eyebrow: 'Principal Sponsors',
             variant: 'sponsors' as const,
             data: sponsors,
-            fallbackNote: 'We invite our principal sponsors to wear elegant formal attire in shades that complement our palette.',
             delay: 0,
         },
         {
@@ -87,7 +87,6 @@ export default function AttireSection({ wedding, id = 'attire', embedded = false
             eyebrow: 'For Guests',
             variant: 'guests' as const,
             data: guests,
-            fallbackNote: 'We warmly invite guests to dress in our celebration attire and complement our wedding colors.',
             delay: 0.08,
         },
         ...(bridesmaids
@@ -97,11 +96,17 @@ export default function AttireSection({ wedding, id = 'attire', embedded = false
                       eyebrow: 'Bridesmaids',
                       variant: 'bridesmaids' as const,
                       data: bridesmaids,
-                      fallbackNote: '',
                       delay: 0.16,
                   },
               ]
             : []),
+        ...(groomsmen ? [{
+            key: 'groomsmen',
+            eyebrow: 'Groomsmen',
+            variant: 'groomsmen' as const,
+            data: groomsmen,
+            delay: 0.24,
+        }] : []),
     ];
 
     if (embedded) {
@@ -130,17 +135,18 @@ export default function AttireSection({ wedding, id = 'attire', embedded = false
                     {cardGroups.map((group) => (
                         <div key={group.key} className={`border-t px-1 py-5 text-center ${isDark ? 'border-white/15' : 'border-black/10'}`}>
                             <AttireIllustration
+                                artwork={group.data.artwork}
                                 color={group.data.dressColor || group.data.color}
                                 suitColor={group.data.suitColor}
                                 variant={group.variant}
-                                className="mx-auto max-w-sm"
+                                className="mx-auto max-w-lg"
                             />
                             <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.24em] text-primary">{group.eyebrow}</p>
                             <h4 className={`mt-1.5 font-serif text-xl ${isDark ? 'text-white/95' : 'text-[#4A4444]'}`}>{group.data.attire}</h4>
                             {group.data.notes && <p className={`mt-1.5 text-xs italic ${isDark ? 'text-white/60' : 'text-[#4A4444]/65'}`}>{group.data.notes}</p>}
                             {group.data.colors && group.data.colors.length > 0 && (
                                 <div className="mt-3">
-                                    <ColorSwatchStrip colors={group.data.colors} isDark={isDark} size="sm" />
+                                    <ColorSwatchStrip colors={getAttirePalette(group.data)} isDark={isDark} size="sm" />
                                 </div>
                             )}
                         </div>
@@ -180,39 +186,41 @@ export default function AttireSection({ wedding, id = 'attire', embedded = false
                 </motion.div>
 
                 {/* Unified editorial color palette */}
-                <div className="mb-12">
+                <div className="mb-7 sm:mb-9">
                     <ColorSwatchStrip colors={allSwatches} isDark={isDark} />
                 </div>
 
-                <div className={`grid gap-6 ${bridesmaids ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
+                <div className={`grid gap-4 sm:gap-6 ${cardGroups.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
                     {cardGroups.map((group) => (
                         <motion.div
                             key={group.key}
                             data-wedding-card="true"
+                            data-attire-group={group.key}
                             initial={{ opacity: 0, y: 18 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: group.delay }}
-                            className={`flex flex-col items-center p-6 text-center sm:p-8 md:p-10 ${visual.cardClass}`}
+                            className={`flex flex-col items-center p-4 text-center sm:p-6 md:p-7 ${visual.cardClass}`}
                         >
                             <AttireIllustration
+                                artwork={group.data.artwork}
                                 color={group.data.dressColor || group.data.color}
                                 suitColor={group.data.suitColor}
                                 variant={group.variant}
-                                className="max-w-md"
+                                className="max-w-xl"
                             />
-                            <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.26em] text-primary">
+                            <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.26em] text-primary">
                                 {group.eyebrow}
                             </p>
-                            <h3 className={`mt-2.5 font-serif text-2xl sm:text-3xl ${isDark ? 'text-white/95' : 'text-[#4A4444]'}`}>
+                            <h3 className={`mt-2 font-serif text-xl sm:text-2xl ${isDark ? 'text-white/95' : 'text-[#4A4444]'}`}>
                                 {group.data.attire}
                             </h3>
-                            {(group.data.notes || group.fallbackNote) && (
+                            {group.data.notes && (
                                 <p className={`mx-auto mt-3 max-w-md text-sm leading-6 ${isDark ? 'text-white/68' : 'text-[#4A4444]/70'}`}>
-                                    {group.data.notes || group.fallbackNote}
+                                    {group.data.notes}
                                 </p>
                             )}
-                            <div className="mt-6 pt-4 border-t border-current/10 w-full flex justify-center">
+                            <div className="mt-4 pt-3 border-t border-current/10 w-full flex justify-center">
                                 <ColorSwatchStrip colors={group.data.colors || [group.data.color]} isDark={isDark} size="sm" />
                             </div>
                         </motion.div>

@@ -8,6 +8,7 @@ import { Camera, Heart, ExternalLink, Download, X, Send, CheckCircle2, MessageSq
 import { getSectionTitleStyle, getTemplateVisualProfile } from '@/lib/theme-engine';
 import { useSectionActions } from '@/context/SectionContext';
 import SafeWeddingImage from '@/components/wedding/SafeWeddingImage';
+import { SectionTemplateElement } from './SectionTemplateElement';
 import { toSafeHttpUrl } from '@/lib/url-safety';
 import type { Wedding } from '@/types/wedding';
 
@@ -257,8 +258,9 @@ export default function PostWeddingMemories({ wedding }: PostWeddingMemoriesProp
     }`;
 
     return (
-        <section ref={sectionRef} data-wedding-section="memories" id="memories" className={`py-16 md:py-24 px-4 sm:px-6 ${visual.sectionClass}`} style={visual.sectionStyle}>
-            <div className="max-w-6xl mx-auto space-y-16">
+        <section ref={sectionRef} data-wedding-section="memories" id="memories" className={`relative overflow-x-clip py-16 md:py-24 px-4 sm:px-6 ${visual.sectionClass}`} style={visual.sectionStyle}>
+            <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="corner-top-right" />
+            <div className="relative z-10 max-w-6xl mx-auto space-y-16">
                 {/* ── Thank You Message Banner ────────────────────────────── */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -266,6 +268,7 @@ export default function PostWeddingMemories({ wedding }: PostWeddingMemoriesProp
                     viewport={{ once: true }}
                     className="max-w-3xl mx-auto text-center space-y-6"
                 >
+                    <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="header-crest" className="mb-2" />
                     <div data-wedding-badge="true" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-bold tracking-widest uppercase">
                         <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                         After the celebration
@@ -276,6 +279,7 @@ export default function PostWeddingMemories({ wedding }: PostWeddingMemoriesProp
                     </h2>
 
                     <div data-wedding-divider="true" className={`mx-auto ${visual.dividerClass}`} />
+                    <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="divider" />
 
                     <p className={`text-lg md:text-xl leading-relaxed ${visual.bodyClass}`}>
                         {wedding.thank_you_message || 'Thank you so much for celebrating our special day with us. Your love, laughter, and presence made our wedding truly unforgettable.'}

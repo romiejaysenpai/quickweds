@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateFrame from './TemplateFrame';
+
 import { motion } from 'framer-motion';
 import { 
     VideoSection, 
@@ -42,7 +44,7 @@ export default function TraditionalTemplate({ wedding, gallery, isExpired }: Tem
         >
             <div className="qw-paper-grain fixed inset-0 pointer-events-none opacity-[0.14] z-0" />
             <section className="min-h-screen py-16 sm:py-20 md:py-24 flex flex-col items-center justify-center text-center px-4 sm:px-6 relative z-10">
-                <div className="absolute inset-8 sm:inset-12 md:inset-16 border border-current/15 pointer-events-none" />
+                <TemplateFrame className="inset-8 opacity-30 sm:inset-12 md:inset-16" />
 
                 <motion.div 
                     initial={{ opacity: 0, y: 20 }} 
@@ -54,7 +56,7 @@ export default function TraditionalTemplate({ wedding, gallery, isExpired }: Tem
                     {/* Bespoke Wax Seal Crest */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src={TEMPLATE_ELEMENT_ASSETS.waxSeal}
+                        src={TEMPLATE_ELEMENT_ASSETS.traditionalPavilion}
                         alt=""
                         aria-hidden="true"
                         className="mx-auto mb-6 w-20 sm:w-24 opacity-90 drop-shadow-sm"

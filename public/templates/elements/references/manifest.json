@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "generator": "OpenAI built-in imagegen",
+  "useCase": "stylized-concept",
+  "description": "Transparent watercolor reference-invitation ornamentation. Wedding names, dates, monograms and controls remain editable HTML. Related designs share cached artwork; other selections reuse existing image assets.",
+  "intentionallyMinimal": [
+    "reference-12",
+    "reference-18",
+    "reference-38",
+    "reference-51",
+    "reference-52",
+    "reference-57"
+  ],
+  "preservedCollectionArtwork": [
+    {
+      "id": "reference-31",
+      "src": "/templates/collection-castle.webp"
+    },
+    {
+      "id": "reference-35",
+      "src": "/templates/collection-hydrangea.webp"
+    },
+    {
+      "id": "reference-39",
+      "src": "/templates/collection-hydrangea.webp"
+    },
+    {
+      "id": "reference-41",
+      "src": "/templates/collection-winter.webp"
+    },
+    {
+      "id": "reference-43",
+      "src": "/templates/collection-winter.webp"
+    },
+    {
+      "id": "reference-45",
+      "src": "/templates/collection-marine.webp"
+    },
+    {
+      "id": "reference-46",
+      "src": "/templates/collection-marine.webp"
+    },
+    {
+      "id": "reference-48",
+      "src": "/templates/collection-hydrangea.webp"
+    },
+    {
+      "id": "reference-49",
+      "src": "/templates/collection-hydrangea.webp"
+    },
+    {
+      "id": "reference-54",
+      "src": "/templates/collection-hydrangea.webp"
+    }
+  ],
+  "assets": [
+    {
+      "asset": "oliveRoses",
+      "src": "/templates/elements/references/olive-roses-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 86770,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: An airy asymmetric corner spray of ivory garden roses, tiny white blossoms and graceful olive branches; subdued olive green, warm ivory petals.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [],
+      "references": [
+        "reference-01",
+        "reference-11",
+        "reference-27",
+        "reference-37",
+        "reference-58",
+        "reference-61"
+      ]
+    },
+    {
+      "asset": "sageGold",
+      "src": "/templates/elements/references/sage-gold-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 73950,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: An elegant airy spray of sage eucalyptus leaves interwoven with delicate antique gold leaves; soft sage, champagne and muted old gold.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [],
+      "references": [
+        "reference-02",
+        "reference-15",
+        "reference-25",
+        "reference-47"
+      ]
+    },
+    {
+      "asset": "blushCoast",
+      "src": "/templates/elements/references/blush-coast-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 72320,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: A restrained coastal corner arrangement of blush roses, an ivory scallop shell and a few lustrous little pearls; dusty blush, warm ivory and pale sand.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [],
+      "references": [
+        "reference-03"
+      ]
+    },
+    {
+      "asset": "terracottaRoses",
+      "src": "/templates/elements/references/terracotta-roses-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 98200,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: A corner spray of terracotta and rust garden roses, dried beige grasses and olive foliage; muted clay, copper, cream and sage.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [
+        "Use case: background-extraction. Remove every bit of the white/grey paper wash and glow behind and between this terracotta floral illustration. Preserve only the roses, leaves, stems and grasses exactly in their existing colors and arrangement, with clean natural edges. All empty space must be truly transparent alpha, including holes between leaves. No white halo, no fog, no shadow, no translucent rectangular background. Do not add or rearrange anything."
+      ],
+      "references": [
+        "reference-04"
+      ]
+    },
+    {
+      "asset": "meadowFlowers",
+      "src": "/templates/elements/references/meadow-flowers-v1.webp",
+      "width": 960,
+      "height": 320,
+      "bytes": 108720,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: An airy low horizontal meadow of delicate wildflowers, daisies, tiny pale blue blossoms and feathery grasses, no ground; soft botanical green, pale blue, ivory and yellow centers.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [],
+      "references": [
+        "reference-05"
+      ]
+    },
+    {
+      "asset": "autumnDahlias",
+      "src": "/templates/elements/references/autumn-dahlias-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 109906,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: A loose corner spray of muted apricot dahlias, tawny autumn foliage, little cream flowers and fine dried grasses; burnt amber, dusty peach, warm ivory and muted olive.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [
+        "Use case: background-extraction. Cleanly remove ALL the white or colored fog, paper wash, glow and background between and around the objects. Keep ONLY the actual flowers, foliage, stems, or shells, sea glass and grasses in this illustration, preserving their shapes, colors and watercolor details. Every empty space must be genuinely transparent alpha, including spaces between objects. Absolutely no shadow, no halo, no haze, no rectangular background. Keep the composition unchanged and do not add anything."
+      ],
+      "references": [
+        "reference-07"
+      ]
+    },
+    {
+      "asset": "blueDaisies",
+      "src": "/templates/elements/references/blue-daisies-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 93540,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: A delicate corner spray of white daisies and powder blue cornflowers with fine stems and little blue-green leaves; clean ivory, dusty blue, soft botanical green.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [],
+      "references": [
+        "reference-08",
+        "reference-28"
+      ]
+    },
+    {
+      "asset": "magnolia",
+      "src": "/templates/elements/references/white-magnolia-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 54014,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: A graceful diagonal magnolia branch with two large creamy white magnolia blossoms, an opening bud and soft sage leaves; warm ivory, pale champagne and natural grey green.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [],
+      "references": [
+        "reference-13",
+        "reference-21"
+      ]
+    },
+    {
+      "asset": "baroqueRoses",
+      "src": "/templates/elements/references/baroque-roses-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 88046,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: A restrained luxurious spray of ivory roses and antique gold acanthus leaves with tiny cocoa seedpods; creamy white, muted burnished gold, gentle chocolate brown.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [],
+      "references": [
+        "reference-14"
+      ]
+    },
+    {
+      "asset": "eucalyptus",
+      "src": "/templates/elements/references/sage-eucalyptus-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 80186,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: A fine airy curved eucalyptus and fern spray with rounded silver dollar leaves, delicate narrow olive leaves and tiny pale seedpods; muted sage and silver green.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [],
+      "references": [
+        "reference-19",
+        "reference-22",
+        "reference-23",
+        "reference-24",
+        "reference-33",
+        "reference-55"
+      ]
+    },
+    {
+      "asset": "forestFerns",
+      "src": "/templates/elements/references/forest-ferns-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 100234,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: A graceful botanical corner spray of forest fern fronds, slender woodland leaves and tiny ivory wildflowers; deep moss, sage and warm cream.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [],
+      "references": [
+        "reference-26",
+        "reference-60"
+      ]
+    },
+    {
+      "asset": "pinkPeonies",
+      "src": "/templates/elements/references/pink-peonies-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 76328,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: An elegant airy corner spray of blush peonies, dusty pink small roses, ivory buds and soft sage leaves; muted rose, powder pink, warm ivory and sage.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [],
+      "references": [
+        "reference-17",
+        "reference-36",
+        "reference-42",
+        "reference-53"
+      ]
+    },
+    {
+      "asset": "seaGlass",
+      "src": "/templates/elements/references/sea-glass-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 90660,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: An airy coastal arrangement of pale blue sea glass, ivory scallop shells, one tiny sea fan and delicate bleached coastal grasses; sea foam, translucent aqua, pale azure and warm ivory.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [
+        "Use case: background-extraction. Cleanly remove ALL the white or colored fog, paper wash, glow and background between and around the objects. Keep ONLY the actual flowers, foliage, stems, or shells, sea glass and grasses in this illustration, preserving their shapes, colors and watercolor details. Every empty space must be genuinely transparent alpha, including spaces between objects. Absolutely no shadow, no halo, no haze, no rectangular background. Keep the composition unchanged and do not add anything."
+      ],
+      "references": [
+        "reference-44",
+        "reference-56"
+      ]
+    },
+    {
+      "asset": "linenLace",
+      "src": "/templates/elements/references/linen-lace-v1.webp",
+      "width": 640,
+      "height": 420,
+      "bytes": 92890,
+      "prompt": "Use case: stylized-concept\nAsset type: transparent watercolor ornament for a QuickWeds wedding invitation website.\nPrimary request: An airy delicate curved ornamental spray of pale ivory embroidered lace, fine powder blue botanical blossoms and tiny linen ribbon folds; antique ivory and subtle dusty blue, detailed thread texture.\nStyle/medium: exquisite hand-painted botanical watercolor, fine visible pigment variation and crisp natural edges, quiet romantic stationery illustration.\nComposition: one cohesive isolated ornament, generous clear space around every leaf and petal, loosely diagonal or horizontal silhouette, complete uncropped subject. A decorative cutout for the page corner; all surrounding space is truly transparent.\nConstraints: true alpha background, no paper, no rectangular washes, no background color, no shadow halo, no border, no typography, no letters, no numerals, no monogram, no logos, no watermark. Do not paint an invitation card or a mockup.",
+      "editPrompts": [],
+      "references": [
+        "reference-62"
+      ]
+    }
+  ]
+}

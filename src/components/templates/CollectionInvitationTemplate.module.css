@@ -94,7 +94,7 @@
 .attireGroup + .attireGroup { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--collection-edge); }
 .attireGroup h3 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 20px; }
 .attireGroup p { font-size: 13px; line-height: 1.8; white-space: pre-line; }
-.attireIllustration { width: 132px; height: 142px; margin: 0 auto 16px; }
+.attireIllustration { width: 100%; max-width: 340px; height: auto; margin: 0 auto 16px; }
 .swatches { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 22px 0; }
 .swatches span { width: 36px; height: 36px; border: 1px solid #00000012; border-radius: 50%; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -112,13 +112,11 @@
 .splitMonogram > span:first-child { align-self: start; }
 .splitMonogram > span:last-child { align-self: end; }
 .splitMonogram > .branch { position: absolute; width: 135px; top: 25px; left: 20px; transform: rotate(-25deg); }
-.envelope { position: relative; height: 130px; background: color-mix(in srgb, var(--ref-accent) 17%, var(--ref-paper)); clip-path: polygon(0 0, 50% 30%, 100% 0, 100% 100%, 0 100%); margin-top: -65px; z-index: 3; box-shadow: inset 0 -10px 40px #0000000b; }
-.envelope::before, .envelope::after { content: ''; position: absolute; bottom: 0; height: 100%; width: 65%; border: 1px solid var(--collection-edge); transform: rotate(30deg); transform-origin: bottom left; }
-.envelope::after { right: 0; transform: rotate(-30deg); transform-origin: bottom right; }
-.seal { border-radius: 50%; border: 4px double var(--collection-edge); background: var(--collection-soft); box-shadow: 0 3px 8px #0002; position: absolute; z-index: 2; width: 55px; height: 55px; top: 40px; left: calc(50% - 27px); display: grid; place-items: center; font: 22px var(--collection-script); }
+.envelope { position: relative; height: 130px; background: var(--qw-envelope-flap) center / 100% 100% no-repeat, color-mix(in srgb, var(--ref-accent) 17%, var(--ref-paper)); background-blend-mode: multiply; mask: var(--qw-envelope-flap) center / 100% 100% no-repeat; -webkit-mask: var(--qw-envelope-flap) center / 100% 100% no-repeat; margin-top: -65px; z-index: 3; }
+.seal { background: url('/templates/elements/element-wax-seal.webp') center / contain no-repeat; color: #fff8ef; position: absolute; z-index: 2; width: 55px; height: 55px; top: 40px; left: calc(50% - 27px); display: grid; place-items: center; font: 22px var(--collection-script); }
 
 /* 31: pale winter paper, snowy illustration and restrained, fine framing. */
-.page[data-layout='winter-castle'] .invitation { background-image: repeating-linear-gradient(17deg, #00000003 0 1px, transparent 1px 4px); }
+.page[data-layout='winter-castle'] .invitation { background-image: var(--qw-paper-texture); background-size: 360px 360px; background-blend-mode: multiply; }
 .page[data-layout='winter-castle'] .hero { padding-top: 260px; background: radial-gradient(ellipse at 50% 30%, var(--collection-soft), transparent 70%); }
 .page[data-layout='winter-castle'] .hero > .artwork { height: 250px; }
 .page[data-layout='winter-castle'] .panel .artwork { background-image: url('/templates/collection-winter.webp'); height: 64px; opacity: .28; }
@@ -130,8 +128,7 @@
 
 /* 32: dark olive deckle panels with festoon lights crossing the paper. */
 .page[data-layout='olive-lights'] .welcome, .page[data-layout='olive-lights'] .datePanel, .page[data-layout='olive-lights'] .program { background: var(--ref-accent); color: var(--ref-on-accent); padding-bottom: 100px; }
-.page[data-layout='olive-lights'] .welcome { clip-path: polygon(0 1%, 9% 0, 19% 2%, 31% 0, 47% 1%, 60% 0, 72% 2%, 85% 0, 100% 1%, 100% 100%, 0 100%); }
-.page[data-layout='olive-lights'] .program { clip-path: polygon(0 1%, 17% 0, 29% 2%, 45% 0, 58% 1%, 74% 0, 90% 2%, 100% 0, 100% 100%, 0 100%); }
+.page[data-layout='olive-lights'] :is(.welcome, .program) { mask: var(--qw-torn-sheet) center / 100% 100% no-repeat; -webkit-mask: var(--qw-torn-sheet) center / 100% 100% no-repeat; }
 .page[data-layout='olive-lights'] :is(.welcome, .datePanel, .program) :is(.title, .calendar, .timelineIcon, .heart, .selectedDay) { color: inherit; }
 .page[data-layout='olive-lights'] .portrait { aspect-ratio: 3/4; width: 82%; margin-inline: auto; }
 .page[data-layout='olive-lights'] .timeline { text-align: center; }
@@ -214,9 +211,9 @@
 .page[data-layout='blue-scallop'] .hero { padding-top: 100px; }
 .page[data-layout='blue-scallop'] .portrait { border-radius: 50% 50% 0 0; width: 76%; margin-inline: auto; }
 .page[data-layout='blue-scallop'] .program, .page[data-layout='blue-scallop'] .attire { background: var(--collection-soft); border: 0; }
-.page[data-layout='blue-scallop'] :is(.program, .attire)::before, .page[data-layout='blue-scallop'] :is(.program, .attire)::after { content: ''; position: absolute; inset: 0 0 auto; height: 15px; background: radial-gradient(circle at 50% 0, var(--ref-paper) 13px, transparent 14px) 0 0 / 28px 15px repeat-x; pointer-events: none; }
+.page[data-layout='blue-scallop'] :is(.program, .attire)::before, .page[data-layout='blue-scallop'] :is(.program, .attire)::after { content: ''; position: absolute; inset: 0 0 auto; height: 15px; background: var(--ref-paper); mask: var(--qw-scallop-edge) center / 144px 15px repeat-x; -webkit-mask: var(--qw-scallop-edge) center / 144px 15px repeat-x; pointer-events: none; }
 .page[data-layout='blue-scallop'] :is(.program, .attire)::after { inset: auto 0 0; transform: rotate(180deg); }
-.page[data-layout='blue-scallop'] .attire { background: repeating-linear-gradient(90deg, transparent 0 14px, var(--ref-paper) 14px 22px), var(--collection-soft); padding-inline: 34px; }
+.page[data-layout='blue-scallop'] .attire { background: var(--qw-striped-texture) center / 256px 256px, var(--collection-soft); background-blend-mode: multiply; padding-inline: 34px; }
 .page[data-layout='blue-scallop'] .attireGroup { background: var(--collection-soft); border: 1px solid var(--ref-paper); border-radius: 90px 90px 20px 20px; padding: 30px 16px; }
 .page[data-layout='blue-scallop'] .timelineIcon { background: var(--ref-paper); border-radius: 50%; }
 .page[data-layout='blue-scallop'] .galleryButton { border-radius: 22px; }
@@ -244,7 +241,7 @@
 .page[data-layout='pearl-ballroom'] .hero { padding-top: 140px; }
 .page[data-layout='pearl-ballroom'] .portrait { border-radius: 0 0 50% 50%; border: 7px double var(--collection-edge); padding: 8px; }
 .page[data-layout='pearl-ballroom'] .program { padding-top: 150px; }
-.page[data-layout='pearl-ballroom'] .timeline { padding: 35px 24px; border: 10px ridge var(--collection-edge); border-radius: 55px; box-shadow: inset 0 0 0 3px var(--ref-paper), inset 0 0 0 5px var(--collection-edge), 0 6px 10px #0001; background: var(--collection-soft); }
+.page[data-layout='pearl-ballroom'] .timeline { padding: 35px 24px; border: 6px solid transparent; border-image: var(--qw-deco-frame) 144 / 12px stretch; border-radius: 55px; box-shadow: 0 7px 24px #0000000c; background: var(--collection-soft); }
 .page[data-layout='pearl-ballroom'] .timeline li { grid-template-columns: 32px 1fr; gap: 12px; }
 .page[data-layout='pearl-ballroom'] .timelineIcon { width: 32px; }
 .page[data-layout='pearl-ballroom'] .timeline li::before { left: 15px; }
@@ -256,7 +253,7 @@
 .page[data-layout='sea-glass'] .heroCopy { padding: 45px 30px; background: var(--collection-soft); }
 .page[data-layout='sea-glass'] .names { font-size: 34px; }
 .page[data-layout='sea-glass'] .panel { background: var(--collection-soft); }
-.page[data-layout='sea-glass'] .panel:nth-child(even) { background: var(--ref-paper); clip-path: polygon(0 1%, 8% 2%, 17% 0, 28% 2%, 39% 1%, 48% 3%, 58% 1%, 70% 2%, 81% 0, 91% 2%, 100% 1%, 100% 100%, 0 100%); }
+.page[data-layout='sea-glass'] .panel:nth-child(even) { background: var(--ref-paper); mask: var(--qw-torn-sheet) center / 100% 100% no-repeat; -webkit-mask: var(--qw-torn-sheet) center / 100% 100% no-repeat; }
 .page[data-layout='sea-glass'] .timeline { text-align: center; }
 .page[data-layout='sea-glass'] .timeline li { display: block; padding-bottom: 55px; }
 .page[data-layout='sea-glass'] .timeline li::before { left: 50%; top: auto; bottom: 12px; height: 30px; border-left-style: dotted; }
@@ -276,12 +273,15 @@
 /* 46: coastal blue lace, pearl trims, clipped note paper and a folded keepsake. */
 .page[data-layout='coastal-silver'] .hero { padding-top: 110px; }
 .page[data-layout='coastal-silver'] .portrait { transform: rotate(-3deg); width: 83%; margin: 10px auto 30px; padding: 12px 12px 42px; background: var(--ref-paper); border: 1px solid var(--collection-edge); box-shadow: 0 7px 15px #0001; }
-.page[data-layout='coastal-silver'] .datePanel { background: var(--ref-accent); color: var(--ref-on-accent); border-block: 15px dotted var(--ref-paper); border-radius: 80px; margin: 15px 0; padding-top: 90px; }
+.page[data-layout='coastal-silver'] .datePanel { background: var(--ref-accent); color: var(--ref-on-accent); border-block: 15px solid transparent; border-radius: 80px; margin: 15px 0; padding-top: 90px; }
+.page[data-layout='coastal-silver'] .datePanel::before,
+.page[data-layout='coastal-silver'] .datePanel::after { content: ''; position: absolute; inset: 3px 42px auto; height: 15px; background: var(--qw-pearl) center / 15px 15px repeat-x; pointer-events: none; }
+.page[data-layout='coastal-silver'] .datePanel::after { inset: auto 42px 3px; }
 .page[data-layout='coastal-silver'] .datePanel :is(.title, .selectedDay) { color: inherit; }
 .page[data-layout='coastal-silver'] .program { padding-top: 110px; }
-.page[data-layout='coastal-silver'] .gifts { margin: 30px; border: 12px ridge var(--collection-edge); border-radius: 35px; }
+.page[data-layout='coastal-silver'] .gifts { margin: 30px; border: 6px solid transparent; border-image: var(--qw-ink-frame) 144 / 12px stretch; border-radius: 35px; }
 .page[data-layout='coastal-silver'] .additional [data-wedding-section='rsvp'] { position: relative; margin: 35px 18px; padding-top: 75px !important; border: 1px solid var(--collection-edge); box-shadow: 0 7px 20px #0000000a; }
-.page[data-layout='coastal-silver'] .additional [data-wedding-section='rsvp']::before { content: ''; display: block; position: absolute; top: 12px; bottom: auto; left: calc(50% - 20px); right: auto; width: 40px; height: 40px; border: 5px solid var(--ref-accent); border-radius: 10px 10px 3px 3px; background: var(--collection-soft); z-index: 2; pointer-events: none; }
+.page[data-layout='coastal-silver'] .additional [data-wedding-section='rsvp']::before { content: ''; display: block; position: absolute; top: 12px; bottom: auto; left: calc(50% - 20px); right: auto; width: 40px; height: 40px; background: url('/templates/elements/element-wax-seal.webp') center / contain no-repeat; z-index: 2; pointer-events: none; }
 
 /* 47: gold sprigs, slender rounded portrait corners and bordered program paper. */
 .page[data-layout='gold-leaf-frame'] .invitation { border: 1px solid var(--ref-ink); }
@@ -325,7 +325,7 @@
 .page[data-layout='olive-wave'] .portrait { border-radius: 30px; width: 85%; margin: 30px auto; }
 .page[data-layout='olive-wave'] .names { font-size: 40px; }
 .page[data-layout='olive-wave'] .program { padding-top: 90px; }
-.page[data-layout='olive-wave'] .program::before { content: ''; position: absolute; top: -14px; left: 0; width: 100%; height: 28px; background: radial-gradient(ellipse at center, var(--ref-accent) 69%, transparent 72%) 0 0 / 80px 28px repeat-x; }
+.page[data-layout='olive-wave'] .program::before { content: ''; position: absolute; top: -14px; left: 0; width: 100%; height: 28px; background: var(--ref-accent); mask: var(--qw-scallop-edge) center / 240px 28px repeat-x; -webkit-mask: var(--qw-scallop-edge) center / 240px 28px repeat-x; pointer-events: none; }
 .page[data-layout='olive-wave'] .shared { border-radius: 35px 35px 0 0; }
 
 /* Finishing details follow each collection's stationery language. All color and font
@@ -383,7 +383,7 @@
 .page[data-layout='rose-monogram'] .calendar { padding: 24px 12px; border-block: 1px solid var(--collection-edge); }
 
 /* Calla envelope: softer folds and an alternating loop of itinerary lines. */
-.page[data-layout='calla-envelope'] .envelope { background-image: linear-gradient(135deg, #ffffff18, transparent 55%); }
+.page[data-layout='calla-envelope'] .envelope { background-image: var(--qw-envelope-flap); }
 .page[data-layout='calla-envelope'] .seal { box-shadow: inset 0 0 0 2px var(--ref-paper), 0 4px 9px #0002; }
 .page[data-layout='calla-envelope'] .timeline li:nth-child(even)::before { left: auto; right: -4px; }
 .page[data-layout='calla-envelope'] .galleryButton { border-radius: 30px 0; }
@@ -422,7 +422,7 @@
 /* Blue scallops: delicate striped mounts and smaller, balanced rounded corners. */
 .page[data-layout='blue-scallop'] .portrait { border: 1px solid var(--collection-edge); padding: 6px; background: var(--ref-paper); }
 .page[data-layout='blue-scallop'] .gallery { gap: 14px; }
-.page[data-layout='blue-scallop'] .galleryButton { padding: 6px; background: repeating-linear-gradient(90deg, var(--collection-soft) 0 6px, var(--ref-paper) 6px 12px); }
+.page[data-layout='blue-scallop'] .galleryButton { padding: 6px; background: var(--qw-striped-texture) center / 128px 128px, var(--collection-soft); background-blend-mode: multiply; }
 .page[data-layout='blue-scallop'] .calendarGrid .selectedDay { border-radius: 12px 12px 4px 4px; }
 .page[data-layout='blue-scallop'] .timeline li::before { border-left-style: dashed; }
 
@@ -434,7 +434,7 @@
 .page[data-layout='cocoa-capsule'] .attireIllustration { border-bottom: 1px solid var(--collection-edge); padding-bottom: 16px; }
 
 /* Ballroom pearls: a finer metallic bevel and double-mounted keepsake photographs. */
-.page[data-layout='pearl-ballroom'] .timeline { border-width: 6px; border-style: double; padding: 35px 20px; box-shadow: inset 0 0 0 3px var(--ref-paper), inset 0 0 0 4px var(--collection-edge), 0 7px 24px #0000000c; }
+.page[data-layout='pearl-ballroom'] .timeline { padding: 35px 20px; }
 .page[data-layout='pearl-ballroom'] .gallery { gap: 18px; }
 .page[data-layout='pearl-ballroom'] .galleryButton:first-child { border-radius: 110px 110px 0 0; }
 .page[data-layout='pearl-ballroom'] .calendar { border-block: 1px solid var(--collection-edge); padding-block: 22px; }
@@ -452,7 +452,7 @@
 .page[data-layout='ocean-coral'] .program { box-shadow: inset 0 0 0 5px var(--ref-paper); }
 
 /* Coastal silver: clean Polaroid mounts, pearl-like edges and a lighter gift frame. */
-.page[data-layout='coastal-silver'] .gifts { margin-inline: 22px; border: 6px double var(--collection-edge); }
+.page[data-layout='coastal-silver'] .gifts { margin-inline: 22px; }
 .page[data-layout='coastal-silver'] .gallery { gap: 18px; }
 .page[data-layout='coastal-silver'] .galleryButton { padding: 6px 6px 24px; border: 1px solid var(--collection-edge); background: var(--ref-paper); }
 .page[data-layout='coastal-silver'] .galleryButton:first-child { border-radius: 80px 80px 0 0; }
@@ -523,41 +523,21 @@
 }
 @media (prefers-reduced-motion: reduce) { .timeline { scroll-behavior: auto; } .galleryButton .photo { transition: none; } }
 
-/* Secondary paper frames provide continuity across editable collection sections.
-   These are motif-driven defaults only: the builder's explicit card geometry wins. */
+/* Image frames provide continuity across editable collection sections.
+   The builder's explicit card geometry bypasses these ornamental defaults. */
 .page {
-    --collection-frame-width: 1px;
-    --collection-frame-style: solid;
-    --collection-frame-radius: 0;
     --collection-frame-inset: 14px;
 }
-.page[data-layout='winter-castle'] { --collection-frame-width: 3px; --collection-frame-style: double; --collection-frame-radius: 2px; }
-.page[data-layout='olive-lights'] { --collection-frame-width: 1px 0; }
-.page[data-layout='split-monogram'] { --collection-frame-width: 1px 0 1px 1px; --collection-frame-radius: 24px 0; }
-.page[data-layout='calla-envelope'] { --collection-frame-width: 3px; --collection-frame-style: double; --collection-frame-radius: 28px 0; }
-.page[data-layout='hydrangea-coast'] { --collection-frame-radius: 50% 50% 4px 4px / 25px 25px 4px 4px; }
-.page[data-layout='blush-botanical'] { --collection-frame-radius: 32px 0 32px 0; --collection-frame-width: 1px 0 1px 1px; }
-.page[data-layout='sage-wreath'] { --collection-frame-radius: 42px 42px 8px 8px / 24px 24px 8px 8px; --collection-frame-width: 3px; --collection-frame-style: double; }
-.page[data-layout='monochrome-collage'] { --collection-frame-width: 1px 0; }
-.page[data-layout='blue-scallop'] { --collection-frame-radius: 26px; --collection-frame-style: dotted; --collection-frame-width: 2px; }
-.page[data-layout='cocoa-capsule'] { --collection-frame-radius: 50% / 22%; }
-.page[data-layout='winter-blue'] { --collection-frame-width: 1px 0; --collection-frame-style: dotted; }
-.page[data-layout='rose-monogram'] { --collection-frame-width: 1px; --collection-frame-radius: 24px 0 24px 0; }
-.page[data-layout='pearl-ballroom'] { --collection-frame-width: 3px; --collection-frame-style: double; --collection-frame-radius: 32px; }
-.page[data-layout='sea-glass'] { --collection-frame-width: 1px 0; --collection-frame-style: dashed; --collection-frame-radius: 28px; }
-.page[data-layout='ocean-coral'] { --collection-frame-radius: 40px 40px 16px 16px; --collection-frame-style: dotted; --collection-frame-width: 2px; }
-.page[data-layout='coastal-silver'] { --collection-frame-width: 3px; --collection-frame-style: double; --collection-frame-radius: 26px; }
-.page[data-layout='gold-leaf-frame'] { --collection-frame-width: 3px; --collection-frame-style: double; --collection-frame-radius: 24px 0; }
-.page[data-layout='navy-celebration'] { --collection-frame-width: 3px 0; --collection-frame-style: double; }
-.page[data-layout='blue-chinoiserie'] { --collection-frame-width: 3px; --collection-frame-style: double; --collection-frame-radius: 18px 18px 2px 2px; --collection-frame-inset: 8px; }
-.page[data-layout='olive-wave'] { --collection-frame-width: 1px 0; --collection-frame-radius: 30px; }
+.page[data-layout='blue-chinoiserie'] { --collection-frame-inset: 8px; }
 .page:is([data-card-style='default'], :not([data-card-style])) :is(.welcome, .story)::before,
 .page:is([data-card-style='default'], :not([data-card-style])):not([data-layout='blue-scallop']) .attire::before {
     content: ''; position: absolute; inset: var(--collection-frame-inset);
-    border-width: var(--collection-frame-width); border-style: var(--collection-frame-style);
-    border-color: var(--collection-edge); border-radius: var(--collection-frame-radius);
-    pointer-events: none; z-index: 0;
+    border: 12px solid transparent;
+    border-image: var(--collection-frame-art, var(--qw-ink-frame)) 144 / 12px stretch;
+    opacity: .4; pointer-events: none; z-index: 0;
 }
+.page:is([data-layout='gold-leaf-frame'], [data-layout='navy-celebration']) { --collection-frame-art: var(--qw-gilded-frame); }
+.page:is([data-layout='winter-castle'], [data-layout='pearl-ballroom'], [data-layout='blue-chinoiserie']) { --collection-frame-art: var(--qw-deco-frame); }
 /* Keep scalloped paper edges, pearl garlands and illustrated program margins intact. */
 .page:is([data-card-style='default'], :not([data-card-style])) :is(.galleryPanel, .datePanel) {
     outline: 1px solid var(--collection-edge); outline-offset: -9px;
@@ -653,12 +633,9 @@
 .crestLeft { left: -14%; top: -12%; rotate: -25deg; }
 .crestRight { right: -14%; bottom: -12%; rotate: 158deg; }
 
-.page :is(.hero[data-photo-overlay='true'], .interlude) {
-    --paper-tear: polygon(0 0,100% 0,100% 90%,97% 91%,94% 90%,90% 93%,87% 92%,83% 95%,79% 94%,74% 96%,69% 95%,63% 98%,58% 97%,54% 99%,47% 97%,43% 98%,38% 96%,34% 97%,29% 96%,24% 98%,18% 97%,14% 99%,9% 98%,5% 96%,0 96%);
-}
 .hero[data-photo-overlay='true'] {
     display: grid; align-items: end; min-height: min(690px, 160vw);
-    padding: clamp(36px, 10vw, 85px) 26px; clip-path: var(--paper-tear);
+    padding: clamp(36px, 10vw, 85px) 26px; mask: var(--qw-torn-sheet) center / 100% 100% no-repeat; -webkit-mask: var(--qw-torn-sheet) center / 100% 100% no-repeat;
 }
 .hero[data-photo-overlay='true'] .portrait { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; margin: 0; }
 .hero[data-photo-overlay='true'] .portrait::after {
@@ -668,7 +645,7 @@
 .hero[data-photo-overlay='true'] .heroCopy { color: #fffaf3; }
 .hero[data-photo-overlay='true'] .names em { color: inherit; }
 .hero[data-photo-overlay='true'] .date { margin-bottom: 0; }
-.interlude { clip-path: var(--paper-tear); }
+.interlude { mask: var(--qw-torn-sheet) center / 100% 100% no-repeat; -webkit-mask: var(--qw-torn-sheet) center / 100% 100% no-repeat; }
 
 .page:is([data-layout='memories-sage'], [data-layout='memories-clay']) {
     --clock-border: 0 solid transparent; --clock-divider: 0 solid transparent;
@@ -688,7 +665,8 @@
 .page[data-layout='mocha-letter'] .hero { padding: 0; }
 .page[data-layout='mocha-letter'] .heroCopy {
     padding: 70px 30px 105px; background: var(--invitation-action); color: var(--invitation-on-action);
-    clip-path: polygon(0 0,100% 0,100% 70%,53% 99%,47% 99%,0 70%);
+    mask: linear-gradient(#000 0 0) top / 100% calc(100% - 120px) no-repeat, var(--qw-envelope-flap) center bottom / 100% 180px no-repeat;
+    -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 120px) no-repeat, var(--qw-envelope-flap) center bottom / 100% 180px no-repeat;
     box-shadow: inset 0 -36px 70px #20140e32;
 }
 .page[data-layout='mocha-letter'] .names em { color: inherit; }
@@ -715,7 +693,7 @@
 .page[data-layout='powder-bouquet'] .heroCopy { padding-inline: 22px; padding-top: 40px; }
 .page[data-layout='powder-bouquet'] .hero .splitMonogram { display: none; }
 .page[data-layout='powder-bouquet'][data-has-photo='false'] .hero .splitMonogram { display: grid; }
-.page[data-layout='powder-bouquet'] .portrait { clip-path: polygon(0 2%,10% 1%,24% 3%,39% 0,55% 3%,66% 1%,79% 4%,100% 2%,100% 98%,86% 99%,72% 96%,58% 100%,43% 98%,30% 100%,17% 96%,0 98%); }
+.page[data-layout='powder-bouquet'] .portrait { mask: var(--qw-torn-sheet) center / 100% 100% no-repeat; -webkit-mask: var(--qw-torn-sheet) center / 100% 100% no-repeat; }
 .page[data-layout='powder-bouquet'] .program { background: radial-gradient(ellipse at 20% 30%, var(--invitation-subtle), transparent 70%), var(--collection-soft); }
 
 .page[data-layout='sage-album'] { --clock-wash: transparent; --clock-cell-radius: 50%; --clock-cell-border: 1px solid var(--date-edge); --calendar-radius: 25px; }
@@ -749,8 +727,8 @@
 
 .page[data-layout='sage-paper'] { --clock-border: 3px double var(--date-edge); --clock-radius: 40px; --calendar-border: 3px double var(--date-edge); --calendar-radius: 22px; }
 .page[data-layout='sage-paper'] .hero {
-    background: repeating-linear-gradient(151deg, transparent 0 32px, #ffffff14 33px, transparent 37px),
-        linear-gradient(130deg,var(--collection-edge),var(--collection-soft));
+    background: var(--qw-paper-texture) center / 360px 360px, var(--collection-soft);
+    background-blend-mode: multiply;
     outline: 3px double var(--ref-paper); outline-offset: -12px;
 }
 .page[data-layout='sage-paper'] .hero .portrait { max-width: 350px; margin-inline: auto; border-radius: 50% / 35%; border: 4px solid var(--ref-paper); }
@@ -781,10 +759,28 @@
 .page[data-layout='linen-lace'] .hero { outline: 3px double var(--collection-edge); outline-offset: -16px; }
 .page[data-layout='linen-lace'] .hero .engraving { margin-bottom: 16px; }
 .page[data-layout='linen-lace'] :is(.welcome, .gifts, .additional) {
-    background: repeating-linear-gradient(90deg, #ffffff22 0 1px, transparent 1px 4px),
-        repeating-linear-gradient(0deg, #ffffff2a 0 1px, transparent 1px 5px), var(--collection-soft);
+    background: var(--qw-linen-texture) center / 320px 320px, var(--collection-soft);
+    background-blend-mode: multiply;
 }
 .page[data-layout='linen-lace'] .welcome::after {
     content: ''; position: absolute; inset: auto 0 0; height: 18px; pointer-events: none;
-    background: radial-gradient(ellipse at 50% 0, transparent 54%, var(--ref-paper) 57% 66%, transparent 69%) 0 0 / 26px 18px repeat-x;
+    background: var(--qw-lace-edge) center / 160px 18px repeat-x;
+}
+
+/* The illustrated margin stays behind the couple's editable content. */
+.page[data-reference-artwork] .hero > .corner {
+    top: -12px; right: -10px; width: min(46%, 240px); transform: none; opacity: .65;
+}
+.page[data-reference-artwork] .panel > .corner {
+    width: 115px; top: -22px; right: -18px; transform: rotate(180deg); opacity: .3;
+}
+
+/* Compact all four optional attire groups without changing their artwork. */
+.attireGroup { min-width: 0; }
+.attireGroup h3 { margin-bottom: 12px; }
+.attireGroup + .attireGroup { margin-top: 24px; padding-top: 20px; }
+@media (min-width: 768px) {
+    .attire:has(> .attireGroup) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .attire > :not(.attireGroup) { grid-column: 1 / -1; }
+    .attire > .attireGroup { margin: 0; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--ref-accent) 25%, transparent); }
 }

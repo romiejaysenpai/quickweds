@@ -12,6 +12,7 @@ import {
     GallerySection,
     GiftSection,
     AttireSection,
+    SectionTemplateElement,
 } from '../wedding';
 import {
     formatWeddingDate,
@@ -49,15 +50,16 @@ export default function FilmTemplate({ wedding, gallery, isExpired }: TemplatePr
             {/* Vintage Film Grain Overlay */}
             <div className="absolute inset-0 opacity-10 pointer-events-none z-0" style={{ backgroundImage: 'var(--qw-film-texture)' }} />
 
-            <section className="min-h-[100svh] py-14 flex flex-col items-center justify-center px-4 sm:px-6 relative">
+            <section className="min-h-[100svh] py-14 flex flex-col items-center justify-center px-4 sm:px-6 relative overflow-hidden">
+                <SectionTemplateElement wedding={wedding} isDark={!hasBackgroundChoice} placement="corner-top-right" />
                 {/* 35mm Film Sprocket Hole Header & Footer */}
                 <div
-                    className="absolute top-0 left-0 w-full h-10 bg-black border-b border-white/10"
-                    style={{ backgroundImage: `url('data:image/svg+xml;utf8,<svg width="40" height="100%25" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="24" height="20" rx="3" fill="%23ffffff" fill-opacity="0.15"/></svg>')` }}
+                    className="qw-film-perforations pointer-events-none absolute top-0 left-0 w-full h-10 bg-black border-b border-white/10"
+                    aria-hidden="true"
                 />
                 <div
-                    className="absolute bottom-0 left-0 w-full h-10 bg-black border-t border-white/10"
-                    style={{ backgroundImage: `url('data:image/svg+xml;utf8,<svg width="40" height="100%25" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="10" width="24" height="20" rx="3" fill="%23ffffff" fill-opacity="0.15"/></svg>')` }}
+                    className="qw-film-perforations pointer-events-none absolute bottom-0 left-0 w-full h-10 bg-black border-t border-white/10"
+                    aria-hidden="true"
                 />
 
                 <motion.div
@@ -71,7 +73,7 @@ export default function FilmTemplate({ wedding, gallery, isExpired }: TemplatePr
                             gallery={gallery}
                             src={heroImage}
                             dark
-                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.celestialAstrolabe}
+                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.filmReel}
                             className="h-full w-full"
                             imgClassName="sepia-[0.15] contrast-125 group-hover:scale-105 transition-transform duration-700"
                         />

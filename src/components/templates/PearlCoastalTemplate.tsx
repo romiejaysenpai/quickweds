@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateIllustration from './TemplateIllustration';
+
 import { useEffect } from 'react';
 import nativeStyles from './NativeTemplate.module.css';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
@@ -21,37 +23,11 @@ import type { TemplateProps } from '@/types/wedding';
 
 function Pearl({ className = '', size = 'md' }: { className?: string; size?: 'sm' | 'md' | 'lg' }) {
   const sizeClass = size === 'sm' ? 'w-2.5 h-2.5' : size === 'lg' ? 'w-4 h-4' : 'w-3 h-3';
-  return (
-    <span
-      className={`inline-block shrink-0 rounded-full shadow-sm ${sizeClass} ${className}`}
-      style={{
-        background: 'radial-gradient(circle at 35% 35%, #FFFFFF 0%, #F5EAE1 50%, #D4C3B7 100%)',
-        boxShadow: '0 2px 5px rgba(0,0,0,0.12), inset 0 1px 2px rgba(255,255,255,0.9)',
-      }}
-      aria-hidden="true"
-    />
-  );
+  return <TemplateIllustration asset="pearl" className={`${sizeClass} ${className}`} />;
 }
 
 function ScallopShell({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M24 44C12 44 4 36 4 24C4 12 12 4 24 4C36 4 44 12 44 24C44 36 36 44 24 44Z"
-        fill="#FBF6F0"
-        stroke="#D9C2B0"
-        strokeWidth="1.2"
-        opacity="0.85"
-      />
-      <path d="M24 4V44M14 8C18 18 18 30 14 40M34 8C30 18 30 30 34 40M8 16C16 22 16 26 8 32M40 16C32 22 32 26 40 32" stroke="#C5AA94" strokeWidth="1" strokeLinecap="round" opacity="0.65" />
-    </svg>
-  );
+  return <TemplateIllustration asset="shell" className={className} />;
 }
 
 export default function PearlCoastalTemplate({ wedding, gallery, isExpired }: TemplateProps) {

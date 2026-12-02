@@ -15,7 +15,7 @@ function load(file, imports = {}) {
 }
 const theme = load('src/lib/theme-engine.ts');
 const references = load('src/lib/reference-invitations.ts');
-const catalog = load('src/lib/template-catalog.ts', { './theme-engine': theme, './reference-invitations': references });
+const catalog = load('src/lib/template-catalog.ts', { './theme-engine': theme, './canva-wedding-designs': load('src/lib/canva-wedding-designs.ts'), './reference-invitations': references });
 
 test('every catalog design is discoverable in at least one style category', () => {
   const ids = catalog.TEMPLATES.map(template => template.id);
@@ -44,7 +44,7 @@ test('all 62 references are selectable under an existing template without displa
     assert.ok(catalog.getTemplateStyleVariants(reference.templateId).some(item => item.id === reference.id));
     assert.equal(catalog.isTemplateStyleAvailable(reference.templateId, reference.id), true);
     assert.ok(catalog.getTemplateStyleLabel(reference.id).includes(reference.name));
-    assert.equal(catalog.getTemplateStyleVariants(reference.templateId).filter(item => !item.id.startsWith('reference-')).length, 5);
+    assert.equal(catalog.getTemplateStyleVariants(reference.templateId).filter(item => !item.id.startsWith('reference-') && !load('src/lib/canva-wedding-designs.ts').CANVA_WEDDING_DESIGNS.some(design => design.id === item.id)).length, 5);
   }
   assert.equal(catalog.isTemplateStyleAvailable('minimal', 'reference-01'), false);
 });

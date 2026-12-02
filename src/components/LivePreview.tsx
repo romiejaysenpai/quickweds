@@ -3,6 +3,7 @@
 import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef } from 'react';
 import { ExternalLink, MailOpen, Monitor } from 'lucide-react';
 import { getTemplateMeta, getTemplateStyleLabel } from '@/lib/template-catalog';
+import { serializeDecorationSettings } from '@/lib/decoration-settings';
 import { serializeDressCodeValue } from '@/lib/dress-code';
 import { getSafeMonogramConfig } from '@/lib/monogram';
 import { getBuilderRecapSettings } from '@/lib/builder-design-selection';
@@ -35,6 +36,7 @@ function LivePreview({
             hasMonogramPro
         );
 
+        const attireReferenceUrls = Object.fromEntries(['sponsors', 'guests', 'bridesmaids', 'groomsmen'].map(group => [group, previews[`${group}AttireReference`]]));
         return {
             type: 'UPDATE_PREVIEW',
             wedding: {
@@ -65,6 +67,7 @@ function LivePreview({
                         suitColor: formData.sponsorDressCodeSuitColor,
                         colors: formData.sponsorDressCodeColors?.length ? formData.sponsorDressCodeColors : [formData.sponsorDressCodeColor],
                         notes: formData.sponsorDressCodeNotes,
+                        artwork: { ...formData.attireArtwork?.sponsors, referenceImage: attireReferenceUrls.sponsors },
                     },
                     guests: {
                         attire: formData.dressCode,
@@ -72,14 +75,24 @@ function LivePreview({
                         suitColor: formData.dressCodeSuitColor,
                         colors: formData.dressCodeColors?.length ? formData.dressCodeColors : [formData.dressCodeColor],
                         notes: formData.dressCodeNotes,
+                        artwork: { ...formData.attireArtwork?.guests, referenceImage: attireReferenceUrls.guests },
                     },
                     bridesmaids: formData.includeBridesmaidAttire ? {
                         attire: formData.bridesmaidDressCode,
                         color: formData.bridesmaidDressCodeColor,
                         colors: formData.bridesmaidDressCodeColors?.length ? formData.bridesmaidDressCodeColors : [formData.bridesmaidDressCodeColor],
                         notes: formData.bridesmaidDressCodeNotes,
+                        artwork: { ...formData.attireArtwork?.bridesmaids, referenceImage: attireReferenceUrls.bridesmaids },
                     } : undefined,
-                }),
+                    groomsmen: formData.includeGroomsmenAttire ? {
+                        attire: formData.groomsmenDressCode,
+                        color: formData.groomsmenSuitColor,
+                        suitColor: formData.groomsmenSuitColor,
+                        colors: [formData.groomsmenSuitColor],
+                        notes: formData.groomsmenDressCodeNotes,
+                        artwork: { ...formData.attireArtwork?.groomsmen, referenceImage: attireReferenceUrls.groomsmen },
+                    } : undefined,
+                }, { allowLocalReferences: true }),
                 rsvp_allow_plus_ones: formData.rsvpAllowPlusOnes !== false,
                 rsvp_allow_children: formData.rsvpAllowChildren !== false,
                 rsvp_search_guest_list: formData.rsvpSearchGuestList !== false,
@@ -112,7 +125,7 @@ function LivePreview({
                 thank_you_message: formData.thankYouMessage,
                 photo_album_link: formData.photoAlbumLink,
                 ...getBuilderRecapSettings(formData),
-                accent_style: formData.accentStyle || 'none',
+                accent_style: serializeDecorationSettings({ ...formData.decorationSettings, accent: formData.accentStyle || 'none' }),
                 hero_image: previews.heroImage,
                 couple_photo: previews.couplePhoto,
                 teaser_video: previews.teaserVideo,

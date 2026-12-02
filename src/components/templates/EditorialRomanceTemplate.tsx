@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateIllustration from './TemplateIllustration';
+
 import { motion } from 'framer-motion';
 import nativeStyles from './NativeTemplate.module.css';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
@@ -19,23 +21,7 @@ import {
 import type { TemplateProps } from '@/types/wedding';
 
 function BotanicalSprig({ className = '', style }: { className?: string; style?: CSSProperties }) {
-  return (
-    <svg
-      viewBox="0 0 120 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      style={style}
-      aria-hidden="true"
-    >
-      <path d="M6 24C32 22 55 23 114 24" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeDasharray="2 3" opacity="0.5" />
-      <path d="M28 23C24 16 28 8 36 10C38 16 34 22 28 23Z" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1" />
-      <path d="M44 24C46 32 40 40 32 38C30 32 36 25 44 24Z" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1" />
-      <path d="M62 23C60 14 66 6 74 9C75 15 70 22 62 23Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1" />
-      <path d="M78 24C82 33 76 41 68 39C66 33 71 25 78 24Z" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1" />
-      <path d="M96 23C96 15 103 9 110 12C110 18 104 23 96 23Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="1" />
-    </svg>
-  );
+  return <TemplateIllustration asset="sprig" mode="mask" className={className} style={style} />;
 }
 
 export default function EditorialRomanceTemplate({ wedding, gallery, isExpired }: TemplateProps) {
@@ -88,7 +74,7 @@ export default function EditorialRomanceTemplate({ wedding, gallery, isExpired }
         {/* Bespoke Silk & Peony Scrapbook Accent on desktop edge */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+          src={TEMPLATE_ELEMENT_ASSETS.editorialRomanceRoses}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute top-4 right-2 hidden w-56 opacity-40 lg:block xl:w-64"
@@ -116,7 +102,7 @@ export default function EditorialRomanceTemplate({ wedding, gallery, isExpired }
                     wedding={wedding}
                     gallery={gallery}
                     src={heroImage}
-                    ornamentSrc={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+                    ornamentSrc={TEMPLATE_ELEMENT_ASSETS.editorialRomanceRoses}
                     imgClassName="h-full w-full object-cover transition-transform duration-[12s] hover:scale-105"
                   />
                   {heroImage ? (

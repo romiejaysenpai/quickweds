@@ -13,6 +13,7 @@ import {
     VideoSection,
     AttireSection,
     SafeWeddingImage,
+    SectionTemplateElement,
 } from '@/components/wedding';
 import type { TemplateProps } from '@/types/wedding';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
@@ -70,6 +71,7 @@ export function ClassicV1({ wedding, gallery, isExpired }: TemplateProps) {
             style={hasBackgroundChoice ? { backgroundColor: 'var(--builder-paper)', color: 'var(--builder-ink)' } : undefined}
         >
             <section className="classic-invitation-hero relative flex min-h-[85svh] md:min-h-[90svh] flex-col items-center justify-center overflow-hidden bg-[#181412]">
+                <SectionTemplateElement wedding={wedding} isDark placement="corner-top-right" />
                 {heroImage ? (
                     <div className="classic-invitation-photo absolute inset-0">
                         <SafeWeddingImage
@@ -85,7 +87,7 @@ export function ClassicV1({ wedding, gallery, isExpired }: TemplateProps) {
                         wedding={wedding}
                         gallery={gallery}
                         dark
-                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.waxSeal}
+                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.classicMagnolia}
                         className="absolute inset-0"
                     />
                 )}
@@ -484,7 +486,7 @@ export function ClassicV4({ wedding, gallery, isExpired }: TemplateProps) {
                             wedding={wedding}
                             gallery={gallery}
                             src={primaryPhoto}
-                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.waxSeal}
+                            ornamentSrc={TEMPLATE_ELEMENT_ASSETS.classicMagnolia}
                             className="h-full w-full"
                         />
                     </div>

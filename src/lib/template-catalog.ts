@@ -1,3 +1,4 @@
+import { CANVA_WEDDING_DESIGNS } from './canva-wedding-designs';
 import { REFERENCE_INVITATIONS } from './reference-invitations';
 import { resolveTemplateFamily } from './theme-engine';
 
@@ -246,13 +247,24 @@ const REFERENCE_STYLE_VARIANTS: TemplateStyleVariant[] = REFERENCE_INVITATIONS.m
     previewGradient: `linear-gradient(145deg, ${reference.paper} 25%, ${reference.accent})`,
 }));
 
+const SPECIAL_STYLE_VARIANTS: TemplateStyleVariant[] = CANVA_WEDDING_DESIGNS.map(design => ({
+    id: design.id, templateId: design.templateId, variationKey: 'v1', name: design.name,
+    desc: 'Artwork-led wedding pages with editable names, photographs, dates, venues and guest information.',
+    source: design.source, accent: design.accent, heroLayout: 'Original layered invitation artwork', typography: 'Local reference fonts with editable font settings',
+    sectionArrangement: 'Envelope, invitation, story and finer details', galleryStyle: 'Editable photo keepsakes',
+    buttonStyle: 'Invitation stationery links', backgroundDesign: 'Local paper, illustration and frame artwork',
+    rsvpStyle: 'QuickWeds guest reply form', mobileLayout: 'Separate phone and desktop compositions',
+    previewGradient: `linear-gradient(145deg, ${design.paper}, ${design.accent})`,
+}));
+
 export function getTemplateStyleVariants(templateId?: string): TemplateStyleVariant[] {
     const targetId = (templateId || 'classic').toLowerCase();
     const explicit = TEMPLATE_STYLE_VARIANTS.filter((variant) => variant.templateId === targetId);
     const references = REFERENCE_STYLE_VARIANTS.filter(variant => variant.templateId === targetId);
+    const special = SPECIAL_STYLE_VARIANTS.filter(variant => variant.templateId === targetId);
 
     if (explicit.length >= 5) {
-        return [...explicit, ...references];
+        return [...explicit, ...references, ...special];
     }
 
     // Default template accent map fallback
@@ -349,7 +361,7 @@ export function getTemplateStyleVariants(templateId?: string): TemplateStyleVari
         if (!map.has(v.id)) map.set(v.id, v);
     });
 
-    return [...Array.from(map.values()).slice(0, 5), ...references];
+    return [...Array.from(map.values()).slice(0, 5), ...references, ...special];
 }
 
 export function isTemplateStyleAvailable(templateId?: string, styleId?: string) {
@@ -360,7 +372,7 @@ export function isTemplateStyleAvailable(templateId?: string, styleId?: string) 
 
 export function getTemplateStyleLabel(styleId?: string) {
     if (!styleId || styleId === DEFAULT_TEMPLATE_STYLE) return 'Original (V1)';
-    const found = [...TEMPLATE_STYLE_VARIANTS, ...REFERENCE_STYLE_VARIANTS].find((variant) => variant.id === styleId);
+    const found = [...TEMPLATE_STYLE_VARIANTS, ...REFERENCE_STYLE_VARIANTS, ...SPECIAL_STYLE_VARIANTS].find((variant) => variant.id === styleId);
     if (found) return found.name;
     if (styleId.includes('_v2') || styleId === 'v2') return 'Split-Screen Modern (V2)';
     if (styleId.includes('_v3') || styleId === 'v3') return 'Framed Invitation (V3)';

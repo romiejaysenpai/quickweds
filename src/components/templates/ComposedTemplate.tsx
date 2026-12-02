@@ -2,7 +2,7 @@
 
 import { getSectionTitleStyle, getTemplateVisualProfile } from '@/lib/theme-engine';
 import type { TemplateProps } from '@/types/wedding';
-import { BioSection, CountdownTimer, DetailsSection, GallerySection, GiftSection, TimelineSection, VideoSection, AttireSection, SafeWeddingImage } from '@/components/wedding';
+import { BioSection, CountdownTimer, DetailsSection, GallerySection, GiftSection, TimelineSection, VideoSection, AttireSection, SafeWeddingImage, SectionTemplateElement } from '@/components/wedding';
 import {
     formatWeddingDate,
     resolveTemplateCopy,
@@ -80,7 +80,8 @@ export default function ComposedTemplate({ wedding, gallery, isExpired, composit
         : [essentials, schedule, story, album];
     return (
         <div className={`wedding-composition ${visual.sectionClass}`} data-composition={composition} data-mood={visual.mood} style={visual.sectionStyle}>
-            <section className={`wedding-composed-hero wedding-composed-${composition}`} aria-label="Wedding invitation">
+            <section className={`wedding-composed-hero wedding-composed-${composition} relative overflow-hidden`} aria-label="Wedding invitation">
+                <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="corner-top-right" />
                 {composition === 'v2' && <><div className={`wedding-composed-image ${visual.imageFrameClass}`}>{portrait}</div>{invitation}</>}
                 {composition === 'v3' && <><div className={`wedding-composed-image ${visual.imageFrameClass}`}>{portrait}</div>{invitation}</>}
                 {composition === 'v4' && <>{invitation}{photos.length > 0 && <div className="wedding-composed-spread">{photos.slice(0, 3).map((src, index) => <SafeWeddingImage key={src} src={src} alt={`${wedding.bride_name} and ${wedding.groom_name}, photograph ${index + 1}`} className="wedding-composed-photo" loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} />)}</div>}</>}

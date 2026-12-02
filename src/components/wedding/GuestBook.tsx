@@ -157,7 +157,8 @@ export default function GuestBook({ weddingId, wedding }: GuestBookProps) {
 
     return (
         <section ref={sectionRef} data-wedding-section="guestbook" id="guestbook" className={`relative overflow-x-clip py-16 md:py-24 px-4 sm:px-6 ${visual.sectionClass}`} style={visual.sectionStyle}>
-            <div className="mx-auto max-w-4xl">
+            <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="corner-bottom-left" />
+            <div className="relative z-10 mx-auto max-w-4xl">
                 <div className="mb-10 text-center sm:mb-12">
                     <div className="mb-4 flex items-center justify-center">
                         <span data-wedding-badge="true" className={visual.badgeStyleClass || `text-[11px] uppercase font-medium block ${visual.eyebrowClass}`}>
@@ -172,7 +173,7 @@ export default function GuestBook({ weddingId, wedding }: GuestBookProps) {
                 </div>
 
                 {/* Submit Form */}
-                <div data-wedding-card="true" className={`p-5 sm:p-8 md:p-10 mb-12 ${visual.cardClass}`}>
+                <div data-wedding-card="true" data-guestbook-paper="true" className={`p-5 sm:p-8 md:p-10 mb-8 ${visual.cardClass}`}>
                     {submitted ? (
                         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="py-8 text-center">
                             <CheckCircle2 data-wedding-status="success" className="mx-auto mb-4 h-10 w-10 text-primary" aria-hidden="true" />

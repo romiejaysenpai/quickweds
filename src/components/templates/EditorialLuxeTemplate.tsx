@@ -57,7 +57,7 @@ export default function EditorialLuxeTemplate({ wedding, gallery, isExpired }: T
       {/* Bespoke Silk Ribbon Accent */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+        src={TEMPLATE_ELEMENT_ASSETS.editorialLuxeSageGold}
         alt=""
         aria-hidden="true"
         className="pointer-events-none fixed right-2 top-6 z-0 hidden w-44 opacity-25 lg:block xl:w-52"
@@ -78,7 +78,7 @@ export default function EditorialLuxeTemplate({ wedding, gallery, isExpired }: T
                 wedding={wedding}
                 gallery={gallery}
                 src={heroImage}
-                ornamentSrc={TEMPLATE_ELEMENT_ASSETS.ribbonVelvet}
+                ornamentSrc={TEMPLATE_ELEMENT_ASSETS.editorialLuxeSageGold}
                 className="h-full w-full"
                 imgClassName="transition-transform duration-[12s] hover:scale-105"
               />

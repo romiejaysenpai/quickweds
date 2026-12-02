@@ -66,7 +66,7 @@ test.describe('Couple onboarding', () => {
     await seedAuthSession(page);
     await mockCommonAuthenticatedRoutes(page);
 
-    await page.route('**/api/account/profile', async (route) => {
+    await page.route('**/api/account/profile*', async (route) => {
       if (route.request().method() === 'PATCH') {
         await route.fulfill({
           json: {
@@ -94,7 +94,7 @@ test.describe('Couple onboarding', () => {
     await seedAuthSession(page);
     await mockCommonAuthenticatedRoutes(page);
 
-    await page.route('**/api/account/profile', async (route) => {
+    await page.route('**/api/account/profile*', async (route) => {
       if (route.request().method() === 'PATCH') {
         await route.fulfill({
           json: {
@@ -123,7 +123,7 @@ test.describe('Couple onboarding', () => {
 
     let onboardingCompletedPatches = 0;
 
-    await page.route('**/api/account/profile', async (route) => {
+    await page.route('**/api/account/profile*', async (route) => {
       if (route.request().method() === 'PATCH') {
         const body = route.request().postDataJSON() as { account_type?: string; onboarding_completed?: boolean };
         if (typeof body.onboarding_completed === 'boolean') {
@@ -164,7 +164,7 @@ test.describe('Couple onboarding', () => {
     await seedAuthSession(page);
     await mockCommonAuthenticatedRoutes(page);
 
-    await page.route('**/api/account/profile', async (route) => {
+    await page.route('**/api/account/profile*', async (route) => {
       await route.fulfill({
         json: {
           profile: {
@@ -186,7 +186,7 @@ test.describe('Couple onboarding', () => {
 
     let onboardingCompleted = false;
 
-    await page.route('**/api/account/profile', async (route) => {
+    await page.route('**/api/account/profile*', async (route) => {
       if (route.request().method() === 'PATCH') {
         onboardingCompleted = true;
         await route.fulfill({

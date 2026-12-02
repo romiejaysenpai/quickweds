@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "generator": "OpenAI built-in imagegen",
+  "description": "Image materials, nine-slice frames and paper edge masks for wedding invitations. Text, monograms, responsive layout and controls remain editable.",
+  "assets": [
+    {
+      "asset": "gildedFrame",
+      "src": "/templates/elements/finishes/frame-gilded-v1.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 93120,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A square antique gold wedding invitation border: extremely fine double gilt rules with small tasteful acanthus scroll ornaments at the four corners, realistic engraved gold foil. ALL artwork is confined to the outermost 12 percent of the square. The central 76 percent is completely empty transparent alpha. Full four-sided frame visible, square corners, clean straight repeating edge sections, consistent narrow border, no shadow outside the frame. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Genuinely transparent alpha in all empty areas; no pale background haze.",
+      "editPrompts": []
+    },
+    {
+      "asset": "decoFrame",
+      "src": "/templates/elements/finishes/frame-deco-v1.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 120848,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A square 1920s Art Deco wedding invitation border in pale antique gold foil: slender double rules and restrained stepped geometric corner details. ALL artwork confined to outermost 12 percent. Central 76 percent completely transparent alpha. Exact square, straight repeating edges, four complete corners, understated geometric engraving. No shadow. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Genuinely transparent alpha in all empty areas; no pale background haze.",
+      "editPrompts": []
+    },
+    {
+      "asset": "inkFrame",
+      "src": "/templates/elements/finishes/frame-ink-v1.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 60186,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A square vintage stationery border drawn in fine charcoal ink on transparency: delicate double hairlines and tiny curved corner flourishes. ALL artwork confined to outermost 12 percent, central 76 percent fully transparent alpha. Four complete square corners, straight repeating edges, quiet elegant hand engraving, no paper or shadow. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Genuinely transparent alpha in all empty areas; no pale background haze.",
+      "editPrompts": []
+    },
+    {
+      "asset": "silk",
+      "src": "/templates/elements/finishes/silk-texture-v1.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 40614,
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A seamless tileable macro photograph of ivory silk satin, soft broad fabric folds and quiet natural woven sheen. Even diffuse lighting, very low contrast neutral warm white and light grey only. Edge-to-edge textile material, no objects, no hard stripes, no vignette, no dramatic shadows. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Render only the specified edge-to-edge material.",
+      "editPrompts": []
+    },
+    {
+      "asset": "linen",
+      "src": "/templates/elements/finishes/linen-texture-v1.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 44624,
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A seamless tileable macro photograph of fine ivory linen paper and delicate natural woven fibers, subtle crossing threads. Flat even illumination, low contrast off-white and pale grey only, edge-to-edge material, no folds, no vignette, no objects. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Render only the specified edge-to-edge material.",
+      "editPrompts": []
+    },
+    {
+      "asset": "filmGrain",
+      "src": "/templates/elements/finishes/film-grain-v1.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 8536,
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A seamless tileable macro of real fine analog photographic film grain, completely even monochrome middle grey with subtle stochastic grain. Very fine low contrast grain across the entire square. No dust scratches, no frames, no border, no vignette, no gradients, no large objects or recognizable patterns. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Render only the specified edge-to-edge material.",
+      "editPrompts": []
+    },
+    {
+      "asset": "stripedCotton",
+      "src": "/templates/elements/finishes/striped-cotton-v1.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 44190,
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A seamless tileable macro photograph of fine woven cotton with broad alternating white and very pale grey vertical stripes, four equal-width vertical stripes across a square. Fine textile fibers visible, perfectly flat overhead, quiet low contrast, no folds, no shadows, no border. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Render only the specified edge-to-edge material.",
+      "editPrompts": []
+    },
+    {
+      "asset": "decoPattern",
+      "src": "/templates/elements/finishes/deco-pattern-v1.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 246210,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A seamless repeating tile of delicate antique gold Art Deco fan-shaped linework on true transparent alpha. Fine engraved gold lines, evenly spaced ornamental fans, understated small-scale geometric textile motif. No background, no paper, no glow, no shading rectangle. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Genuinely transparent alpha in all empty areas; no pale background haze.",
+      "editPrompts": []
+    },
+    {
+      "asset": "filmPerforations",
+      "src": "/templates/elements/finishes/film-perforations-v1.webp",
+      "width": 640,
+      "height": 80,
+      "bytes": 4336,
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A straight horizontal strip of authentic black 35mm film material with one evenly aligned row of eight rectangular rounded perforation holes showing neutral warm ivory through them. Tight macro flat view, even light, one row only, each hole identical spacing, horizontal continuation suitable for repeating. The strip fills a wide canvas. No writing, no numbers, no frame image, no drop shadow. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Render only the specified edge-to-edge material.",
+      "editPrompts": []
+    },
+    {
+      "asset": "tornEdge",
+      "src": "/templates/elements/finishes/torn-edge-v1.webp",
+      "width": 1200,
+      "height": 100,
+      "bytes": 10596,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A wide horizontal ivory cotton paper edge cutout: opaque clean white paper occupies the entire lower half and has one organic naturally torn upper edge with fine visible paper fibers. The upper half above the torn boundary is completely transparent alpha. Paper extends fully to left, right and bottom canvas edges for continuous masking. Relatively straight fine natural tear, not sawtooth mountains. No shadow, no glow. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Genuinely transparent alpha in all empty areas; no pale background haze.",
+      "editPrompts": []
+    },
+    {
+      "asset": "tornSheet",
+      "src": "/templates/elements/finishes/torn-sheet-v1.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 43192,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: One rectangular blank sheet of opaque white handmade cotton paper with natural fine irregular deckled tears along ALL FOUR edges. Flat straight overhead, perfectly opaque white center, true transparent alpha outside the paper, paper fills 98 percent of canvas with only a very narrow transparent margin. Very subtle fine irregular torn edges, no holes through the center, no shadow, no glow, no background wash. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Genuinely transparent alpha in all empty areas; no pale background haze.",
+      "editPrompts": []
+    },
+    {
+      "asset": "scallopEdge",
+      "src": "/templates/elements/finishes/scallop-edge-v1.webp",
+      "width": 768,
+      "height": 80,
+      "bytes": 4914,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A wide horizontal white paper cutout with an evenly repeating row of shallow semicircular scallops along its upper edge, white opaque paper below the scallops to the entire bottom of canvas, true transparent alpha above. Twelve identical little scallops across width, flat straight view, clean fine paper edges, edge-to-edge repeatable horizontal trim. No shadow, no border drawing, no glow. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Genuinely transparent alpha in all empty areas; no pale background haze.",
+      "editPrompts": []
+    },
+    {
+      "asset": "laceEdge",
+      "src": "/templates/elements/finishes/lace-edge-v1.webp",
+      "width": 768,
+      "height": 100,
+      "bytes": 73188,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A straight horizontal strip of delicate ivory embroidered lace trim, repeating small floral loops and fine thread stitches, detailed realistic fibers, flat overhead view. The strip extends fully from left to right with repeatable ends. True transparent alpha around and through all lace openings. No shadow, no glow, no paper or rectangular background. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Genuinely transparent alpha in all empty areas; no pale background haze.",
+      "editPrompts": []
+    },
+    {
+      "asset": "envelopeFlap",
+      "src": "/templates/elements/finishes/envelope-flap-v1.webp",
+      "width": 960,
+      "height": 400,
+      "bytes": 48574,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A single wide blank ivory paper envelope flap cutout, flat top edge spanning the entire width, vertical sides reach halfway down then slope toward a single central downward point at the bottom. Symmetrical pentagonal envelope fold shape. Opaque ivory paper, subtle real paper fibers and a fine crease near the upper edge, true transparent alpha outside the flap, tightly framed, no shadows, no glow, no envelope underneath. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Genuinely transparent alpha in all empty areas; no pale background haze.",
+      "editPrompts": []
+    },
+    {
+      "asset": "grid",
+      "src": "/templates/elements/finishes/architectural-grid-v1.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 27710,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: reusable image material or decorative border for a wedding invitation website. Primary request: A square seamless transparent overlay containing only four by four equal square cells of extremely fine grey graphite grid ruling. Quiet elegant architect's stationery grid, slight natural ink texture but geometrically straight lines. True transparent alpha between all lines, no paper, no background, no border, no shading, no glow. Constraints: no letters, text, numbers, logos, watermarks, names, dates, people or invitation mockups. Preserve the specified empty space and composition. Genuinely transparent alpha in all empty areas; no pale background haze.",
+      "editPrompts": []
+    }
+  ]
+}

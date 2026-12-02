@@ -1,0 +1,96 @@
+/* Shared section grammar. Covers retain their original art direction; saved
+   builder choices and reference stationery keep precedence over these defaults. */
+.wedding-page[data-design-family] {
+  --chapter-radius: 8px;
+  --chapter-border: 1px;
+  --chapter-line: solid;
+  --chapter-shadow: 0 6px 24px #30282008;
+  --chapter-media-radius: 4px;
+  --chapter-media-mat: 4px;
+  --chapter-edge: solid;
+  --chapter-edge-width: 1px;
+  --chapter-space: clamp(3rem, 6vw, 5.5rem);
+}
+.wedding-page[data-design-family='letter'] { --chapter-radius: 3px 14px 3px 3px; --chapter-media-radius: 2px; --chapter-edge: double; --chapter-edge-width: 3px; }
+.wedding-page[data-design-family='ribbon'] { --chapter-radius: 18px 18px 6px 6px; --chapter-media-radius: 12px; --chapter-shadow: 0 8px 28px #6c40400a; }
+.wedding-page[data-design-family='botanical'] { --chapter-radius: 24px 24px 6px 6px; --chapter-media-radius: 24px 24px 4px 4px; --chapter-edge: none; }
+.wedding-page[data-design-family='floral'] { --chapter-radius: 16px 4px 16px 4px; --chapter-media-radius: 12px; --chapter-edge: none; }
+.wedding-page[data-design-family='coastal'] { --chapter-radius: 28px 28px 8px 8px; --chapter-media-radius: 20px; --chapter-media-mat: 6px; --chapter-edge: dotted; }
+.wedding-page[data-design-family='organic'] { --chapter-radius: 3px; --chapter-media-radius: 2px; --chapter-edge: dashed; --chapter-shadow: 0 5px 18px #593f2610; }
+.wedding-page[data-design-family='gilded'] { --chapter-radius: 2px; --chapter-border: 3px; --chapter-line: double; --chapter-media-mat: 3px; --chapter-media-radius: 2px; --chapter-edge: double; --chapter-edge-width: 3px; }
+.wedding-page[data-design-family='editorial'] { --chapter-radius: 0px; --chapter-shadow: none; --chapter-media-radius: 0px; --chapter-media-mat: 1px; }
+.wedding-page[data-design-family='minimal'] { --chapter-radius: 2px; --chapter-shadow: none; --chapter-media-radius: 2px; --chapter-media-mat: 1px; --chapter-edge: none; }
+.wedding-page[data-design-family='cinema'] { --chapter-radius: 3px; --chapter-shadow: none; --chapter-media-radius: 2px; --chapter-media-mat: 6px; }
+.wedding-page[data-design-family='nocturne'] { --chapter-radius: 16px; --chapter-media-radius: 10px; --chapter-media-mat: 2px; --chapter-shadow: none; --chapter-edge: none; }
+.wedding-page[data-design-family='landscape'] { --chapter-radius: 4px; --chapter-media-radius: 3px; --chapter-shadow: none; --chapter-edge: none; }
+.wedding-page[data-design-family='ceremonial'] { --chapter-radius: 20px 20px 3px 3px; --chapter-media-radius: 18px 18px 3px 3px; --chapter-edge: double; --chapter-edge-width: 3px; }
+.wedding-page[data-design-family='architectural'] { --chapter-radius: 0px; --chapter-shadow: none; --chapter-media-radius: 0px; --chapter-media-mat: 2px; }
+.wedding-page[data-design-family='functional'] { --chapter-radius: 8px; --chapter-media-radius: 6px; --chapter-shadow: none; --chapter-space: clamp(2.5rem, 5vw, 4rem); --chapter-edge: none; }
+
+.wedding-page[data-design-family] [data-wedding-section] { padding-block: var(--chapter-space); }
+.wedding-page[data-design-family] [data-wedding-section='CountdownTimer'] { padding-block: clamp(2.25rem, 4vw, 3.5rem); }
+.wedding-page[data-design-family]:not([data-invitation-style]) [data-wedding-section] {
+  border-block-start: var(--chapter-edge-width) var(--chapter-edge) color-mix(in srgb, var(--builder-border) 60%, transparent);
+}
+.wedding-page[data-design-family]:not([data-invitation-style]):is(:not([data-builder-card]), [data-builder-card='default']) .wedding-family-card:not([data-wedding-media-frame]) {
+  border-radius: var(--chapter-radius);
+  border: var(--chapter-border) var(--chapter-line) color-mix(in srgb, var(--builder-link) 24%, var(--builder-paper));
+  background: color-mix(in srgb, var(--builder-paper) 96%, var(--primary));
+  box-shadow: var(--chapter-shadow);
+  backdrop-filter: none;
+}
+.wedding-page[data-design-family]:not([data-invitation-style]):is([data-design-family='editorial'], [data-design-family='architectural']):is(:not([data-builder-card]), [data-builder-card='default']) .wedding-family-card {
+  border-inline-width: 0;
+  background: transparent;
+}
+/* Apply the same mat to story photography, gallery buttons and the video shell. */
+.wedding-page[data-design-family]:not([data-invitation-style]) :is(.wedding-family-image, [data-wedding-media-frame]) {
+  border-radius: var(--chapter-media-radius);
+  border: var(--chapter-media-mat) solid var(--builder-paper);
+  box-shadow: var(--chapter-shadow);
+}
+.wedding-page[data-design-family]:not([data-invitation-style]) [data-wedding-media-frame] > div { border-radius: inherit; }
+.wedding-page[data-design-family] [data-wedding-section='entourage'] img:not([aria-hidden]) { border-radius: var(--chapter-media-radius); }
+.wedding-page[data-design-family] [data-entourage-rule] { display: none; }
+
+/* Ornament controls remain authoritative. Only untouched template defaults are
+   quieted around forms and minor chapters; explicit accents stay visible. */
+.wedding-page[data-design-family] :is([data-wedding-section='faq'], [data-wedding-section='rsvp'], [data-wedding-section='gift'], [data-wedding-footer]) [data-decoration-source='template']:is([data-section-ornament^='corner'], [data-section-ornament='card-seal']) { display: none; }
+.wedding-page[data-design-family] [data-wedding-section='details'] [data-decoration-source='template'][data-section-ornament='corner-bottom-left'] { display: none; }
+.wedding-page:is([data-design-family='minimal'], [data-design-family='editorial'], [data-design-family='landscape'], [data-design-family='architectural'], [data-design-family='functional']) [data-decoration-source='template']:is([data-section-ornament^='corner'], [data-section-ornament='header-crest'], [data-section-ornament='card-seal']) { display: none; }
+.wedding-page[data-design-family] [data-wedding-footer] [data-decoration-source='template'][data-section-ornament='header-crest'] { display: none; }
+.wedding-page[data-design-family] [data-wedding-section='rsvp'] [aria-hidden='true'][class*='inset-3'] { display: none; }
+
+.wedding-page[data-design-family] [data-guestbook-paper] { box-shadow: none; }
+.wedding-page[data-design-family]:is(:not([data-builder-card]), [data-builder-card='default']) [data-gift-list] {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding-inline: 0;
+  border-radius: 0 !important;
+}
+.wedding-page[data-design-family] [data-gift-list] [data-wedding-control='secondary'] {
+  border-inline-width: 0;
+  border-top-width: 0;
+  border-bottom-width: 1px;
+  border-radius: 0;
+  background: transparent;
+  padding-inline: .25rem;
+}
+.wedding-page[data-design-family]:not([data-invitation-style]):is(:not([data-builder-card]), [data-builder-card='default']) [data-guestbook-paper] { border-inline: 0; border-radius: 0; background: transparent; }
+.wedding-page[data-design-family] [data-wedding-section='faq'] details { padding-block: 1.1rem; }
+.wedding-page[data-design-family] [data-wedding-section='faq'] [data-section-ornament='divider'] { margin-top: 1.25rem; }
+.wedding-page[data-design-family] .wedding-signature-content { border-top: var(--chapter-edge-width) var(--chapter-edge) color-mix(in srgb, currentColor 18%, transparent); padding-top: 1.5rem; }
+.wedding-page[data-design-family='organic'] .wedding-signature-content { border-top: 0; background: url('/templates/elements/finishes/torn-edge-v1.webp') top center / 100% 8px no-repeat; padding-top: 2rem; }
+.wedding-page[data-design-family='ribbon'] .wedding-signature-content { border-top: 0; background: url('/templates/elements/finishes/lace-edge-v1.webp') top center / auto 8px repeat-x; padding-top: 2rem; }
+
+.wedding-page[data-design-family] .wedding-venue-chapter { display: grid; }
+@media (min-width: 1024px) {
+  .wedding-page[data-design-family] .wedding-venue-chapter:has(> section + section) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; max-width: 80rem; margin-inline: auto; }
+  .wedding-page[data-design-family] .wedding-venue-chapter:has(> section + section) h2 { font-size: clamp(1.75rem, 2.5vw, 2.5rem); }
+}
+@media (max-width: 639px) {
+  .wedding-page[data-design-family] [data-wedding-section='details'] [data-wedding-card] { padding: 1.25rem; }
+  .wedding-page[data-design-family] [data-attire-group] { padding: 1rem; }
+  .wedding-page[data-design-family] .wedding-venue-chapter > section + section { padding-top: 2rem; border-top: 0; }
+}

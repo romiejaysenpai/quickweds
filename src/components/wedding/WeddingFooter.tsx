@@ -10,12 +10,8 @@ import type { Wedding } from '@/types/wedding';
 import { SectionTemplateElement } from './SectionTemplateElement';
 
 const FOOTER_LINK_CANDIDATES = [
-    { id: 'bio', label: 'Story' },
     { id: 'details', label: 'Details' },
-    { id: 'timeline', label: 'Schedule' },
-    { id: 'attire', label: 'Attire' },
     { id: 'gallery', label: 'Gallery' },
-    { id: 'gift', label: 'Registry' },
     { id: 'rsvp', label: 'RSVP' },
 ];
 
@@ -116,13 +112,15 @@ export default function WeddingFooter({ wedding }: { wedding: Wedding }) {
     return (
         <footer
             data-wedding-footer="true"
-            className={`wedding-signature relative overflow-x-clip px-6 pb-28 pt-16 text-center md:pb-16 md:pt-20 ${visual.sectionClass}`}
+            className={`wedding-signature relative overflow-x-clip px-6 pb-24 pt-10 text-center md:pb-12 md:pt-14 ${visual.sectionClass}`}
             style={visual.sectionStyle}
         >
-            <div className="mx-auto max-w-2xl border-t border-current/15 pt-14">
-                <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="divider" className="mb-7" />
+            <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="corner-top-right" />
+            <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="corner-bottom-left" />
+            <div className="relative z-10 mx-auto max-w-2xl wedding-signature-content">
+                <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="divider" className="mb-5" />
 
-                {showMonogram && (
+                {showMonogram ? (
                     <MonogramMark
                         initials={wedding.logo_initials}
                         brideName={wedding.bride_name}
@@ -132,23 +130,25 @@ export default function WeddingFooter({ wedding }: { wedding: Wedding }) {
                         fontFamily={wedding.logo_font ? `var(--font-${wedding.logo_font.toLowerCase()}, var(--font-serif))` : undefined}
                         color={wedding.logo_color}
                         motifColor={wedding.motif_color}
-                        size="md"
-                        className="mx-auto mb-6"
+                        size="sm"
+                        className="mx-auto mb-4"
                     />
+                ) : (
+                    <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="header-crest" className="mb-4" />
                 )}
 
                 <p className={`text-[11px] font-medium uppercase tracking-[0.28em] opacity-75 ${visual.bodyClass}`}>
                     {wedding.is_thank_you_mode ? 'With endless gratitude' : 'With all our love'}
                 </p>
 
-                <p className="mt-4 break-words font-serif text-3xl leading-tight sm:text-5xl">
+                <p className="mt-3 break-words font-serif text-3xl leading-tight sm:text-4xl">
                     {wedding.bride_name}{' '}
                     <span className="font-light italic opacity-75">&amp;</span>{' '}
                     {wedding.groom_name}
                 </p>
 
                 {(formattedDate || wedding.venue_name) && (
-                    <p className={`mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs uppercase tracking-[0.22em] opacity-75 ${visual.bodyClass}`}>
+                    <p className={`mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.16em] opacity-75 ${visual.bodyClass}`}>
                         {formattedDate && <span>{formattedDate}</span>}
                         {formattedDate && wedding.venue_name && <span aria-hidden="true">&middot;</span>}
                         {wedding.venue_name && <span className="break-words">{wedding.venue_name}</span>}
@@ -156,7 +156,7 @@ export default function WeddingFooter({ wedding }: { wedding: Wedding }) {
                 )}
 
                 {cleanHashtag && (
-                    <div className="mt-6 flex justify-center">
+                    <div className="mt-3 flex justify-center">
                         <button
                             data-wedding-control="quiet"
                             type="button"
@@ -180,7 +180,7 @@ export default function WeddingFooter({ wedding }: { wedding: Wedding }) {
                 )}
 
                 {availableLinks.length > 0 && (
-                    <div className="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-y border-current/10 py-4">
+                    <nav aria-label="Wedding footer" className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 border-t border-current/10 pt-2">
                         {availableLinks.map((item) => (
                             <button
                                 key={item.id}
@@ -192,10 +192,10 @@ export default function WeddingFooter({ wedding }: { wedding: Wedding }) {
                                 {item.label}
                             </button>
                         ))}
-                    </div>
+                    </nav>
                 )}
 
-                <div className="mt-8 flex flex-col items-center gap-5">
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
                     <button
                         data-wedding-control="quiet"
                         type="button"
@@ -216,6 +216,7 @@ export default function WeddingFooter({ wedding }: { wedding: Wedding }) {
                     >
                         <span className="text-[10px] uppercase tracking-[0.24em]">Crafted with</span>
                         <Image
+                            data-quickweds-brand="true"
                             src="/logo.png"
                             alt="QuickWeds"
                             width={92}

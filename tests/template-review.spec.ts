@@ -1,0 +1,56 @@
+import { expect, test } from '@playwright/test';
+import { TEMPLATES } from '../src/lib/template-catalog';
+import { TEMPLATE_REVIEW_DESIGNS } from '../src/lib/template-review';
+
+test('review gallery covers all templates and selectable styles with real mobile and desktop frames', async ({ page }) => {
+    await page.route('**/api/**', route => route.fulfill({ json: { entries: [] } }));
+    await page.goto('/templates/review');
+    await expect(page.getByRole('heading', { name: 'Template review gallery' })).toBeVisible();
+    await expect(page.getByRole('status').first()).toContainText(`${TEMPLATES.length} designs`);
+    await expect(page.locator('[data-template-review]')).toHaveCount(2);
+    await expect(page.locator('iframe')).toHaveCount(4);
+    const frame = page.frameLocator('iframe').first();
+    await expect(frame.locator('[data-attire-illustration="bridesmaids"]')).toHaveCount(1);
+    await expect(frame.locator('.wedding-page')).toHaveAttribute('inert', '');
+    await expect.poll(() => frame.locator('body').evaluate(() => innerWidth)).toBe(375);
+    await expect.poll(() => page.frameLocator('iframe').nth(1).locator('body').evaluate(() => innerWidth)).toBe(1440);
+    await expect.poll(() => frame.locator('#attire').evaluate(element => Math.abs(element.getBoundingClientRect().top - parseFloat(getComputedStyle(element).scrollMarginTop)))).toBeLessThan(2);
+    await expect.poll(() => frame.locator('#attire img').evaluateAll(images => images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
+    await expect(frame.locator('#attire h2')).toBeVisible();
+    await page.locator('[data-template-review]').first().screenshot({ path: '/tmp/qw-review-gallery-desktop.png' });
+    await page.getByLabel('Design collection').selectOption('all');
+    await expect(page.getByRole('status').first()).toContainText(`${TEMPLATE_REVIEW_DESIGNS.length} designs`);
+    await page.getByLabel('Find a design').fill('reference-62');
+    await expect(page.locator('[data-template-review]')).toHaveCount(1);
+    await page.getByLabel('Attire artwork').selectOption('filipino');
+    const referenceFrame = page.frameLocator('iframe').first();
+    await expect(referenceFrame.locator('[data-attire-artwork-style="filipino"]')).toHaveCount(4);
+    await page.getByLabel('Test long names').check();
+    await expect(referenceFrame.locator('h1')).toContainText('Isabella Maria Alexandra');
+    await page.getByLabel('Find a design').fill('no-such-template');
+    await expect(page.getByText('No matching designs.')).toBeVisible();
+});
+
+test('review gallery stays within phone width and opens a populated full preview', async ({ page, context }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.route('**/api/**', route => route.fulfill({ json: {} }));
+    await page.goto('/templates/review');
+    const mobileFrame = page.frameLocator('iframe').first();
+    await expect(mobileFrame.locator('#attire')).toBeVisible();
+    await expect.poll(() => mobileFrame.locator('body').evaluate(() => innerWidth)).toBe(375);
+    await expect.poll(() => mobileFrame.locator('#attire').evaluate(element => Math.abs(element.getBoundingClientRect().top - parseFloat(getComputedStyle(element).scrollMarginTop)))).toBeLessThan(2);
+    await expect.poll(() => mobileFrame.locator('#attire img').evaluateAll(images => images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
+    await page.locator('[data-template-review-device="desktop"]').first().scrollIntoViewIfNeeded();
+    await expect.poll(() => page.frameLocator('iframe').nth(1).locator('body').evaluate(() => innerWidth)).toBe(1440);
+    await page.locator('[data-template-review]').first().screenshot({ path: '/tmp/qw-review-gallery-mobile.png' });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
+    await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeEnabled();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await expect(page.getByRole('status').first()).toContainText('page 2');
+    const popupEvent = context.waitForEvent('page');
+    await page.getByRole('link', { name: 'Open full preview' }).first().click();
+    const popup = await popupEvent;
+    await expect(popup.locator('#attire')).toContainText('Garden formal');
+    await expect(popup.locator('.wedding-page')).toHaveAttribute('inert', '');
+    await popup.close();
+});

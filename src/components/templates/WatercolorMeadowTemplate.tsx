@@ -1,5 +1,7 @@
 'use client';
 
+import TemplateIllustration from './TemplateIllustration';
+
 import nativeStyles from './NativeTemplate.module.css';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import { toSafeHttpUrl } from '@/lib/url-safety';
@@ -19,49 +21,11 @@ import {
 import type { TemplateProps } from '@/types/wedding';
 
 function FlyingSwallows({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 100 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M10 25C15 15 25 15 30 20C35 15 45 15 50 25C40 22 30 25 30 35C30 25 20 22 10 25Z"
-        fill="var(--native-accent)"
-        opacity="0.75"
-      />
-      <path
-        d="M60 15C63 8 70 8 74 12C78 8 85 8 88 15C81 13 74 15 74 22C74 15 67 13 60 15Z"
-        fill="var(--native-accent)"
-        opacity="0.6"
-      />
-    </svg>
-  );
+  return <TemplateIllustration asset="swallows" mode="mask" color="var(--native-accent)" className={className} />;
 }
 
 function PineTreesSilhouette({ className = '' }: { className?: string }) {
-  return (
-    <div className={`flex w-full justify-center overflow-hidden ${className}`} aria-hidden="true">
-      <svg
-        viewBox="0 0 800 120"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="h-auto w-full text-[var(--native-ink)]"
-      >
-        <path
-          d="M0 120L40 80L80 120M70 120L110 65L150 120M130 120L180 50L230 120M220 120L260 75L300 120M290 120L340 55L390 120M370 120L420 40L470 120M460 120L510 60L560 120M540 120L590 70L640 120M630 120L680 45L730 120M710 120L760 75L800 120V120H0Z"
-          fill="currentColor"
-          fillOpacity="0.85"
-        />
-        <path
-          d="M30 120L70 90L110 120M170 120L210 70L250 120M330 120L380 70L430 120M490 120L540 75L590 120M670 120L710 80L750 120H800V120H0Z"
-          fill="var(--native-accent)"
-        />
-      </svg>
-    </div>
-  );
+  return <TemplateIllustration asset="pineTreeline" className={`w-full ${className}`} />;
 }
 
 export default function WatercolorMeadowTemplate({ wedding, gallery, isExpired }: TemplateProps) {

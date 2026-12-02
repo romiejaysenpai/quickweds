@@ -74,8 +74,9 @@ for (const width of [390, 1440]) {
       const more = page.getByRole('button', { name: 'More', exact: true });
       await page.locator('#details').scrollIntoViewIfNeeded();
       await more.click();
-      await expect(page.locator('#wedding-navigation-more')).toBeVisible();
-      await expectToken(page.locator('#wedding-navigation-more'), 'color', '--invitation-ink');
+      const menu = page.locator(width >= 1024 ? '#wedding-navigation-desktop-more' : '#wedding-navigation-more');
+      await expect(menu).toBeVisible();
+      await expectToken(menu, 'color', '--invitation-ink');
       await more.press('Escape');
       await expect(more).toBeFocused();
 
@@ -112,7 +113,7 @@ test('themed RSVP retains submission and success state', async ({ page }) => {
   await page.route('**/api/analytics/track', route => route.fulfill({ json: { ok: true } }));
   const form = page.locator('#rsvp');
   await form.getByPlaceholder('Enter your full name').fill('Theme Test Guest');
-  await form.getByPlaceholder('For your RSVP confirmation').fill('theme-test@example.com');
+  await form.locator('input[type="email"]').fill('theme-test@example.com');
   await form.getByRole('button', { name: 'Submit RSVP', exact: true }).click();
   const success = form.getByRole('heading', { name: 'Thank You!' });
   await expect(success).toBeVisible();
@@ -147,7 +148,7 @@ test('selected title treatments and card settings apply across native and shared
     await expectToken(card, 'backgroundColor', '--invitation-subtle');
     await expect(page.locator(`#${id}`)).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   }
-  const logo = page.locator('[data-wedding-footer] img');
+  const logo = page.locator('[data-wedding-footer] [data-quickweds-brand]');
   await expect(logo).toHaveCSS('filter', 'grayscale(1) brightness(0.3)');
   expect(await logo.evaluate(element => getComputedStyle(element).filter)).not.toContain('invert');
 
@@ -173,7 +174,9 @@ for (const baroqueMotif of [undefined, '#f4e9bf']) {
     });
     const program = page.locator('#timeline');
     const backgrounds = await program.evaluate(element => {
-      const colors = getComputedStyle(element).backgroundImage.match(/(?:rgba?|color)\([^)]*\)|#[0-9a-f]{6}/gi) || [];
+      const style = getComputedStyle(element);
+      // The silk is a local image over a dark solid base rather than a gradient.
+      const colors = [style.backgroundColor];
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = 1;
       const context = canvas.getContext('2d')!;
@@ -186,12 +189,13 @@ for (const baroqueMotif of [undefined, '#f4e9bf']) {
       });
     });
     expect(backgrounds.length).toBeGreaterThan(0);
+    await expect(program).toHaveCSS('background-image', /url\(/);
     for (const selector of ['li p', 'li time']) {
       const text = program.locator(selector).first();
       const color = await text.evaluate(element => getComputedStyle(element).color);
       await expect(text).toHaveCSS('color', 'rgb(255, 250, 240)');
       for (const background of backgrounds) expect(contrast(color, background), `${selector} against silk stop ${background}`).toBeGreaterThanOrEqual(4.5);
     }
-    await expect(page.locator('[data-wedding-footer] img')).toHaveCSS('filter', 'grayscale(1) brightness(0.3)');
+    await expect(page.locator('[data-wedding-footer] [data-quickweds-brand]')).toHaveCSS('filter', 'grayscale(1) brightness(0.3)');
   });
 }

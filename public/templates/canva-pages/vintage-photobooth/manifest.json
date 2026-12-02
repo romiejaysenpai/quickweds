@@ -1,0 +1,7 @@
+{
+  "id": "vintage-photobooth",
+  "assets": [
+    "/templates/canva-pages/vintage-photobooth/envelope.webp",
+    "/templates/canva-pages/vintage-photobooth/invitation-frame.webp"
+  ]
+}

@@ -12,6 +12,7 @@ import {
     GallerySection,
     GiftSection,
     AttireSection,
+    SectionTemplateElement,
 } from '../wedding';
 import {
     formatWeddingDate,
@@ -47,6 +48,7 @@ export default function UrbanTemplate({ wedding, gallery, isExpired }: TemplateP
             }}
         >
             <section className="min-h-screen py-20 flex bg-black relative group overflow-hidden text-white">
+                <SectionTemplateElement wedding={wedding} isDark placement="corner-top-right" />
                 <motion.div
                     initial={false}
                     animate={{ scale: 1, opacity: 0.55 }}
@@ -57,7 +59,7 @@ export default function UrbanTemplate({ wedding, gallery, isExpired }: TemplateP
                         gallery={gallery}
                         src={heroImage}
                         dark
-                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.celestialAstrolabe}
+                        ornamentSrc={TEMPLATE_ELEMENT_ASSETS.urbanSkyline}
                         className="h-full w-full"
                         imgClassName="grayscale brightness-50 group-hover:scale-105 transition-transform duration-[10s]"
                     />
