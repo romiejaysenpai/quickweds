@@ -57,12 +57,8 @@ const newFeaturesImageUrl = 'https://jioouyzzitvtlpzqqbkz.supabase.co/storage/v1
 
 import { landingTemplatePreviews } from '@/lib/landing-templates';
 import { CANVA_WEDDING_DESIGNS } from '@/lib/canva-wedding-designs';
+import { featuredWeddingDesigns } from '@/lib/featured-wedding-designs';
 import { templateMatchesFilter, type TemplateFilter } from '@/lib/template-catalog';
-
-const featuredCanvaIds = ['amalfi-limoni', 'wedding-gazette', 'villa-toscana', 'midnight-velvet'] as const;
-const featuredCanvaDesigns = featuredCanvaIds
-  .map((id) => CANVA_WEDDING_DESIGNS.find((design) => design.id === id))
-  .filter((design): design is (typeof CANVA_WEDDING_DESIGNS)[number] => Boolean(design));
 
 const featureCards = [
   {
@@ -1554,7 +1550,7 @@ export default function Home({ initialReviews }: { initialReviews?: AppReview[] 
                 </div>
 
                 <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-                  {featuredCanvaDesigns.map((design) => (
+                  {featuredWeddingDesigns.map((design) => (
                     <Link
                       key={design.id}
                       href={`/preview/canva/${design.id}#envelope`}

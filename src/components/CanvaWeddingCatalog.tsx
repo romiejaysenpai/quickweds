@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { CANVA_WEDDING_DESIGNS, type CanvaWeddingDesign } from '@/lib/canva-wedding-designs';
+import { catalogWeddingDesigns } from '@/lib/featured-wedding-designs';
 
 type FilterId = 'all' | 'botanical' | 'luxury' | 'destination' | 'editorial';
 
@@ -36,8 +37,8 @@ const WITHOUT_ENVELOPE = new Set([
 export default function CanvaWeddingCatalog() {
     const [activeFilter, setActiveFilter] = useState<FilterId>('all');
     const visibleDesigns = activeFilter === 'all'
-        ? CANVA_WEDDING_DESIGNS
-        : CANVA_WEDDING_DESIGNS.filter(design => categoryForDesign(design) === activeFilter);
+        ? catalogWeddingDesigns
+        : catalogWeddingDesigns.filter(design => categoryForDesign(design) === activeFilter);
 
     return <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
         <Link href="/templates" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">All template collections</Link>

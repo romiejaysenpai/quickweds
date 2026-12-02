@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { landingTemplatePreviews } from '@/lib/landing-templates';
 import { CANVA_WEDDING_DESIGNS } from '@/lib/canva-wedding-designs';
+import { catalogWeddingDesigns } from '@/lib/featured-wedding-designs';
 import { templateMatchesFilter, type TemplateFilter } from '@/lib/template-catalog';
 import {
   buildBreadcrumbJsonLd,
@@ -35,7 +36,7 @@ export default function TemplatesPage() {
   const [selectedFilter, setSelectedFilter] = useState<TemplateFilter>('all');
   const [showAllCanva, setShowAllCanva] = useState(false);
 
-  const visibleCanvaDesigns = showAllCanva ? CANVA_WEDDING_DESIGNS : CANVA_WEDDING_DESIGNS.slice(0, 8);
+  const visibleCanvaDesigns = showAllCanva ? catalogWeddingDesigns : catalogWeddingDesigns.slice(0, 8);
   const filteredTemplates = landingTemplatePreviews.filter((t) =>
     templateMatchesFilter(t.id, selectedFilter)
   );
