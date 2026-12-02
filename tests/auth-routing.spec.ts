@@ -29,11 +29,11 @@ test.describe('post-login routing', () => {
         }, '/builder')).toBe('/onboarding/account-type?next=%2Fbuilder');
     });
 
-    test('sends a legacy user without account type to onboarding', () => {
+    test('sends a legacy wedding owner without account type to the dashboard', () => {
         expect(getPostLoginRedirect({
             user_id: 'legacy-user', account_type: null, onboarding_completed: false,
             has_weddings: true, dashboard_path: '/dashboard/wedding-1',
-        }, '/builder')).toBe('/onboarding/account-type?next=%2Fbuilder');
+        }, '/builder')).toBe('/dashboard');
     });
 
     test('sends a returning couple without weddings to the welcome dashboard', () => {

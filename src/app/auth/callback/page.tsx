@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { Loader2 } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
-import { getClientAccountProfileForIntent, getClientAdminStatus, getPostLoginRedirect, getRoleAwareRedirect, getSafeAppPath } from '@/lib/account';
+import { getClientAccountProfileForIntent, getClientAdminStatus, getPostLoginRedirect, getSafeAppPath } from '@/lib/account';
 import { clearLocalSupabaseSession, getSafeSupabaseSession, isInvalidRefreshTokenError } from '@/lib/supabase-auth';
 import { invalidateSessionCache } from '@/lib/session-cache';
 
@@ -82,12 +82,9 @@ export default function AuthCallbackPage() {
                 }
 
                 const profile = await getClientAccountProfileForIntent(token, safeNext);
-                if (safeNext !== '/dashboard' && profile?.account_type) {
-                    return getRoleAwareRedirect(profile.account_type, safeNext);
-                }
                 return getPostLoginRedirect(profile, safeNext);
             } catch {
-                return safeNext;
+                return '/dashboard';
             }
         };
 

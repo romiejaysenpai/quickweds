@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Mail, Lock, ArrowRight, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getPublicRedirectUrl } from '@/lib/site-url';
-import { getClientAccountProfileForIntent, getClientAdminStatus, getPostLoginRedirect, getRoleAwareRedirect, getSafeAppPath } from '@/lib/account';
+import { getClientAccountProfileForIntent, getClientAdminStatus, getPostLoginRedirect, getSafeAppPath } from '@/lib/account';
 
 const AUTH_ERROR_MESSAGES: Record<string, string> = {
     'exchange-failed': 'Google sign in could not be completed. Please try again from this page.',
@@ -47,13 +47,10 @@ export default function LoginPage() {
 
         try {
             const profile = await getClientAccountProfileForIntent(token, safeNext);
-            if (safeNext !== '/dashboard' && profile?.account_type) {
-                return getRoleAwareRedirect(profile.account_type, safeNext);
-            }
             return getPostLoginRedirect(profile, safeNext);
         } catch {
-            // Gracefully degrade — if account profile table is missing, go to requested safe path
-            return safeNext;
+            // Let the dashboard retry loading the account instead of opening a new builder.
+            return '/dashboard';
         }
     };
 
