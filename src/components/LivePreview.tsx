@@ -219,55 +219,64 @@ function LivePreview({
         };
     }, [sendUpdate]);
 
+    if (isMobileView) {
+        return (
+            <div className="relative h-full w-full overflow-hidden bg-white">
+                <iframe
+                    ref={iframeRef}
+                    src={`/preview?preview=${encodeURIComponent(previewInstanceId)}`}
+                    allow="clipboard-write"
+                    onLoad={syncAfterFrameLoad}
+                    className="block h-full w-full border-0"
+                    title="Live Preview"
+                />
+            </div>
+        );
+    }
+
     return (
-        <div className={`relative overflow-hidden ${isMobileView ? '' : 'rounded-[2rem] border border-white/60 bg-[linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,248,244,0.72))] p-4 shadow-[0_30px_90px_rgba(58,42,45,0.12)] backdrop-blur-sm'}`}>
-            {!isMobileView && (
-                <>
-                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-                    <div className="absolute -left-12 top-8 h-32 w-32 rounded-full bg-primary/10 blur-3xl" />
-                    <div className="absolute -right-12 bottom-8 h-32 w-32 rounded-full bg-accent/10 blur-3xl" />
-                    <div className="mb-4 flex items-center justify-between gap-2 px-1">
-                        <div>
-                            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-text-secondary/60">Live Preview</p>
-                            <p className="mt-1 text-sm font-semibold text-foreground">{templateMeta.name}</p>
-                            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-text-secondary/50">{getTemplateStyleLabel(formData.templateStyle)}</p>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    iframeRef.current?.contentWindow?.postMessage(
-                                        { type: 'REPLAY_ENTRANCE' },
-                                        window.location.origin
-                                    );
-                                }}
-                                title="Replay the opening envelope / entrance door animation"
-                                className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-3 py-1.5 text-[11px] font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-white hover:text-primary active:scale-95"
-                            >
-                                <MailOpen className="h-3.5 w-3.5 text-primary" />
-                                <span>Opening Card</span>
-                            </button>
-                            <a
-                                href={`/preview?preview=${encodeURIComponent(previewInstanceId)}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                title="Open full desktop preview in new tab"
-                                className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-3 py-1.5 text-[11px] font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-white hover:text-primary active:scale-95"
-                            >
-                                <Monitor className="h-3.5 w-3.5 text-primary" />
-                                <span>Desktop View</span>
-                                <ExternalLink className="h-3 w-3 text-text-secondary/60" />
-                            </a>
-                            <span className="hidden 2xl:inline-block rounded-full border border-primary/15 bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-primary shadow-sm">{templateMeta.eyebrow}</span>
-                        </div>
-                    </div>
-                </>
-            )}
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/60 bg-[linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,248,244,0.72))] p-4 shadow-[0_30px_90px_rgba(58,42,45,0.12)] backdrop-blur-sm">
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+            <div className="absolute -left-12 top-8 h-32 w-32 rounded-full bg-primary/10 blur-3xl" />
+            <div className="absolute -right-12 bottom-8 h-32 w-32 rounded-full bg-accent/10 blur-3xl" />
+            <div className="mb-4 flex items-center justify-between gap-2 px-1">
+                <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-text-secondary/60">Live Preview</p>
+                    <p className="mt-1 text-sm font-semibold text-foreground">{templateMeta.name}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-text-secondary/50">{getTemplateStyleLabel(formData.templateStyle)}</p>
+                </div>
+                <div className="flex items-center gap-2">
+                    <button
+                        type="button"
+                        onClick={() => {
+                            iframeRef.current?.contentWindow?.postMessage(
+                                { type: 'REPLAY_ENTRANCE' },
+                                window.location.origin
+                            );
+                        }}
+                        title="Replay the opening envelope / entrance door animation"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-3 py-1.5 text-[11px] font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-white hover:text-primary active:scale-95"
+                    >
+                        <MailOpen className="h-3.5 w-3.5 text-primary" />
+                        <span>Opening Card</span>
+                    </button>
+                    <a
+                        href={`/preview?preview=${encodeURIComponent(previewInstanceId)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Open full desktop preview in new tab"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-3 py-1.5 text-[11px] font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-white hover:text-primary active:scale-95"
+                    >
+                        <Monitor className="h-3.5 w-3.5 text-primary" />
+                        <span>Desktop View</span>
+                        <ExternalLink className="h-3 w-3 text-text-secondary/60" />
+                    </a>
+                    <span className="hidden 2xl:inline-block rounded-full border border-primary/15 bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-primary shadow-sm">{templateMeta.eyebrow}</span>
+                </div>
+            </div>
 
             <div
-                className={`relative mx-auto overflow-hidden border-[#171717] bg-[#111111] shadow-[0_35px_80px_rgba(0,0,0,0.35)] transition-all duration-300 w-full max-w-[360px] rounded-[2.5rem] border-[8px] ${
-                    isMobileView ? 'h-[620px]' : 'h-[640px]'
-                }`}
+                className="relative mx-auto overflow-hidden border-[#171717] bg-[#111111] shadow-[0_35px_80px_rgba(0,0,0,0.35)] transition-all duration-300 w-full max-w-[360px] rounded-[2.5rem] border-[8px] h-[640px]"
             >
                 <div className="absolute left-1/2 top-0 z-30 h-7 w-36 -translate-x-1/2 rounded-b-[1.4rem] bg-black" />
                 <div className="absolute inset-[3px] overflow-hidden bg-white rounded-[2.1rem]">

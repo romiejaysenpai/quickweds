@@ -598,12 +598,32 @@ export default function BuilderForm() {
 
     useEffect(() => {
         const mediaQuery = window.matchMedia('(min-width: 1024px)');
-        const updatePreviewMode = () => setIsDesktopPreview(mediaQuery.matches);
+        const updatePreviewMode = () => {
+            setIsDesktopPreview(mediaQuery.matches);
+            if (mediaQuery.matches) setIsPreviewModalOpen(false);
+        };
 
         updatePreviewMode();
         mediaQuery.addEventListener('change', updatePreviewMode);
         return () => mediaQuery.removeEventListener('change', updatePreviewMode);
     }, []);
+
+    useEffect(() => {
+        if (!isPreviewModalOpen || isDesktopPreview) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setIsPreviewModalOpen(false);
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [isPreviewModalOpen, isDesktopPreview]);
 
     const toggleSection = (id: string) => {
         setExpandedSection(prev => prev === id ? null : id);
@@ -4417,25 +4437,25 @@ return (
                             initial={{ opacity: 0, y: '100%' }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: '100%' }}
-                            className="fixed inset-0 z-[100] bg-white flex flex-col"
+                            className="fixed inset-0 z-[100] flex h-[100dvh] w-full flex-col bg-white"
                         >
-                            <div className="p-4 border-b border-border flex justify-between items-center bg-white/80 backdrop-blur-md sticky top-0 z-10">
-                                <div>
-                                    <h3 className="font-bold text-foreground">Mobile Preview</h3>
-                                    <p className="text-[10px] uppercase tracking-widest text-text-secondary">Live View</p>
+                            <div className="flex shrink-0 items-center justify-between border-b border-border bg-white/95 px-4 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] backdrop-blur-md">
+                                <div className="min-w-0">
+                                    <h3 className="text-sm font-bold leading-tight text-foreground">Live Preview</h3>
+                                    <p className="text-[10px] uppercase tracking-widest text-text-secondary">Full Screen</p>
                                 </div>
                                 <button
                                     type="button"
+                                    aria-label="Close mobile preview"
                                     onClick={() => setIsPreviewModalOpen(false)}
-                                    className="w-10 h-10 rounded-full bg-neutral flex items-center justify-center text-text-secondary"
+                                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-neutral px-3 text-xs font-semibold text-foreground transition hover:bg-border/60 active:scale-95"
                                 >
-                                    <X className="w-5 h-5" />
+                                    <X className="h-4 w-4" />
+                                    <span>Close</span>
                                 </button>
                             </div>
-                            <div className="flex-1 overflow-y-auto bg-neutral p-4 no-scrollbar">
-                                <div className="max-w-sm mx-auto">
-                                    <LivePreview formData={formData} previews={previews} isMobileView hasMonogramPro={hasMonogramPro} />
-                                </div>
+                            <div className="flex-1 min-h-0 w-full overflow-hidden bg-white">
+                                <LivePreview formData={formData} previews={previews} isMobileView hasMonogramPro={hasMonogramPro} />
                             </div>
                         </motion.div>
                     )}
