@@ -15,7 +15,9 @@ const catalog = load('src/lib/template-catalog.ts', { './cinematic-invitations':
 const selection = load('src/lib/builder-design-selection.ts');
 const scenes = load('src/lib/canva-scene.ts');
 const dressCode = load('src/lib/dress-code.ts');
-const reference = load('src/lib/canva-reference-content.ts', { './dress-code': dressCode });
+const venueContent = load('src/lib/wedding-venues.ts', { './url-safety': load('src/lib/url-safety.ts') });
+const invitationContent = load('src/lib/invitation-content.ts', { './invitation-content-contracts.json': { default: JSON.parse(fs.readFileSync('src/lib/invitation-content-contracts.json', 'utf8')) } });
+const reference = load('src/lib/canva-reference-content.ts', { './invitation-content': invitationContent, './dress-code': dressCode, './wedding-venues': venueContent });
 
 test('all 60 collection designs are distinct saved styles within existing template families', () => {
     assert.equal(collection.CANVA_WEDDING_DESIGNS.length, 60);

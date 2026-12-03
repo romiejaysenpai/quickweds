@@ -1,6 +1,6 @@
 'use client';
 
-import { createElement, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, createElement, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Music2, VolumeX } from 'lucide-react';
 import RSVPForm from '@/components/RSVPForm';
 import AttireIllustration from '@/components/AttireIllustration';
@@ -9,6 +9,7 @@ import GiftSection from '@/components/wedding/GiftSection';
 import { buildSmartCalendarLinks, parseWeddingStartDateTime } from '@/components/wedding/SmartCalendar';
 import { getCinematicInvitation, type CinematicNode } from '@/lib/cinematic-invitations';
 import { cinematicBindings, cinematicSectionIds } from '@/lib/cinematic-layout';
+import { getWeddingVenues, isVenueStorageNote, type WeddingVenue } from '@/lib/wedding-venues';
 import { parseFAQItems } from '@/components/wedding/FAQSection';
 import { getAttirePalette, parseDressCodeValue } from '@/lib/dress-code';
 import { copyToClipboard } from '@/lib/client-clipboard';
@@ -18,9 +19,12 @@ import { formatWeddingDate, useCountdown } from './shared';
 import { FONT_STYLE_OVERRIDES } from '@/components/WeddingFontProvider';
 import './CinematicReference.css';
 import './CinematicInvitation.css';
+import { getSectionTitleStyle } from '@/lib/theme-engine';
+import InvitationContentSections from './InvitationContentSections';
+import { INVITATION_CONTENT_REVISION, invitationInitials, isInvitationContentNote } from '@/lib/invitation-content';
 
 type ElementNode = Exclude<CinematicNode, string>;
-type RenderContext = { text?: Record<number, string>; photo?: string; caption?: string };
+type RenderContext = { section?: string; text?: Record<number, string>; photo?: string; caption?: string; venue?: WeddingVenue };
 const reservedNotes = /^(menu|transport|travel|accommodation|welcome event|welcome date|welcome venue|welcome address|welcome time|venue note|gift note|bank code|photo captions|attire guidance|reception time|guest group|invitation wording|welcome message)$/i;
 const svgNames: Record<string, string> = { lineargradient: 'linearGradient', radialgradient: 'radialGradient', clippath: 'clipPath' };
 const colorNames: Record<string, string> = { '#2f3d2c': 'Emerald', '#a4b49a': 'Sage', '#737a46': 'Olive', '#dfcfaa': 'Champagne', '#69503d': 'Chocolate' };
@@ -62,7 +66,8 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
   const locale = language === 'en' ? 'en-GB' : language;
   const faq = useMemo(() => parseFAQItems(wedding.faq_items), [wedding.faq_items]);
   const note = (name: string) => faq.find(item => item.question.trim().toLowerCase() === name)?.answer || '';
-  const questions = faq.filter(item => !reservedNotes.test(item.question.trim()));
+  const questions = faq.filter(item => !reservedNotes.test(item.question.trim()) && !isVenueStorageNote(item.question) && !isInvitationContentNote(item.question));
+  const venues = getWeddingVenues(wedding);
   const attire = parseDressCodeValue(wedding.dress_code, design.accent);
   const palette = getAttirePalette(attire.guests).filter(Boolean);
   const chosenColor = palette.includes(selectedColor) ? selectedColor : palette[0] || design.accent;
@@ -77,10 +82,11 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
   const format = (options?: Intl.DateTimeFormatOptions) => validDate ? validDate.toLocaleDateString(locale, options || { day: 'numeric', month: 'long', year: 'numeric' }) : '';
   const hasExtraGifts = Boolean(wedding.gift_qr_image || hasList(wedding.gift_registry_links) || hasList(wedding.payment_links) || hasList(wedding.cash_funds));
   const hasGifts = Boolean(wedding.gift_account_number || hasExtraGifts);
+  const [brideInitial, groomInitial] = invitationInitials(wedding);
   const values: Record<string, string> = {
     bride: wedding.bride_name, groom: wedding.groom_name, names,
-    brideInitial: wedding.bride_name.trim()[0] || '', groomInitial: wedding.groom_name.trim()[0] || '',
-    monogram: `${wedding.bride_name.trim()[0] || ''} & ${wedding.groom_name.trim()[0] || ''}`,
+    brideInitial, groomInitial,
+    monogram: [brideInitial, groomInitial].filter(Boolean).join(' & '),
     date: format(), fullDate: format({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
     dateNumeric: validDate ? `${String(validDate.getDate()).padStart(2, '0')}.${String(validDate.getMonth() + 1).padStart(2, '0')}.${validDate.getFullYear()}` : '',
     dateDots: validDate ? `${String(validDate.getDate()).padStart(2, '0')} · ${String(validDate.getMonth() + 1).padStart(2, '0')} · ${validDate.getFullYear()}` : '',
@@ -117,7 +123,7 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
   useEffect(() => {
     const controller = new AbortController();
     setLoadError(false);
-    fetch(`/templates/cinematic/${sceneId}.json`, { signal: controller.signal }).then(response => {
+    fetch(`/templates/cinematic/${sceneId}.json?v=${INVITATION_CONTENT_REVISION}`, { signal: controller.signal }).then(response => {
       if (!response.ok) throw new Error('Invitation artwork could not load');
       return response.json();
     }).then(setTree).catch(error => { if (error.name !== 'AbortError') setLoadError(true); });
@@ -126,7 +132,7 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
   useEffect(() => {
     if (language === 'en') return;
     const controller = new AbortController();
-    fetch(`/templates/cinematic/locales/${design.slug}.json`, { signal: controller.signal }).then(r => r.ok ? r.json() : {}).then(setTranslations).catch(error => { if (error.name !== 'AbortError') setTranslations({}); });
+    fetch(`/templates/cinematic/locales/${design.slug}.json?v=${INVITATION_CONTENT_REVISION}`, { signal: controller.signal }).then(r => r.ok ? r.json() : {}).then(setTranslations).catch(error => { if (error.name !== 'AbortError') setTranslations({}); });
     return () => controller.abort();
   }, [language, design.slug]);
   useEffect(() => {
@@ -205,9 +211,20 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
     if (typeof node === 'string') return translate(node);
     const cls = node.className || '';
     const section = cinematicSectionIds[design.slug][node.uid];
+    if (section) context = { ...context, section };
+    if (section === 'venue') {
+      if (!venues.available.length) return null;
+      if (design.slug !== 'emerald-lace' && !context.venue) return venues.available.map(venue => renderNode(node, `${path}-${venue.role}`, { ...context, venue }));
+    }
+    if (design.slug === 'emerald-lace' && [166, 174].includes(node.uid)) {
+      const venue = node.uid === 174 ? venues.reception : venues.ceremony;
+      if (!venue.hasContent) return null;
+      context = { ...context, venue };
+    }
+    if (design.slug === 'emerald-lace' && [167, 175].includes(node.uid) && !context.venue?.photos.length) return null;
     const isHero = hasClass(node, 'ti-hero') || hasClass(node, 'am-hero') || hasClass(node, 'el');
     if (section) {
-      if (wedding.is_thank_you_mode && ['countdown', 'timeline', 'menu', 'attire', 'gift', 'travel', 'welcome', 'stay', 'rsvp'].includes(section)) return null;
+      if (wedding.is_thank_you_mode && ['venue', 'countdown', 'timeline', 'menu', 'attire', 'gift', 'travel', 'welcome', 'stay', 'rsvp'].includes(section)) return null;
       if (wedding.is_save_the_date && ['timeline', 'menu', 'gift', 'travel', 'welcome', 'stay'].includes(section)) return null;
       if (section === 'countdown' && (!validDate || isPast) && design.slug !== 'emerald-lace') return null;
       if (section === 'gift' && !hasGifts) return null;
@@ -229,7 +246,7 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
     }
     if (['ti-music', 'am-music', 'el-music'].some(name => hasClass(node, name))) {
       if (!wedding.background_music_enabled || !toSafeHttpUrl(wedding.background_music_url)) return null;
-      return <button key={path} type="button" className={classes(node, phase === 'open' ? `on is-visible ${music ? 'is-on' : ''}` : '')} aria-label={music ? 'Pause music' : 'Play music'} aria-pressed={music} onClick={() => { if (music) { audioRef.current?.pause(); setMusic(false); } else void playMusic(); }}>{music ? <Music2 size={20} /> : <VolumeX size={20} />}</button>;
+      return <button key={path} type="button" className={classes(node, phase === 'open' ? `on is-visible ${music ? 'is-on' : ''}` : '')} title={wedding.background_music_title || 'Wedding music'} aria-label={music ? 'Pause music' : 'Play music'} aria-pressed={music} onClick={() => { if (music) { audioRef.current?.pause(); setMusic(false); } else void playMusic(); }}>{music ? <Music2 size={20} /> : <VolumeX size={20} />}</button>;
     }
     if (node.tag === 'form') return <div key={path} className="qw-cinematic-reply">{isExpired ? <p>Replies for this invitation are closed.</p> : wedding.id === 'preview' ? <><p className="qw-preview-note">Sample invitation · replies are not sent.</p><div onSubmitCapture={event => { event.preventDefault(); event.stopPropagation(); }}><RSVPForm weddingId="preview" wedding={{ ...wedding, background_style: 'paper', rsvp_search_guest_list: false }} /></div></> : <RSVPForm weddingId={wedding.id} wedding={{ ...wedding, background_style: 'paper' }} />}</div>;
     if (hasClass(node, 'ti-cal') || hasClass(node, 'es-cal')) return <div key={path} style={{ width: '100%' }}>{monthCalendar()}</div>;
@@ -293,13 +310,15 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
       }
       if (wedding.font_style && wedding.font_style !== design.fontStyle) {
         const font = FONT_STYLE_OVERRIDES[wedding.font_style]?.['--font-serif'];
-        if (font) { style['--script'] = font; style['--names'] = font; style['--serif'] = font; style['--titles'] = font; }
+        if (font) { style['--script'] = font; style['--names'] = font; style['--serif'] = font; style['--titles'] = font; style['--body'] = font; }
       }
       attrs.lang = language;
     }
     if (isHero) attrs.id = 'invitation';
     if (hasClass(node, 'am-rest')) attrs.id = 'details';
-    if (section) attrs.id = section;
+    if (section) { attrs.id = section === 'venue' && context.venue?.role === 'reception' && venues.ceremony.hasContent ? 'reception-venue' : section; attrs['data-cinematic-section'] = section; }
+    if ((section === 'venue' && context.venue) || (design.slug === 'emerald-lace' && [166, 174].includes(node.uid))) attrs['data-wedding-venue'] = context.venue?.role;
+    if (hasClass(node, 'es-venues') && venues.available.length === 1) { style.gridTemplateColumns = 'minmax(0, 1fr)'; style.maxWidth = '27rem'; style.marginInline = 'auto'; }
     const isOpenControl = hasClass(node, 'ti-doors') || hasClass(node, 'am-cover') || hasClass(node, 'el-hint') || hasClass(node, 'el-tassel');
     if (isOpenControl) {
       attrs['data-cinematic-open'] = true;
@@ -352,21 +371,33 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
     }
     if (node.tag === 'a') {
       let href: string | null = null;
-      if (/calendar|save the date/.test(label)) href = calendar?.google || null;
-      else if (/map/.test(label)) href = toSafeHttpUrl(design.slug === 'emerald-lace' && node.uid === 181 ? wedding.reception_maps_link : wedding.maps_link) || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(design.slug === 'emerald-lace' && node.uid === 181 ? wedding.reception_venue_address || wedding.reception_venue_name || '' : wedding.venue_address || wedding.venue_name || '')}`;
+      if (/calendar|save the date/.test(label)) href = !calendar ? null : context.venue ? context.venue.time ? buildSmartCalendarLinks({ ...wedding, venue_name: context.venue.name, venue_address: context.venue.address, wedding_time: context.venue.time })?.google || null : null : calendar.google;
+      else if (/map/.test(label)) { const welcomeLocation = context.section === 'welcome' ? [values.welcomeVenue, values.welcomeAddress].filter(Boolean).join(', ') : ''; href = context.venue?.directions || (welcomeLocation ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(welcomeLocation)}` : null); }
       if (!href) return null;
       attrs.href = href; attrs.target = '_blank'; attrs.rel = 'noopener noreferrer';
     }
     attrs.className = className; attrs.style = style;
+    if (node.tag === 'h2') {
+      const font = wedding.section_title_font_style !== design.titleFontStyle ? ({ 'editorial-serif': 'var(--font-bodoni)', 'romantic-script': 'var(--font-script)', 'modern-sans': 'var(--font-modern)' } as Record<string, string>)[wedding.section_title_font_style || ''] : '';
+      if (font) style.fontFamily = font;
+      if (wedding.section_title_color_style && !['default', 'motif'].includes(wedding.section_title_color_style)) Object.assign(style, getSectionTitleStyle(wedding).style, { color: 'transparent', backgroundClip: 'text', WebkitBackgroundClip: 'text' });
+    }
+    if (['monogram', 'brideInitial', 'groomInitial'].includes(cinematicBindings[design.slug][node.uid] || '')) {
+      if (wedding.logo_color) style.color = wedding.logo_color;
+      if (wedding.logo_font) style.fontFamily = 'var(--wedding-logo-font, inherit)';
+    }
+
     const binding = cinematicBindings[design.slug][node.uid];
     let children: ReactNode[] = node.children.map((child, index) => renderNode(child, `${path}-${index}`, context));
     if (binding) {
       if (['names', 'monogram'].includes(binding) && node.children.some(child => typeof child !== 'string' && ['i', 'span'].includes(child.tag))) {
         const middle = node.children.find(child => typeof child !== 'string' && ['i', 'span'].includes(child.tag));
         children = [binding === 'monogram' ? values.brideInitial : values.bride, middle ? renderNode(middle, `${path}-amp`) : ' & ', binding === 'monogram' ? values.groomInitial : values.groom];
-      } else children = [values[binding] || ''];
+      } else children = [context.venue && ['venue', 'receptionVenue'].includes(binding) ? context.venue.name : context.venue && ['address', 'receptionAddress', 'destination'].includes(binding) ? context.venue.address : context.venue && ['time', 'receptionTime'].includes(binding) ? context.venue.time : context.venue && binding === 'dateTime' ? [values.fullDate, context.venue.time].filter(Boolean).join(' · ') : values[binding] || ''];
     }
     if (context.text?.[node.uid] !== undefined) children = [context.text[node.uid]];
+    if (section === 'venue' && design.slug === 'wisteria' && context.venue?.photos.length) children.push(<div key={`${path}-venue-photos`} className="qw-venue-photos" style={{ maxWidth: '24rem', margin: '1.5rem auto' }}>{context.venue.photos.map((src, index) => <SafeWeddingImage key={index} src={src} alt={`${context.venue?.label} venue`} loading="lazy" style={{ width: '100%', maxHeight: '22rem', objectFit: 'cover', borderRadius: '.75rem', marginTop: '.75rem' }} />)}</div>);
+    if (context.venue && (section === 'venue' && design.slug === 'amalfi' || design.slug === 'emerald-lace' && [166, 174].includes(node.uid)) && context.venue.photos.length > 1) children.push(<div key={`${path}-venue-photos`} className="qw-venue-photos">{context.venue.photos.slice(1).map((src, index) => <SafeWeddingImage key={index} src={src} alt={`${context.venue?.label} venue`} loading="lazy" style={{ width: '100%', maxWidth: '24rem', maxHeight: '22rem', objectFit: 'cover', margin: '.75rem auto' }} />)}</div>);
     if (section === 'gift' && wedding.gift_account_number && hasExtraGifts) children.push(<div className="qw-cinematic-gifts" key={`${path}-gift-options`}><GiftSection id="gift-options" wedding={{ ...wedding, gift_bank: '', gift_account_name: '', gift_account_number: '' }} /></div>);
     if (node.tag === 'button' && /^copy/.test(label)) children = [copied || translate('Copy account number')];
     if (section === 'rsvp' && design.slug !== 'emerald-lace' && questions.length) children.unshift(<section key={`${path}-faq`} id="faq" className="qw-extra-faq"><h2>Good to know</h2><div className="es-qa">{questions.map((item, i) => <div className={`es-q ${openFaq === i ? 'open' : ''}`} key={i}><button type="button" aria-expanded={openFaq === i} onClick={() => setOpenFaq(openFaq === i ? null : i)}>{item.question}<i aria-hidden="true" /></button><div className="es-a" inert={openFaq !== i}><p>{item.answer}</p></div></div>)}</div></section>);
@@ -374,10 +405,13 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
     if (node.tag === 'video') return <video {...attrs} key={path} ref={videoRef} src={node.attrs.src} poster={node.attrs.poster} muted playsInline preload="metadata" onEnded={finishOpening} onError={() => { if (phase === 'opening') finishOpening(); }} />;
     if (node.tag === 'img') {
       const photo = context.photo || (design.slug === 'wisteria' && node.uid === 279 ? primaryPhoto : undefined);
-      const src = photo || node.attrs.src;
-      return <SafeWeddingImage {...attrs} key={path} src={src} alt={photo ? context.caption || 'Our wedding memory' : ''} loading={isHero || node.uid < 55 ? 'eager' : 'lazy'} />;
+      const venueImage = design.slug === 'emerald-lace' && [168, 176].includes(node.uid) || design.slug === 'amalfi' && node.uid === 184;
+      const src = venueImage ? context.venue?.photos[0] : photo || node.attrs.src;
+      if (!src) return null;
+      return <SafeWeddingImage {...attrs} key={path} src={src} alt={venueImage ? `${context.venue?.label} venue` : photo ? context.caption || 'Our wedding memory' : ''} loading={isHero || node.uid < 55 ? 'eager' : 'lazy'} />;
     }
-    return createElement(svgNames[node.tag] || node.tag, attrs, ...children);
+    const element = createElement(svgNames[node.tag] || node.tag, attrs, ...children);
+    return section === 'closing' ? <Fragment key={path}><InvitationContentSections wedding={wedding} gallery={photos} designId={design.id} />{element}</Fragment> : element;
   }
 
   return <div ref={rootRef} data-cinematic-invitation={design.slug} data-cinematic-phase={phase} className="qw-cinematic" style={{ '--primary': design.accent, '--color-primary': design.accent, '--qw-paper': design.paper } as CSSProperties}>

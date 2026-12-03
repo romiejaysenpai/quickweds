@@ -1,12 +1,16 @@
 'use client';
 
+import { getInvitationContentContract } from '@/lib/invitation-content';
+import InvitationContentSections from './InvitationContentSections';
+
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import type { TemplateProps, Wedding } from '@/types/wedding';
 import { CANVA_LAYOUT_REVISION, getCanvaWeddingDesign } from '@/lib/canva-wedding-designs';
 import { canvaViewForHash, resolveCanvaLayerMotion, resolveCanvaRegionHrefs, type CanvaLayer, type CanvaRegion, type CanvaScene, type CanvaView } from '@/lib/canva-scene';
 import { observeInvitationMotion, observeInvitationSections } from '@/lib/invitation-motion';
-import { referenceContent } from '@/lib/canva-reference-content';
+import { referenceContent, resolveReferenceVenueRegion } from '@/lib/canva-reference-content';
+import { getWeddingVenues } from '@/lib/wedding-venues';
 import { MonogramMark } from '@/components/MonogramMark';
 import { buildSmartCalendarLinks } from '@/components/wedding/SmartCalendar';
 import SafeWeddingImage from '@/components/wedding/SafeWeddingImage';
@@ -119,7 +123,7 @@ function TextLayer({ layer, wedding }: { layer: CanvaLayer; wedding: Wedding }) 
         document.fonts.addEventListener('loadingdone', fit);
         void document.fonts.ready.then(fit);
         return () => { cancelled = true; observer.disconnect(); document.fonts.removeEventListener('loadingdone', fit); };
-    }, [value, layer.fontSize, layer.lineHeight, layer.letterSpacing, layer.fit]);
+    }, [value, layer.fontSize, layer.lineHeight, layer.letterSpacing, layer.fit, wedding.font_style]);
     if (!value) return null;
     return <span ref={ref} data-canva-text={layer.binding || layer.content?.field || 'label'} className={styles.text} style={{ ...(leadingSpace ? { top: leadingSpace, height: `calc(100% - ${leadingSpace}px)` } : {}), whiteSpace: layer.fit === 'width' ? 'pre' : undefined, fontFamily: layer.font, fontSize: layer.fontSize, lineHeight: layer.lineHeight ? `${layer.lineHeight}px` : 1.3, fontWeight: Number(layer.weight) || 400, fontStyle: layer.fontStyle, color: customAccent && isAccent ? wedding.motif_color : layer.color, textAlign: layer.align as CSSProperties['textAlign'], letterSpacing: layer.letterSpacing, textTransform: layer.textTransform as CSSProperties['textTransform'] }}>{value}</span>;
 }
@@ -132,8 +136,8 @@ function ariaLabelForHref(href: string) {
     return 'Reply to the wedding invitation';
 }
 
-function ReferenceNavigation({ view, hasEnvelope, showRsvp, onNavigate }: {
-    view: CanvaView; hasEnvelope: boolean; showRsvp: boolean;
+function ReferenceNavigation({ view, hasEnvelope, showRsvp, compact, onNavigate }: {
+    view: CanvaView; hasEnvelope: boolean; showRsvp: boolean; compact: boolean;
     onNavigate: (href: string, event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
     const [open, setOpen] = useState(false);
@@ -141,7 +145,7 @@ function ReferenceNavigation({ view, hasEnvelope, showRsvp, onNavigate }: {
     const links: { label: string; href: string; view: CanvaView }[] = [
         ...(hasEnvelope ? [{ label: 'Welcome Page', href: '#envelope', view: 'envelope' as const }] : []),
         { label: 'Invitation Flatlay', href: '#invitation', view: 'invitation' },
-        { label: 'Details', href: '#page-details', view: 'details' },
+        ...(!compact ? [{ label: 'Details', href: '#page-details', view: 'details' as const }] : []),
         ...(showRsvp ? [{ label: 'RSVP', href: '#page-rsvp', view: 'rsvp' as const }] : []),
     ];
     return <header className={styles.referenceNavigation} onKeyDown={event => {
@@ -267,7 +271,7 @@ function CanvaVenueDetails({ wedding }: { wedding: Wedding }) {
     const [message, setMessage] = useState('');
     const title = getSectionTitleStyle(wedding);
     useEffect(() => { if (!message) return; const timer = window.setTimeout(() => setMessage(''), 2500); return () => window.clearTimeout(timer); }, [message]);
-    const venues = [{ label: 'Ceremony', name: wedding.venue_name, address: wedding.venue_address, link: wedding.maps_link }, ...(wedding.reception_venue_name || wedding.reception_venue_address ? [{ label: 'Reception', name: wedding.reception_venue_name, address: wedding.reception_venue_address, link: wedding.reception_maps_link }] : [])];
+    const venues = getWeddingVenues(wedding).available;
     const calendarLinks = !wedding.is_thank_you_mode ? buildSmartCalendarLinks(wedding) : null;
     return <section id="details" data-wedding-section="details" className={styles.venueSection}>
         <h2 className={title.className} style={title.style}>Wedding Details</h2>
@@ -279,7 +283,7 @@ function CanvaVenueDetails({ wedding }: { wedding: Wedding }) {
                 <a href={calendarLinks.outlook} target="_blank" rel="noopener noreferrer">Outlook</a>
             </div>
         )}
-        <div className={styles.venues}>{venues.map(venue => <article key={venue.label} data-wedding-card className={styles.venueCard}><h3>{venue.label}</h3><p className={styles.venueName}>{venue.name || venue.label}</p>{venue.address && <p>{venue.address}</p>}<div><a href={toSafeHttpUrl(venue.link) || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([venue.name, venue.address].filter(Boolean).join(', '))}`} target="_blank" rel="noopener noreferrer">Directions</a><button type="button" onClick={() => { void copyToClipboard(venue.address || venue.name || venue.label).then(success => setMessage(success ? 'Address copied.' : 'Could not copy. Please select the address.')).catch(() => setMessage('Could not copy. Please select the address.')); }}>Copy address</button></div></article>)}</div>
+        <div className={styles.venues}>{venues.map(venue => <article key={venue.role} data-wedding-card data-wedding-venue={venue.role} className={styles.venueCard}><h3>{venue.label}</h3>{venue.name && <p className={styles.venueName}>{venue.name}</p>}{venue.time && <p>{venue.time}</p>}{venue.address && <p>{venue.address}</p>}{venue.photos.map((src, index) => <SafeWeddingImage key={index} src={src} alt={`${venue.label} venue ${index + 1}`} className="mt-3 w-full rounded-lg object-cover" loading="lazy" />)}<div>{venue.directions && <a href={venue.directions} target="_blank" rel="noopener noreferrer">Directions</a>}{(venue.address || venue.name) && <button type="button" onClick={() => { void copyToClipboard(venue.address || venue.name).then(success => setMessage(success ? 'Address copied.' : 'Could not copy. Please select the address.')).catch(() => setMessage('Could not copy. Please select the address.')); }}>Copy address</button>}</div></article>)}</div>
         <p role="status">{message}</p>
     </section>;
 }
@@ -376,6 +380,7 @@ function Region({
 export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: TemplateProps) {
     const rootRef = useRef<HTMLDivElement>(null);
     const design = getCanvaWeddingDesign(wedding);
+    const compact = getInvitationContentContract(wedding.template_style || '')?.format === 'save-the-date';
     const [loaded, setLoaded] = useState<CanvaScene | null>(null);
     const [loadError, setLoadError] = useState(false);
     const [mobile, setMobile] = useState(false);
@@ -410,7 +415,7 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
     const scene = loaded?.id === design?.id ? loaded : null;
     const anchorView = scene?.variants[mobile ? 'mobile' : 'desktop'].find(page => page.sections.some(region => region.anchor === hash.slice(1)))?.view;
     const requestedView = anchorView || canvaViewForHash(hash, scene?.entry || 'invitation');
-    const view = scene?.continuous && (requestedView === 'details' || requestedView === 'rsvp') ? 'invitation' :
+    const view = wedding.is_thank_you_mode && !hash ? compact || scene?.continuous ? 'invitation' : 'details' : compact && !['envelope', 'invitation'].includes(requestedView) ? 'invitation' : scene?.continuous && (requestedView === 'details' || requestedView === 'rsvp') ? 'invitation' :
         requestedView === 'envelope' && scene && !scene.variants[mobile ? 'mobile' : 'desktop'].some(page => page.view === 'envelope') ? scene.entry : requestedView;
     const handleNavigate = useCallback((href: string, event: MouseEvent<HTMLAnchorElement>) => {
         if (!href.startsWith('#')) return;
@@ -470,7 +475,7 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
     const detailsHref = scene.presentation === 'reference' || scene.continuous ? '#details' : '#page-details';
     const hasReferenceDetails = scene.variants[mobile ? 'mobile' : 'desktop'].some(page => page.view === 'details' && page.sections.some(region => region.kind === 'scene'));
     const hasReferenceRsvp = pages.some(page => page.sections.some(region => region.layers.some(layer => layer.kind === 'rsvp')));
-    const showReferenceTools = review || scene.presentation !== 'reference' || !hasReferenceDetails || /^#(?:details|attire|timeline|gift|faq|travel|venue|entourage|guestbook|invitation-images)$/.test(hash);
+    const showReferenceTools = view === 'details' || view === 'story' || review || scene.presentation !== 'reference' || !hasReferenceDetails || /^#(?:details|attire|timeline|gift|faq|travel|venue|entourage|guestbook|invitation-images)$/.test(hash);
     const coupleLabel = `${getFirstName(wedding.bride_name)} & ${getFirstName(wedding.groom_name)}`;
     const isDarkPaper = ['#141826', '#610d22'].includes(design.paper.toLowerCase()) && (!wedding.background_style || wedding.background_style === 'gradient');
     const cleanHashtag = wedding.hashtag?.trim().replace(/^#/, '');
@@ -481,7 +486,7 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
     return <div ref={rootRef} data-canva-wedding={design.id} data-canva-reference={scene.presentation === 'reference' ? 'true' : undefined} data-canva-source-navigation={scene.navigation ? 'true' : undefined} data-canva-view={view} data-canva-dark={isDarkPaper ? 'true' : undefined} data-canva-title-gradient={wedding.section_title_color_style && !['default', 'motif'].includes(wedding.section_title_color_style) ? 'true' : undefined} data-canva-custom-font={wedding.font_style && wedding.font_style !== 'Calligraphy' ? 'true' : undefined} className={styles.root} style={{ '--canva-accent': footerAccent } as CSSProperties}>
         <link rel="stylesheet" href={scene.fonts} />
         <a className={styles.skipLink} href="#wedding-pages">Skip to wedding navigation</a>
-        {!review && scene.presentation === 'reference' && scene.navigation && <ReferenceNavigation view={view} hasEnvelope={hasEnvelope} showRsvp={!wedding.is_thank_you_mode} onNavigate={handleNavigate} />}
+        {!review && scene.presentation === 'reference' && scene.navigation && <ReferenceNavigation compact={compact} view={view} hasEnvelope={hasEnvelope} showRsvp={!compact && !wedding.is_thank_you_mode} onNavigate={handleNavigate} />}
         {!review && scene.presentation !== 'reference' && (
             <header className={styles.topNav} data-canva-topbar>
                 <div className={styles.topNavInner}>
@@ -516,10 +521,10 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
                                 Our story
                             </a>
                         )}
-                        <a href={detailsHref} onClick={event => handleNavigate(detailsHref, event)} aria-current={view === 'details' ? 'page' : undefined}>
+                        {!compact && <a href={detailsHref} onClick={event => handleNavigate(detailsHref, event)} aria-current={view === 'details' ? 'page' : undefined}>
                             Finer details
-                        </a>
-                        {!wedding.is_thank_you_mode && (
+                        </a>}
+                        {!compact && !wedding.is_thank_you_mode && (
                             <a href="#rsvp" onClick={event => handleNavigate('#rsvp', event)} aria-current={view === 'rsvp' ? 'page' : undefined} className={styles.topNavRsvp}>
                                 RSVP
                             </a>
@@ -528,7 +533,7 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
                 </div>
             </header>
         )}
-        {!review && wedding.is_save_the_date && !wedding.is_thank_you_mode && (
+        {!review && wedding.is_save_the_date && !compact && !wedding.is_thank_you_mode && (
             <div className={styles.saveTheDateBar} data-canva-save-the-date>
                 Save the Date · {formatWeddingDate(wedding.wedding_date)}{wedding.venue_name ? ` · ${wedding.venue_name}` : ''} · Formal invitation to follow
             </div>
@@ -543,11 +548,11 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
                     <a href="#timeline" onClick={event => handleNavigate('#timeline', event)}>Timeline</a>
                     <a href="#gift" onClick={event => handleNavigate('#gift', event)}>Gifts</a>
                     <a href="#faq" onClick={event => handleNavigate('#faq', event)}>FAQ</a>
-                    {!wedding.is_thank_you_mode && <a href="#rsvp" onClick={event => handleNavigate('#rsvp', event)}>RSVP</a>}
+                    {!compact && !wedding.is_thank_you_mode && <a href="#rsvp" onClick={event => handleNavigate('#rsvp', event)}>RSVP</a>}
                 </nav>
             )}
-            {page.sections.map(region => <div key={region.id} hidden={region.kind !== 'scene' && !showReferenceTools}><Region region={region} pageView={page.view} active={!review && page.view === view && (region.kind === 'scene' || showReferenceTools)} openingEnvelope={openingEnvelope} continuous={scene.continuous} hasEnvelope={hasEnvelope} hasStory={hasStory} wedding={wedding} gallery={photos} isExpired={isExpired} onNavigate={handleNavigate} /></div>)}
-            {!review && scene.presentation !== 'reference' && page.view === 'invitation' && !wedding.is_thank_you_mode && (
+            {page.sections.map(source => { const region = resolveReferenceVenueRegion(source, wedding); return region && <div key={region.id} hidden={region.kind !== 'scene' && !showReferenceTools}><Region region={region} pageView={page.view} active={!review && page.view === view && (region.kind === 'scene' || showReferenceTools)} openingEnvelope={openingEnvelope} continuous={scene.continuous} hasEnvelope={hasEnvelope} hasStory={hasStory} wedding={wedding} gallery={photos} isExpired={isExpired} onNavigate={handleNavigate} /></div>; })}
+            {!review && scene.presentation !== 'reference' && page.view === 'invitation' && !compact && !wedding.is_thank_you_mode && (
                 <CanvaCountdown weddingDate={wedding.wedding_date} />
             )}
             {page.view === 'details' && showReferenceTools && invites.length > 0 && (
@@ -571,15 +576,17 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
                     ) : hasStory ? (
                         <a href="#story" onClick={event => handleNavigate('#story', event)}>Our story</a>
                     ) : null}
-                    {!wedding.is_thank_you_mode && (
+                    {!compact && !wedding.is_thank_you_mode && (
                         <a href="#rsvp" onClick={event => handleNavigate('#rsvp', event)} className={styles.pageActionPrimary}>RSVP now →</a>
                     )}
                 </div>
             )}
         </div>)}
-        <div data-canva-page="rsvp" hidden={!review && view !== 'rsvp' && !(view === 'details' && showReferenceTools) && !(scene.continuous && view === 'invitation')} className={styles.extras}>
+        {!compact && <div data-canva-page="rsvp" hidden={!review && view !== 'rsvp' && !(view === 'details' && showReferenceTools) && !(scene.continuous && view === 'invitation')} className={styles.extras}>
             <SharedNewSections wedding={wedding} isExpired={isExpired} id={design.id} showRsvp={!hasReferenceRsvp} />
-        </div>
+        </div>}
+        {(compact && view === 'invitation' || view === 'details' || wedding.is_thank_you_mode || scene.continuous && view === 'invitation') && <InvitationContentSections wedding={wedding} gallery={photos} designId={wedding.template_style || design.id} native />}
+        {compact && !wedding.is_thank_you_mode && view === 'invitation' && <div className={styles.calendarActions} data-invitation-announcement><a href={buildSmartCalendarLinks(wedding)?.google} target="_blank" rel="noopener noreferrer">Save to calendar</a>{wedding.contact_person && <p>{wedding.contact_person}</p>}</div>}
         <footer data-wedding-footer data-canva-footer-style={footerPresentation.style} className={styles.footer}>
             <div className={styles.footerInner}>
                 {footerPresentation.divider && (
@@ -610,8 +617,8 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
                     {hasEnvelope && <a href="#envelope" onClick={event => handleNavigate('#envelope', event)} aria-current={view === 'envelope' ? 'page' : undefined}>Envelope</a>}
                     <a href="#invitation" onClick={event => handleNavigate('#invitation', event)} aria-current={view === 'invitation' ? 'page' : undefined}>Invitation</a>
                     {hasStory && <a href="#story" onClick={event => handleNavigate('#story', event)} aria-current={view === 'story' ? 'page' : undefined}>Our story</a>}
-                    <a href={detailsHref} onClick={event => handleNavigate(detailsHref, event)} aria-current={view === 'details' ? 'page' : undefined}>Finer details</a>
-                    {!wedding.is_thank_you_mode && <a href="#rsvp" onClick={event => handleNavigate('#rsvp', event)} className={styles.footerRsvp}>RSVP</a>}
+                    {!compact && <a href={detailsHref} onClick={event => handleNavigate(detailsHref, event)} aria-current={view === 'details' ? 'page' : undefined}>Finer details</a>}
+                    {!compact && !wedding.is_thank_you_mode && <a href="#rsvp" onClick={event => handleNavigate('#rsvp', event)} className={styles.footerRsvp}>RSVP</a>}
                 </nav>
                 <div className={styles.footerExtras}>
                     {cleanHashtag && <button type="button" className={styles.hashtagButton} data-canva-hashtag onClick={() => { void copyToClipboard(`#${cleanHashtag}`).then(ok => setHashtagCopied(ok ? `Copied #${cleanHashtag}` : 'Could not copy hashtag.')).catch(() => setHashtagCopied('Could not copy hashtag.')); }}>#{cleanHashtag}</button>}

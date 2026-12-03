@@ -2,7 +2,7 @@
 
 import nativeStyles from './NativeTemplate.module.css';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
-import { toSafeHttpUrl } from '@/lib/url-safety';
+import { getWeddingVenues } from '@/lib/wedding-venues';
 import { MapPin } from 'lucide-react';
 import { BioSection, DetailsSection, GallerySection, GiftSection, TimelineSection, VideoSection, AttireSection } from '../wedding';
 import {
@@ -57,6 +57,8 @@ export default function TornPaperTerracottaTemplate({ wedding, gallery, isExpire
   const formattedYear = hasValidDate ? parsedDate!.getFullYear() : '';
   const formattedWeekday = hasValidDate ? parsedDate!.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase() : '';
   const showSecondPortrait = Boolean(couplePhoto && couplePhoto !== heroImage);
+  const venues = getWeddingVenues(wedding);
+  const spotlight = venues.reception.hasContent ? venues.reception : venues.ceremony;
 
   return (
     <div
@@ -205,34 +207,34 @@ export default function TornPaperTerracottaTemplate({ wedding, gallery, isExpire
       </div>
 
       {/* ── PANEL 2: VENUE SPOTLIGHT & OPTIONAL SECONDARY KEEPSAKE PHOTO ── */}
-      {(wedding.reception_venue_name || wedding.venue_name || showSecondPortrait) && (
+      {(spotlight.hasContent || showSecondPortrait) && (
         <div className="relative z-10 mx-auto my-6 max-w-2xl px-3 sm:px-6">
           <div data-native-card className="relative rounded-b-3xl bg-[var(--native-paper)] px-4 py-12 text-center shadow-2xl sm:px-10">
-            {wedding.wedding_time && (
+            {spotlight.hasContent && spotlight.time && (
               <p className="mb-1 text-xs font-sans font-bold uppercase tracking-[0.3em] text-[var(--native-accent)]">
-                {wedding.wedding_time}
+                {spotlight.time}
               </p>
             )}
-            <h2
+            {spotlight.hasContent && <h2
               data-native-title
               className={`mb-2 font-serif text-2xl uppercase tracking-wide text-[var(--native-ink)] sm:text-3xl ${titleStyle.className}`}
               style={titleStyle.style}
             >
-              {wedding.reception_venue_name ? 'Reception' : 'Celebration Venue'}
-            </h2>
-            {(wedding.reception_venue_name || wedding.venue_name) && (
+              {spotlight.label}
+            </h2>}
+            {spotlight.name && (
               <p className="mb-1 font-serif text-base italic text-[var(--native-ink)]">
-                {wedding.reception_venue_name || wedding.venue_name}
+                {spotlight.name}
               </p>
             )}
-            {(wedding.reception_venue_address || wedding.venue_address) && (
+            {spotlight.address && (
               <p className="mx-auto mb-6 max-w-xs font-sans text-xs text-[var(--native-ink)] opacity-85">
-                {wedding.reception_venue_address || wedding.venue_address}
+                {spotlight.address}
               </p>
             )}
 
             {(() => {
-              const safeLocationUrl = toSafeHttpUrl(wedding.reception_maps_link || wedding.maps_link);
+              const safeLocationUrl = spotlight.directions;
               if (!safeLocationUrl) return null;
               return (
                 <a

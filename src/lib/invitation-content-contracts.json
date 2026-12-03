@@ -1,0 +1,6272 @@
+[
+  {
+    "id": "sofia-sand",
+    "templateId": "elopement",
+    "format": "invitation",
+    "renderer": "sofia",
+    "bindingScopes": {},
+    "sections": [
+      "attire",
+      "details",
+      "faq",
+      "gift",
+      "invitation",
+      "rsvp",
+      "story",
+      "timeline"
+    ],
+    "bindings": [],
+    "photoSlots": 0
+  },
+  {
+    "id": "azzurra",
+    "templateId": "garden",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "day",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "month",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 4
+  },
+  {
+    "id": "old-money-black",
+    "templateId": "luxury",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideFirst",
+      "date",
+      "groomAmp",
+      "names",
+      "quote",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "old-money-olive",
+    "templateId": "luxury",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideFirst",
+      "date",
+      "groomAmp",
+      "names",
+      "quote",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "old-money-burgundy",
+    "templateId": "luxury",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideFirst",
+      "date",
+      "groomAmp",
+      "names",
+      "quote",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "flora-burgundy",
+    "templateId": "botanical-arch",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "day",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "month",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "dora",
+    "templateId": "elegance",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideFirst",
+      "day",
+      "groomFirst",
+      "month",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "ambra",
+    "templateId": "editorial-romance",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideFirst",
+      "day",
+      "groomFirst",
+      "month",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "sofia-card",
+    "templateId": "elopement",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "brideFirst",
+      "date",
+      "day",
+      "deadline",
+      "destination",
+      "groomFirst",
+      "month",
+      "names",
+      "year"
+    ],
+    "photoSlots": 5
+  },
+  {
+    "id": "isla",
+    "templateId": "tropical",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideFirst",
+      "day",
+      "groomFirst",
+      "month",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 4
+  },
+  {
+    "id": "ella",
+    "templateId": "minimal",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideFirst",
+      "day",
+      "groomFirst",
+      "month",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 5
+  },
+  {
+    "id": "sofia-gold",
+    "templateId": "elopement",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "invitation:attire",
+      "invitation:details",
+      "invitation:faq",
+      "invitation:gift",
+      "invitation:scene",
+      "invitation:timeline",
+      "invitation:travel",
+      "story:story"
+    ],
+    "bindings": [
+      "bride",
+      "brideFirst",
+      "date",
+      "dateCompact",
+      "deadline",
+      "destination",
+      "groom",
+      "groomFirst",
+      "initialOne",
+      "initialTwo",
+      "names"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "flora",
+    "templateId": "botanical-arch",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "day",
+      "groom",
+      "month",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "fiorella",
+    "templateId": "romantic",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideFirst",
+      "day",
+      "groomAmp",
+      "month",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "luisa",
+    "templateId": "vintage",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideFirst",
+      "day",
+      "groomFirst",
+      "month",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "marisol",
+    "templateId": "riviera",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "day",
+      "initials",
+      "month",
+      "names",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "laurel",
+    "templateId": "garden",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideFirst",
+      "day",
+      "groomFirst",
+      "initialOne",
+      "initialTwo",
+      "month",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 3
+  },
+  {
+    "id": "cloe",
+    "templateId": "editorial",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideFirst",
+      "day",
+      "groomFirst",
+      "initialOne",
+      "initialTwo",
+      "month",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 3
+  },
+  {
+    "id": "beach",
+    "templateId": "pearl-coastal",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "invitation:attire",
+      "invitation:details",
+      "invitation:faq",
+      "invitation:gift",
+      "invitation:scene",
+      "invitation:timeline",
+      "invitation:travel",
+      "story:story"
+    ],
+    "bindings": [
+      "brideFirst",
+      "dateCompact",
+      "deadline",
+      "groomAmp"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "old-money-black-invitation",
+    "templateId": "luxury",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:attire",
+      "invitation:details",
+      "invitation:faq",
+      "invitation:gift",
+      "invitation:scene",
+      "invitation:timeline",
+      "invitation:travel",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideFirst",
+      "date",
+      "deadline",
+      "groomAmp",
+      "names",
+      "quote",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "pearls-and-pears",
+    "templateId": "garden",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "brideFirst",
+      "children",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "dressCode",
+      "firstNames",
+      "gift",
+      "groomFirst",
+      "program.0.combined",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "programNote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.taxi",
+      "venue.reception",
+      "venueBlock.ceremony",
+      "welcome"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "tropical-aloha",
+    "templateId": "tropical",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "brideFirst",
+      "children",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "destination",
+      "dressCode",
+      "firstNames",
+      "gift",
+      "groomFirst",
+      "program.0.combined",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "programNote",
+      "quote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.taxi",
+      "venue.ceremony",
+      "venue.reception",
+      "welcome"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "italian-burgundy",
+    "templateId": "editorial-romance",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "brideFirst",
+      "children",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "destination",
+      "dressCode",
+      "firstNames",
+      "gift",
+      "groomFirst",
+      "program.0.combined",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "programNote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.taxi",
+      "venue.ceremony",
+      "venue.reception",
+      "welcome"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "garden-green-botanical",
+    "templateId": "botanical-arch",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "brideFirst",
+      "children",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "destination",
+      "dressCode",
+      "firstNames",
+      "gift",
+      "groomFirst",
+      "program.0.combined",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "programNote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.taxi",
+      "venue.ceremony",
+      "venue.reception",
+      "welcome"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "beige-editorial-neutral",
+    "templateId": "editorial",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "children",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "dressCode",
+      "firstNames",
+      "gift",
+      "program.0.combined",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "programNote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.taxi",
+      "venue.reception",
+      "venueBlock.ceremony",
+      "welcome"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "colorful-bloom-summer",
+    "templateId": "wildflower",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "children",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "dressCode",
+      "firstNames",
+      "gift",
+      "program.0.combined",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "programNote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.taxi",
+      "venue.reception",
+      "venueBlock.ceremony",
+      "welcome"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "western-desert-romance",
+    "templateId": "rustic",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "brideFirst",
+      "children",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "dressCode",
+      "firstNames",
+      "gift",
+      "groomFirst",
+      "program.0.combined",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "programNote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.taxi",
+      "venue.reception",
+      "venueBlock.ceremony",
+      "welcome"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "lavender-sage-floral",
+    "templateId": "watercolor-meadow",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "brideFirst",
+      "children",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "destination",
+      "dressCode",
+      "firstNames",
+      "gift",
+      "groomFirst",
+      "program.0.combined",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "programNote",
+      "quote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.taxi",
+      "venue.ceremony",
+      "venue.reception",
+      "welcome"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "floral-romance-sketch",
+    "templateId": "romantic",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "brideFirst",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "dressCode",
+      "firstNames",
+      "groomFirst",
+      "program.0.inline",
+      "program.1.inline",
+      "program.3.inline",
+      "program.4.inline",
+      "program.5.inline",
+      "program.6.inline",
+      "program.7.inline",
+      "quote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "venue.reception",
+      "venueBlock.ceremony",
+      "welcome"
+    ],
+    "photoSlots": 4
+  },
+  {
+    "id": "fine-art-garden",
+    "templateId": "minimal",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "brideFirst",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "dressCode",
+      "firstNames",
+      "groomFirst",
+      "initialOne",
+      "initialTwo",
+      "program.0.inline",
+      "program.1.inline",
+      "program.3.inline",
+      "program.4.inline",
+      "program.5.inline",
+      "program.6.inline",
+      "program.7.inline",
+      "quote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "venue.reception",
+      "venueBlock.ceremony",
+      "welcome"
+    ],
+    "photoSlots": 5
+  },
+  {
+    "id": "old-money-monogram",
+    "templateId": "luxury",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "brideFirst",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "dressCode",
+      "firstNames",
+      "groomFirst",
+      "initialOne",
+      "initialTwo",
+      "program.0.inline",
+      "program.1.inline",
+      "program.3.inline",
+      "program.4.inline",
+      "program.5.inline",
+      "program.6.inline",
+      "program.7.inline",
+      "quote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "venue.reception",
+      "venueBlock.ceremony",
+      "welcome"
+    ],
+    "photoSlots": 6
+  },
+  {
+    "id": "petal-sage-preppy",
+    "templateId": "petal-note",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "brideFirst",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "dressCode",
+      "firstNames",
+      "groomAmpBreak",
+      "initialOne",
+      "initialTwo",
+      "program.0.inline",
+      "program.1.inline",
+      "program.3.inline",
+      "program.4.inline",
+      "program.5.inline",
+      "program.6.inline",
+      "program.7.inline",
+      "quote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "venue.reception",
+      "venueBlock.ceremony",
+      "welcome"
+    ],
+    "photoSlots": 6
+  },
+  {
+    "id": "delft-blue-coastal",
+    "templateId": "coastal-vow",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "brideFirst",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "dressCode",
+      "firstNames",
+      "groomAmpBreak",
+      "initialOne",
+      "initialTwo",
+      "program.0.inline",
+      "program.1.inline",
+      "program.3.inline",
+      "program.4.inline",
+      "program.5.inline",
+      "program.6.inline",
+      "program.7.inline",
+      "quote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "venue.reception",
+      "venueBlock.ceremony",
+      "welcome"
+    ],
+    "photoSlots": 6
+  },
+  {
+    "id": "italian-flatlay-terracotta",
+    "templateId": "riviera",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "address.ceremony.first",
+      "address.ceremony.rest",
+      "address.reception.first",
+      "address.reception.rest",
+      "brideFirst",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "dressCode",
+      "firstNames",
+      "groomFirst",
+      "program.0.inline",
+      "program.1.inline",
+      "program.3.inline",
+      "program.4.inline",
+      "program.5.inline",
+      "program.6.inline",
+      "program.7.inline",
+      "quote",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "venue.reception",
+      "venueBlock.ceremony",
+      "welcome"
+    ],
+    "photoSlots": 6
+  },
+  {
+    "id": "disco-floral",
+    "templateId": "wildflower",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "brideFirst",
+      "children",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "destination",
+      "dressCode",
+      "firstNames",
+      "gift",
+      "groomFirst",
+      "program.0.event",
+      "program.0.time",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "programNote",
+      "reply",
+      "story"
+    ],
+    "photoSlots": 4
+  },
+  {
+    "id": "secret-garden-postcards",
+    "templateId": "garden",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "children",
+      "closing",
+      "contact",
+      "date",
+      "dateVenue",
+      "deadline",
+      "destination",
+      "dressCode",
+      "firstNames",
+      "gift",
+      "program.0.event",
+      "program.0.time",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "program.6.event",
+      "program.6.time",
+      "program.7.event",
+      "program.7.time",
+      "quote",
+      "reply",
+      "story",
+      "time",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "welcome"
+    ],
+    "photoSlots": 3
+  },
+  {
+    "id": "enchanted-garden-blue",
+    "templateId": "romantic",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "brideFirst",
+      "children",
+      "date",
+      "day",
+      "deadline",
+      "destination",
+      "dressCode",
+      "firstNames",
+      "firstNamesBreak",
+      "gift",
+      "groomFirst",
+      "initialOne",
+      "initialTwo",
+      "month",
+      "program.0.event",
+      "program.0.time",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "program.6.event",
+      "program.6.time",
+      "program.7.event",
+      "program.7.time",
+      "reply",
+      "story",
+      "time",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "mocha-mousse",
+    "templateId": "vintage",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "brideFirst",
+      "children",
+      "date",
+      "day",
+      "deadline",
+      "destination",
+      "dressCode",
+      "firstNames",
+      "firstNamesBreak",
+      "gift",
+      "groomFirst",
+      "initialOne",
+      "initialTwo",
+      "month",
+      "program.0.event",
+      "program.0.time",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "program.6.event",
+      "program.6.time",
+      "program.7.event",
+      "program.7.time",
+      "reply",
+      "story",
+      "time",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 3
+  },
+  {
+    "id": "heirloom-navy",
+    "templateId": "luxury",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "brideFirst",
+      "children",
+      "date",
+      "day",
+      "deadline",
+      "destination",
+      "dressCode",
+      "firstNames",
+      "firstNamesBreak",
+      "gift",
+      "groomFirst",
+      "initialOne",
+      "initialTwo",
+      "month",
+      "program.0.event",
+      "program.0.time",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "program.6.event",
+      "program.6.time",
+      "program.7.event",
+      "program.7.time",
+      "reply",
+      "story",
+      "time",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 3
+  },
+  {
+    "id": "coastal-shell-lace",
+    "templateId": "pearl-coastal",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "brideFirst",
+      "children",
+      "date",
+      "day",
+      "deadline",
+      "destination",
+      "dressCode",
+      "firstNames",
+      "firstNamesBreak",
+      "gift",
+      "groomFirst",
+      "initialOne",
+      "initialTwo",
+      "program.0.event",
+      "program.0.time",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "program.6.event",
+      "program.6.time",
+      "program.7.event",
+      "program.7.time",
+      "reply",
+      "story",
+      "time",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "venue"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "burgundy-silver-tray",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "brideFirst",
+      "closing",
+      "contact",
+      "date",
+      "deadline",
+      "destination",
+      "dressCode",
+      "faq.0.answer",
+      "faq.0.question",
+      "faq.1.answer",
+      "faq.1.question",
+      "faq.2.answer",
+      "faq.2.question",
+      "faq.3.answer",
+      "faq.3.question",
+      "faq.4.answer",
+      "faq.4.question",
+      "faq.5.answer",
+      "faq.5.question",
+      "firstNames",
+      "firstNamesBreak",
+      "groomFirst",
+      "initialOne",
+      "initialTwo",
+      "program.0.event",
+      "program.0.time",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "reply",
+      "story",
+      "travel.stay",
+      "travel.taxi"
+    ],
+    "photoSlots": 3
+  },
+  {
+    "id": "retro-checkered",
+    "templateId": "editorial",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "brideInitial",
+      "brideRest",
+      "closing",
+      "date",
+      "dateShort",
+      "deadline",
+      "dressCode",
+      "faq.0.answer",
+      "faq.0.question",
+      "faq.1.answer",
+      "faq.1.question",
+      "faq.2.answer",
+      "faq.2.question",
+      "firstNames",
+      "firstNamesBreak",
+      "groomFirst",
+      "program.0.event",
+      "program.0.time",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "story",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "venue",
+      "welcome",
+      "year"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "indian-splendor",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "brideFirst",
+      "dateNumeric",
+      "day",
+      "dressCode",
+      "faq.0.answer",
+      "faq.0.question",
+      "faq.1.answer",
+      "faq.1.question",
+      "faq.2.answer",
+      "faq.2.question",
+      "faq.3.answer",
+      "faq.3.question",
+      "firstNames",
+      "firstNamesBreak",
+      "groomFirst",
+      "initialOne",
+      "initialTwo",
+      "initialsBar",
+      "month",
+      "programNote",
+      "story",
+      "time",
+      "travel.car",
+      "travel.stay",
+      "venue",
+      "venueBlock.ceremony",
+      "venueBlock.reception",
+      "year"
+    ],
+    "photoSlots": 4
+  },
+  {
+    "id": "yellow-floral-envelope",
+    "templateId": "botanical-arch",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address.ceremony",
+      "brideFirst",
+      "brideInitial",
+      "brideRest",
+      "date",
+      "dateNumeric",
+      "deadline",
+      "destination",
+      "dressCode",
+      "faq.0.answer",
+      "faq.0.question",
+      "faq.1.answer",
+      "faq.1.question",
+      "faq.2.answer",
+      "faq.2.question",
+      "faq.3.answer",
+      "faq.3.question",
+      "faq.4.answer",
+      "faq.4.question",
+      "firstNames",
+      "gift",
+      "groomFirst",
+      "groomInitial",
+      "groomRest",
+      "initialOne",
+      "initialTwo",
+      "program.0.event",
+      "program.0.time",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "reply",
+      "story",
+      "travel.car",
+      "travel.stay",
+      "travel.taxi",
+      "venue",
+      "venueBlock.ceremony"
+    ],
+    "photoSlots": 4
+  },
+  {
+    "id": "vintage-ivory-suite",
+    "templateId": "heirloom",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:scene",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "brideAmp",
+      "brideFirst",
+      "contact",
+      "date",
+      "deadline",
+      "destination",
+      "dressCode",
+      "faq.0.answer",
+      "faq.0.question",
+      "faq.1.answer",
+      "faq.1.question",
+      "faq.2.answer",
+      "faq.2.question",
+      "faq.3.answer",
+      "faq.3.question",
+      "faq.4.answer",
+      "faq.4.question",
+      "faq.5.answer",
+      "faq.5.question",
+      "firstNames",
+      "gift",
+      "groomAmp",
+      "groomFirst",
+      "program.0.event",
+      "program.0.time",
+      "program.1.event",
+      "program.1.time",
+      "program.2.event",
+      "program.2.time",
+      "program.3.event",
+      "program.3.time",
+      "program.4.event",
+      "program.4.time",
+      "program.5.event",
+      "program.5.time",
+      "program.6.event",
+      "program.6.time",
+      "programNote",
+      "reply",
+      "story",
+      "time",
+      "travel.car",
+      "travel.stay",
+      "venue"
+    ],
+    "photoSlots": 6
+  },
+  {
+    "id": "dutch-still-life",
+    "templateId": "vintage",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "brideFirst",
+      "contact",
+      "dateNumeric",
+      "destination",
+      "groomFirst",
+      "initialOne",
+      "initialTwo",
+      "reply",
+      "replyCaption",
+      "replyPrompt"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "amalfi-limoni",
+    "templateId": "coastal-vow",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "wedding-gazette",
+    "templateId": "vogue",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "villa-toscana",
+    "templateId": "rustic",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "polaroid-keepsake",
+    "templateId": "film",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "parisian-bow",
+    "templateId": "romantic",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "boarding-pass",
+    "templateId": "elopement",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "chinoiserie-toile",
+    "templateId": "heirloom",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "kyoto-washi",
+    "templateId": "sakura",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "midnight-velvet",
+    "templateId": "celestial",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "pressed-wildflower",
+    "templateId": "wildflower",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "heirloom-lace-espresso",
+    "templateId": "heirloom",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "swan-lace-sage",
+    "templateId": "romantic",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "butter-blue-envelope",
+    "templateId": "elegance",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "vintage-photobooth",
+    "templateId": "vintage",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "firstNames",
+      "groom",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 3
+  },
+  {
+    "id": "cinematic-wisteria",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "original",
+    "bindingScopes": {
+      "dateNumeric": [
+        []
+      ],
+      "bride": [
+        []
+      ],
+      "groom": [
+        []
+      ],
+      "invitation": [
+        []
+      ],
+      "venue": [
+        [],
+        [
+          "venue"
+        ]
+      ],
+      "monogram": [
+        []
+      ],
+      "welcome": [
+        [
+          "details"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "dateTime": [
+        [
+          "venue"
+        ]
+      ],
+      "attire": [
+        [
+          "attire"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bankLabel": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "names": [
+        [
+          "gift"
+        ],
+        [
+          "closing"
+        ]
+      ],
+      "transport": [
+        [
+          "travel"
+        ]
+      ],
+      "quote": [
+        [
+          "photo"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ],
+      "contactIntro": [
+        [
+          "contact"
+        ]
+      ],
+      "contact": [
+        [
+          "contact"
+        ]
+      ],
+      "contactNote": [
+        [
+          "contact"
+        ]
+      ],
+      "dateDots": [
+        [
+          "closing"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "closing",
+      "contact",
+      "countdown",
+      "details",
+      "gallery",
+      "gift",
+      "menu",
+      "photo",
+      "rsvp",
+      "timeline",
+      "travel",
+      "venue"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "attire",
+      "attireNotes",
+      "bankLabel",
+      "bride",
+      "contact",
+      "contactIntro",
+      "contactNote",
+      "dateDots",
+      "dateNumeric",
+      "dateTime",
+      "deadline",
+      "giftNote",
+      "groom",
+      "invitation",
+      "monogram",
+      "names",
+      "quote",
+      "repeat.menu",
+      "repeat.timeline",
+      "transport",
+      "venue",
+      "welcome"
+    ],
+    "photoSlots": 5
+  },
+  {
+    "id": "cinematic-amalfi",
+    "templateId": "riviera",
+    "format": "invitation",
+    "renderer": "original",
+    "bindingScopes": {
+      "bride": [
+        [],
+        [
+          "closing"
+        ]
+      ],
+      "groom": [
+        [],
+        [
+          "closing"
+        ]
+      ],
+      "weekday": [
+        []
+      ],
+      "day": [
+        []
+      ],
+      "month": [
+        []
+      ],
+      "year": [
+        []
+      ],
+      "destination": [
+        [],
+        [
+          "venue"
+        ],
+        [
+          "closing"
+        ]
+      ],
+      "untilDate": [
+        [
+          "countdown"
+        ]
+      ],
+      "names": [
+        [
+          "story"
+        ],
+        [
+          "gift"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ],
+      "fullDate": [
+        [
+          "venue"
+        ],
+        [
+          "timeline"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "attire": [
+        [
+          "attire"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "welcomeDate": [
+        [
+          "welcome"
+        ]
+      ],
+      "welcomeVenue": [
+        [
+          "welcome"
+        ]
+      ],
+      "welcomeAddress": [
+        [
+          "welcome"
+        ]
+      ],
+      "welcomeNote": [
+        [
+          "welcome"
+        ]
+      ],
+      "welcomeTime": [
+        [
+          "welcome"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bankLabel": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ],
+      "date": [
+        [
+          "closing"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "closing",
+      "countdown",
+      "gift",
+      "rsvp",
+      "stay",
+      "story",
+      "timeline",
+      "venue",
+      "welcome"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "attire",
+      "attireNotes",
+      "bankLabel",
+      "bride",
+      "date",
+      "day",
+      "deadline",
+      "destination",
+      "fullDate",
+      "giftNote",
+      "groom",
+      "month",
+      "names",
+      "repeat.stay",
+      "repeat.timeline",
+      "time",
+      "untilDate",
+      "venue",
+      "venueNote",
+      "weekday",
+      "welcomeAddress",
+      "welcomeDate",
+      "welcomeNote",
+      "welcomeTime",
+      "welcomeVenue",
+      "year"
+    ],
+    "photoSlots": 5
+  },
+  {
+    "id": "cinematic-emerald-lace",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "original",
+    "bindingScopes": {
+      "bride": [
+        []
+      ],
+      "groom": [
+        []
+      ],
+      "dateNumeric": [
+        []
+      ],
+      "destination": [
+        []
+      ],
+      "brideInitial": [
+        [
+          "details"
+        ]
+      ],
+      "groomInitial": [
+        [
+          "details"
+        ]
+      ],
+      "welcome": [
+        [
+          "details"
+        ]
+      ],
+      "invitation": [
+        [
+          "details"
+        ]
+      ],
+      "names": [
+        [
+          "details"
+        ],
+        [
+          "closing"
+        ]
+      ],
+      "month": [
+        [
+          "countdown"
+        ]
+      ],
+      "year": [
+        [
+          "countdown"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionVenue": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionTime": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionAddress": [
+        [
+          "venue"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "dressLook": [
+        [
+          "attire"
+        ]
+      ],
+      "suitLook": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bank": [
+        [
+          "gift"
+        ]
+      ],
+      "bankLabel": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "bankCode": [
+        [
+          "gift"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ],
+      "dateDestination": [
+        [
+          "closing"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "closing",
+      "countdown",
+      "details",
+      "faq",
+      "gallery",
+      "gift",
+      "rsvp",
+      "timeline",
+      "venue"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "attireNotes",
+      "bank",
+      "bankCode",
+      "bankLabel",
+      "bride",
+      "brideInitial",
+      "dateDestination",
+      "dateNumeric",
+      "deadline",
+      "destination",
+      "dressLook",
+      "giftNote",
+      "groom",
+      "groomInitial",
+      "invitation",
+      "month",
+      "names",
+      "receptionAddress",
+      "receptionTime",
+      "receptionVenue",
+      "repeat.timeline",
+      "suitLook",
+      "time",
+      "venue",
+      "welcome",
+      "year"
+    ],
+    "photoSlots": 5
+  },
+  {
+    "id": "cinematic-bordeaux-jewel",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        [],
+        [
+          "countdown"
+        ],
+        [
+          "closing"
+        ]
+      ],
+      "brideInitial": [
+        [
+          "welcome"
+        ]
+      ],
+      "groomInitial": [
+        [
+          "welcome"
+        ]
+      ],
+      "welcome": [
+        [
+          "welcome"
+        ]
+      ],
+      "count.days": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.hours": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "countdown"
+        ]
+      ],
+      "row.year": [
+        [
+          "story"
+        ]
+      ],
+      "row.title": [
+        [
+          "story"
+        ],
+        [
+          "timeline"
+        ]
+      ],
+      "row.detail": [
+        [
+          "story"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionTime": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionAddress": [
+        [
+          "venue"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "womenNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "menNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bank": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "bankCode": [
+        [
+          "gift"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ],
+      "weekday": [
+        []
+      ]
+    },
+    "sections": [
+      "attire",
+      "closing",
+      "countdown",
+      "gift",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "welcome"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "attireNotes",
+      "bank",
+      "bankCode",
+      "brideInitial",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "date",
+      "deadline",
+      "dressCode",
+      "giftNote",
+      "groomInitial",
+      "menNotes",
+      "receptionAddress",
+      "receptionTime",
+      "repeat.story",
+      "repeat.timeline",
+      "row.detail",
+      "row.time",
+      "row.title",
+      "row.year",
+      "slot.attire-portrait",
+      "slot.language",
+      "slot.music",
+      "slot.palette",
+      "slot.rsvp",
+      "time",
+      "venue",
+      "weekday",
+      "welcome",
+      "womenNotes"
+    ],
+    "photoSlots": 4
+  },
+  {
+    "id": "cinematic-bordeaux-jewel-save-the-date",
+    "templateId": "royal",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        []
+      ],
+      "weekday": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "date",
+      "slot.language",
+      "slot.music",
+      "weekday"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-secret-garden",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        [],
+        [
+          "rsvp"
+        ],
+        [
+          "closing"
+        ]
+      ],
+      "count.days": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.hours": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "countdown"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "destination": [
+        [
+          "venue"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.detail": [
+        [
+          "timeline"
+        ]
+      ],
+      "transport": [
+        [
+          "travel"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bank": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "bankCode": [
+        [
+          "gift"
+        ]
+      ],
+      "names": [
+        [
+          "gift"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "menNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "closing",
+      "countdown",
+      "gift",
+      "rsvp",
+      "timeline",
+      "travel",
+      "venue"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "attireNotes",
+      "bank",
+      "bankCode",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "date",
+      "destination",
+      "dressCode",
+      "giftNote",
+      "menNotes",
+      "names",
+      "repeat.timeline",
+      "row.detail",
+      "row.time",
+      "row.title",
+      "slot.attire-lineup",
+      "slot.language",
+      "slot.music",
+      "slot.rsvp",
+      "transport",
+      "venue"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-secret-garden-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "date",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-velvet",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "day": [
+        [
+          "calendar"
+        ]
+      ],
+      "month": [
+        [
+          "calendar"
+        ]
+      ],
+      "year": [
+        [
+          "calendar"
+        ]
+      ],
+      "weekday": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.days": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.hours": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "countdown"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ],
+        [
+          "menu"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ],
+        [
+          "menu"
+        ]
+      ],
+      "row.detail": [
+        [
+          "timeline"
+        ],
+        [
+          "menu"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "names": [
+        [
+          "gift"
+        ]
+      ],
+      "quote": [
+        []
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ],
+      "dateNumeric": [
+        [
+          "closing"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "calendar",
+      "closing",
+      "countdown",
+      "gift",
+      "menu",
+      "rsvp",
+      "timeline",
+      "venue"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "attireNotes",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "dateNumeric",
+      "day",
+      "deadline",
+      "dressCode",
+      "giftNote",
+      "month",
+      "names",
+      "quote",
+      "repeat.menu",
+      "repeat.timeline",
+      "row.detail",
+      "row.time",
+      "row.title",
+      "slot.attire-lineup",
+      "slot.language",
+      "slot.music",
+      "slot.palette",
+      "slot.rsvp",
+      "slot.scratch",
+      "time",
+      "venue",
+      "weekday",
+      "year"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "cinematic-velvet-save-the-date",
+    "templateId": "royal",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "dateNumeric": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "dateNumeric",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-midnight-seal",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        [],
+        [
+          "closing"
+        ]
+      ],
+      "welcome": [
+        [
+          "welcome"
+        ]
+      ],
+      "count.days": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.hours": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "countdown"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionTime": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionVenue": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionAddress": [
+        [
+          "venue"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ]
+      ],
+      "story": [
+        [
+          "story"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "menNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bank": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "bankCode": [
+        [
+          "gift"
+        ]
+      ],
+      "names": [
+        [
+          "gift"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "closing",
+      "countdown",
+      "gift",
+      "photo",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "welcome"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "bank",
+      "bankCode",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "date",
+      "deadline",
+      "dressCode",
+      "giftNote",
+      "menNotes",
+      "names",
+      "receptionAddress",
+      "receptionTime",
+      "receptionVenue",
+      "repeat.timeline",
+      "row.time",
+      "row.title",
+      "slot.attire-lineup",
+      "slot.language",
+      "slot.music",
+      "slot.palette",
+      "slot.rsvp",
+      "story",
+      "time",
+      "venue",
+      "welcome"
+    ],
+    "photoSlots": 16
+  },
+  {
+    "id": "cinematic-midnight-seal-save-the-date",
+    "templateId": "royal",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "date",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-ivory-chateau",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        [],
+        [
+          "countdown"
+        ],
+        [
+          "closing"
+        ]
+      ],
+      "welcome": [
+        [
+          "welcome"
+        ]
+      ],
+      "count.days": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.hours": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "countdown"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionTime": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionVenue": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionAddress": [
+        [
+          "venue"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ]
+      ],
+      "story": [
+        [
+          "story"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "menNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bank": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "bankCode": [
+        [
+          "gift"
+        ]
+      ],
+      "names": [
+        [
+          "gift"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "closing",
+      "countdown",
+      "gift",
+      "photo",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "welcome"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "bank",
+      "bankCode",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "date",
+      "deadline",
+      "dressCode",
+      "giftNote",
+      "menNotes",
+      "names",
+      "receptionAddress",
+      "receptionTime",
+      "receptionVenue",
+      "repeat.timeline",
+      "row.time",
+      "row.title",
+      "slot.attire-lineup",
+      "slot.language",
+      "slot.music",
+      "slot.palette",
+      "slot.rsvp",
+      "story",
+      "time",
+      "venue",
+      "welcome"
+    ],
+    "photoSlots": 20
+  },
+  {
+    "id": "cinematic-ivory-chateau-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "date",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-oliveto",
+    "templateId": "riviera",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
+        []
+      ],
+      "dateNumeric": [
+        [],
+        [
+          "closing"
+        ]
+      ],
+      "monthYear": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.days": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.hours": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "countdown"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "weekday": [
+        [
+          "venue"
+        ]
+      ],
+      "date": [
+        [
+          "venue"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ],
+        [
+          "menu"
+        ]
+      ],
+      "row.detail": [
+        [
+          "timeline"
+        ],
+        [
+          "menu"
+        ]
+      ],
+      "transport": [
+        [
+          "travel"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "names": [
+        [
+          "gift"
+        ]
+      ],
+      "quote": [
+        [
+          "photo"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ],
+      "contact": [
+        [
+          "contact"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "calendar",
+      "closing",
+      "contact",
+      "countdown",
+      "gift",
+      "menu",
+      "photo",
+      "rsvp",
+      "stay",
+      "story",
+      "timeline",
+      "travel",
+      "venue"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "attireNotes",
+      "brideInitial",
+      "contact",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "date",
+      "dateNumeric",
+      "deadline",
+      "dressCode",
+      "giftNote",
+      "groomInitial",
+      "monthYear",
+      "names",
+      "quote",
+      "repeat.menu",
+      "repeat.timeline",
+      "row.detail",
+      "row.time",
+      "row.title",
+      "slot.attire-lineup",
+      "slot.calendar",
+      "slot.language",
+      "slot.music",
+      "slot.palette",
+      "slot.rsvp",
+      "slot.stay-list",
+      "time",
+      "transport",
+      "venue",
+      "weekday"
+    ],
+    "photoSlots": 20
+  },
+  {
+    "id": "cinematic-oliveto-save-the-date",
+    "templateId": "riviera",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
+        []
+      ],
+      "dateNumeric": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "brideInitial",
+      "dateNumeric",
+      "groomInitial",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-rosette",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "dateNumeric": [
+        [],
+        [
+          "closing"
+        ]
+      ],
+      "destination": [
+        []
+      ],
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
+        []
+      ],
+      "monthYear": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.days": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.hours": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "countdown"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ],
+        [
+          "menu"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ],
+        [
+          "menu"
+        ]
+      ],
+      "row.detail": [
+        [
+          "timeline"
+        ],
+        [
+          "menu"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "names": [
+        [
+          "gift"
+        ]
+      ],
+      "transport": [
+        [
+          "travel"
+        ]
+      ],
+      "quote": [
+        [
+          "photo"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ],
+      "contact": [
+        [
+          "contact"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "calendar",
+      "closing",
+      "contact",
+      "countdown",
+      "gift",
+      "menu",
+      "photo",
+      "rsvp",
+      "story",
+      "timeline",
+      "travel",
+      "venue"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "attireNotes",
+      "brideInitial",
+      "contact",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "dateNumeric",
+      "deadline",
+      "destination",
+      "dressCode",
+      "giftNote",
+      "groomInitial",
+      "monthYear",
+      "names",
+      "quote",
+      "repeat.menu",
+      "repeat.timeline",
+      "row.detail",
+      "row.time",
+      "row.title",
+      "slot.attire-lineup",
+      "slot.calendar",
+      "slot.decoration",
+      "slot.language",
+      "slot.music",
+      "slot.palette",
+      "slot.rsvp",
+      "time",
+      "transport",
+      "venue"
+    ],
+    "photoSlots": 20
+  },
+  {
+    "id": "cinematic-rosette-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "dateNumeric": [
+        []
+      ],
+      "destination": [
+        []
+      ],
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "brideInitial",
+      "dateNumeric",
+      "destination",
+      "groomInitial",
+      "slot.decoration",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-satin-ribbon",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        [],
+        [
+          "welcome"
+        ],
+        [
+          "closing"
+        ]
+      ],
+      "welcome": [
+        [
+          "welcome"
+        ]
+      ],
+      "count.days": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.hours": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "countdown"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionTime": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionVenue": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionAddress": [
+        [
+          "venue"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "row.detail": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ]
+      ],
+      "story": [
+        [
+          "story"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bank": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "bankCode": [
+        [
+          "gift"
+        ]
+      ],
+      "names": [
+        [
+          "gift"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "closing",
+      "countdown",
+      "gift",
+      "photo",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "welcome"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "attireNotes",
+      "bank",
+      "bankCode",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "date",
+      "deadline",
+      "dressCode",
+      "giftNote",
+      "names",
+      "receptionAddress",
+      "receptionTime",
+      "receptionVenue",
+      "repeat.timeline",
+      "row.detail",
+      "row.time",
+      "row.title",
+      "slot.language",
+      "slot.music",
+      "slot.rsvp",
+      "story",
+      "time",
+      "venue",
+      "welcome"
+    ],
+    "photoSlots": 8
+  },
+  {
+    "id": "cinematic-satin-ribbon-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "date",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-something-blue",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        [],
+        [
+          "calendar"
+        ],
+        [
+          "closing"
+        ]
+      ],
+      "traditionsIntro": [
+        [
+          "traditions"
+        ]
+      ],
+      "monogram": [
+        [
+          "calendar"
+        ]
+      ],
+      "dateNumeric": [
+        [
+          "calendar"
+        ]
+      ],
+      "story": [
+        [
+          "story"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionTime": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionVenue": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionAddress": [
+        [
+          "venue"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "menNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bank": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "bankCode": [
+        [
+          "gift"
+        ]
+      ],
+      "names": [
+        [
+          "gift"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "calendar",
+      "closing",
+      "gift",
+      "rsvp",
+      "story",
+      "timeline",
+      "traditions",
+      "venue"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "bank",
+      "bankCode",
+      "date",
+      "dateNumeric",
+      "deadline",
+      "dressCode",
+      "giftNote",
+      "menNotes",
+      "monogram",
+      "names",
+      "receptionAddress",
+      "receptionTime",
+      "receptionVenue",
+      "repeat.timeline",
+      "row.time",
+      "row.title",
+      "slot.attire-portrait",
+      "slot.language",
+      "slot.music",
+      "slot.rsvp",
+      "story",
+      "time",
+      "traditionsIntro",
+      "venue"
+    ],
+    "photoSlots": 12
+  },
+  {
+    "id": "cinematic-something-blue-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "date",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-pearl-lace",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "weekday": [
+        [
+          "calendar"
+        ]
+      ],
+      "day": [
+        [
+          "calendar"
+        ]
+      ],
+      "date": [
+        [
+          "calendar"
+        ],
+        [
+          "closing"
+        ]
+      ],
+      "time": [
+        [
+          "calendar"
+        ],
+        [
+          "venue"
+        ]
+      ],
+      "count.days": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.hours": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "countdown"
+        ]
+      ],
+      "story": [
+        [
+          "story"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionTime": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionVenue": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionAddress": [
+        [
+          "venue"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "menNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bank": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "bankCode": [
+        [
+          "gift"
+        ]
+      ],
+      "names": [
+        [
+          "gift"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "calendar",
+      "closing",
+      "countdown",
+      "faq",
+      "gift",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "bank",
+      "bankCode",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "date",
+      "day",
+      "deadline",
+      "dressCode",
+      "giftNote",
+      "menNotes",
+      "names",
+      "receptionAddress",
+      "receptionTime",
+      "receptionVenue",
+      "repeat.timeline",
+      "row.time",
+      "row.title",
+      "slot.attire-portrait",
+      "slot.language",
+      "slot.music",
+      "slot.rsvp",
+      "slot.scratch",
+      "story",
+      "time",
+      "venue",
+      "weekday"
+    ],
+    "photoSlots": 16
+  },
+  {
+    "id": "cinematic-pearl-lace-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "date",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-painted-sky",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "dateNumeric": [
+        []
+      ],
+      "destination": [
+        []
+      ],
+      "month": [
+        [
+          "calendar"
+        ]
+      ],
+      "year": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.days": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.hours": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "calendar"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionTime": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionAddress": [
+        [
+          "venue"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "womenNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "menNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "chosenColor": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bank": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "bankCode": [
+        [
+          "gift"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ],
+      "date": [
+        [
+          "closing"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "calendar",
+      "closing",
+      "gift",
+      "rsvp",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "attireNotes",
+      "bank",
+      "bankCode",
+      "chosenColor",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "date",
+      "dateNumeric",
+      "deadline",
+      "destination",
+      "dressCode",
+      "giftNote",
+      "menNotes",
+      "month",
+      "receptionAddress",
+      "receptionTime",
+      "repeat.timeline",
+      "row.time",
+      "row.title",
+      "slot.attire-portrait",
+      "slot.calendar",
+      "slot.language",
+      "slot.music",
+      "slot.palette",
+      "slot.rsvp",
+      "time",
+      "venue",
+      "womenNotes",
+      "year"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-painted-sky-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "dateNumeric": [
+        []
+      ],
+      "destination": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "dateNumeric",
+      "destination",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-rose-gate",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "dateNumeric": [
+        []
+      ],
+      "weekday": [
+        [
+          "timeline"
+        ]
+      ],
+      "date": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.detail": [
+        [
+          "timeline"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bank": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "bankCode": [
+        [
+          "gift"
+        ]
+      ],
+      "deadline": [
+        [
+          "faq"
+        ],
+        [
+          "rsvp"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "closing",
+      "faq",
+      "gift",
+      "rsvp",
+      "timeline",
+      "venue",
+      "welcome",
+      "wishes"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "attireNotes",
+      "bank",
+      "bankCode",
+      "date",
+      "dateNumeric",
+      "deadline",
+      "dressCode",
+      "giftNote",
+      "repeat.timeline",
+      "row.detail",
+      "row.time",
+      "row.title",
+      "slot.attire-portrait",
+      "slot.language",
+      "slot.music",
+      "slot.palette",
+      "slot.rsvp",
+      "slot.wishes",
+      "time",
+      "weekday"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-rose-gate-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "dateNumeric": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "dateNumeric",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-embroidered-garden",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        [],
+        [
+          "welcome"
+        ],
+        [
+          "venue"
+        ],
+        [
+          "closing"
+        ]
+      ],
+      "welcome": [
+        [
+          "welcome"
+        ]
+      ],
+      "count.days": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.hours": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "countdown"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "destination": [
+        [
+          "venue"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "receptionTime": [
+        [
+          "venue"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "story": [
+        [
+          "story"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ]
+      ],
+      "welcomeVenue": [
+        [
+          "welcome-event"
+        ]
+      ],
+      "welcomeDate": [
+        [
+          "welcome-event"
+        ]
+      ],
+      "welcomeAddress": [
+        [
+          "welcome-event"
+        ]
+      ],
+      "recovery": [
+        [
+          "welcome-event"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bank": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "bankCode": [
+        [
+          "gift"
+        ]
+      ],
+      "names": [
+        [
+          "gift"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "closing",
+      "countdown",
+      "gift",
+      "photo",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "welcome",
+      "welcome-event"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "attireNotes",
+      "bank",
+      "bankCode",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "date",
+      "deadline",
+      "destination",
+      "dressCode",
+      "giftNote",
+      "names",
+      "receptionTime",
+      "recovery",
+      "repeat.timeline",
+      "row.time",
+      "row.title",
+      "slot.attire-lineup",
+      "slot.language",
+      "slot.music",
+      "slot.rsvp",
+      "story",
+      "time",
+      "venue",
+      "welcome",
+      "welcomeAddress",
+      "welcomeDate",
+      "welcomeVenue"
+    ],
+    "photoSlots": 4
+  },
+  {
+    "id": "cinematic-embroidered-garden-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "date": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "date",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-navy-velvet",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "day": [
+        [
+          "calendar"
+        ]
+      ],
+      "month": [
+        [
+          "calendar"
+        ]
+      ],
+      "year": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.days": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.hours": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "countdown"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "time": [
+        [
+          "venue"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ],
+        [
+          "menu"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ],
+        [
+          "menu"
+        ]
+      ],
+      "row.detail": [
+        [
+          "timeline"
+        ],
+        [
+          "menu"
+        ]
+      ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "names": [
+        [
+          "gift"
+        ]
+      ],
+      "quote": [
+        []
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ],
+      "dateNumeric": [
+        [
+          "closing"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "calendar",
+      "closing",
+      "countdown",
+      "gift",
+      "menu",
+      "rsvp",
+      "timeline",
+      "venue"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "attireNotes",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "dateNumeric",
+      "day",
+      "deadline",
+      "dressCode",
+      "giftNote",
+      "month",
+      "names",
+      "quote",
+      "repeat.menu",
+      "repeat.timeline",
+      "row.detail",
+      "row.time",
+      "row.title",
+      "slot.attire-lineup",
+      "slot.language",
+      "slot.music",
+      "slot.palette",
+      "slot.rsvp",
+      "slot.scratch",
+      "time",
+      "venue",
+      "year"
+    ],
+    "photoSlots": 4
+  },
+  {
+    "id": "cinematic-navy-velvet-save-the-date",
+    "templateId": "royal",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "dateNumeric": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "dateNumeric",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-ivory-seal",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
+        []
+      ],
+      "dateNumeric": [
+        []
+      ],
+      "destination": [
+        []
+      ],
+      "welcome": [
+        [
+          "welcome"
+        ]
+      ],
+      "date": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.days": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.hours": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "calendar"
+        ]
+      ],
+      "row.time": [
+        [
+          "timeline"
+        ]
+      ],
+      "row.title": [
+        [
+          "timeline"
+        ]
+      ],
+      "venue": [
+        [
+          "venue"
+        ]
+      ],
+      "address": [
+        [
+          "venue"
+        ]
+      ],
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "chosenColor": [
+        [
+          "attire"
+        ]
+      ],
+      "womenNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "menNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "giftNote": [
+        [
+          "gift"
+        ]
+      ],
+      "accountName": [
+        [
+          "gift"
+        ]
+      ],
+      "bank": [
+        [
+          "gift"
+        ]
+      ],
+      "account": [
+        [
+          "gift"
+        ]
+      ],
+      "bankCode": [
+        [
+          "gift"
+        ]
+      ],
+      "contact": [
+        [
+          "contact"
+        ]
+      ],
+      "deadline": [
+        [
+          "rsvp"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "calendar",
+      "closing",
+      "contact",
+      "gift",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "welcome"
+    ],
+    "bindings": [
+      "account",
+      "accountName",
+      "address",
+      "attireNotes",
+      "bank",
+      "bankCode",
+      "brideInitial",
+      "chosenColor",
+      "contact",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "date",
+      "dateNumeric",
+      "deadline",
+      "destination",
+      "giftNote",
+      "groomInitial",
+      "menNotes",
+      "repeat.timeline",
+      "row.time",
+      "row.title",
+      "slot.attire-portrait",
+      "slot.calendar",
+      "slot.language",
+      "slot.music",
+      "slot.palette",
+      "slot.rsvp",
+      "venue",
+      "welcome",
+      "womenNotes"
+    ],
+    "photoSlots": 12
+  },
+  {
+    "id": "cinematic-ivory-seal-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
+        []
+      ],
+      "dateNumeric": [
+        []
+      ],
+      "destination": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "brideInitial",
+      "dateNumeric",
+      "destination",
+      "groomInitial",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-wisteria-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "dateNumeric": [
+        []
+      ],
+      "destination": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "dateNumeric",
+      "destination",
+      "slot.decoration",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-amalfi-save-the-date",
+    "templateId": "riviera",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "weekday": [
+        []
+      ],
+      "month": [
+        []
+      ],
+      "year": [
+        []
+      ],
+      "destination": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "destination",
+      "month",
+      "slot.language",
+      "slot.music",
+      "weekday",
+      "year"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-emerald-lace-save-the-date",
+    "templateId": "royal",
+    "format": "save-the-date",
+    "renderer": "expanded",
+    "bindingScopes": {
+      "dateNumeric": [
+        []
+      ]
+    },
+    "sections": [],
+    "bindings": [
+      "dateNumeric",
+      "slot.language",
+      "slot.music"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-sage-whisper-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "bride",
+      "date",
+      "dateNumeric",
+      "destination",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "names",
+      "time"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-blush-toile-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "bride",
+      "date",
+      "dateNumeric",
+      "destination",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "names",
+      "time"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-navy-toile-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "bride",
+      "date",
+      "dateNumeric",
+      "destination",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "names",
+      "time"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-velvet-bow-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "bride",
+      "date",
+      "dateNumeric",
+      "destination",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "names",
+      "time"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-sky-blue-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "bride",
+      "date",
+      "dateNumeric",
+      "destination",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "names",
+      "time"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-rose-and-sage-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "bride",
+      "date",
+      "dateNumeric",
+      "destination",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "names",
+      "time"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-merlot-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "bride",
+      "date",
+      "dateNumeric",
+      "destination",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "names",
+      "time"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-pearl-and-sage-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "bride",
+      "date",
+      "dateNumeric",
+      "destination",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "names",
+      "time"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-sage-and-sky-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "bride",
+      "date",
+      "dateNumeric",
+      "destination",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "names",
+      "time"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "cinematic-lilac-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "bride",
+      "date",
+      "dateNumeric",
+      "destination",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "names",
+      "time"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-dusty-blue-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "bride",
+      "date",
+      "dateNumeric",
+      "destination",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "names",
+      "time"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-burgundy-envelope-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "bride",
+      "contact",
+      "date",
+      "dateNumeric",
+      "destination",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "time"
+    ],
+    "photoSlots": 1
+  }
+]

@@ -250,3 +250,9 @@ test('RSVP guest search escapes LIKE wildcards, PostgREST quotes/delimiters, and
  const ilikeCall = calls.find(c => c.ilikeFilter);
  assert.deepEqual(ilikeCall.ilikeFilter, ['guest_name', '%100\\%\\_test"name%']);
 });
+
+
+test('guest confirmation status stays successful when only the organizer email fails',async()=>{
+ const db=database(wedding,guest);const res=await route(db,{'@/lib/rsvp-notifications':{sendRsvpNotifications:async()=>({success:false,results:[{type:'couple_notification',success:false},{type:'guest_confirmation',success:true}]})}}).POST(request({...base,accessToken:token()}));
+ assert.equal(res.status,200);assert.equal((await res.json()).notifications.success,true);
+});

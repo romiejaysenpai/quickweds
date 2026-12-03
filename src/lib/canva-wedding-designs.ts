@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import type { Wedding } from '@/types/wedding';
 import { CINEMATIC_INVITATIONS } from './cinematic-invitations';
 
-export const CANVA_LAYOUT_REVISION = '2026-12-02-6-reference';
+export const CANVA_LAYOUT_REVISION = '2026-12-03-content-2';
 
 /** Asset-based invitation collection; saved through existing template/style fields. */
 export const CANVA_WEDDING_DESIGNS = [

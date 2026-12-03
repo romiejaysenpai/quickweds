@@ -20,7 +20,10 @@ import LivePreview from './LivePreview';
 import { REFERENCE_INVITATIONS } from '@/lib/reference-invitations';
 import { CANVA_WEDDING_DESIGNS, getCanvaWeddingDesign } from '@/lib/canva-wedding-designs';
 import { CINEMATIC_INVITATIONS, getCinematicInvitation } from '@/lib/cinematic-invitations';
+import { getInvitationContentContract, isInvitationContentNote } from '@/lib/invitation-content';
 import CinematicInvitationFields from '@/components/CinematicInvitationFields';
+import { CEREMONY_PHOTOS_NOTE, getWeddingVenues, isVenueStorageNote, parseVenuePhotos, setVenueNote, venueNote } from '@/lib/wedding-venues';
+import VenuePhotoUpload from '@/components/builder/VenuePhotoUpload';
 import { UNCUSTOMIZED_DESIGN, PRESERVED_DESIGN, selectBuilderReference, getBuilderRecapSettings, readBuilderDesignCustomization } from '@/lib/builder-design-selection';
 import { BUILDER_DRAFT_STORAGE_KEY } from '@/lib/builder-storage';
 import { builderDraftKey, readLegacyBuilderDraft, loadBuilderDraft, saveBuilderDraft, deleteBuilderDraft, type BuilderDraftSnapshot } from '@/lib/builder-drafts';
@@ -666,6 +669,7 @@ export default function BuilderForm() {
         invitationImages: File[];
         galleryImages: File[];
         receptionVenuePhotos: File[];
+        ceremonyVenuePhotos: File[];
         sponsorsAttireReference: File | null;
         guestsAttireReference: File | null;
         bridesmaidsAttireReference: File | null;
@@ -679,6 +683,7 @@ export default function BuilderForm() {
         invitationImages: [],
         galleryImages: [],
         receptionVenuePhotos: [],
+        ceremonyVenuePhotos: [],
         sponsorsAttireReference: null,
         guestsAttireReference: null,
         bridesmaidsAttireReference: null,
@@ -694,6 +699,7 @@ export default function BuilderForm() {
         invitationImages: string[];
         galleryImages: string[];
         receptionVenuePhotos: string[];
+        ceremonyVenuePhotos: string[];
         sponsorsAttireReference: string;
         guestsAttireReference: string;
         bridesmaidsAttireReference: string;
@@ -707,6 +713,7 @@ export default function BuilderForm() {
         invitationImages: [],
         galleryImages: [],
         receptionVenuePhotos: [],
+        ceremonyVenuePhotos: [],
         sponsorsAttireReference: '',
         guestsAttireReference: '',
         bridesmaidsAttireReference: '',
@@ -719,6 +726,7 @@ export default function BuilderForm() {
     const baselineRef = useRef('');
     const dirtyRef = useRef(false);
     const scopeKey = userId ? builderDraftKey(userId, editId) : '';
+    const isHiddenFaq = (question: string) => isVenueStorageNote(question) || Boolean(getInvitationContentContract(formData.templateStyle, formData.template) && isInvitationContentNote(question));
     const draftFingerprint = JSON.stringify({ formData, previews, files: Object.entries(mediaFiles).sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => [key, (Array.isArray(value) ? value : value ? [value] : []).map(file => [file.name, file.size, file.lastModified])]) });
     const restoreDraft = useCallback((draft: BuilderDraftSnapshot) => {
         importedLegacyRef.current = Boolean(draft.legacyImport);
@@ -1047,7 +1055,8 @@ export default function BuilderForm() {
                         giftQr: data.gift_qr_image || '',
                         invitationImages: inviteImages,
                         galleryImages: readArrayField(data.gallery_images) as string[],
-                        receptionVenuePhotos: readArrayField(data.reception_venue_photos) as string[],
+                        receptionVenuePhotos: parseVenuePhotos(data.reception_venue_photos),
+                        ceremonyVenuePhotos: getWeddingVenues(data).ceremony.photos,
                         sponsorsAttireReference: dressCodeSettings.sponsors.artwork?.referenceImage || '',
                         guestsAttireReference: dressCodeSettings.guests.artwork?.referenceImage || '',
                         bridesmaidsAttireReference: dressCodeSettings.bridesmaids?.artwork?.referenceImage || '',
@@ -1341,12 +1350,13 @@ export default function BuilderForm() {
             setMediaFiles(prev => ({ ...prev, invitationImages: [...prev.invitationImages, ...newFiles] }));
             const previewUrls = newFiles.map(createLocalPreview);
             setPreviews(prev => ({ ...prev, invitationImages: [...prev.invitationImages, ...previewUrls] }));
-        } else if (field === 'receptionVenuePhotos') {
+        } else if (field === 'receptionVenuePhotos' || field === 'ceremonyVenuePhotos') {
             const newFiles = Array.from(files);
             if (!validateImageFiles(newFiles)) return;
-            setMediaFiles(prev => ({ ...prev, receptionVenuePhotos: [...prev.receptionVenuePhotos, ...newFiles] }));
+            setMediaFiles(prev => ({ ...prev, [field]: [...prev[field], ...newFiles] }));
             const previewUrls = newFiles.map(createLocalPreview);
-            setPreviews(prev => ({ ...prev, receptionVenuePhotos: [...prev.receptionVenuePhotos, ...previewUrls] }));
+            setPreviews(prev => ({ ...prev, [field]: [...prev[field], ...previewUrls] }));
+            e.target.value = '';
         } else {
             const file = files[0];
             if (field === 'teaserVideo') {
@@ -1425,21 +1435,21 @@ export default function BuilderForm() {
             }
 
             setPreviews(prev => ({ ...prev, invitationImages: prev.invitationImages.filter((_, i) => i !== index) }));
-        } else if (field === 'receptionVenuePhotos' && index !== undefined) {
-            const targetPreview = previews.receptionVenuePhotos[index];
+        } else if ((field === 'receptionVenuePhotos' || field === 'ceremonyVenuePhotos') && index !== undefined) {
+            const targetPreview = previews[field][index];
             releaseLocalPreview(targetPreview);
 
             if (targetPreview && !isPersistedMediaUrl(targetPreview)) {
-                const localBlobsBefore = previews.receptionVenuePhotos
+                const localBlobsBefore = previews[field]
                     .slice(0, index)
                     .filter((url) => !isPersistedMediaUrl(url)).length;
                 setMediaFiles(mPrev => ({
                     ...mPrev,
-                    receptionVenuePhotos: mPrev.receptionVenuePhotos.filter((_, i) => i !== localBlobsBefore),
+                    [field]: mPrev[field].filter((_, i) => i !== localBlobsBefore),
                 }));
             }
 
-            setPreviews(prev => ({ ...prev, receptionVenuePhotos: prev.receptionVenuePhotos.filter((_, i) => i !== index) }));
+            setPreviews(prev => ({ ...prev, [field]: prev[field].filter((_, i) => i !== index) }));
         } else if (field === 'backgroundMusic') {
             releaseLocalPreview(previews.backgroundMusic);
             setMediaFiles(prev => ({ ...prev, backgroundMusic: null }));
@@ -1557,6 +1567,7 @@ export default function BuilderForm() {
             const musicPromise = mediaFiles.backgroundMusic ? uploadToSupabase(mediaFiles.backgroundMusic, 'music') : Promise.resolve(null);
             const galleryPromises = mediaFiles.galleryImages.map((file, i) => uploadToSupabase(file, `gallery-${i}`));
             const receptionVenuePromises = mediaFiles.receptionVenuePhotos.map((file, i) => uploadToSupabase(file, `reception-venue-${i}`));
+            const ceremonyVenuePromises = mediaFiles.ceremonyVenuePhotos.map((file, i) => uploadToSupabase(file, `ceremony-venue-${i}`));
 
             const referenceKeys = ['sponsors', 'guests', 'bridesmaids', 'groomsmen'] as const;
             const referencesPromise = Promise.all(referenceKeys.map(async group => {
@@ -1566,7 +1577,7 @@ export default function BuilderForm() {
                 return [group, file ? await uploadToSupabase(file, `attire-${group}`) : (isPersistedMediaUrl(previews[key]) ? previews[key] : undefined)] as const;
             }));
 
-            const [heroUrl, coupleUrl, giftQrUrl, invitationUrls, videoUrl, musicUrl, galleryUrls, receptionVenueUrls, referenceUploads] = await Promise.all([
+            const [heroUrl, coupleUrl, giftQrUrl, invitationUrls, videoUrl, musicUrl, galleryUrls, receptionVenueUrls, ceremonyVenueUrls, referenceUploads] = await Promise.all([
                 heroPromise,
                 couplePromise,
                 giftQrPromise,
@@ -1575,6 +1586,7 @@ export default function BuilderForm() {
                 musicPromise,
                 Promise.all(galleryPromises),
                 Promise.all(receptionVenuePromises),
+                Promise.all(ceremonyVenuePromises),
                 referencesPromise,
             ]);
 
@@ -1640,7 +1652,7 @@ export default function BuilderForm() {
                 rsvp_allow_children: formData.rsvpAllowChildren !== false,
                 rsvp_search_guest_list: formData.rsvpSearchGuestList !== false,
                 program_timeline: formData.programTimeline,
-                faq_items: formData.faqItems,
+                faq_items: setVenueNote(formData.faqItems, CEREMONY_PHOTOS_NOTE, JSON.stringify([...persistedMediaUrls(previews.ceremonyVenuePhotos), ...ceremonyVenueUrls])),
                 story: formData.story,
                 quote: formData.quote,
                 hashtag: formData.hashtag,
@@ -1858,6 +1870,7 @@ export default function BuilderForm() {
                 invitationImages: finalInvitationImages,
                 galleryImages: payload.gallery_images ?? existingGalleryImages,
                 receptionVenuePhotos: payload.reception_venue_photos ?? existingReceptionVenuePhotos,
+                ceremonyVenuePhotos: parseVenuePhotos(venueNote(payload.faq_items, CEREMONY_PHOTOS_NOTE)),
                 sponsorsAttireReference: attireReferenceUrls.sponsors || '',
                 guestsAttireReference: attireReferenceUrls.guests || '',
                 bridesmaidsAttireReference: attireReferenceUrls.bridesmaids || '',
@@ -1874,6 +1887,7 @@ export default function BuilderForm() {
                 backgroundMusic: null,
                 galleryImages: [],
                 receptionVenuePhotos: [],
+                ceremonyVenuePhotos: [],
                 sponsorsAttireReference: null,
                 guestsAttireReference: null,
                 bridesmaidsAttireReference: null,
@@ -1958,10 +1972,11 @@ export default function BuilderForm() {
                                 <input type="time" name="weddingTime" value={formData.weddingTime} onChange={handleChange} className="icon-field-right w-full pl-4 pr-12 py-3 sm:py-4 rounded-lg sm:rounded-xl border border-border bg-neutral focus:border-primary outline-none text-base min-h-[44px]" />
                             </div>
                         </div>
+                        <p className="text-sm text-text-secondary">Ceremony and reception details are optional. Leave a venue blank to hide it on your wedding page.</p>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                             <div className="space-y-2">
-                                <label className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Ceremony Location Name</label>
-                                <input name="venueName" value={formData.venueName} onChange={handleChange} placeholder="The Grand Plaza Chapel" className="w-full px-4 py-3 sm:py-4 rounded-lg sm:rounded-xl border border-border bg-neutral focus:border-primary outline-none text-base min-h-[44px]" />
+                                <label htmlFor="venueName" className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Ceremony Location Name</label>
+                                <input id="venueName" name="venueName" value={formData.venueName} onChange={handleChange} placeholder="The Grand Plaza Chapel" className="w-full px-4 py-3 sm:py-4 rounded-lg sm:rounded-xl border border-border bg-neutral focus:border-primary outline-none text-base min-h-[44px]" />
                             </div>
                             <div className="space-y-2">
                                 <label className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Ceremony Google Maps Link (Optional)</label>
@@ -1976,12 +1991,14 @@ export default function BuilderForm() {
                             <AutoResizeTextarea name="venueAddress" value={formData.venueAddress} onChange={handleChange} placeholder="123 Wedding Lane..." className="w-full min-h-[96px] resize-none rounded-lg border border-border bg-neutral px-4 py-3 text-base outline-none transition-all focus:border-primary focus:bg-white sm:rounded-xl sm:py-4" />
                         </div>
 
+                        <VenuePhotoUpload label="Ceremony" photos={previews.ceremonyVenuePhotos} onChange={event => handleFileChange(event, 'ceremonyVenuePhotos')} onRemove={index => removeFile('ceremonyVenuePhotos', index)} />
+
                         <Collapsible title="Reception / Venue Details" isOpen={expandedSection === 'receptionVenue'} onToggle={() => toggleSection('receptionVenue')} icon={MapPin}>
                             <div className="space-y-4">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                                     <div className="space-y-2">
-                                        <label className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Reception Venue Name</label>
-                                        <input name="receptionVenueName" value={formData.receptionVenueName} onChange={handleChange} placeholder="The Grand Plaza Ballroom" className="w-full px-4 py-3 sm:py-4 rounded-lg sm:rounded-xl border border-border bg-neutral focus:border-primary outline-none text-base min-h-[44px]" />
+                                        <label htmlFor="receptionVenueName" className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Reception Venue Name</label>
+                                        <input id="receptionVenueName" name="receptionVenueName" value={formData.receptionVenueName} onChange={handleChange} placeholder="The Grand Plaza Ballroom" className="w-full px-4 py-3 sm:py-4 rounded-lg sm:rounded-xl border border-border bg-neutral focus:border-primary outline-none text-base min-h-[44px]" />
                                     </div>
                                     <div className="space-y-2">
                                         <label className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Reception Google Maps Link</label>
@@ -1992,33 +2009,14 @@ export default function BuilderForm() {
                                     </div>
                                 </div>
                                 <div className="space-y-2">
+                                    <label htmlFor="receptionTime" className="text-xs uppercase tracking-widest font-bold text-text-secondary">Reception time (Optional)</label>
+                                    <input id="receptionTime" value={venueNote(formData.faqItems, 'Reception time')} onChange={event => setFormData((previous: typeof formData) => ({ ...previous, faqItems: setVenueNote(previous.faqItems, 'Reception time', event.target.value) }))} placeholder="6:00 PM" className="min-h-11 w-full rounded-xl border border-border bg-neutral px-4 py-3 text-base" />
+                                </div>
+                                <div className="space-y-2">
                                     <label className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Reception Venue Address</label>
                                     <AutoResizeTextarea name="receptionVenueAddress" value={formData.receptionVenueAddress} onChange={handleChange} placeholder="Reception venue address..." className="w-full min-h-[96px] resize-none rounded-lg border border-border bg-neutral px-4 py-3 text-base outline-none transition-all focus:border-primary focus:bg-white sm:rounded-xl sm:py-4" />
                                 </div>
-                                <div className="space-y-3 rounded-2xl border border-border bg-white/70 p-4">
-                                    <div className="flex items-center justify-between gap-3">
-                                        <div>
-                                            <p className="text-xs font-bold uppercase tracking-widest text-text-secondary">Venue Photos</p>
-                                            <p className="mt-1 text-xs text-text-secondary/70">Add photos guests can recognize when they arrive.</p>
-                                        </div>
-                                        <span className="text-[10px] font-black uppercase tracking-widest text-primary">{previews.receptionVenuePhotos.length} Photos</span>
-                                    </div>
-                                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                                        {previews.receptionVenuePhotos.map((src: string, index: number) => (
-                                            <div key={`${src}-${index}`} className="relative aspect-square overflow-hidden rounded-xl border border-border bg-neutral group">
-                                                <img src={src} className="h-full w-full object-cover" alt={`Reception venue preview ${index + 1}`} />
-                                                <button type="button" onClick={() => removeFile('receptionVenuePhotos', index)} className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-colors hover:bg-red-500">
-                                                    <X className="h-3.5 w-3.5" />
-                                                </button>
-                                            </div>
-                                        ))}
-                                        <div className="relative aspect-square rounded-xl border-2 border-dashed border-primary/25 bg-neutral flex flex-col items-center justify-center hover:bg-primary/5 transition-colors">
-                                            <ImageIcon className="w-6 h-6 text-primary/40" />
-                                            <span className="mt-2 px-2 text-center text-[10px] font-bold uppercase tracking-widest text-text-secondary">Add Photos</span>
-                                            <input type="file" multiple accept="image/*" onChange={(e) => handleFileChange(e, 'receptionVenuePhotos')} className="absolute inset-0 opacity-0 cursor-pointer" />
-                                        </div>
-                                    </div>
-                                </div>
+                                <VenuePhotoUpload label="Reception" photos={previews.receptionVenuePhotos} onChange={event => handleFileChange(event, 'receptionVenuePhotos')} onRemove={index => removeFile('receptionVenuePhotos', index)} />
                             </div>
                         </Collapsible>
 
@@ -2186,7 +2184,7 @@ export default function BuilderForm() {
                                 {['Wedding invitations', 'Cinematic save the dates', 'Stationery save the dates'].map((label, index) => <optgroup key={label} label={label}>{CINEMATIC_INVITATIONS.filter(design => index === 0 ? !design.format || design.format === 'invitation' : index === 1 ? design.format === 'save-the-date' && design.renderer !== 'canva' : design.renderer === 'canva').map(design => { const locked = !isPremium && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} disabled={locked}>{design.name}{locked ? ' · Premium' : ''}</option>; })}</optgroup>)}
                             </select>
                             <a href="/templates/cinematic" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Preview Cinematic Invitations</a>
-                            {selectedCinematicDesign && <CinematicInvitationFields slug={selectedCinematicDesign.slug} notes={formData.faqItems || []} onChange={(question, answer) => setFormData((previous: typeof formData) => {
+                            {(selectedCinematicDesign || selectedCanvaDesign) && <CinematicInvitationFields slug={selectedCinematicDesign?.slug || selectedCanvaDesign!.id} notes={formData.faqItems || []} onChange={(question, answer) => setFormData((previous: typeof formData) => {
                                 const found = previous.faqItems.some((item: { question: string }) => item.question.trim().toLowerCase() === question.toLowerCase());
                                 return { ...previous, faqItems: found ? previous.faqItems.map((item: { question: string; answer: string }) => item.question.trim().toLowerCase() === question.toLowerCase() ? { ...item, answer } : item) : [...previous.faqItems, { question, answer }] };
                             })} />}
@@ -4066,7 +4064,7 @@ export default function BuilderForm() {
                 </button>
             </div>
 
-            {formData.faqItems?.length === 0 && (
+            {formData.faqItems?.filter((item: { question: string }) => !isHiddenFaq(item.question)).length === 0 && (
                 <div className="rounded-2xl border border-dashed border-border bg-neutral/50 p-8 text-center">
                     <p className="font-serif text-lg italic text-text-secondary">No FAQs yet. Leave this empty to hide the FAQ section.</p>
                     <button
@@ -4074,6 +4072,7 @@ export default function BuilderForm() {
                         onClick={() => setFormData((prev: any) => ({
                             ...prev,
                             faqItems: [
+                                ...prev.faqItems,
                                 { question: 'What time should guests arrive?', answer: 'Please arrive 20 to 30 minutes before the ceremony so everyone can be seated comfortably.' },
                                 { question: 'Is there parking at the venue?', answer: 'Yes, parking is available at the venue. Follow the signs near the main entrance.' },
                                 { question: 'Can we bring children?', answer: 'Please check your invitation details or contact our RSVP person for guest-specific arrangements.' },
@@ -4087,7 +4086,7 @@ export default function BuilderForm() {
             )}
 
             <div className="space-y-3">
-                {formData.faqItems?.map((item: any, i: number) => (
+                {formData.faqItems?.map((item: any, i: number) => isHiddenFaq(item.question) ? null : (
                     <div key={i} className="rounded-2xl border border-border bg-neutral/40 p-4">
                         <div className="mb-3 flex items-center justify-between gap-3">
                             <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Question {i + 1}</span>

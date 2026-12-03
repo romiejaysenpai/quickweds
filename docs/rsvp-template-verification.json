@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-03",
+  "scope": "QuickWeds RSVP template integration, confirmation UX and transactional email audit",
+  "deployment": "local only",
+  "coverage": {
+    "registeredPresentations": 230,
+    "fullInvitations": 200,
+    "compactAnnouncementsWithoutRsvp": 30,
+    "viewportWidths": [
+      390,
+      1440
+    ],
+    "templateCases": 460,
+    "secureManagementAndNavigationCases": 10
+  },
+  "implementation": [
+    {
+      "file": "src/lib/rsvp-notifications.ts",
+      "change": "Tag organizer and guest send results separately so organizer failures cannot falsely report a failed guest confirmation."
+    },
+    {
+      "file": "src/components/RSVPForm.tsx",
+      "change": "Focus and announce the inline confirmation after a successful save."
+    },
+    {
+      "file": "src/components/templates/CinematicInvitation.css",
+      "change": "Restore readable Emerald Lace RSVP labels and attendance-choice contrast on velvet."
+    }
+  ],
+  "fieldsChecked": [
+    "guest name",
+    "email",
+    "attendance",
+    "household name",
+    "dietary preference",
+    "allergy notes",
+    "song request",
+    "message",
+    "configured extra questions",
+    "guest and child restrictions",
+    "event restrictions"
+  ],
+  "confirmation": {
+    "presentation": "shared inline Thank You receipt",
+    "separatePagePerTemplateNeeded": false,
+    "managementRoute": "/rsvp/manage",
+    "security": "Private fragment capability cleared before verification; wedding/guest scoped; expiry and recovery tested."
+  },
+  "automation": {
+    "trigger": "successful persisted RSVP; transactional confirmation when guest email is supplied; optional organizer alert and in-app notification",
+    "unitChecks": "notification content, recipients, wedding context, private update links, failed organizer versus successful guest, deterministic email idempotency and RSVP access restrictions",
+    "productionReadOnlyEvidence": {
+      "rsvpRelatedEmailJobsAccepted": 67,
+      "latestAcceptedAtUtc": "2026-12-02 11:21:40.348296+00",
+      "classification": "email payload subjects containing RSVP; organizer and guest sends combined",
+      "interpretation": "Provider acceptance, not proof of inbox delivery"
+    },
+    "inboxDelivery": "NOT VERIFIED: connected Resend key disallows reading delivery logs; test inbox request remains pending.",
+    "automaticRetry": "No dedicated automatic RSVP email retry worker verified; email failure preserves the saved RSVP and private update receipt.",
+    "marketing": "No marketing enrollment added."
+  },
+  "verification": [
+    {
+      "status": "PASS",
+      "check": "Final Playwright template, secure access and navigation audit",
+      "tests": 470,
+      "log": "/tmp/qw-rsvp-complete.log"
+    },
+    {
+      "status": "PASS",
+      "check": "Additional Emerald Lace stable-animation visual checks",
+      "tests": 2,
+      "log": "/tmp/qw-rsvp-visual.log"
+    },
+    {
+      "status": "PASS",
+      "check": "Unit suite",
+      "tests": 146,
+      "log": "/tmp/qw-rsvp-unit-final.log"
+    },
+    {
+      "status": "PASS",
+      "check": "TypeScript npx tsc --noEmit",
+      "log": "/tmp/qw-rsvp-types-latest.log"
+    },
+    {
+      "status": "PASS",
+      "check": "npm run lint",
+      "errors": 0,
+      "existingWarnings": 754,
+      "log": "/tmp/qw-rsvp-lint-latest.log"
+    },
+    {
+      "status": "PASS",
+      "check": "npx next build --webpack and standalone preparation",
+      "log": "/tmp/qw-rsvp-build-final.log"
+    },
+    {
+      "status": "PASS",
+      "check": "git diff --check and review of scoped changes"
+    },
+    {
+      "status": "NOT RUN",
+      "check": "Real production RSVP submission and live test email; no real guest records or emails created"
+    }
+  ],
+  "testBoundaries": "Browser submissions use mocked APIs; route and email unit tests use isolated data/provider mocks. Live database checks were aggregate SELECT queries only. Not a live browser-to-production-database-to-inbox test.",
+  "databaseImpact": "none: no migrations, schema, RLS or production data writes",
+  "localPreview": "http://127.0.0.1:3136/preview/cinematic/emerald-lace#rsvp",
+  "notes": [
+    "Initial audit assertions incorrectly searched for an error inside the form rather than its sibling alert; corrected without changing application behavior.",
+    "Early programmatic hash navigation raced page readiness; final audit follows visible RSVP links. All final cases passed."
+  ]
+}

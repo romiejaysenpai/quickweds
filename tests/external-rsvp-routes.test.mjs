@@ -217,6 +217,7 @@ test('disabled external RSVP queues and sends no reminder; enabled reminder targ
 
 test('sendRsvpNotifications delivers couple alert, guest confirmation with external URL & manage link, and in-app alert', async () => {
     const sentEmails = [];
+    let failOwner = false;
     const inAppInserts = [];
     const coupleProps = [];
     const guestProps = [];
@@ -232,7 +233,7 @@ test('sendRsvpNotifications delivers couple alert, guest confirmation with exter
         },
     };
     const { sendRsvpNotifications } = load('src/lib/rsvp-notifications.ts', {
-        '@/lib/email': { sendEmail: async (payload) => { sentEmails.push(payload); return { success: true, id: `email-${sentEmails.length}` }; } },
+        '@/lib/email': { sendEmail: async (payload) => { sentEmails.push(payload); return { success: !(failOwner && payload.to === 'couple-owner@example.test'), id: `email-${sentEmails.length}` }; } },
         '@/emails/quickweds-transactional': {
             getCoupleNotificationReact: (props) => { coupleProps.push(props); return { type: 'couple', props }; },
             getGuestConfirmationReact: (props) => { guestProps.push(props); return { type: 'guest', props }; },
@@ -254,6 +255,8 @@ test('sendRsvpNotifications delivers couple alert, guest confirmation with exter
     });
 
     assert.equal(result.success, true);
+    assert.equal(result.results[0].type, 'couple_notification');
+    assert.equal(result.results[1].type, 'guest_confirmation');
     assert.equal(inAppInserts.length, 1);
     assert.equal(inAppInserts[0].link, `/dashboard/${privateWedding.id}?tab=guests`);
     assert.equal(sentEmails.length, 2);
@@ -267,6 +270,10 @@ test('sendRsvpNotifications delivers couple alert, guest confirmation with exter
     assert.equal(guestProps[0].confirmationImageUrl, 'https://cdn.example.test/couple-hero.jpg');
     assert.equal(guestProps[0].manageRsvpUrl, 'https://example.test/rsvp/manage#weddingId=external-wedding&rsvpId=r1&token=t1');
     assert.match(guestProps[0].checkInUrl, /\/seat\/seat-token-1$/);
+    failOwner = true;
+    const mixed = await sendRsvpNotifications(db,{weddingId:privateWedding.id,wedding:{...privateWedding,couple_email:'couple-owner@example.test'},guestName:'Synthetic Guest',guestEmail:'guest@example.test',attendance:'Yes',numGuests:1});
+    assert.equal(mixed.success,false);
+    assert.equal(mixed.results.find(result=>result.type==='guest_confirmation').success,true);
 });
 
 test('transactional RSVP emails fall back with deterministic idempotency when durable RPC is not installed; quota sends still fail closed', async () => {

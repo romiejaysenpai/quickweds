@@ -10,19 +10,7 @@ import { toSafeHttpUrl } from '@/lib/url-safety';
 import SafeWeddingImage from './SafeWeddingImage';
 import { SectionTemplateElement } from './SectionTemplateElement';
 import type { Wedding } from '@/types/wedding';
-
-function parseVenuePhotos(value: Wedding['reception_venue_photos']): string[] {
-    if (!value) return [];
-    if (Array.isArray(value)) return value.filter((src): src is string => typeof src === 'string' && src.length > 0);
-    if (typeof value !== 'string') return [];
-
-    try {
-        const parsed = JSON.parse(value);
-        return Array.isArray(parsed) ? parsed.filter((src): src is string => typeof src === 'string' && src.length > 0) : [];
-    } catch {
-        return value ? [value] : [];
-    }
-}
+import { getWeddingVenues } from '@/lib/wedding-venues';
 
 function getDirectionsUrl(name?: string, address?: string, mapsLink?: string) {
     const safeLink = toSafeHttpUrl(mapsLink);
@@ -35,13 +23,9 @@ export default function VenueDetailsSection({ wedding, id = 'reception-venue' }:
     const { registerSection, unregisterSection } = useSectionActions();
     const [interactive, setInteractive] = useState(false);
     const [copied, setCopied] = useState(false);
-    const photos = parseVenuePhotos(wedding.reception_venue_photos);
-    const hasVenueDetails = Boolean(
-        wedding.reception_venue_name ||
-        wedding.reception_venue_address ||
-        wedding.reception_maps_link ||
-        photos.length > 0
-    );
+    const venue = getWeddingVenues(wedding).reception;
+    const photos = venue.photos;
+    const hasVenueDetails = venue.hasContent;
 
     useEffect(() => {
         if (hasVenueDetails) registerSection(id, 'Reception');

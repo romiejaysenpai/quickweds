@@ -7,6 +7,7 @@ import { serializeDecorationSettings } from '@/lib/decoration-settings';
 import { serializeDressCodeValue } from '@/lib/dress-code';
 import { getSafeMonogramConfig } from '@/lib/monogram';
 import { getBuilderRecapSettings } from '@/lib/builder-design-selection';
+import { CEREMONY_PHOTOS_NOTE, setVenueNote } from '@/lib/wedding-venues';
 
 const PREVIEW_STORAGE_KEY = 'quickweds-builder-preview';
 
@@ -45,7 +46,7 @@ function LivePreview({
                 groom_name: formData.groomName || 'Julian',
                 wedding_date: formData.weddingDate || '2026-10-24',
                 wedding_time: formData.weddingTime,
-                venue_name: formData.venueName || 'The Grand Conservatory',
+                venue_name: formData.venueName || '',
                 venue_address: formData.venueAddress,
                 maps_link: formData.mapsLink,
                 reception_venue_name: formData.receptionVenueName,
@@ -97,7 +98,7 @@ function LivePreview({
                 rsvp_allow_children: formData.rsvpAllowChildren !== false,
                 rsvp_search_guest_list: formData.rsvpSearchGuestList !== false,
                 program_timeline: formData.programTimeline,
-                faq_items: formData.faqItems,
+                faq_items: setVenueNote(formData.faqItems, CEREMONY_PHOTOS_NOTE, JSON.stringify(previews.ceremonyVenuePhotos || [])),
                 story: formData.story,
                 quote: formData.quote,
                 hashtag: formData.hashtag,

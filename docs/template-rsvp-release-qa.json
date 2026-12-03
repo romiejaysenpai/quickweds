@@ -1,0 +1,140 @@
+{
+  "checkedAt": "2026-12-03T13:07:16.073276+00:00",
+  "releaseVerdict": "PASS",
+  "reviewer": "Independent QuickWeds QA Release Inspector",
+  "scope": "Pending template/builder content integration, empty venue visibility, shared optional chapters, RSVP notification status and confirmation UI",
+  "baseCommit": "fee209adb5c1c86c481e138f42c886cae135bee4",
+  "sourceFingerprintSha256": "81c3188756923602751ed704d6ab5c74bc29bcb2948a9edc855631243825d8f3",
+  "target": {
+    "repository": "romiejaysenpai/quickweds",
+    "productionBranch": "main",
+    "vercelProject": "quickweds",
+    "domain": "https://www.quickweds.site"
+  },
+  "resolvedQaBlocker": {
+    "id": "QW-INVITATION-CONTENT-CONTRAST",
+    "severity": "High",
+    "resolution": "Scoped cinematic light-paper chapters to dark ink; retain Canva paper/ink pairs and explicit gradient headings. Independently checked Emerald Lace, Bordeaux Jewel, Burgundy Silver Tray and Midnight Velvet at390/1440.",
+    "evidence": "/tmp/qw-independent-contrast-clean.log"
+  },
+  "verification": {
+    "broadBrowser": {
+      "cases": 885,
+      "initialPass": 884,
+      "initialFailure": 1,
+      "failureReason": "Standalone smoke server lacked runtime admin configuration; missing wedding returned500. Isolated fake-key server correctly returned404. No application change required.",
+      "resolution": "All4 smoke cases passed in isolated configuration; final exact-artifact smoke passed again.",
+      "log": "/tmp/qw-release-browser.log"
+    },
+    "publicBuilderPersistence": {
+      "status": "PASS",
+      "cases": 4,
+      "log": "/tmp/qw-release-public-fixed.log"
+    },
+    "finalExactArtifact": {
+      "status": "PASS",
+      "cases": 28,
+      "log": "/tmp/qw-release-final-qa-browser.log"
+    },
+    "independentFinalContrast": {
+      "status": "PASS",
+      "cases": 16,
+      "log": "/tmp/qw-independent-contrast-clean.log"
+    },
+    "uniqueBrowserScenariosVerifiedAcrossRuns": 905,
+    "unit": {
+      "status": "PASS",
+      "cases": 146,
+      "skipped": 0,
+      "log": "/tmp/qw-release-unit.log"
+    },
+    "typecheck": {
+      "status": "PASS",
+      "log": "/tmp/qw-release-types.log"
+    },
+    "lint": {
+      "status": "PASS",
+      "errors": 0,
+      "existingWarnings": 754,
+      "log": "/tmp/qw-release-lint-final.log"
+    },
+    "productionWebpackBuild": {
+      "status": "PASS",
+      "command": "npx next build --webpack; node scripts/prepare-standalone.mjs",
+      "log": "/tmp/qw-release-webpack-final-qa.log"
+    },
+    "localStandardBuild": {
+      "status": "ENVIRONMENT_BLOCKED",
+      "reason": "Turbopack worker process/port binding Operation not permitted. Production Webpack build passes.",
+      "log": "/tmp/qw-release-build.log"
+    },
+    "diffReview": "PASS",
+    "sensitiveLiteralPatternScan": "PASS; no hits in scoped pending files"
+  },
+  "databaseImpact": "None: no migration, schema, RLS or production data writes. Existing fields are reused.",
+  "remainingLimits": [
+    "Real inbox delivery is unverified; email tests used mocks, and production records establish provider acceptance only.",
+    "QA does not submit real guest RSVPs or send test emails to real guests."
+  ],
+  "filesReviewed": [
+    "docs/rsvp-template-verification.json",
+    "docs/template-builder-connection-audit-plan.json",
+    "docs/template-builder-connection-verification.json",
+    "public/templates/canva-pages/disco-floral/layout.json",
+    "public/templates/cinematic/expanded/bordeaux-jewel.json",
+    "public/templates/cinematic/expanded/embroidered-garden.json",
+    "public/templates/cinematic/expanded/ivory-chateau-save-the-date.json",
+    "public/templates/cinematic/expanded/ivory-chateau.json",
+    "public/templates/cinematic/expanded/midnight-seal-save-the-date.json",
+    "public/templates/cinematic/expanded/midnight-seal.json",
+    "public/templates/cinematic/expanded/oliveto.json",
+    "public/templates/cinematic/expanded/pearl-lace-save-the-date.json",
+    "public/templates/cinematic/expanded/pearl-lace.json",
+    "public/templates/cinematic/expanded/rose-gate.json",
+    "public/templates/cinematic/expanded/satin-ribbon.json",
+    "public/templates/cinematic/expanded/secret-garden.json",
+    "public/templates/cinematic/expanded/something-blue-save-the-date.json",
+    "public/templates/cinematic/expanded/something-blue.json",
+    "scripts/generate-invitation-content-contracts.mjs",
+    "scripts/repair-invitation-content.mjs",
+    "src/components/BuilderForm.tsx",
+    "src/components/CinematicInvitationFields.tsx",
+    "src/components/LivePreview.tsx",
+    "src/components/RSVPForm.tsx",
+    "src/components/builder/VenuePhotoUpload.tsx",
+    "src/components/templates/CanvaWeddingTemplate.module.css",
+    "src/components/templates/CanvaWeddingTemplate.tsx",
+    "src/components/templates/CinematicInvitation.css",
+    "src/components/templates/CinematicInvitationTemplate.tsx",
+    "src/components/templates/InvitationContentSections.css",
+    "src/components/templates/InvitationContentSections.tsx",
+    "src/components/templates/PixaroInvitationTemplate.tsx",
+    "src/components/templates/SofiaSandTemplate.tsx",
+    "src/components/templates/TornPaperTerracottaTemplate.tsx",
+    "src/components/wedding/DetailsSection.tsx",
+    "src/components/wedding/FAQSection.tsx",
+    "src/components/wedding/VenueDetailsSection.tsx",
+    "src/lib/canva-reference-content.ts",
+    "src/lib/canva-wedding-designs.ts",
+    "src/lib/invitation-content-contracts.json",
+    "src/lib/invitation-content.ts",
+    "src/lib/rsvp-notifications.ts",
+    "src/lib/wedding-venues.ts",
+    "tests/builder-persistence.spec.ts",
+    "tests/canva-wedding-pages.test.mjs",
+    "tests/external-rsvp-routes.test.mjs",
+    "tests/helpers/public-wedding-server.mjs",
+    "tests/invitation-content-builder.spec.ts",
+    "tests/invitation-content-cache.spec.ts",
+    "tests/invitation-content-contrast.spec.ts",
+    "tests/invitation-content-modes.spec.ts",
+    "tests/invitation-content.spec.ts",
+    "tests/invitation-content.test.mjs",
+    "tests/invitation-photo-captions.spec.ts",
+    "tests/rsvp-access.test.mjs",
+    "tests/rsvp-template-audit.spec.ts",
+    "tests/venue-builder.spec.ts",
+    "tests/venue-content.spec.ts",
+    "tests/wedding-venues.test.mjs"
+  ]
+}

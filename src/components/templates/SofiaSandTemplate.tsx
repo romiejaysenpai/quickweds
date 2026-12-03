@@ -1,5 +1,7 @@
 'use client';
 
+import InvitationContentSections from './InvitationContentSections';
+
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { TemplateProps } from '@/types/wedding';
 import { MonogramMark } from '@/components/MonogramMark';
@@ -11,6 +13,7 @@ import GallerySection from '@/components/wedding/GallerySection';
 import VideoSection from '@/components/wedding/VideoSection';
 import GiftSection from '@/components/wedding/GiftSection';
 import FAQSection, { parseFAQItems } from '@/components/wedding/FAQSection';
+import { getWeddingVenues } from '@/lib/wedding-venues';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import { copyToClipboard } from '@/lib/client-clipboard';
 import { toSafeHttpUrl } from '@/lib/url-safety';
@@ -62,7 +65,7 @@ export default function SofiaSandTemplate({ wedding, gallery, isExpired }: Templ
             const review = params.get('review') === '1';
             setShowAll(review);
             const section = location.hash.slice(1) || (review ? params.get('section') || 'home' : 'home');
-            setView(sofiaViewForSection(section));
+            setView(wedding.is_thank_you_mode && !location.hash ? 'details' : sofiaViewForSection(section));
             if (timer) window.clearTimeout(timer);
             if (!review) timer = window.setTimeout(() => {
                 const target = document.getElementById(section);
@@ -75,7 +78,7 @@ export default function SofiaSandTemplate({ wedding, gallery, isExpired }: Templ
         syncLocation();
         window.addEventListener('hashchange', syncLocation);
         return () => { window.removeEventListener('hashchange', syncLocation); if (timer) window.clearTimeout(timer); };
-    }, [wedding.id]);
+    }, [wedding.id, wedding.is_thank_you_mode]);
 
     useEffect(() => {
         if (!copyStatus) return;
@@ -94,7 +97,7 @@ export default function SofiaSandTemplate({ wedding, gallery, isExpired }: Templ
         catch { setCopyStatus('Could not copy. Please select and copy the text.'); }
     };
 
-    const replyTarget = wedding.is_thank_you_mode ? 'bio' : 'rsvp';
+    const replyTarget = wedding.is_thank_you_mode ? 'details' : 'rsvp';
     const heroNames = <><span>{bride}</span><span className={styles.ampersand}> &amp; </span><span>{groom}</span></>;
     const backHeader = <header className={styles.pageHeader}><a href="#home" className={styles.backLink}><span>Back to</span> Invitation</a></header>;
 
@@ -157,13 +160,14 @@ export default function SofiaSandTemplate({ wedding, gallery, isExpired }: Templ
         <div id="page-details" data-sofia-page="details" hidden={!showAll && view !== 'details'}>
             {backHeader}
             <div className={styles.detailsHeading}><h2 {...titleProps}>Finer Details</h2></div>
-            <section id="details" data-wedding-section="details" className={styles.venueSection} aria-label="Wedding details"><h2>Wedding<br />Ceremony</h2><p className={styles.dateLine}>{date}{wedding.wedding_time ? ` · ${wedding.wedding_time}` : ''}</p><div className={styles.venueCards}>{[{ name: wedding.venue_name, address: wedding.venue_address, link: wedding.maps_link, label: 'Ceremony', icon: art.ceremony }, ...(wedding.reception_venue_name || wedding.reception_venue_address ? [{ name: wedding.reception_venue_name, address: wedding.reception_venue_address, link: wedding.reception_maps_link, label: 'Reception', icon: art.reception }] : [])].map(venue => <article key={venue.label} data-wedding-card className={styles.venueCard}><Artwork src={venue.icon} /><h3>{venue.label}</h3><p className={styles.venueName}>{venue.name || venue.label}</p>{venue.address && <p>{venue.address}</p>}<div className={styles.venueActions}><a data-wedding-control="secondary" href={toSafeHttpUrl(venue.link) || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([venue.name, venue.address].filter(Boolean).join(', '))}`} target="_blank" rel="noopener noreferrer">Directions</a><button type="button" onClick={() => void copy(venue.address || venue.name || venue.label)}>Copy address</button></div></article>)}</div></section>
+            <section id="details" data-wedding-section="details" className={styles.venueSection} aria-label="Wedding details"><h2>Wedding<br />Details</h2><p className={styles.dateLine}>{date}{wedding.wedding_time ? ` · ${wedding.wedding_time}` : ''}</p><div className={styles.venueCards}>{getWeddingVenues(wedding).available.map(venue => <article key={venue.role} data-wedding-card data-wedding-venue={venue.role} className={styles.venueCard}><Artwork src={venue.role === 'ceremony' ? art.ceremony : art.reception} /><h3>{venue.label}</h3>{venue.name && <p className={styles.venueName}>{venue.name}</p>}{venue.time && <p>{venue.time}</p>}{venue.address && <p>{venue.address}</p>}{venue.photos.map((src, index) => <SafeWeddingImage key={index} src={src} alt={`${venue.label} venue ${index + 1}`} className="mt-3 w-full rounded-lg object-cover" loading="lazy" />)}<div className={styles.venueActions}>{venue.directions && <a data-wedding-control="secondary" href={venue.directions} target="_blank" rel="noopener noreferrer">Directions</a>}{(venue.address || venue.name) && <button type="button" onClick={() => void copy(venue.address || venue.name)}>Copy address</button>}</div></article>)}</div></section>
             {invites.length > 0 && <section id="invitation" className={styles.invitationImages}><h2 {...titleProps}>Your Invitation</h2>{invites.map((src, index) => <a key={src} href={src} target="_blank" rel="noopener noreferrer"><SafeWeddingImage src={src} alt={`Wedding invitation ${index + 1}`} /></a>)}</section>}
             {(travelNotes.length > 0 || wedding.contact_person) && <section id="travel" data-wedding-section="travel" className={styles.travel}><h2 {...titleProps}>Travel + Stay</h2><div className={styles.travelLayout}><div className={styles.travelKeepsake}><Artwork src={art.luggageTag} /><div><p className={styles.travelInitials}>{wedding.logo_initials || `${bride[0] || ''}+${groom[0] || ''}`}</p><p>{destination.label}</p><p>{compactDate}</p><small>Fly away with us…</small></div></div><div className={styles.travelNotes}>{travelNotes.map(item => <article key={item.question}><h3>{item.question}</h3><p>{item.answer}</p>{toSafeHttpUrl(item.answer.trim()) && <a href={toSafeHttpUrl(item.answer.trim())!} target="_blank" rel="noopener noreferrer">View details</a>}</article>)}{wedding.contact_person && <p className={styles.travelContact}>Travel questions? {wedding.contact_person}</p>}</div></div></section>}
             <div className={styles.shared}><GiftSection wedding={wedding} id="gift" /><AttireSection wedding={wedding} id="attire" /><TimelineSection wedding={wedding} timeline={wedding.program_timeline || ''} id="timeline" /><SharedNewSections wedding={wedding} isExpired={isExpired} id="sofia-sand" /><FAQSection wedding={wedding} faqItems={faqs.filter(item => !isSofiaTravelQuestion(item.question))} id="faq" /></div>
             <div className={styles.pageActions}><a href="#home">Back to invitation</a><a href="#page-story">Our story</a></div>
         </div>
 
+        {view === 'details' && <InvitationContentSections wedding={wedding} gallery={gallery} designId="sofia-sand" native />}
         <footer data-wedding-footer className={styles.footer}>
             <Artwork src={art.heartDivider} className={styles.heartDivider} />
             <p className={styles.footerNames}>{wedding.bride_name} &amp; {wedding.groom_name}</p><p>{date}{date && destination.label ? ' · ' : ''}{destination.label}</p>

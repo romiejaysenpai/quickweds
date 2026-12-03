@@ -1,0 +1,5321 @@
+{
+  "checkedAt": "2026-12-03T09:47:19.206Z",
+  "status": "verified-local",
+  "scope": {
+    "styles": 108,
+    "fullInvitations": 78,
+    "saveTheDates": 30,
+    "widths": [
+      390,
+      1440
+    ],
+    "additionalCanvaNavigationWidth": 320,
+    "engine": "Playwright Chromium / installed Google Chrome"
+  },
+  "git": {
+    "branch": "fix/venue-content-visibility-20261203",
+    "head": "fee209adb5c1c86c481e138f42c886cae135bee4",
+    "changesCommitted": false,
+    "sourceFingerprintSha256": "5e0aca967f1cfed592df08e0e0720dbf217872a1d73033c3fc175aa35fa51b41"
+  },
+  "result": {
+    "savedContent": "Supported builder fields populate source frames or matching optional sections.",
+    "emptyContent": "Unconfigured ceremony/reception cards and optional content are hidden. No reference portraits are substituted for missing user photos.",
+    "publicData": "Public wedding projection and ownership-checked cache invalidation exercised against synthetic persistence. Private notification email and member proposal/email fields are omitted.",
+    "presentation": "Original decorative artwork, frames and opening motion retained. Cinematic card/monogram-shape presets remain fixed and are explained in the builder.",
+    "saveTheDate": "Compact announcements show names, date/location, personal messages, photos, contact and calendar; full itinerary, attire, gifts and RSVP remain saved for full invitations."
+  },
+  "corrections": [
+    "Bound remaining reference dates and ceremony/program times to saved wedding data.",
+    "Classified remaining source portraits as user-photo slots.",
+    "Added complete optional prose, venue notes, menu, travel/stay, welcome/recovery details, contacts, party, gallery/captions, invitation media, gifts and playlist content where source frames have no complete slot.",
+    "Kept labelled content/storage notes out of the FAQ editor and public FAQs for active source templates.",
+    "Separated Something Blue traditions from the welcome message and handled conditional binding scopes.",
+    "Preserved captions and repeated gallery entries independently of hero/couple photos.",
+    "Connected welcome-event maps and conditional RSVP questions to configured events.",
+    "Applied saved monogram initials, typography and motif choices; re-fit text after font changes.",
+    "Versioned scene JSON, locale JSON and expanded CSS; verified returning visitors with active service workers.",
+    "Connected thank-you content and album links while preserving story/details navigation and guest-media switches."
+  ],
+  "verification": {
+    "broadBrowser": {
+      "status": "PASS",
+      "count": 581,
+      "log": "/tmp/qw-content-delivery-browser.log"
+    },
+    "anonymousPublicPersistence": {
+      "status": "PASS",
+      "count": 4,
+      "log": "/tmp/qw-content-delivery-public.log"
+    },
+    "latestThankYouAndNormalNavigation": {
+      "status": "PASS",
+      "count": 118,
+      "log": "/tmp/qw-content-completed-navigation.log"
+    },
+    "uniqueBrowserCases": 585,
+    "unit": {
+      "status": "PASS",
+      "count": 145,
+      "log": "/tmp/qw-content-completed-unit.log"
+    },
+    "typecheck": {
+      "status": "PASS",
+      "command": "npx tsc --noEmit",
+      "log": "/tmp/qw-content-completed-types.log"
+    },
+    "lint": {
+      "status": "PASS",
+      "command": "npm run lint",
+      "errors": 0,
+      "existingWarnings": 754,
+      "log": "/tmp/qw-content-completed-lint.log"
+    },
+    "productionBuild": {
+      "status": "PASS",
+      "command": "npx next build --webpack; node scripts/prepare-standalone.mjs",
+      "log": "/tmp/qw-content-completed-build.log"
+    },
+    "standardTurbopackBuild": {
+      "status": "ENVIRONMENT_BLOCKED",
+      "reason": "Host process/port binding returned Operation not permitted while transforming globals.css.",
+      "log": "/tmp/qw-content-build.log"
+    },
+    "renderedAudit": {
+      "status": "PASS",
+      "profiles": 216,
+      "javascriptErrors": 0,
+      "horizontalOverflowProfiles": 0,
+      "knownReferenceDateTimeLeaks": 0,
+      "log": "/tmp/qw-content-completed-audit.log"
+    },
+    "openingVideos": {
+      "status": "INSPECTED",
+      "uniqueClips": 6,
+      "frameSamplesPerClip": [
+        0.2,
+        0.5,
+        0.9
+      ],
+      "result": "Sampled frames show decorative scenery and blank stationery, with no reference couple text or portraits.",
+      "contactSheet": "/tmp/qw-opening-video-review.png"
+    },
+    "diffCheck": {
+      "status": "PASS",
+      "command": "git diff --check"
+    }
+  },
+  "databaseImpact": "No migration, schema, RLS or production-data changes. Existing wedding fields and labelled faq_items storage are reused.",
+  "limits": [
+    "No production deployment or live-customer editing was performed.",
+    "RSVP/wish submissions and persistence used mocked responses or an isolated synthetic backend; no real guest notifications were sent.",
+    "Opening films were sampled at three points per clip, rather than exhaustively reviewing every frame."
+  ],
+  "filesChanged": [
+    "docs/template-builder-connection-audit-plan.json",
+    "public/templates/canva-pages/disco-floral/layout.json",
+    "public/templates/cinematic/expanded/bordeaux-jewel.json",
+    "public/templates/cinematic/expanded/embroidered-garden.json",
+    "public/templates/cinematic/expanded/ivory-chateau-save-the-date.json",
+    "public/templates/cinematic/expanded/ivory-chateau.json",
+    "public/templates/cinematic/expanded/midnight-seal-save-the-date.json",
+    "public/templates/cinematic/expanded/midnight-seal.json",
+    "public/templates/cinematic/expanded/oliveto.json",
+    "public/templates/cinematic/expanded/pearl-lace-save-the-date.json",
+    "public/templates/cinematic/expanded/pearl-lace.json",
+    "public/templates/cinematic/expanded/rose-gate.json",
+    "public/templates/cinematic/expanded/satin-ribbon.json",
+    "public/templates/cinematic/expanded/secret-garden.json",
+    "public/templates/cinematic/expanded/something-blue-save-the-date.json",
+    "public/templates/cinematic/expanded/something-blue.json",
+    "scripts/generate-invitation-content-contracts.mjs",
+    "scripts/repair-invitation-content.mjs",
+    "src/components/BuilderForm.tsx",
+    "src/components/CinematicInvitationFields.tsx",
+    "src/components/LivePreview.tsx",
+    "src/components/builder/VenuePhotoUpload.tsx",
+    "src/components/templates/CanvaWeddingTemplate.module.css",
+    "src/components/templates/CanvaWeddingTemplate.tsx",
+    "src/components/templates/CinematicInvitationTemplate.tsx",
+    "src/components/templates/InvitationContentSections.css",
+    "src/components/templates/InvitationContentSections.tsx",
+    "src/components/templates/PixaroInvitationTemplate.tsx",
+    "src/components/templates/SofiaSandTemplate.tsx",
+    "src/components/templates/TornPaperTerracottaTemplate.tsx",
+    "src/components/wedding/DetailsSection.tsx",
+    "src/components/wedding/FAQSection.tsx",
+    "src/components/wedding/VenueDetailsSection.tsx",
+    "src/lib/canva-reference-content.ts",
+    "src/lib/canva-wedding-designs.ts",
+    "src/lib/invitation-content-contracts.json",
+    "src/lib/invitation-content.ts",
+    "src/lib/wedding-venues.ts",
+    "tests/builder-persistence.spec.ts",
+    "tests/canva-wedding-pages.test.mjs",
+    "tests/helpers/public-wedding-server.mjs",
+    "tests/invitation-content-builder.spec.ts",
+    "tests/invitation-content-cache.spec.ts",
+    "tests/invitation-content-modes.spec.ts",
+    "tests/invitation-content.spec.ts",
+    "tests/invitation-content.test.mjs",
+    "tests/invitation-photo-captions.spec.ts",
+    "tests/venue-builder.spec.ts",
+    "tests/venue-content.spec.ts",
+    "tests/wedding-venues.test.mjs"
+  ],
+  "templates": [
+    {
+      "id": "sofia-sand",
+      "templateId": "elopement",
+      "format": "invitation",
+      "renderer": "sofia",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 0,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "azzurra",
+      "templateId": "garden",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 10,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "old-money-black",
+      "templateId": "luxury",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 8,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "old-money-olive",
+      "templateId": "luxury",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 8,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "old-money-burgundy",
+      "templateId": "luxury",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 8,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "flora-burgundy",
+      "templateId": "botanical-arch",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 10,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "dora",
+      "templateId": "elegance",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 8,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "ambra",
+      "templateId": "editorial-romance",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 8,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "sofia-card",
+      "templateId": "elopement",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "isla",
+      "templateId": "tropical",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 8,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "ella",
+      "templateId": "minimal",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 8,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "sofia-gold",
+      "templateId": "elopement",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 11,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "flora",
+      "templateId": "botanical-arch",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 8,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "fiorella",
+      "templateId": "romantic",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 8,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "luisa",
+      "templateId": "vintage",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 8,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "marisol",
+      "templateId": "riviera",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 8,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "laurel",
+      "templateId": "garden",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 10,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cloe",
+      "templateId": "editorial",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 10,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "beach",
+      "templateId": "pearl-coastal",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 4,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "old-money-black-invitation",
+      "templateId": "luxury",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "pearls-and-pears",
+      "templateId": "garden",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 34,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "tropical-aloha",
+      "templateId": "tropical",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 36,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "italian-burgundy",
+      "templateId": "editorial-romance",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 35,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "garden-green-botanical",
+      "templateId": "botanical-arch",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 35,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "beige-editorial-neutral",
+      "templateId": "editorial",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 32,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "colorful-bloom-summer",
+      "templateId": "wildflower",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 32,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "western-desert-romance",
+      "templateId": "rustic",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 34,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "lavender-sage-floral",
+      "templateId": "watercolor-meadow",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 36,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "floral-romance-sketch",
+      "templateId": "romantic",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 29,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "fine-art-garden",
+      "templateId": "minimal",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 31,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "old-money-monogram",
+      "templateId": "luxury",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 31,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "petal-sage-preppy",
+      "templateId": "petal-note",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 31,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "delft-blue-coastal",
+      "templateId": "coastal-vow",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 31,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "italian-flatlay-terracotta",
+      "templateId": "riviera",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 29,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "disco-floral",
+      "templateId": "wildflower",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 25,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "secret-garden-postcards",
+      "templateId": "garden",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 34,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "enchanted-garden-blue",
+      "templateId": "romantic",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 38,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "mocha-mousse",
+      "templateId": "vintage",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 38,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "heirloom-navy",
+      "templateId": "luxury",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 38,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "coastal-shell-lace",
+      "templateId": "pearl-coastal",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 36,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "burgundy-silver-tray",
+      "templateId": "royal",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 41,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "retro-checkered",
+      "templateId": "editorial",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 36,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "indian-splendor",
+      "templateId": "royal",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 28,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "yellow-floral-envelope",
+      "templateId": "botanical-arch",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 41,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "vintage-ivory-suite",
+      "templateId": "heirloom",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 44,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "dutch-still-life",
+      "templateId": "vintage",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 10,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "amalfi-limoni",
+      "templateId": "coastal-vow",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "wedding-gazette",
+      "templateId": "vogue",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "villa-toscana",
+      "templateId": "rustic",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "polaroid-keepsake",
+      "templateId": "film",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "parisian-bow",
+      "templateId": "romantic",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "boarding-pass",
+      "templateId": "elopement",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "chinoiserie-toile",
+      "templateId": "heirloom",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "kyoto-washi",
+      "templateId": "sakura",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "midnight-velvet",
+      "templateId": "celestial",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "pressed-wildflower",
+      "templateId": "wildflower",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "heirloom-lace-espresso",
+      "templateId": "heirloom",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "swan-lace-sage",
+      "templateId": "romantic",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "butter-blue-envelope",
+      "templateId": "elegance",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "vintage-photobooth",
+      "templateId": "vintage",
+      "format": "invitation",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {},
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-wisteria",
+      "templateId": "classic",
+      "format": "invitation",
+      "renderer": "original",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 25,
+      "conditionalBindings": {
+        "dateNumeric": [
+          []
+        ],
+        "bride": [
+          []
+        ],
+        "groom": [
+          []
+        ],
+        "invitation": [
+          []
+        ],
+        "venue": [
+          [],
+          [
+            "venue"
+          ]
+        ],
+        "monogram": [
+          []
+        ],
+        "welcome": [
+          [
+            "details"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "dateTime": [
+          [
+            "venue"
+          ]
+        ],
+        "attire": [
+          [
+            "attire"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bankLabel": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "names": [
+          [
+            "gift"
+          ],
+          [
+            "closing"
+          ]
+        ],
+        "transport": [
+          [
+            "travel"
+          ]
+        ],
+        "quote": [
+          [
+            "photo"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ],
+        "contactIntro": [
+          [
+            "contact"
+          ]
+        ],
+        "contact": [
+          [
+            "contact"
+          ]
+        ],
+        "contactNote": [
+          [
+            "contact"
+          ]
+        ],
+        "dateDots": [
+          [
+            "closing"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-amalfi",
+      "templateId": "riviera",
+      "format": "invitation",
+      "renderer": "original",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 28,
+      "conditionalBindings": {
+        "bride": [
+          [],
+          [
+            "closing"
+          ]
+        ],
+        "groom": [
+          [],
+          [
+            "closing"
+          ]
+        ],
+        "weekday": [
+          []
+        ],
+        "day": [
+          []
+        ],
+        "month": [
+          []
+        ],
+        "year": [
+          []
+        ],
+        "destination": [
+          [],
+          [
+            "venue"
+          ],
+          [
+            "closing"
+          ]
+        ],
+        "untilDate": [
+          [
+            "countdown"
+          ]
+        ],
+        "names": [
+          [
+            "story"
+          ],
+          [
+            "gift"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "venueNote": [
+          [
+            "venue"
+          ]
+        ],
+        "fullDate": [
+          [
+            "venue"
+          ],
+          [
+            "timeline"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "attire": [
+          [
+            "attire"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "welcomeDate": [
+          [
+            "welcome"
+          ]
+        ],
+        "welcomeVenue": [
+          [
+            "welcome"
+          ]
+        ],
+        "welcomeAddress": [
+          [
+            "welcome"
+          ]
+        ],
+        "welcomeNote": [
+          [
+            "welcome"
+          ]
+        ],
+        "welcomeTime": [
+          [
+            "welcome"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bankLabel": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ],
+        "date": [
+          [
+            "closing"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-emerald-lace",
+      "templateId": "royal",
+      "format": "invitation",
+      "renderer": "original",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 29,
+      "conditionalBindings": {
+        "bride": [
+          []
+        ],
+        "groom": [
+          []
+        ],
+        "dateNumeric": [
+          []
+        ],
+        "destination": [
+          []
+        ],
+        "brideInitial": [
+          [
+            "details"
+          ]
+        ],
+        "groomInitial": [
+          [
+            "details"
+          ]
+        ],
+        "welcome": [
+          [
+            "details"
+          ]
+        ],
+        "invitation": [
+          [
+            "details"
+          ]
+        ],
+        "names": [
+          [
+            "details"
+          ],
+          [
+            "closing"
+          ]
+        ],
+        "month": [
+          [
+            "countdown"
+          ]
+        ],
+        "year": [
+          [
+            "countdown"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionVenue": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionTime": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionAddress": [
+          [
+            "venue"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "dressLook": [
+          [
+            "attire"
+          ]
+        ],
+        "suitLook": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bank": [
+          [
+            "gift"
+          ]
+        ],
+        "bankLabel": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "bankCode": [
+          [
+            "gift"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ],
+        "dateDestination": [
+          [
+            "closing"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-bordeaux-jewel",
+      "templateId": "royal",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 35,
+      "conditionalBindings": {
+        "date": [
+          [],
+          [
+            "countdown"
+          ],
+          [
+            "closing"
+          ]
+        ],
+        "brideInitial": [
+          [
+            "welcome"
+          ]
+        ],
+        "groomInitial": [
+          [
+            "welcome"
+          ]
+        ],
+        "welcome": [
+          [
+            "welcome"
+          ]
+        ],
+        "count.days": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.hours": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "countdown"
+          ]
+        ],
+        "row.year": [
+          [
+            "story"
+          ]
+        ],
+        "row.title": [
+          [
+            "story"
+          ],
+          [
+            "timeline"
+          ]
+        ],
+        "row.detail": [
+          [
+            "story"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionTime": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionAddress": [
+          [
+            "venue"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "womenNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "menNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bank": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "bankCode": [
+          [
+            "gift"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ],
+        "weekday": [
+          []
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-bordeaux-jewel-save-the-date",
+      "templateId": "royal",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 4,
+      "conditionalBindings": {
+        "date": [
+          []
+        ],
+        "weekday": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-secret-garden",
+      "templateId": "classic",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 25,
+      "conditionalBindings": {
+        "date": [
+          [],
+          [
+            "rsvp"
+          ],
+          [
+            "closing"
+          ]
+        ],
+        "count.days": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.hours": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "countdown"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "destination": [
+          [
+            "venue"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.detail": [
+          [
+            "timeline"
+          ]
+        ],
+        "transport": [
+          [
+            "travel"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bank": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "bankCode": [
+          [
+            "gift"
+          ]
+        ],
+        "names": [
+          [
+            "gift"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "menNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-secret-garden-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 3,
+      "conditionalBindings": {
+        "date": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-velvet",
+      "templateId": "royal",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 31,
+      "conditionalBindings": {
+        "day": [
+          [
+            "calendar"
+          ]
+        ],
+        "month": [
+          [
+            "calendar"
+          ]
+        ],
+        "year": [
+          [
+            "calendar"
+          ]
+        ],
+        "weekday": [
+          [
+            "calendar"
+          ]
+        ],
+        "count.days": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.hours": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "countdown"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ],
+          [
+            "menu"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ],
+          [
+            "menu"
+          ]
+        ],
+        "row.detail": [
+          [
+            "timeline"
+          ],
+          [
+            "menu"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "names": [
+          [
+            "gift"
+          ]
+        ],
+        "quote": [
+          []
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ],
+        "dateNumeric": [
+          [
+            "closing"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-velvet-save-the-date",
+      "templateId": "royal",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 3,
+      "conditionalBindings": {
+        "dateNumeric": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-midnight-seal",
+      "templateId": "royal",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 30,
+      "conditionalBindings": {
+        "date": [
+          [],
+          [
+            "closing"
+          ]
+        ],
+        "welcome": [
+          [
+            "welcome"
+          ]
+        ],
+        "count.days": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.hours": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "countdown"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionTime": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionVenue": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionAddress": [
+          [
+            "venue"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ]
+        ],
+        "story": [
+          [
+            "story"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "menNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bank": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "bankCode": [
+          [
+            "gift"
+          ]
+        ],
+        "names": [
+          [
+            "gift"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-midnight-seal-save-the-date",
+      "templateId": "royal",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 3,
+      "conditionalBindings": {
+        "date": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-ivory-chateau",
+      "templateId": "classic",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 30,
+      "conditionalBindings": {
+        "date": [
+          [],
+          [
+            "countdown"
+          ],
+          [
+            "closing"
+          ]
+        ],
+        "welcome": [
+          [
+            "welcome"
+          ]
+        ],
+        "count.days": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.hours": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "countdown"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionTime": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionVenue": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionAddress": [
+          [
+            "venue"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ]
+        ],
+        "story": [
+          [
+            "story"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "menNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bank": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "bankCode": [
+          [
+            "gift"
+          ]
+        ],
+        "names": [
+          [
+            "gift"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-ivory-chateau-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 3,
+      "conditionalBindings": {
+        "date": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-oliveto",
+      "templateId": "riviera",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 35,
+      "conditionalBindings": {
+        "brideInitial": [
+          []
+        ],
+        "groomInitial": [
+          []
+        ],
+        "dateNumeric": [
+          [],
+          [
+            "closing"
+          ]
+        ],
+        "monthYear": [
+          [
+            "calendar"
+          ]
+        ],
+        "count.days": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.hours": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "countdown"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "weekday": [
+          [
+            "venue"
+          ]
+        ],
+        "date": [
+          [
+            "venue"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ],
+          [
+            "menu"
+          ]
+        ],
+        "row.detail": [
+          [
+            "timeline"
+          ],
+          [
+            "menu"
+          ]
+        ],
+        "transport": [
+          [
+            "travel"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "names": [
+          [
+            "gift"
+          ]
+        ],
+        "quote": [
+          [
+            "photo"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ],
+        "contact": [
+          [
+            "contact"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-oliveto-save-the-date",
+      "templateId": "riviera",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 5,
+      "conditionalBindings": {
+        "brideInitial": [
+          []
+        ],
+        "groomInitial": [
+          []
+        ],
+        "dateNumeric": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-rosette",
+      "templateId": "classic",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 34,
+      "conditionalBindings": {
+        "dateNumeric": [
+          [],
+          [
+            "closing"
+          ]
+        ],
+        "destination": [
+          []
+        ],
+        "brideInitial": [
+          []
+        ],
+        "groomInitial": [
+          []
+        ],
+        "monthYear": [
+          [
+            "calendar"
+          ]
+        ],
+        "count.days": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.hours": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "countdown"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ],
+          [
+            "menu"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ],
+          [
+            "menu"
+          ]
+        ],
+        "row.detail": [
+          [
+            "timeline"
+          ],
+          [
+            "menu"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "names": [
+          [
+            "gift"
+          ]
+        ],
+        "transport": [
+          [
+            "travel"
+          ]
+        ],
+        "quote": [
+          [
+            "photo"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ],
+        "contact": [
+          [
+            "contact"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-rosette-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 7,
+      "conditionalBindings": {
+        "dateNumeric": [
+          []
+        ],
+        "destination": [
+          []
+        ],
+        "brideInitial": [
+          []
+        ],
+        "groomInitial": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-satin-ribbon",
+      "templateId": "classic",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 29,
+      "conditionalBindings": {
+        "date": [
+          [],
+          [
+            "welcome"
+          ],
+          [
+            "closing"
+          ]
+        ],
+        "welcome": [
+          [
+            "welcome"
+          ]
+        ],
+        "count.days": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.hours": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "countdown"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionTime": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionVenue": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionAddress": [
+          [
+            "venue"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "row.detail": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ]
+        ],
+        "story": [
+          [
+            "story"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bank": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "bankCode": [
+          [
+            "gift"
+          ]
+        ],
+        "names": [
+          [
+            "gift"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-satin-ribbon-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 3,
+      "conditionalBindings": {
+        "date": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-something-blue",
+      "templateId": "classic",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 27,
+      "conditionalBindings": {
+        "date": [
+          [],
+          [
+            "calendar"
+          ],
+          [
+            "closing"
+          ]
+        ],
+        "traditionsIntro": [
+          [
+            "traditions"
+          ]
+        ],
+        "monogram": [
+          [
+            "calendar"
+          ]
+        ],
+        "dateNumeric": [
+          [
+            "calendar"
+          ]
+        ],
+        "story": [
+          [
+            "story"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionTime": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionVenue": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionAddress": [
+          [
+            "venue"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "menNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bank": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "bankCode": [
+          [
+            "gift"
+          ]
+        ],
+        "names": [
+          [
+            "gift"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-something-blue-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 3,
+      "conditionalBindings": {
+        "date": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-pearl-lace",
+      "templateId": "classic",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 31,
+      "conditionalBindings": {
+        "weekday": [
+          [
+            "calendar"
+          ]
+        ],
+        "day": [
+          [
+            "calendar"
+          ]
+        ],
+        "date": [
+          [
+            "calendar"
+          ],
+          [
+            "closing"
+          ]
+        ],
+        "time": [
+          [
+            "calendar"
+          ],
+          [
+            "venue"
+          ]
+        ],
+        "count.days": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.hours": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "countdown"
+          ]
+        ],
+        "story": [
+          [
+            "story"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionTime": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionVenue": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionAddress": [
+          [
+            "venue"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "menNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bank": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "bankCode": [
+          [
+            "gift"
+          ]
+        ],
+        "names": [
+          [
+            "gift"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-pearl-lace-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 3,
+      "conditionalBindings": {
+        "date": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-painted-sky",
+      "templateId": "classic",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 34,
+      "conditionalBindings": {
+        "dateNumeric": [
+          []
+        ],
+        "destination": [
+          []
+        ],
+        "month": [
+          [
+            "calendar"
+          ]
+        ],
+        "year": [
+          [
+            "calendar"
+          ]
+        ],
+        "count.days": [
+          [
+            "calendar"
+          ]
+        ],
+        "count.hours": [
+          [
+            "calendar"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "calendar"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "calendar"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionTime": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionAddress": [
+          [
+            "venue"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "womenNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "menNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "chosenColor": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bank": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "bankCode": [
+          [
+            "gift"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ],
+        "date": [
+          [
+            "closing"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-painted-sky-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 4,
+      "conditionalBindings": {
+        "dateNumeric": [
+          []
+        ],
+        "destination": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-rose-gate",
+      "templateId": "classic",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 23,
+      "conditionalBindings": {
+        "dateNumeric": [
+          []
+        ],
+        "weekday": [
+          [
+            "timeline"
+          ]
+        ],
+        "date": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.detail": [
+          [
+            "timeline"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bank": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "bankCode": [
+          [
+            "gift"
+          ]
+        ],
+        "deadline": [
+          [
+            "faq"
+          ],
+          [
+            "rsvp"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-rose-gate-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 3,
+      "conditionalBindings": {
+        "dateNumeric": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-embroidered-garden",
+      "templateId": "classic",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 31,
+      "conditionalBindings": {
+        "date": [
+          [],
+          [
+            "welcome"
+          ],
+          [
+            "venue"
+          ],
+          [
+            "closing"
+          ]
+        ],
+        "welcome": [
+          [
+            "welcome"
+          ]
+        ],
+        "count.days": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.hours": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "countdown"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "destination": [
+          [
+            "venue"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "receptionTime": [
+          [
+            "venue"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "story": [
+          [
+            "story"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ]
+        ],
+        "welcomeVenue": [
+          [
+            "welcome-event"
+          ]
+        ],
+        "welcomeDate": [
+          [
+            "welcome-event"
+          ]
+        ],
+        "welcomeAddress": [
+          [
+            "welcome-event"
+          ]
+        ],
+        "recovery": [
+          [
+            "welcome-event"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bank": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "bankCode": [
+          [
+            "gift"
+          ]
+        ],
+        "names": [
+          [
+            "gift"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-embroidered-garden-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 3,
+      "conditionalBindings": {
+        "date": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-navy-velvet",
+      "templateId": "royal",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 30,
+      "conditionalBindings": {
+        "day": [
+          [
+            "calendar"
+          ]
+        ],
+        "month": [
+          [
+            "calendar"
+          ]
+        ],
+        "year": [
+          [
+            "calendar"
+          ]
+        ],
+        "count.days": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.hours": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "countdown"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "countdown"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "time": [
+          [
+            "venue"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ],
+          [
+            "menu"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ],
+          [
+            "menu"
+          ]
+        ],
+        "row.detail": [
+          [
+            "timeline"
+          ],
+          [
+            "menu"
+          ]
+        ],
+        "dressCode": [
+          [
+            "attire"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "names": [
+          [
+            "gift"
+          ]
+        ],
+        "quote": [
+          []
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ],
+        "dateNumeric": [
+          [
+            "closing"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-navy-velvet-save-the-date",
+      "templateId": "royal",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 3,
+      "conditionalBindings": {
+        "dateNumeric": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-ivory-seal",
+      "templateId": "classic",
+      "format": "invitation",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 32,
+      "conditionalBindings": {
+        "brideInitial": [
+          []
+        ],
+        "groomInitial": [
+          []
+        ],
+        "dateNumeric": [
+          []
+        ],
+        "destination": [
+          []
+        ],
+        "welcome": [
+          [
+            "welcome"
+          ]
+        ],
+        "date": [
+          [
+            "calendar"
+          ]
+        ],
+        "count.days": [
+          [
+            "calendar"
+          ]
+        ],
+        "count.hours": [
+          [
+            "calendar"
+          ]
+        ],
+        "count.minutes": [
+          [
+            "calendar"
+          ]
+        ],
+        "count.seconds": [
+          [
+            "calendar"
+          ]
+        ],
+        "row.time": [
+          [
+            "timeline"
+          ]
+        ],
+        "row.title": [
+          [
+            "timeline"
+          ]
+        ],
+        "venue": [
+          [
+            "venue"
+          ]
+        ],
+        "address": [
+          [
+            "venue"
+          ]
+        ],
+        "attireNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "chosenColor": [
+          [
+            "attire"
+          ]
+        ],
+        "womenNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "menNotes": [
+          [
+            "attire"
+          ]
+        ],
+        "giftNote": [
+          [
+            "gift"
+          ]
+        ],
+        "accountName": [
+          [
+            "gift"
+          ]
+        ],
+        "bank": [
+          [
+            "gift"
+          ]
+        ],
+        "account": [
+          [
+            "gift"
+          ]
+        ],
+        "bankCode": [
+          [
+            "gift"
+          ]
+        ],
+        "contact": [
+          [
+            "contact"
+          ]
+        ],
+        "deadline": [
+          [
+            "rsvp"
+          ]
+        ]
+      },
+      "fullFieldApplies": true
+    },
+    {
+      "id": "cinematic-ivory-seal-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 6,
+      "conditionalBindings": {
+        "brideInitial": [
+          []
+        ],
+        "groomInitial": [
+          []
+        ],
+        "dateNumeric": [
+          []
+        ],
+        "destination": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-wisteria-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 5,
+      "conditionalBindings": {
+        "dateNumeric": [
+          []
+        ],
+        "destination": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-amalfi-save-the-date",
+      "templateId": "riviera",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 6,
+      "conditionalBindings": {
+        "weekday": [
+          []
+        ],
+        "month": [
+          []
+        ],
+        "year": [
+          []
+        ],
+        "destination": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-emerald-lace-save-the-date",
+      "templateId": "royal",
+      "format": "save-the-date",
+      "renderer": "expanded",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 3,
+      "conditionalBindings": {
+        "dateNumeric": [
+          []
+        ]
+      },
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-sage-whisper-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-blush-toile-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-navy-toile-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-velvet-bow-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-sky-blue-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-rose-and-sage-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-merlot-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-pearl-and-sage-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-sage-and-sky-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-lilac-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-dusty-blue-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": false
+    },
+    {
+      "id": "cinematic-burgundy-envelope-save-the-date",
+      "templateId": "classic",
+      "format": "save-the-date",
+      "renderer": "canva",
+      "status": "PASS",
+      "widthProfiles": [
+        {
+          "width": 390,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        },
+        {
+          "width": 1440,
+          "status": "PASS",
+          "javascriptErrors": 0,
+          "horizontalOverflowPx": 0,
+          "knownReferenceDateTimeLeaks": 0
+        }
+      ],
+      "bindingCount": 9,
+      "conditionalBindings": {},
+      "fullFieldApplies": false
+    }
+  ]
+}

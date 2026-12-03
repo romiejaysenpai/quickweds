@@ -12,6 +12,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Lightbox } from './GallerySection';
 import SafeWeddingImage from './SafeWeddingImage';
 import { SectionTemplateElement } from './SectionTemplateElement';
+import { getWeddingVenues } from '@/lib/wedding-venues';
 
 function formatDetailDate(dateValue?: string | null) {
     if (!dateValue) return 'Setting Date';
@@ -64,6 +65,7 @@ function DetailCard({
     className = '',
     typography,
     visual,
+    venueRole,
 }: {
     icon: LucideIcon;
     title: string;
@@ -80,6 +82,7 @@ function DetailCard({
     palette: any;
     typography: any;
     visual: TemplateVisualProfile;
+    venueRole?: 'ceremony' | 'reception';
 }) {
     const [copied, setCopied] = useState(false);
 
@@ -116,6 +119,7 @@ function DetailCard({
     return (
         <motion.div
             data-wedding-card="true"
+            data-wedding-venue={venueRole}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
@@ -215,6 +219,7 @@ export default function DetailsSection({ wedding, invert = false, id }: DetailsS
     const isDark = visual.isDark;
     const isVintage = ['vintage', 'rustic', 'boho', 'film'].includes(template);
     const inviteImages = parseInvitationImages(wedding.invitation_image);
+    const venues = getWeddingVenues(wedding).available;
 
     return (
         <section data-wedding-section="details" id={id} className={`py-16 sm:py-24 relative z-10 overflow-x-clip ${visual.sectionClass}`} style={visual.sectionStyle}>
@@ -251,36 +256,24 @@ export default function DetailsSection({ wedding, invert = false, id }: DetailsS
                         visual={visual}
                     />
 
-                    <DetailCard
-                        delay={0.08}
-                        icon={MapPin}
-                        title="The Ceremony"
-                        className={wedding.reception_venue_name ? undefined : 'sm:col-span-2'}
-                        value={wedding.venue_name || 'Destination TBD'}
-                        subtitle={wedding.venue_address || 'Coming soon to your inbox'}
-                        link={toSafeHttpUrl(wedding.maps_link) || (wedding.venue_address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([wedding.venue_name, wedding.venue_address].filter(Boolean).join(', '))}` : undefined)}
-                        copyText={wedding.venue_address || wedding.venue_name}
-                        isSharp={isSharp} isDark={isDark} isVintage={isVintage}
-                        palette={palette}
-                        typography={typography}
-                        visual={visual}
-                    />
-
-                    {wedding.reception_venue_name && (
+                    {venues.map((venue, index) => (
                         <DetailCard
-                            delay={0.16}
+                            key={venue.role}
+                            venueRole={venue.role}
+                            delay={0.08 * (index + 1)}
                             icon={MapPin}
-                            title="The Reception"
-                            value={wedding.reception_venue_name}
-                            subtitle={wedding.reception_venue_address}
-                            link={toSafeHttpUrl(wedding.reception_maps_link) || (wedding.reception_venue_address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([wedding.reception_venue_name, wedding.reception_venue_address].filter(Boolean).join(', '))}` : undefined)}
-                            copyText={wedding.reception_venue_address || wedding.reception_venue_name}
+                            title={`The ${venue.label}`}
+                            className={venues.length === 1 ? 'sm:col-span-2' : undefined}
+                            value={venue.name}
+                            subtitle={[venue.time, venue.address].filter(Boolean).join(' · ')}
+                            link={venue.directions || undefined}
+                            copyText={venue.address || venue.name}
                             isSharp={isSharp} isDark={isDark} isVintage={isVintage}
                             palette={palette}
                             typography={typography}
                             visual={visual}
-                        />
-                    )}
+                        >{venue.photos[0] && <SafeWeddingImage src={venue.photos[0]} alt={`${venue.label} venue`} className="mx-auto max-h-64 w-full rounded-xl object-cover" loading="lazy" />}</DetailCard>
+                    ))}
                 </div>
                 {(wedding.hashtag || wedding.contact_person) && (
                     <p className={`mt-8 text-center text-sm leading-7 ${isDark ? 'text-white/75' : 'text-[#4A4444]/75'}`}>

@@ -52,7 +52,7 @@ test.describe('Builder Data Persistence & Schema Columns', () => {
     expect(builderContent).toContain('cashFunds: readArrayField(data.cash_funds)');
     expect(builderContent).toContain('paymentLinks: readArrayField(data.payment_links)');
     expect(builderContent).toContain('galleryImages: readArrayField(data.gallery_images) as string[]');
-    expect(builderContent).toContain('receptionVenuePhotos: readArrayField(data.reception_venue_photos) as string[]');
+    expect(builderContent).toContain('receptionVenuePhotos: parseVenuePhotos(data.reception_venue_photos)');
 
     // Verify previews state is updated with persisted URLs and mediaFiles cleared on save
     expect(builderContent).toContain('updatedPreviews');

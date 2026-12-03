@@ -144,6 +144,8 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
     const [isSearching, setIsSearching] = useState(false);
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [selectedGuest, setSelectedGuest] = useState<SearchedGuest | null>(verifiedGuest || null);
+    const confirmationRef = useRef<HTMLDivElement>(null);
+    useEffect(() => { if (isSubmitted) confirmationRef.current?.focus(); }, [isSubmitted]);
     const searchRef = useRef<HTMLDivElement>(null);
     const confettiRafRef = useRef<number | null>(null);
 
@@ -384,7 +386,7 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
 
     if (isSubmitted) {
         return (
-            <motion.div data-wedding-card="true" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className={`p-5 sm:p-10 border text-center ${visual.cardClass}`}>
+            <motion.div ref={confirmationRef} role="status" aria-live="polite" aria-label="RSVP confirmation" tabIndex={-1} data-wedding-card="true" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className={`p-5 sm:p-10 border text-center ${visual.cardClass}`}>
                 <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center">
                     <CheckCircle2 data-wedding-status="success" className="w-10 h-10 text-emerald-500" />
                 </div>

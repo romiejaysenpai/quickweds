@@ -175,7 +175,7 @@ export async function sendRsvpNotifications(db: any, input: RsvpNotificationInpu
                 weddingTitle: `${wedding.bride_name} & ${wedding.groom_name}`,
                 confirmationImageUrl: confirmationImageUrl || undefined,
             }),
-        }));
+        }).then(result => ({ ...result, type: 'couple_notification' as const })));
     }
 
     if (guestEmail) {
@@ -201,7 +201,7 @@ export async function sendRsvpNotifications(db: any, input: RsvpNotificationInpu
                 confirmationImageUrl: confirmationImageUrl || undefined,
                 manageRsvpUrl,
             }),
-        }));
+        }).then(result => ({ ...result, type: 'guest_confirmation' as const })));
     }
 
     const results = await Promise.all(emailJobs);

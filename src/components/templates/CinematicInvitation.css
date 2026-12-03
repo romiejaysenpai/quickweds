@@ -42,6 +42,9 @@
 .qw-cinematic .qw-cinematic-attire [data-attire-illustration] img { object-fit: contain; }
 .qw-cinematic .qw-cinematic-attire [data-attire-reference] img { height: auto; object-fit: contain; }
 .elw .qw-cinematic-reply { color: #f1e6c8; }
+.elw .qw-cinematic-reply :is(label,legend,[class*="text-text-secondary"]) { color: #f1e6c8 !important; }
+.elw .qw-cinematic-reply button[aria-pressed] { background: #102b24 !important; color: #f1e6c8 !important; border-color: #a89763 !important; }
+.elw .qw-cinematic-reply button[aria-pressed="true"] { background: #354636 !important; }
 .qw-cinematic-reply input:focus-visible,.qw-cinematic-reply textarea:focus-visible { outline: 2px solid var(--wine,var(--c-head,#a89763)); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .qw-cinematic[data-cinematic-invitation] *, .qw-cinematic[data-cinematic-invitation] *::before, .qw-cinematic[data-cinematic-invitation] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
