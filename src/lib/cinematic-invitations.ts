@@ -1,0 +1,29 @@
+import type { Wedding } from '@/types/wedding';
+import framerDesigns from './pixaro-framer-designs.json';
+import canvaDesigns from './pixaro-canva-designs.json';
+
+export type CinematicInvitation = {
+  id: string; slug: string; name: string; templateId: string; accent: string; paper: string;
+  fontStyle: string; titleFontStyle: string; source: string; description: string;
+  renderer?: 'expanded' | 'canva'; format?: 'invitation' | 'save-the-date'; family?: string;
+  preview?: string; demoNames?: string[]; demoPalette?: string[];
+  capabilities?: string[];
+};
+
+export const CINEMATIC_INVITATIONS: readonly CinematicInvitation[] = [
+  { id: 'cinematic-wisteria', slug: 'wisteria', name: 'Wisteria', templateId: 'classic', accent: '#7A6898', paper: '#FAF7F3', fontStyle: 'Paris', titleFontStyle: 'romantic-script', source: 'https://wisteria-invitation.framer.website/', description: 'Embossed ivory doors open into a lilac conservatory with drifting butterflies.' },
+  { id: 'cinematic-amalfi', slug: 'amalfi', name: 'Amalfi', templateId: 'riviera', accent: '#5A6234', paper: '#F8F3E7', fontStyle: 'Traditional', titleFontStyle: 'default', source: 'https://amalfi-invitation.framer.website/', description: 'A linen bow opens onto a painted Mediterranean coast and deckled stationery.' },
+  { id: 'cinematic-emerald-lace', slug: 'emerald-lace', name: 'Emerald Lace', templateId: 'royal', accent: '#2F3D2C', paper: '#F6F1E3', fontStyle: 'PremiumScript', titleFontStyle: 'romantic-script', source: 'https://emerald-lace-invitation.framer.website/', description: 'Light the chandelier above emerald velvet, scalloped paper and gold details.' },
+  ...framerDesigns as CinematicInvitation[],
+  ...canvaDesigns as CinematicInvitation[],
+];
+
+export function getCinematicInvitation(wedding: Pick<Wedding, 'template' | 'template_style'>) {
+  return CINEMATIC_INVITATIONS.find(design => design.id === wedding.template_style && design.templateId === wedding.template);
+}
+
+/** Presentation data contains trusted local artwork, never a script or user HTML. */
+export type CinematicNode = string | {
+  tag: string; uid: number; className?: string; attrs: Record<string, string>;
+  style: Record<string, string>; children: CinematicNode[];
+};

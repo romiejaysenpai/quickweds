@@ -1,0 +1,3503 @@
+[
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/bfa8b64cf8edad06d6fda373.webp",
+    "bytes": 284,
+    "sha256": "8c2f53bd3f04e7e2445166f34326e379d185ba07551de8fbb34ee23eaf288012",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2880,
+    "height": 2000,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/087669851c35b42cc9659272c3ad16b0.png",
+    "local": "/templates/cinematic/canva-assets/18abe26660c1a0f4abf3190d.webp",
+    "bytes": 1755190,
+    "sha256": "2f5ab3b1fe591bbe51bbb186e2813acce86cd3397e780b9d855620af01164e79",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1680,
+    "height": 944,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/f0f3c51a51d9db02e8a71da8369f569a.png",
+    "local": "/templates/cinematic/canva-assets/f7657d91776f6504c31bc49a.webp",
+    "bytes": 22864,
+    "sha256": "2b388b08e90eeb42b682faa50941d9cb2cd0aa53fe4ec92033cfbdce4d0c543c",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 218,
+    "height": 237,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/opened/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/opened/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/opened/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/opened/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/opened/_assets/fonts/a445cd2ddaf7372e3304bd6a0e770a29.woff",
+    "local": "/templates/cinematic/canva-assets/0528bc1141b68c6ba1c06be7.woff",
+    "bytes": 242376,
+    "sha256": "0528bc1141b68c6ba1c06be7ef21ec8c0837513aa88f1c7d7af4414739b90b90",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/opened/_assets/fonts/2159c80e5f8c6a775c453cdae15cc01e.woff",
+    "local": "/templates/cinematic/canva-assets/b6c4ed2144dda73c0f54e172.woff",
+    "bytes": 132248,
+    "sha256": "b6c4ed2144dda73c0f54e17239cbf99061e286d6266bb75c1e499f43e25667bb",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/opened/_assets/fonts/bdedf4a1efb281648bb2cda5c31c85c1.woff",
+    "local": "/templates/cinematic/canva-assets/942834849fc3ec0dd653eb0e.woff",
+    "bytes": 93828,
+    "sha256": "942834849fc3ec0dd653eb0e67eedc451f222738d90b8bf3af783d37ccba15c6",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/opened/_assets/fonts/bcf845bc9976372da10183c67cc300c0.woff",
+    "local": "/templates/cinematic/canva-assets/1a53338a25ecd71f1e9095a5.woff",
+    "bytes": 25472,
+    "sha256": "1a53338a25ecd71f1e9095a5e2f53fbd3dd92c9eb0a80a74e3c97b9a8776767e",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/opened/_assets/fonts/445618f2a6a85260184217d78e419cf6.woff",
+    "local": "/templates/cinematic/canva-assets/83a239fd65b89adb54219637.woff",
+    "bytes": 42872,
+    "sha256": "83a239fd65b89adb54219637383d2358112881f97e52853012c9b10ea511024a",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/0d45441aac4f8daddab2c1e9.webp",
+    "bytes": 348,
+    "sha256": "036518b59bf141e5a1e2a4bd7295a4b030dec4f8f8fccb07f58be69302f18725",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2880,
+    "height": 2524,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/7ea05dedb5c137ce0d6aa35c.webp",
+    "bytes": 348,
+    "sha256": "6ba73425e456e1204e65052ed2a41c5c9318820497bcf6f6913fbbca615c1a0e",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2880,
+    "height": 2524,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/3a6d93da63cb3ae6276fad77d1b2a010.png",
+    "local": "/templates/cinematic/canva-assets/d0483fc02b00ee219785085a.webp",
+    "bytes": 19160,
+    "sha256": "d6a3da8193b338c04cbf5ee72fa364b76cc1b7cbe2a91148e380178606f40612",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1593,
+    "height": 1600,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/de991e5c8f9da84ed97938dd1945e5f3.png",
+    "local": "/templates/cinematic/canva-assets/7961d713d4981ed479ff7c24.webp",
+    "bytes": 1088522,
+    "sha256": "f5123a75603843fc9e1ccc6af1d6506b7132cd4057151074f36d59dd2ee02e4c",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1099,
+    "height": 1599,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/f41615849cd167eb69a460f6799a07f9.png",
+    "local": "/templates/cinematic/canva-assets/1b2c9a4a0d30452b48e4a21f.webp",
+    "bytes": 58938,
+    "sha256": "f1b9f87cd83c0090f9a8132ddce3ab8c635b74996946b73301294440062df649",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 500,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/f96d792784213ee9c154e93396c4874d.png",
+    "local": "/templates/cinematic/canva-assets/d0fd4bda61e17ff6267f0dd5.webp",
+    "bytes": 316056,
+    "sha256": "d58e2c900b1ffe688325a533483dfb4c61593fce497f76f1b26d6887ae3105de",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 619,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/d202a9be4674c77c8281e738706d0ecc.png",
+    "local": "/templates/cinematic/canva-assets/629920726ab1a8d708230452.webp",
+    "bytes": 558742,
+    "sha256": "ce2c67659c53f99ad6e2b58855e5cb4ff010f5d779baf13636c3213473cbba61",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 799,
+    "height": 582,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/835602638ee349b70c14a1f0ec338669.png",
+    "local": "/templates/cinematic/canva-assets/84d33b5dd9854548f47c7b48.webp",
+    "bytes": 226130,
+    "sha256": "84b5b552752832f986c3ca0485696328af7342754d2860e352b2e2157d97ce33",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 910,
+    "height": 1008,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/c19ec695f4b31cfd5b2a7914a9139d1d.png",
+    "local": "/templates/cinematic/canva-assets/c91646fff831b1c64f323f15.webp",
+    "bytes": 52814,
+    "sha256": "1391b351869c2c373f70e7880ec55e4e636aa9fde9da6857036852ea6a44cbb6",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 278,
+    "height": 337,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/a9751bf58974c18241234f4fce4e8a3f.png",
+    "local": "/templates/cinematic/canva-assets/1720e100814b7f2c9f6280d1.webp",
+    "bytes": 62122,
+    "sha256": "ce7d93f46ecb29bd4322c98447c2cd51faf95011ad9fc3e0819039d58784eac8",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 277,
+    "height": 356,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/7161e4e1687f982b9ca35633a1e837a1.png",
+    "local": "/templates/cinematic/canva-assets/0278b6d127e1dded2dd99371.webp",
+    "bytes": 387326,
+    "sha256": "cbe6548ce95d3c0b34b500625df059137872e81b6e79e6553ff66c4efdce7d65",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 477,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/f9febf31afbdbb271644a467.webp",
+    "bytes": 282,
+    "sha256": "0d93583d48a42ebcdf95c05c40af90fa5a83003a9ff844d3f911c3ca778c6498",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2880,
+    "height": 1976,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/d8a670359bda29067fd508d3.webp",
+    "bytes": 282,
+    "sha256": "be3dd994c0db21ea5494f0a896239c0c05431fcadcb888c9ae022d57b2b24dc7",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2880,
+    "height": 1976,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/954f9b14df12b00ec5bdbf94b40062eb.png",
+    "local": "/templates/cinematic/canva-assets/e9aa9801ca75266b2932c36a.webp",
+    "bytes": 107988,
+    "sha256": "a9f6141a76c863d32ebc9f1f09fff1972ab44060d9b0647628275f0324a86028",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 610,
+    "height": 168,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/b92794638991e2a8cccdaf34.webp",
+    "bytes": 230,
+    "sha256": "b89a3fe442bb4780b82689909ad8d33db52f5c3fa1f47d861f6ed75dd14288df",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2880,
+    "height": 1536,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/7d677cf4c7b2a2f6e7e8c97d.webp",
+    "bytes": 228,
+    "sha256": "39e7530209a76e19fe581a323a52dd04e3cce003bae51d6f02ff66ebd6fc773f",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2880,
+    "height": 1536,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/50e2888062c011e466031cf4f197b026.jpg",
+    "local": "/templates/cinematic/canva-assets/b59b2cf521407706107f5abd.webp",
+    "bytes": 98796,
+    "sha256": "017c302a98a810ebeb60e5ab940f0a1710e1bf4ac37c9d1d25865fa277e5e729",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 736,
+    "height": 446,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/86a38a6a969852dffbbe9447dd7f3fd1.png",
+    "local": "/templates/cinematic/canva-assets/5c888b43614dc6e7193fceb0.webp",
+    "bytes": 34580,
+    "sha256": "0791e18a59f68fb756d2a82269b319814161f31866d66123b18ec765c2719bb0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 366,
+    "height": 503,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/6b79a484c255612cad8ab6fe.webp",
+    "bytes": 4258,
+    "sha256": "bbf422b302f8169952f3f607526cbcb7e8800fd534cc7d1055ec24875d01be8c",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1380,
+    "height": 512,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/d4072de5c8957c43e51d7dba.webp",
+    "bytes": 108,
+    "sha256": "db1f670a67bb36c8a54d91f592e0ddb8661efa08cbd7f0fdd51168679cdbf089",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 2000,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/ea7d625b96a0bb4a47d2c1f3.webp",
+    "bytes": 74,
+    "sha256": "8c19f7aef4f82a2449e4aa17c4bd4464bc194f814ac6036959ac6388cdc2da3d",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 896,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/39e19100fc29e112e7bc49b4.webp",
+    "bytes": 74,
+    "sha256": "b8ad0afd6c0f2972e87fc43240334fcd9448887ed5e39d5fc329a7807493df56",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 896,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/757a4ce130d918a1204d9fd5616e447b.png",
+    "local": "/templates/cinematic/canva-assets/3fa48d2c78c9124ee7b96801.webp",
+    "bytes": 7330,
+    "sha256": "d6e0f1a867eabc2912b51c212102fdb6b4dedf8d897c0eb6bdd013530e3a5c95",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 797,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/107c1f9167fca97ee4c4072e32306623.png",
+    "local": "/templates/cinematic/canva-assets/f0d13f07af4af0e5a2f4b70d.webp",
+    "bytes": 319932,
+    "sha256": "658984c13b4e131685c55cef384ef8b79f34c74a649a0391728e8c177096dbe0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 549,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/_assets/media/3874812d96950d28b0fe591fcab8a2e1.png",
+    "local": "/templates/cinematic/canva-assets/55f3dbf05921475668c7070a.webp",
+    "bytes": 183032,
+    "sha256": "c205555c3711ada960d033cdb5d63ec49d4bebc3fa711bd1474c164fd798c5a3",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 722,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/376d1fdbad1948eead5c3763.webp",
+    "bytes": 82,
+    "sha256": "5c4b9115926b58992354616420f17065c9a5c3afd35afacd792684741a7b22a7",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1142,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/85ed79ded62b858298db2e85.webp",
+    "bytes": 82,
+    "sha256": "369d2f38a8bb14d3c1271f21cad6befb9b9f1f93c5bd7b80f2ba6c3edc8402f5",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1142,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/bc1d4fc8bd7b4a09ead97026.webp",
+    "bytes": 82,
+    "sha256": "4dd6be57630551ecc96f20d3046f2e55433db28b460c291ced8359e06267f931",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1186,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/ba53a86596e28746c2ea8f5d.webp",
+    "bytes": 80,
+    "sha256": "908d6688692340fb69b922d211c7e9fcab708101cd20bbb1add112eae9686d64",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1186,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/8cd3c7a757618fe1e2f3b60a7402be41.png",
+    "local": "/templates/cinematic/canva-assets/149a2d933d2e76f03bb64f90.webp",
+    "bytes": 1163114,
+    "sha256": "c22dfc9339635d5c296df9ea7e7e80c93c3f571a953c649b2d881d2a2c7e6bea",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1800,
+    "height": 2399,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/opened/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/opened/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/opened/_assets/fonts/265a20fffe11aecf91dff47d72e085ce.woff",
+    "local": "/templates/cinematic/canva-assets/29654d5e140ffc8b05fa33e3.woff",
+    "bytes": 13404,
+    "sha256": "29654d5e140ffc8b05fa33e302aefaa7b5c2fe42268947e1796101e52c701a28",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/opened/_assets/fonts/2159c80e5f8c6a775c453cdae15cc01e.woff",
+    "local": "/templates/cinematic/canva-assets/b6c4ed2144dda73c0f54e172.woff",
+    "bytes": 132248,
+    "sha256": "b6c4ed2144dda73c0f54e17239cbf99061e286d6266bb75c1e499f43e25667bb",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/opened/_assets/fonts/bdedf4a1efb281648bb2cda5c31c85c1.woff",
+    "local": "/templates/cinematic/canva-assets/942834849fc3ec0dd653eb0e.woff",
+    "bytes": 93828,
+    "sha256": "942834849fc3ec0dd653eb0e67eedc451f222738d90b8bf3af783d37ccba15c6",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/opened/_assets/fonts/bcf845bc9976372da10183c67cc300c0.woff",
+    "local": "/templates/cinematic/canva-assets/1a53338a25ecd71f1e9095a5.woff",
+    "bytes": 25472,
+    "sha256": "1a53338a25ecd71f1e9095a5e2f53fbd3dd92c9eb0a80a74e3c97b9a8776767e",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/opened/_assets/fonts/445618f2a6a85260184217d78e419cf6.woff",
+    "local": "/templates/cinematic/canva-assets/83a239fd65b89adb54219637.woff",
+    "bytes": 42872,
+    "sha256": "83a239fd65b89adb54219637383d2358112881f97e52853012c9b10ea511024a",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/opened/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/c0a4160ac915386f3f658b18.webp",
+    "bytes": 372,
+    "sha256": "03359bcf03ebc410082bff145dc779b284096bdc071953a5c8b95724306bd20b",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2880,
+    "height": 2686,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/382acca99d3d1a1b00fddce8.webp",
+    "bytes": 372,
+    "sha256": "4acfdaad13a3e9d0411ef7dfe1b9b8f71f06706e925cf19ef60667ee699e2307",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2880,
+    "height": 2686,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/47ccc98af529046acd3293bdeab8c4fd.png",
+    "local": "/templates/cinematic/canva-assets/f395ab265a125e1bab0df314.webp",
+    "bytes": 783884,
+    "sha256": "2d933539232a3ce57dfab5a0a8e6ab7b506123621829547c8adf0a2d43c7dec8",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 736,
+    "height": 1308,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/2caf538a5fb6e8b43fb42aa5a5b9284b.png",
+    "local": "/templates/cinematic/canva-assets/9a75337896bf23322df594a5.webp",
+    "bytes": 273964,
+    "sha256": "1e2cb0d040ce11a4e66bde7779e65fe42856d8740ebb9bdb842e539a5f998014",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 524,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/c973c6006af06da68e3c8cfc22f97837.png",
+    "local": "/templates/cinematic/canva-assets/8fce258d5b392624d8dbe956.webp",
+    "bytes": 196888,
+    "sha256": "4cb46792868e1020cc82d21d38b4a0954e40b50cfc9f020c8085b0291ff14cdc",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1000,
+    "height": 1263,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/2ddba5b71812f3ec0a387cbd7541ad73.png",
+    "local": "/templates/cinematic/canva-assets/2f3bb5ba3b6adb578dd6e869.webp",
+    "bytes": 286810,
+    "sha256": "950ef237cd91c9feeb6d5679d1a9f7a4a45821005a45c74635466245f8050c1e",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1000,
+    "height": 1000,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/2f649b36602bc5e1a70f08ba8e1be2db.png",
+    "local": "/templates/cinematic/canva-assets/0e1c91c2fadc3e7cbf128522.webp",
+    "bytes": 164050,
+    "sha256": "86031eb0d0ef0db774a506abfcdf3f2c11d4b3bd7d3c2a3b42d0dd7adeb4503c",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 736,
+    "height": 981,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/6c165c2f4256c09bd1b341354641d6fa.png",
+    "local": "/templates/cinematic/canva-assets/ff4e68a1b48bd7852d4df2b1.webp",
+    "bytes": 189054,
+    "sha256": "0ac78f32cb28fa95f998741448e956740eec342980d877bf3e430f8868edad65",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 457,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/d486a612ced6b1775a5618ba6694d547.png",
+    "local": "/templates/cinematic/canva-assets/af8c552bb101b8cefe86758d.webp",
+    "bytes": 137574,
+    "sha256": "4dc9a5c341b04fe54307b8fa3315507f372966f4f8062d00596e5b34cd2b5b0f",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 800,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/d2b7c28124d071ec50711f69ec85e91e.png",
+    "local": "/templates/cinematic/canva-assets/e62ad6e55eb1a4038b7ec0ad.webp",
+    "bytes": 119402,
+    "sha256": "9ac40dd3e698d4b748bf32861c8bc049580dc04cd25c4784e558afbac4966524",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 610,
+    "height": 168,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/26ab781c488c19fa9ec85a20500efaea.png",
+    "local": "/templates/cinematic/canva-assets/241348e98b442de63882f42a.webp",
+    "bytes": 402508,
+    "sha256": "55953aa71c14f92858dcc331c806e61fae84545865a8aca20cb986b6df1adc1e",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 735,
+    "height": 955,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/86a38a6a969852dffbbe9447dd7f3fd1.png",
+    "local": "/templates/cinematic/canva-assets/5c888b43614dc6e7193fceb0.webp",
+    "bytes": 34580,
+    "sha256": "0791e18a59f68fb756d2a82269b319814161f31866d66123b18ec765c2719bb0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 366,
+    "height": 503,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/d4f8f498f79521efa407a372.webp",
+    "bytes": 4258,
+    "sha256": "bbf422b302f8169952f3f607526cbcb7e8800fd534cc7d1055ec24875d01be8c",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1380,
+    "height": 512,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/42f37784fe76c96fa5ab5d23.webp",
+    "bytes": 72,
+    "sha256": "8c6854e194c137e3f18392737a94d8882dbe5e55552d0ddba4a7d5dbd373397a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 866,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/2c05d017c73ce539edeb14e2.webp",
+    "bytes": 72,
+    "sha256": "902f7b2aa3f4f4dd464c56b4aa260d75a4e828846a5e8ae36955c254f7af6649",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 866,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/2d8256aac2236dd57228e50d76ecf799.png",
+    "local": "/templates/cinematic/canva-assets/19ac3e214126a23e6c02fb84.webp",
+    "bytes": 369244,
+    "sha256": "acf1dc225b6498ebb40f6a9af73e7a135135cac0b651dcec27019cdc902911ed",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 450,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/1d439083ba63e0a8e91541ad5392c7bf.png",
+    "local": "/templates/cinematic/canva-assets/cee951ff35e789fedf085e9c.webp",
+    "bytes": 110448,
+    "sha256": "43b783fa3b09c56a013845308182c6a78683c1409a5f2931da78816c7fb4273a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 633,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/d9a24a8bff7157db97d7a01569cfda1f.png",
+    "local": "/templates/cinematic/canva-assets/13b1764331b26f8f4113e6b6.webp",
+    "bytes": 204402,
+    "sha256": "e367569200bf51e76f44e06b1f60c8ae4a29d737a2b8b78572ca0df548dae47b",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 800,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile/_assets/media/ace5825c7571b810a207440180f87f13.png",
+    "local": "/templates/cinematic/canva-assets/915e235d9708445b2cb21f74.webp",
+    "bytes": 116308,
+    "sha256": "690bed9dec78340425486359bff6eff6e4d3ef89de1288589508cbe53e5300c8",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 600,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/82d54f71383a299e014c0237.webp",
+    "bytes": 82,
+    "sha256": "a8e88432387258247f43081f5c1e704b32bfd757394e21187b3b80b64f27221b",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1192,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/878d43774cc54926173b1528.webp",
+    "bytes": 82,
+    "sha256": "8db1d5f3192e7650ca6dfc0f82d2244310ebb42f8df40f545689826fd5a6ab6c",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1192,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/07e9f94fa0d06da2a35ef98e.webp",
+    "bytes": 82,
+    "sha256": "d4b1ee4e0fccbbe457ca39c9d4d293ec76440404fd22d000dc2655c81ec21a77",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1182,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/619d71d21c52aa6719409a32.webp",
+    "bytes": 80,
+    "sha256": "9f6c268c59745aaf6f978ba8a8258a250b98400f702d070439b3c29e55a5e028",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1182,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/6bb347b241cf4c1957a22b498ba4621d.png",
+    "local": "/templates/cinematic/canva-assets/3e8110367928210d5bd8b8e8.webp",
+    "bytes": 797526,
+    "sha256": "77b39b3e59e60fa53acc9de7f2cee309cd340483e1563a8a8d3f433b3f9f476e",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 988,
+    "height": 791,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/1c17239ef2acf8dfea30b8d34a565322.png",
+    "local": "/templates/cinematic/canva-assets/29ac54f473b89c3ae1bed054.webp",
+    "bytes": 31084,
+    "sha256": "13c6ca0c03a7624c76f94d9d2fd3e5946bd9cc98e4e33297c099a4c5a5177ae3",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 198,
+    "height": 238,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/opened/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/opened/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/opened/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/opened/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/opened/_assets/fonts/a445cd2ddaf7372e3304bd6a0e770a29.woff",
+    "local": "/templates/cinematic/canva-assets/0528bc1141b68c6ba1c06be7.woff",
+    "bytes": 242376,
+    "sha256": "0528bc1141b68c6ba1c06be7ef21ec8c0837513aa88f1c7d7af4414739b90b90",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/opened/_assets/fonts/bdedf4a1efb281648bb2cda5c31c85c1.woff",
+    "local": "/templates/cinematic/canva-assets/942834849fc3ec0dd653eb0e.woff",
+    "bytes": 93828,
+    "sha256": "942834849fc3ec0dd653eb0e67eedc451f222738d90b8bf3af783d37ccba15c6",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/opened/_assets/fonts/2159c80e5f8c6a775c453cdae15cc01e.woff",
+    "local": "/templates/cinematic/canva-assets/b6c4ed2144dda73c0f54e172.woff",
+    "bytes": 132248,
+    "sha256": "b6c4ed2144dda73c0f54e17239cbf99061e286d6266bb75c1e499f43e25667bb",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/opened/_assets/fonts/bcf845bc9976372da10183c67cc300c0.woff",
+    "local": "/templates/cinematic/canva-assets/1a53338a25ecd71f1e9095a5.woff",
+    "bytes": 25472,
+    "sha256": "1a53338a25ecd71f1e9095a5e2f53fbd3dd92c9eb0a80a74e3c97b9a8776767e",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/opened/_assets/fonts/445618f2a6a85260184217d78e419cf6.woff",
+    "local": "/templates/cinematic/canva-assets/83a239fd65b89adb54219637.woff",
+    "bytes": 42872,
+    "sha256": "83a239fd65b89adb54219637383d2358112881f97e52853012c9b10ea511024a",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/3a6d93da63cb3ae6276fad77d1b2a010.png",
+    "local": "/templates/cinematic/canva-assets/d0483fc02b00ee219785085a.webp",
+    "bytes": 19160,
+    "sha256": "d6a3da8193b338c04cbf5ee72fa364b76cc1b7cbe2a91148e380178606f40612",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1593,
+    "height": 1600,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/95730b0bcced2ca0ee0b5fd5f3cf1c8d.png",
+    "local": "/templates/cinematic/canva-assets/45b18d07130be14c79b25109.webp",
+    "bytes": 1275294,
+    "sha256": "923f7d6d278e9fa2adb7414200d6395ea6dc3b376756ac174ea37eab9eba631a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 812,
+    "height": 1136,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/1ad09e11f98be80fe7c4e6e5ce583b4a.png",
+    "local": "/templates/cinematic/canva-assets/136655e26dd363689e7ffd5b.webp",
+    "bytes": 352888,
+    "sha256": "12d87fc4c9a55b7dfe80ce01b44bb32b5309f4a0e6a51fd0c10d70985287e896",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 568,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/dd0d2141ff4179e1e27c3283f6a9a957.png",
+    "local": "/templates/cinematic/canva-assets/2f43aa4b94fb07e3e4e4ab22.webp",
+    "bytes": 432360,
+    "sha256": "aa666c43534c6b5dda81f29e01ed4f466b08084a050f3a9add88a984bc0f6300",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 564,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/f17bbf14be1a671e45a0e852fe7b605b.png",
+    "local": "/templates/cinematic/canva-assets/84a058114a633c30a8c60d50.webp",
+    "bytes": 384390,
+    "sha256": "39af2a3f785c09ea5bba172f72b60291a8e6fb5ca65ae5c96bce1a67232f270f",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 890,
+    "height": 1048,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/09e7f8d74ef574516105fed57fda9aa4.png",
+    "local": "/templates/cinematic/canva-assets/c52695e1601c7c22f960d042.webp",
+    "bytes": 95914,
+    "sha256": "36e9a39b5128d24d14d76f5974d887437d6298b8d7fa814c85fad582866812c6",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 736,
+    "height": 920,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/b60fa1fca458150aae023f42be96ad15.png",
+    "local": "/templates/cinematic/canva-assets/b0e5ef97c286cc81752b042e.webp",
+    "bytes": 324690,
+    "sha256": "38ded20f6e584913cd49046eab375674b6c82f6349d52009d3d7d0b88bd1288a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 593,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/d1e0ae5fcccb82c70f6921b126132993.png",
+    "local": "/templates/cinematic/canva-assets/21d173a8c88fb989dc018710.webp",
+    "bytes": 89906,
+    "sha256": "5abaf9020f0c369d9666a77ff0790719b7cf59aafd24aa81570c0958c122fa1b",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 610,
+    "height": 168,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/dfa72a1a53f9532bbbb739df307f2301.jpg",
+    "local": "/templates/cinematic/canva-assets/34fef4032c34e2187726fe05.webp",
+    "bytes": 431366,
+    "sha256": "0d5fda239ad71a366a93fdb73f6e9efeec9726268efa1ef7130f1d6122dd505a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 736,
+    "height": 919,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/86a38a6a969852dffbbe9447dd7f3fd1.png",
+    "local": "/templates/cinematic/canva-assets/5c888b43614dc6e7193fceb0.webp",
+    "bytes": 34580,
+    "sha256": "0791e18a59f68fb756d2a82269b319814161f31866d66123b18ec765c2719bb0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 366,
+    "height": 503,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/b0dd73922d3968c8ac251a06.webp",
+    "bytes": 72,
+    "sha256": "77ad269371f558353d418e3f4cd0ce0f8e47b2607d3f39c14c375631dbd60bd3",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 836,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/357c6cf3cf8d500eb8a3b2a2.webp",
+    "bytes": 72,
+    "sha256": "482e0126a90e9cebab7c99f4e1c4db4af90ab4ebb5ef8813855951ce7e59ede3",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 836,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/757a4ce130d918a1204d9fd5616e447b.png",
+    "local": "/templates/cinematic/canva-assets/3fa48d2c78c9124ee7b96801.webp",
+    "bytes": 7330,
+    "sha256": "d6e0f1a867eabc2912b51c212102fdb6b4dedf8d897c0eb6bdd013530e3a5c95",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 797,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/d0098e7684e125a777759d692e555fa5.png",
+    "local": "/templates/cinematic/canva-assets/e38885e8244a8b6c4253d904.webp",
+    "bytes": 652492,
+    "sha256": "59deebcc250b5c959f15a30a52fe28f19069fc61389f80de745cef1a4847bd0a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 571,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/eb137a6fd15f4532b1767c0cc8da8f5e.png",
+    "local": "/templates/cinematic/canva-assets/9983777e146f93e9d29e7aa9.webp",
+    "bytes": 240724,
+    "sha256": "95209360d88f7e70873c95bdcdd3695407af314e1e499d0b7002927400ca25c7",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 679,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile/_assets/media/6af50b736ecae417862f6ae7d45e5cce.png",
+    "local": "/templates/cinematic/canva-assets/ad722534a0d287e7acb3dd52.webp",
+    "bytes": 85000,
+    "sha256": "1826d8fd0c03da1e8d7c53258626904f8e9db59ed14c3a5f860954b3744ab7af",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 640,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/64abb303fa8fd94e619b8d073734ddc8.png",
+    "local": "/templates/cinematic/canva-assets/5f9987f5692febb525f9e713.webp",
+    "bytes": 835636,
+    "sha256": "1a61658cad137e63f9f77eefc7908a91a99ae65bf04cf4e4d7cf333088d6e4ae",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 968,
+    "height": 771,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/62100b715690c2ccf16d3cdc69bb886d.png",
+    "local": "/templates/cinematic/canva-assets/90408a63af725a2f17f9afa0.webp",
+    "bytes": 30826,
+    "sha256": "f99b0ebc5191cacca3c8af04dc3a51de4069e639a08d2588790dbf8dacf478f9",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 198,
+    "height": 238,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/opened/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/opened/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/opened/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/opened/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/opened/_assets/fonts/a445cd2ddaf7372e3304bd6a0e770a29.woff",
+    "local": "/templates/cinematic/canva-assets/0528bc1141b68c6ba1c06be7.woff",
+    "bytes": 242376,
+    "sha256": "0528bc1141b68c6ba1c06be7ef21ec8c0837513aa88f1c7d7af4414739b90b90",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/opened/_assets/fonts/2159c80e5f8c6a775c453cdae15cc01e.woff",
+    "local": "/templates/cinematic/canva-assets/b6c4ed2144dda73c0f54e172.woff",
+    "bytes": 132248,
+    "sha256": "b6c4ed2144dda73c0f54e17239cbf99061e286d6266bb75c1e499f43e25667bb",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/opened/_assets/fonts/bdedf4a1efb281648bb2cda5c31c85c1.woff",
+    "local": "/templates/cinematic/canva-assets/942834849fc3ec0dd653eb0e.woff",
+    "bytes": 93828,
+    "sha256": "942834849fc3ec0dd653eb0e67eedc451f222738d90b8bf3af783d37ccba15c6",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/opened/_assets/fonts/bcf845bc9976372da10183c67cc300c0.woff",
+    "local": "/templates/cinematic/canva-assets/1a53338a25ecd71f1e9095a5.woff",
+    "bytes": 25472,
+    "sha256": "1a53338a25ecd71f1e9095a5e2f53fbd3dd92c9eb0a80a74e3c97b9a8776767e",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/opened/_assets/fonts/445618f2a6a85260184217d78e419cf6.woff",
+    "local": "/templates/cinematic/canva-assets/83a239fd65b89adb54219637.woff",
+    "bytes": 42872,
+    "sha256": "83a239fd65b89adb54219637383d2358112881f97e52853012c9b10ea511024a",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/3a6d93da63cb3ae6276fad77d1b2a010.png",
+    "local": "/templates/cinematic/canva-assets/d0483fc02b00ee219785085a.webp",
+    "bytes": 19160,
+    "sha256": "d6a3da8193b338c04cbf5ee72fa364b76cc1b7cbe2a91148e380178606f40612",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1593,
+    "height": 1600,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/ef7b200c1a17cea4bcc0324d80b3e207.png",
+    "local": "/templates/cinematic/canva-assets/84eae92d024881326e431ddc.webp",
+    "bytes": 1337608,
+    "sha256": "e7e995831f7d973cda638f2535ac7b27c9cd294fe934b85066855c9cc79f80b8",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 842,
+    "height": 1209,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/f41615849cd167eb69a460f6799a07f9.png",
+    "local": "/templates/cinematic/canva-assets/1b2c9a4a0d30452b48e4a21f.webp",
+    "bytes": 58938,
+    "sha256": "f1b9f87cd83c0090f9a8132ddce3ab8c635b74996946b73301294440062df649",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 500,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/fad8ff39d5befdfcd35535e7162772c9.png",
+    "local": "/templates/cinematic/canva-assets/e2f2d79fdcbce067af5fa33e.webp",
+    "bytes": 399220,
+    "sha256": "7a53fe7944e1520858003045baacf3d63962c3beea253e4bc6e0a9c4e1507598",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 630,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/2425ac5f85e84a39479e24f89b43d2aa.png",
+    "local": "/templates/cinematic/canva-assets/eb884889cfafff0738c1f358.webp",
+    "bytes": 537396,
+    "sha256": "967f7e2e3e8240029bd459bf0f191d3bc0c1c9554189e01ca4e4a3d114c985a3",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 799,
+    "height": 796,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/47dddab18af2d16f160e49daa55ea357.png",
+    "local": "/templates/cinematic/canva-assets/49c1f120570b90f01909c7cf.webp",
+    "bytes": 469092,
+    "sha256": "2dc806c8cab594b523540956fc2bbfae8a55f7edd0b399d4f4a34ad62aaad526",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 850,
+    "height": 1126,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/f9264894d17fef96996f297775227c4e.png",
+    "local": "/templates/cinematic/canva-assets/50ce846cfd5a1c370992e44c.webp",
+    "bytes": 302670,
+    "sha256": "984feacca4041b952122577e88d1437f2801280bb173f0b2f8627efa3abd1aed",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 493,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/6b42f7ec2485b587ae1b2ac0476c07d6.png",
+    "local": "/templates/cinematic/canva-assets/144691a95a6c1f7ed626ed1f.webp",
+    "bytes": 90246,
+    "sha256": "afa60e45d697bfa1d3801d356394fe215ef930f03b133ee0c6da93983ca3daf7",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 610,
+    "height": 168,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/6907bca9b9d36dd8918abe35580d0acd.jpg",
+    "local": "/templates/cinematic/canva-assets/29841ad1879f83b536af67ad.webp",
+    "bytes": 1124818,
+    "sha256": "8a73fc2e1ecaae435c70b732e5473929775a99c4811a006f774d4be10e05e387",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1200,
+    "height": 1800,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/86a38a6a969852dffbbe9447dd7f3fd1.png",
+    "local": "/templates/cinematic/canva-assets/5c888b43614dc6e7193fceb0.webp",
+    "bytes": 34580,
+    "sha256": "0791e18a59f68fb756d2a82269b319814161f31866d66123b18ec765c2719bb0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 366,
+    "height": 503,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/2c9bbc364b1d456ab6d7588c.webp",
+    "bytes": 4258,
+    "sha256": "bbf422b302f8169952f3f607526cbcb7e8800fd534cc7d1055ec24875d01be8c",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1380,
+    "height": 512,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/757a4ce130d918a1204d9fd5616e447b.png",
+    "local": "/templates/cinematic/canva-assets/3fa48d2c78c9124ee7b96801.webp",
+    "bytes": 7330,
+    "sha256": "d6e0f1a867eabc2912b51c212102fdb6b4dedf8d897c0eb6bdd013530e3a5c95",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 797,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/d1a4d021cdf53aaf090fc6ccc91fa0b9.png",
+    "local": "/templates/cinematic/canva-assets/c32f535d141e20eb281ce0db.webp",
+    "bytes": 603708,
+    "sha256": "a6cbfe90a91498e3a6424657a45e26d1fbda6e93c2d4a1b830a8ea795903d155",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 557,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/e5411508b2d03fbf1b10fea97ac134cd.png",
+    "local": "/templates/cinematic/canva-assets/7c1f6b0fa44ac02af52d19ad.webp",
+    "bytes": 249034,
+    "sha256": "5bacb27879a531eb21f619f2d43e140ecf9a42473438b6be2416728d36e2f061",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 603,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/2f8b477b14e73f63bbab4515.webp",
+    "bytes": 84,
+    "sha256": "1080c04f971ed39d962fed6f7328bbe188bfdd5fb9eaa6cc1ec58e0cbbb65e59",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1240,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/8247fcb6d4caab10d630440f.webp",
+    "bytes": 84,
+    "sha256": "e22799ca96ab34e528a91e7403b09fd0036f790cc563a3481d419f49ec40d887",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1240,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow/_assets/media/955bc9c7e24b6b9099f328d1c4892672.jpg",
+    "local": "/templates/cinematic/canva-assets/a7a2a42fc15a7bcbd799ca0b.webp",
+    "bytes": 225092,
+    "sha256": "65d42a7c97669c2767bed1c52e8d1b7215c0f9768d91b3b1416912762361f854",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/c61173430a35bfa32260331b42511469.png",
+    "local": "/templates/cinematic/canva-assets/2846d8d25bbcf847c580869d.webp",
+    "bytes": 3007090,
+    "sha256": "5528c384a5289b3375419c3c54dff3d85db9236b8545a09a94114993f1265453",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2399,
+    "height": 1371,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/6bbc57d9150a3b6bf1e35672ae3ce482.png",
+    "local": "/templates/cinematic/canva-assets/2174c949701d80db358302c1.webp",
+    "bytes": 188778,
+    "sha256": "9a2a5c1aa6ea87515827c64239176231a183f3c0e48c2e8eca1f79fefd2529db",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 494,
+    "height": 494,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/opened/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/opened/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/opened/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/opened/_assets/fonts/a445cd2ddaf7372e3304bd6a0e770a29.woff",
+    "local": "/templates/cinematic/canva-assets/0528bc1141b68c6ba1c06be7.woff",
+    "bytes": 242376,
+    "sha256": "0528bc1141b68c6ba1c06be7ef21ec8c0837513aa88f1c7d7af4414739b90b90",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/opened/_assets/fonts/bdedf4a1efb281648bb2cda5c31c85c1.woff",
+    "local": "/templates/cinematic/canva-assets/942834849fc3ec0dd653eb0e.woff",
+    "bytes": 93828,
+    "sha256": "942834849fc3ec0dd653eb0e67eedc451f222738d90b8bf3af783d37ccba15c6",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/opened/_assets/fonts/2159c80e5f8c6a775c453cdae15cc01e.woff",
+    "local": "/templates/cinematic/canva-assets/b6c4ed2144dda73c0f54e172.woff",
+    "bytes": 132248,
+    "sha256": "b6c4ed2144dda73c0f54e17239cbf99061e286d6266bb75c1e499f43e25667bb",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/opened/_assets/fonts/bcf845bc9976372da10183c67cc300c0.woff",
+    "local": "/templates/cinematic/canva-assets/1a53338a25ecd71f1e9095a5.woff",
+    "bytes": 25472,
+    "sha256": "1a53338a25ecd71f1e9095a5e2f53fbd3dd92c9eb0a80a74e3c97b9a8776767e",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/opened/_assets/fonts/445618f2a6a85260184217d78e419cf6.woff",
+    "local": "/templates/cinematic/canva-assets/83a239fd65b89adb54219637.woff",
+    "bytes": 42872,
+    "sha256": "83a239fd65b89adb54219637383d2358112881f97e52853012c9b10ea511024a",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/opened/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/3a6d93da63cb3ae6276fad77d1b2a010.png",
+    "local": "/templates/cinematic/canva-assets/d0483fc02b00ee219785085a.webp",
+    "bytes": 19160,
+    "sha256": "d6a3da8193b338c04cbf5ee72fa364b76cc1b7cbe2a91148e380178606f40612",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1593,
+    "height": 1600,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/36475b7c79219bca215ddf76a432f180.png",
+    "local": "/templates/cinematic/canva-assets/f498f7fcca38d9182ee22dd2.webp",
+    "bytes": 988906,
+    "sha256": "dce569a0ff4a3abab08c5dab0c828c4af2ca6bbfa3ee87eed458c3f9b3414d45",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 796,
+    "height": 1071,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/f41615849cd167eb69a460f6799a07f9.png",
+    "local": "/templates/cinematic/canva-assets/1b2c9a4a0d30452b48e4a21f.webp",
+    "bytes": 58938,
+    "sha256": "f1b9f87cd83c0090f9a8132ddce3ab8c635b74996946b73301294440062df649",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 500,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/fbf3c3898464733938e30cb1fd741739.png",
+    "local": "/templates/cinematic/canva-assets/fcef61550ed9039d18ae5196.webp",
+    "bytes": 279626,
+    "sha256": "2fa6df8e8a3abe7d0bce323640a246bfba8a7b37ef287dbca9da9d1c05c9e233",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 580,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/b60fa1fca458150aae023f42be96ad15.png",
+    "local": "/templates/cinematic/canva-assets/b0e5ef97c286cc81752b042e.webp",
+    "bytes": 324690,
+    "sha256": "38ded20f6e584913cd49046eab375674b6c82f6349d52009d3d7d0b88bd1288a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 593,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/cc44b9cf80482e8a61d52574fe88c594.png",
+    "local": "/templates/cinematic/canva-assets/5d70e3c4791319fb7a78c99e.webp",
+    "bytes": 535078,
+    "sha256": "7188807943df552dad3ca37858f137b774fb9f8ebf8ddb56a0a41c88eb01c04d",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 800,
+    "height": 786,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/7f4900e64c832de3bee585d9f5481435.png",
+    "local": "/templates/cinematic/canva-assets/51331de37da5750cfc3d102c.webp",
+    "bytes": 506208,
+    "sha256": "c47aa7e12292f322b2c3ba186b46d2288f7bf69ec9ab916e3fdc4c950f7adeee",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 949,
+    "height": 1146,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/a9600e3dd851fb51e41a877f0e893abf.png",
+    "local": "/templates/cinematic/canva-assets/94d26bc8526b24bafb02445a.webp",
+    "bytes": 411908,
+    "sha256": "155542a587fb40e6348edf27704c2c77a08fdf150916c9f7708bdba20827cfa8",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 500,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/90a4b0dd947eb4974bb9943cbd268bac.png",
+    "local": "/templates/cinematic/canva-assets/8cb65b81b7c5d0e4504cf786.webp",
+    "bytes": 108744,
+    "sha256": "13f581fc2b51814fb20982b43b7d1260a4f556b95c84b5a9f82fa08dfe419dd1",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 610,
+    "height": 168,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/8ea647759cd3269af2d54e3a7e5d4e05.jpg",
+    "local": "/templates/cinematic/canva-assets/c7df48a7739e37e45269e1b9.webp",
+    "bytes": 337700,
+    "sha256": "42922c8ab52885ec73c895542288d4b291cc9ec62d5902b7a35896e355ff4aa3",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1200,
+    "height": 799,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/86a38a6a969852dffbbe9447dd7f3fd1.png",
+    "local": "/templates/cinematic/canva-assets/5c888b43614dc6e7193fceb0.webp",
+    "bytes": 34580,
+    "sha256": "0791e18a59f68fb756d2a82269b319814161f31866d66123b18ec765c2719bb0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 366,
+    "height": 503,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/1c0cc01e71a122ffbec05983.webp",
+    "bytes": 4258,
+    "sha256": "bbf422b302f8169952f3f607526cbcb7e8800fd534cc7d1055ec24875d01be8c",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1380,
+    "height": 512,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/757a4ce130d918a1204d9fd5616e447b.png",
+    "local": "/templates/cinematic/canva-assets/3fa48d2c78c9124ee7b96801.webp",
+    "bytes": 7330,
+    "sha256": "d6e0f1a867eabc2912b51c212102fdb6b4dedf8d897c0eb6bdd013530e3a5c95",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 797,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/7e4c374d85c3befb64a67a8d212e20dc.png",
+    "local": "/templates/cinematic/canva-assets/ea1953dadfd7be74fa75e995.webp",
+    "bytes": 580976,
+    "sha256": "c214d3bee60d13ddb00a5dcbcf56c1bcc40abb674fe3d2b1d0cdb6e703b092f9",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 594,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/_assets/media/e783fb964f9fba028fe861ffd39bdddd.png",
+    "local": "/templates/cinematic/canva-assets/2262790451b0b1e2218bea43.webp",
+    "bytes": 261702,
+    "sha256": "6932710859f7dd2c79ae82bf54c32e7e783fa7c57c7f0a04a1d9ae4b0c41035b",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 662,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/d2de713016fd2dff9345437f.webp",
+    "bytes": 84,
+    "sha256": "830ed3961fb55fd885795287a2abebcc135b10998f302597e96b95cab712f20a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1244,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/3cb07d208cefe12e900e28ff.webp",
+    "bytes": 84,
+    "sha256": "dfab08018488c811645f6d01abfec7f52265cacd2a0ad90d1b1da2837b11e655",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1244,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/5b75d3cb2f964f39b8557cd82f4110c5.png",
+    "local": "/templates/cinematic/canva-assets/6e487046d3586af693e7dce1.webp",
+    "bytes": 3352312,
+    "sha256": "1ff14aed070c5d723e084b0ac19d42b3d90d1a157a5a4767961fce0b6b60db61",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2399,
+    "height": 1371,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/f0f3c51a51d9db02e8a71da8369f569a.png",
+    "local": "/templates/cinematic/canva-assets/f7657d91776f6504c31bc49a.webp",
+    "bytes": 22864,
+    "sha256": "2b388b08e90eeb42b682faa50941d9cb2cd0aa53fe4ec92033cfbdce4d0c543c",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 218,
+    "height": 237,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/a3efd70d57e248940e3161c9b8df2b97.png",
+    "local": "/templates/cinematic/canva-assets/e199df00860128312ee914c2.webp",
+    "bytes": 401896,
+    "sha256": "91c40d0df865b8aa6fdf499aba8bdef3b8433cad99a3a947d6d70ae58a85569d",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 775,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/opened/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/opened/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/opened/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/opened/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/opened/_assets/fonts/a445cd2ddaf7372e3304bd6a0e770a29.woff",
+    "local": "/templates/cinematic/canva-assets/0528bc1141b68c6ba1c06be7.woff",
+    "bytes": 242376,
+    "sha256": "0528bc1141b68c6ba1c06be7ef21ec8c0837513aa88f1c7d7af4414739b90b90",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/opened/_assets/fonts/bdedf4a1efb281648bb2cda5c31c85c1.woff",
+    "local": "/templates/cinematic/canva-assets/942834849fc3ec0dd653eb0e.woff",
+    "bytes": 93828,
+    "sha256": "942834849fc3ec0dd653eb0e67eedc451f222738d90b8bf3af783d37ccba15c6",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/opened/_assets/fonts/2159c80e5f8c6a775c453cdae15cc01e.woff",
+    "local": "/templates/cinematic/canva-assets/b6c4ed2144dda73c0f54e172.woff",
+    "bytes": 132248,
+    "sha256": "b6c4ed2144dda73c0f54e17239cbf99061e286d6266bb75c1e499f43e25667bb",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/opened/_assets/fonts/bcf845bc9976372da10183c67cc300c0.woff",
+    "local": "/templates/cinematic/canva-assets/1a53338a25ecd71f1e9095a5.woff",
+    "bytes": 25472,
+    "sha256": "1a53338a25ecd71f1e9095a5e2f53fbd3dd92c9eb0a80a74e3c97b9a8776767e",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/opened/_assets/fonts/445618f2a6a85260184217d78e419cf6.woff",
+    "local": "/templates/cinematic/canva-assets/83a239fd65b89adb54219637.woff",
+    "bytes": 42872,
+    "sha256": "83a239fd65b89adb54219637383d2358112881f97e52853012c9b10ea511024a",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/3a6d93da63cb3ae6276fad77d1b2a010.png",
+    "local": "/templates/cinematic/canva-assets/d0483fc02b00ee219785085a.webp",
+    "bytes": 19160,
+    "sha256": "d6a3da8193b338c04cbf5ee72fa364b76cc1b7cbe2a91148e380178606f40612",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1593,
+    "height": 1600,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/27e301ba48f12cfc4d4842222881a497.png",
+    "local": "/templates/cinematic/canva-assets/a0fceef13a19e40aefd9792e.webp",
+    "bytes": 557740,
+    "sha256": "4fd378a87a3bd99c9c7863ededdd0e98c06a1ff3b2dd3b279ecb44cf2d78ca01",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 580,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/f41615849cd167eb69a460f6799a07f9.png",
+    "local": "/templates/cinematic/canva-assets/1b2c9a4a0d30452b48e4a21f.webp",
+    "bytes": 58938,
+    "sha256": "f1b9f87cd83c0090f9a8132ddce3ab8c635b74996946b73301294440062df649",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 500,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/ad97def943b2d7d36cb19b2533bb7e9a.png",
+    "local": "/templates/cinematic/canva-assets/8a1b34b6094677e9f4a9f8df.webp",
+    "bytes": 374938,
+    "sha256": "878482534fe929105ba8a6923e0aea827a81fd9b20b4d645cd603b2c64714c0f",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 605,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/24610e3404e3059e4f87e87001b9342a.png",
+    "local": "/templates/cinematic/canva-assets/b681f0ad28cdaaa4096cd7ea.webp",
+    "bytes": 473222,
+    "sha256": "78aa02b1d6ca3414bd9f03be51f0eaea6c74439804572e5385fa251f67507f53",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 799,
+    "height": 576,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/986d0439b411c11b2db368f0e8563dbc.png",
+    "local": "/templates/cinematic/canva-assets/d18a982bdb0ee1c79894d825.webp",
+    "bytes": 346544,
+    "sha256": "2da0d29ec1a2e250c54ecd8a59406fed5dee7153c83c23ac8d38dea22fc05bdb",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 910,
+    "height": 1008,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/c32f4b82d8f790f0b3db5b98e668128e.png",
+    "local": "/templates/cinematic/canva-assets/a8b3b8d7a45b665c377aa556.webp",
+    "bytes": 54616,
+    "sha256": "0eb22e739cdbbd7d4ad050374c8c4ae323febbb6bc5a08742d68bde380ed4be5",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 278,
+    "height": 337,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/a5d04ad8d484a5c7bce62bfcf25da104.png",
+    "local": "/templates/cinematic/canva-assets/7153274ce3d1b60ec18a837f.webp",
+    "bytes": 65572,
+    "sha256": "2d12b63ba764db1efa61229f1ebfcd224badc342563872da22196e3d06ce5fd2",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 277,
+    "height": 356,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/4b896b4233ab47eacef8cee419023af0.png",
+    "local": "/templates/cinematic/canva-assets/73b154ef82655a63292ade97.webp",
+    "bytes": 170128,
+    "sha256": "435407fecafc4a83520dbe80c67c0493d2b0d776d89f205b8cefc19c1f97dc5a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 385,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/072936e06a2f7717d38d51825c815abe.png",
+    "local": "/templates/cinematic/canva-assets/99b122ee4374733203398f8f.webp",
+    "bytes": 115116,
+    "sha256": "9c012377015714900e1fd63e39a5952a6f13320ad7536664025b188a5d9b7a98",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 610,
+    "height": 168,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/bc15da18d0895e300332e2331a844e53.png",
+    "local": "/templates/cinematic/canva-assets/416e8d8ff942ccef1f7deba0.webp",
+    "bytes": 1430720,
+    "sha256": "ee3d3a0bf5bc019c1b3843176c29446574316aeb6d280ad0678c00f27e3ea2ca",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1200,
+    "height": 1564,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/86a38a6a969852dffbbe9447dd7f3fd1.png",
+    "local": "/templates/cinematic/canva-assets/5c888b43614dc6e7193fceb0.webp",
+    "bytes": 34580,
+    "sha256": "0791e18a59f68fb756d2a82269b319814161f31866d66123b18ec765c2719bb0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 366,
+    "height": 503,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/858a39901af9781ef6258e7d.webp",
+    "bytes": 74,
+    "sha256": "f51bbb950c58918ec1ddf202ec0115a7883298079db1e09e7b4bbfee107ffd59",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 842,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/0e15987165cf6f02025d5aac.webp",
+    "bytes": 74,
+    "sha256": "52b45428a5c5da8dd6ac6be86aac027ec9db67cab51a07ae99818652751d59d9",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 842,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/757a4ce130d918a1204d9fd5616e447b.png",
+    "local": "/templates/cinematic/canva-assets/3fa48d2c78c9124ee7b96801.webp",
+    "bytes": 7330,
+    "sha256": "d6e0f1a867eabc2912b51c212102fdb6b4dedf8d897c0eb6bdd013530e3a5c95",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 797,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/f0881bbc6abc8e4ed1d0f54a9ed9bc47.png",
+    "local": "/templates/cinematic/canva-assets/64f045575fed7129b1f5eb40.webp",
+    "bytes": 248762,
+    "sha256": "97307fe9d0f049f697123252a82163a089766ae08d0b3bfbd47026408f6f8869",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 722,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/fece1d82f00ff56dc4bd782d.webp",
+    "bytes": 80,
+    "sha256": "5ee75eca7b4d46ea2271438e2053a83d2b31451134cbf7c64d4e0e3c4a214c9e",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1168,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/3e1fad1ffab110eff02fb018.webp",
+    "bytes": 80,
+    "sha256": "48284a7a4394b00e38ccb50cca8f8374ae75d18144540e6e8c1d0a85e86f1188",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1168,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage/_assets/media/a07314388378a5de305a7906dd4b5117.png",
+    "local": "/templates/cinematic/canva-assets/0f7f368e3f5309a9ee3127cb.webp",
+    "bytes": 533146,
+    "sha256": "86b8854344e33920e0ffeb70e2b4264bf331e44bbb2e6676df31ee146762c5e2",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 613,
+    "height": 799,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/4810531a68f464ca973c583bdfb58b22.png",
+    "local": "/templates/cinematic/canva-assets/827d4eb8b6222316215d3a06.webp",
+    "bytes": 703646,
+    "sha256": "ce2058d92c8372c2b03be5e0139d4801ad628ee9abfda22c62f3960e4227633f",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1000,
+    "height": 824,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/e3cf413635d85639bec7dea5d43257a0.png",
+    "local": "/templates/cinematic/canva-assets/12037dc89750f373fcf6cb80.webp",
+    "bytes": 208340,
+    "sha256": "7a56e0d817286f02171d88ff86235cf6c809a5081c3653d542349a81c5413b0d",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 624,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/opened/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/opened/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/opened/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/opened/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/opened/_assets/fonts/a445cd2ddaf7372e3304bd6a0e770a29.woff",
+    "local": "/templates/cinematic/canva-assets/0528bc1141b68c6ba1c06be7.woff",
+    "bytes": 242376,
+    "sha256": "0528bc1141b68c6ba1c06be7ef21ec8c0837513aa88f1c7d7af4414739b90b90",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/opened/_assets/fonts/bdedf4a1efb281648bb2cda5c31c85c1.woff",
+    "local": "/templates/cinematic/canva-assets/942834849fc3ec0dd653eb0e.woff",
+    "bytes": 93828,
+    "sha256": "942834849fc3ec0dd653eb0e67eedc451f222738d90b8bf3af783d37ccba15c6",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/opened/_assets/fonts/2159c80e5f8c6a775c453cdae15cc01e.woff",
+    "local": "/templates/cinematic/canva-assets/b6c4ed2144dda73c0f54e172.woff",
+    "bytes": 132248,
+    "sha256": "b6c4ed2144dda73c0f54e17239cbf99061e286d6266bb75c1e499f43e25667bb",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/opened/_assets/fonts/bcf845bc9976372da10183c67cc300c0.woff",
+    "local": "/templates/cinematic/canva-assets/1a53338a25ecd71f1e9095a5.woff",
+    "bytes": 25472,
+    "sha256": "1a53338a25ecd71f1e9095a5e2f53fbd3dd92c9eb0a80a74e3c97b9a8776767e",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/opened/_assets/fonts/445618f2a6a85260184217d78e419cf6.woff",
+    "local": "/templates/cinematic/canva-assets/83a239fd65b89adb54219637.woff",
+    "bytes": 42872,
+    "sha256": "83a239fd65b89adb54219637383d2358112881f97e52853012c9b10ea511024a",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/e2ad203c45b692271657e601.webp",
+    "bytes": 386,
+    "sha256": "9daeab2c63682097d853383e354c5a1bfa0488b13931624160aea4ab11a8772a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2880,
+    "height": 2822,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/e6688810ff8927e10f78f83c.webp",
+    "bytes": 386,
+    "sha256": "28df6d2a3560116e2fe92920d0821c4a908319d421dbc23768bdea89df1ce0cd",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2880,
+    "height": 2822,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/a39442a1c7b9cd0c85d0f4a7d470f2cb.png",
+    "local": "/templates/cinematic/canva-assets/c912aac37c11b0361ea67c08.webp",
+    "bytes": 118614,
+    "sha256": "2f61307e28d14ea2041fe7759c1f9de3a4346ed6873eef53b7eb574169fe9346",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/13d956eb4e9693efced433fb44e30a8c.png",
+    "local": "/templates/cinematic/canva-assets/0f37257943cdcb6992f0b402.webp",
+    "bytes": 376374,
+    "sha256": "5f5d83e0e88dcfc30fbc62488deb377a3a9a2f73a70dd9472f678ba8e2a2423a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 736,
+    "height": 1104,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/177d0d3e6fe8f2236d8af77032dcc1b6.png",
+    "local": "/templates/cinematic/canva-assets/d741db1435aed5eba7ef1afb.webp",
+    "bytes": 220592,
+    "sha256": "7b610d479d316c03b9c91a3ebccc7407e75f88d72f3077977615138d59935f38",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 736,
+    "height": 1308,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/b862a89b812d7571e9e48ba4d7bd67ed.png",
+    "local": "/templates/cinematic/canva-assets/686a7668a67791046aeee3fd.webp",
+    "bytes": 485020,
+    "sha256": "405a961fc57bb869c8137675e5082d7423a2881948f37c8ffacaa525abd74e70",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 800,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/18ebaa9a485bd63603d512693697045d.png",
+    "local": "/templates/cinematic/canva-assets/70a80f66509a76e77d0306de.webp",
+    "bytes": 313424,
+    "sha256": "cbd623b676a1d891cd9bc16cde421c98f352e0126c560de47583409996032359",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 844,
+    "height": 1020,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/f842158fbbcbac5f8a157a47b7f74b73.png",
+    "local": "/templates/cinematic/canva-assets/bdaa0f775f96969f3191507d.webp",
+    "bytes": 454346,
+    "sha256": "17f115d4e356d023f9c9a667e1e03efd431f705294cb3088e0c70f5ee25e01f0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1143,
+    "height": 1599,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/9c7dca071179aa578b3ad5c740e612ec.png",
+    "local": "/templates/cinematic/canva-assets/1e7c7e37b5ef6230a4ac7b45.webp",
+    "bytes": 31628,
+    "sha256": "3169347306c21141ecdcb31ba8925baf863aa95662e2994f83edd8c15543795b",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 800,
+    "height": 460,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/6b42f7ec2485b587ae1b2ac0476c07d6.png",
+    "local": "/templates/cinematic/canva-assets/144691a95a6c1f7ed626ed1f.webp",
+    "bytes": 90246,
+    "sha256": "afa60e45d697bfa1d3801d356394fe215ef930f03b133ee0c6da93983ca3daf7",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 610,
+    "height": 168,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/379a38ad22c84c61702d990ba31476ad.png",
+    "local": "/templates/cinematic/canva-assets/05bc4467c916dd4edf87fc9c.webp",
+    "bytes": 355104,
+    "sha256": "51f38f0a474b129bc5d9b90bd24939876394c8679c59a0f6ad1a5f8b2462cb66",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 736,
+    "height": 920,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/86a38a6a969852dffbbe9447dd7f3fd1.png",
+    "local": "/templates/cinematic/canva-assets/5c888b43614dc6e7193fceb0.webp",
+    "bytes": 34580,
+    "sha256": "0791e18a59f68fb756d2a82269b319814161f31866d66123b18ec765c2719bb0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 366,
+    "height": 503,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/eef21b08fc20f827d1852075.webp",
+    "bytes": 74,
+    "sha256": "2a05d2573596a43233b3f843b00247d6fa840de04b509372490857cdb6465b81",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 892,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/f73419f3272c91252425322e.webp",
+    "bytes": 74,
+    "sha256": "07d7208d834bdf70707ce18f98208b03dd10aa14e4f1c18fcf7de3c7bc4ea526",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 892,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/0575ed90d3208b37d03011c00bcce9ad.png",
+    "local": "/templates/cinematic/canva-assets/d651e1a17922aeed94a633d6.webp",
+    "bytes": 215874,
+    "sha256": "213e6a18809c2d1215b57359b83c124130a859b1432783a5249cc6f07a80d57d",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/eef94ee4fd4d8b373cdfd637e8910bf9.png",
+    "local": "/templates/cinematic/canva-assets/f2a4f8900bca00884bc4b90f.webp",
+    "bytes": 98394,
+    "sha256": "66890963a07807e8f60dcc2e0c59e8f2f175d24e07c9424ab80f953b9791c803",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 450,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/284f3d94a0d9aa31f08a287b9fef006d.png",
+    "local": "/templates/cinematic/canva-assets/07d14564371572d757105bcd.webp",
+    "bytes": 207922,
+    "sha256": "4aec7f820ed7a28274dbba6dd5f10ee843cd1ec684f114bea799043b3399e77d",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 661,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy/_assets/media/922460453eaf44860ccd8b0e29a3f3c2.png",
+    "local": "/templates/cinematic/canva-assets/4692c96b88418f9e5f0b398a.webp",
+    "bytes": 150576,
+    "sha256": "01354faa2aca3f0e077cd55ba33b453410043939b5deebc2e64060508e339baf",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 571,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/0d6adc6ae659ab85322dfab6.webp",
+    "bytes": 82,
+    "sha256": "fd995047faef0306f4ead7a79021d461693fb38310961716b819bac450ad87a9",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1186,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/de0d2371ab9479532cdfaad4e90ed52f.png",
+    "local": "/templates/cinematic/canva-assets/bd73e78a0fe18c46b8c25231.webp",
+    "bytes": 343670,
+    "sha256": "c7476a1e28bc50b9bb056a4ef928efbc6320d0ec837e1e78d907673085a12507",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 786,
+    "height": 788,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/a71a31a31f5240afe7244c38d11d2583.png",
+    "local": "/templates/cinematic/canva-assets/5f78acad0668f054113a18ed.webp",
+    "bytes": 3793370,
+    "sha256": "3e82ac9d50f7528aa5ac3dafb84d37b5302facaff74e5f764620aedb2d6aa6c7",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2399,
+    "height": 1718,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/opened/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/opened/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/opened/_assets/fonts/265a20fffe11aecf91dff47d72e085ce.woff",
+    "local": "/templates/cinematic/canva-assets/29654d5e140ffc8b05fa33e3.woff",
+    "bytes": 13404,
+    "sha256": "29654d5e140ffc8b05fa33e302aefaa7b5c2fe42268947e1796101e52c701a28",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/opened/_assets/fonts/2159c80e5f8c6a775c453cdae15cc01e.woff",
+    "local": "/templates/cinematic/canva-assets/b6c4ed2144dda73c0f54e172.woff",
+    "bytes": 132248,
+    "sha256": "b6c4ed2144dda73c0f54e17239cbf99061e286d6266bb75c1e499f43e25667bb",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/opened/_assets/fonts/bdedf4a1efb281648bb2cda5c31c85c1.woff",
+    "local": "/templates/cinematic/canva-assets/942834849fc3ec0dd653eb0e.woff",
+    "bytes": 93828,
+    "sha256": "942834849fc3ec0dd653eb0e67eedc451f222738d90b8bf3af783d37ccba15c6",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/opened/_assets/fonts/bcf845bc9976372da10183c67cc300c0.woff",
+    "local": "/templates/cinematic/canva-assets/1a53338a25ecd71f1e9095a5.woff",
+    "bytes": 25472,
+    "sha256": "1a53338a25ecd71f1e9095a5e2f53fbd3dd92c9eb0a80a74e3c97b9a8776767e",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/opened/_assets/fonts/445618f2a6a85260184217d78e419cf6.woff",
+    "local": "/templates/cinematic/canva-assets/83a239fd65b89adb54219637.woff",
+    "bytes": 42872,
+    "sha256": "83a239fd65b89adb54219637383d2358112881f97e52853012c9b10ea511024a",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/opened/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/3a6d93da63cb3ae6276fad77d1b2a010.png",
+    "local": "/templates/cinematic/canva-assets/d0483fc02b00ee219785085a.webp",
+    "bytes": 19160,
+    "sha256": "d6a3da8193b338c04cbf5ee72fa364b76cc1b7cbe2a91148e380178606f40612",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1593,
+    "height": 1600,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/f48359d85904b6133aa3369bf7d6556f.png",
+    "local": "/templates/cinematic/canva-assets/77a97826ffeb598b51423be6.webp",
+    "bytes": 139366,
+    "sha256": "cccb2632bcc05db2075fab293eba618f23ad84cdb49fe309ffd7c5481d869fb9",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 583,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/b44fa933cc559d34b9c1dc49c6e515d1.png",
+    "local": "/templates/cinematic/canva-assets/14dec2164b9254e4641b9539.webp",
+    "bytes": 185674,
+    "sha256": "da0e7f8cab2b84e6b6a6dd8d88c200db2c2147b504a77528cc436923a40f2017",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 900,
+    "height": 1600,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/1df68ca6b42bde81c77aa04c749279c7.png",
+    "local": "/templates/cinematic/canva-assets/7070b0ee0c7d7b3e8809b119.webp",
+    "bytes": 169008,
+    "sha256": "a3c59097af83af961753cdcb0885f99e914e1dbdb3427369fc1eb531658d1cf9",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 450,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/18ebaa9a485bd63603d512693697045d.png",
+    "local": "/templates/cinematic/canva-assets/70a80f66509a76e77d0306de.webp",
+    "bytes": 313424,
+    "sha256": "cbd623b676a1d891cd9bc16cde421c98f352e0126c560de47583409996032359",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 844,
+    "height": 1020,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/f438d796d2938a158d147d1bd58ec700.png",
+    "local": "/templates/cinematic/canva-assets/2b443a10f93e30f25e8e112d.webp",
+    "bytes": 14144,
+    "sha256": "1c550901ed3f355a9437c0d47da49f3d01f2324d95c7849972155b2c69aa1571",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 736,
+    "height": 1308,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/227a90b1a531f5c6bd7276a70848d5f3.png",
+    "local": "/templates/cinematic/canva-assets/0ebd45ac47190b16a0bc3a6b.webp",
+    "bytes": 152862,
+    "sha256": "8ade7bb1d4031d51cade1c03eadeec783199e0f418ee14b437779747f1b2735a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 735,
+    "height": 919,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/d0aec99b99c40a61f6cc584357cf143d.png",
+    "local": "/templates/cinematic/canva-assets/23af416861b4bfb2c2188e8b.webp",
+    "bytes": 109546,
+    "sha256": "7c573925589fc831c8037c8706b04439ce7e048b5539dada25f520e57f683d81",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 610,
+    "height": 168,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/6907bca9b9d36dd8918abe35580d0acd.jpg",
+    "local": "/templates/cinematic/canva-assets/29841ad1879f83b536af67ad.webp",
+    "bytes": 1124818,
+    "sha256": "8a73fc2e1ecaae435c70b732e5473929775a99c4811a006f774d4be10e05e387",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1200,
+    "height": 1800,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/86a38a6a969852dffbbe9447dd7f3fd1.png",
+    "local": "/templates/cinematic/canva-assets/5c888b43614dc6e7193fceb0.webp",
+    "bytes": 34580,
+    "sha256": "0791e18a59f68fb756d2a82269b319814161f31866d66123b18ec765c2719bb0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 366,
+    "height": 503,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/757a4ce130d918a1204d9fd5616e447b.png",
+    "local": "/templates/cinematic/canva-assets/3fa48d2c78c9124ee7b96801.webp",
+    "bytes": 7330,
+    "sha256": "d6e0f1a867eabc2912b51c212102fdb6b4dedf8d897c0eb6bdd013530e3a5c95",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 797,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/765854d9a5de85dfc6ef4499430269da.png",
+    "local": "/templates/cinematic/canva-assets/732819ec31875dc252cb85c9.webp",
+    "bytes": 65862,
+    "sha256": "7341dd7d1e6baf989276f36e5ee7c6decf6205541d8fe274eec9e54786481570",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 450,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/284f3d94a0d9aa31f08a287b9fef006d.png",
+    "local": "/templates/cinematic/canva-assets/07d14564371572d757105bcd.webp",
+    "bytes": 207922,
+    "sha256": "4aec7f820ed7a28274dbba6dd5f10ee843cd1ec684f114bea799043b3399e77d",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 661,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/41a926faa09241e6669f44c940adabaf.png",
+    "local": "/templates/cinematic/canva-assets/f457c3883ff54e4c244311ee.webp",
+    "bytes": 7708,
+    "sha256": "0417304cabe64c2152f401253694aefc4dcea3952e085b30acde456e4b4f0ffb",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 450,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/bd13d054c8bc9a67181bc4bcc55c8b9e.png",
+    "local": "/templates/cinematic/canva-assets/563ef87c75de365a16cb8bc9.webp",
+    "bytes": 138266,
+    "sha256": "e71789d2e4391bb42b869fd8cd55e602768a534814d1241a98e9db41e4429d53",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 639,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm/_assets/media/955bc9c7e24b6b9099f328d1c4892672.jpg",
+    "local": "/templates/cinematic/canva-assets/a7a2a42fc15a7bcbd799ca0b.webp",
+    "bytes": 225092,
+    "sha256": "65d42a7c97669c2767bed1c52e8d1b7215c0f9768d91b3b1416912762361f854",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/acdabf4e9b9e14f59c904750aab4a43e.png",
+    "local": "/templates/cinematic/canva-assets/e7fcfdc5a94666ad4f52c6a0.webp",
+    "bytes": 3075290,
+    "sha256": "f623c39338710b4cbc39dd31ffac4d72d39e51e13f6b4898e24db363b656e5b3",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2399,
+    "height": 1371,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/f0f3c51a51d9db02e8a71da8369f569a.png",
+    "local": "/templates/cinematic/canva-assets/f7657d91776f6504c31bc49a.webp",
+    "bytes": 22864,
+    "sha256": "2b388b08e90eeb42b682faa50941d9cb2cd0aa53fe4ec92033cfbdce4d0c543c",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 218,
+    "height": 237,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/opened/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/opened/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/opened/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/opened/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/opened/_assets/fonts/a445cd2ddaf7372e3304bd6a0e770a29.woff",
+    "local": "/templates/cinematic/canva-assets/0528bc1141b68c6ba1c06be7.woff",
+    "bytes": 242376,
+    "sha256": "0528bc1141b68c6ba1c06be7ef21ec8c0837513aa88f1c7d7af4414739b90b90",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/opened/_assets/fonts/2159c80e5f8c6a775c453cdae15cc01e.woff",
+    "local": "/templates/cinematic/canva-assets/b6c4ed2144dda73c0f54e172.woff",
+    "bytes": 132248,
+    "sha256": "b6c4ed2144dda73c0f54e17239cbf99061e286d6266bb75c1e499f43e25667bb",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/opened/_assets/fonts/bdedf4a1efb281648bb2cda5c31c85c1.woff",
+    "local": "/templates/cinematic/canva-assets/942834849fc3ec0dd653eb0e.woff",
+    "bytes": 93828,
+    "sha256": "942834849fc3ec0dd653eb0e67eedc451f222738d90b8bf3af783d37ccba15c6",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/opened/_assets/fonts/bcf845bc9976372da10183c67cc300c0.woff",
+    "local": "/templates/cinematic/canva-assets/1a53338a25ecd71f1e9095a5.woff",
+    "bytes": 25472,
+    "sha256": "1a53338a25ecd71f1e9095a5e2f53fbd3dd92c9eb0a80a74e3c97b9a8776767e",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/opened/_assets/fonts/445618f2a6a85260184217d78e419cf6.woff",
+    "local": "/templates/cinematic/canva-assets/83a239fd65b89adb54219637.woff",
+    "bytes": 42872,
+    "sha256": "83a239fd65b89adb54219637383d2358112881f97e52853012c9b10ea511024a",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/3a6d93da63cb3ae6276fad77d1b2a010.png",
+    "local": "/templates/cinematic/canva-assets/d0483fc02b00ee219785085a.webp",
+    "bytes": 19160,
+    "sha256": "d6a3da8193b338c04cbf5ee72fa364b76cc1b7cbe2a91148e380178606f40612",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1593,
+    "height": 1600,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/8e13f637fed800821cf5803950a77bab.png",
+    "local": "/templates/cinematic/canva-assets/a734739e8b18f9a3e65304c0.webp",
+    "bytes": 1511404,
+    "sha256": "b86889facc4fbb30aeaff729f025c98a523a30a2f283bfc5d0827ab3ff295d6e",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1024,
+    "height": 1536,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/75df9f291eef798f90ad6b5c0f5b812d.png",
+    "local": "/templates/cinematic/canva-assets/46284ed6d8f7dc45efc47156.webp",
+    "bytes": 480712,
+    "sha256": "95c5e747bd3f1855ce6b724fe7ac45327b7c4206e1add25201dffd961f66590b",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/f41615849cd167eb69a460f6799a07f9.png",
+    "local": "/templates/cinematic/canva-assets/1b2c9a4a0d30452b48e4a21f.webp",
+    "bytes": 58938,
+    "sha256": "f1b9f87cd83c0090f9a8132ddce3ab8c635b74996946b73301294440062df649",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 500,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/d6c4077cc40c58b0efb12679f36f94f1.png",
+    "local": "/templates/cinematic/canva-assets/ca617ad5b35c94b2706a8a11.webp",
+    "bytes": 949630,
+    "sha256": "e5dfe13d2728b20216a14b903c63ff658d1b3548fca7d79843ebf7a99695f939",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1024,
+    "height": 1536,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/ae8d3bfdfba5f5407aaaae9f0eb329d1.png",
+    "local": "/templates/cinematic/canva-assets/a5c5d3e7dc2b8c491daa2564.webp",
+    "bytes": 886588,
+    "sha256": "eebfadad7296f00ba3215269a665b783453e99bb1676808fec113e41ecf3d5b5",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 800,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/3a742ca5c7dbf7d288df8ca1f0fb5112.png",
+    "local": "/templates/cinematic/canva-assets/05d17d3491b421d5e47dbb68.webp",
+    "bytes": 345504,
+    "sha256": "6e6897fe2dc745de2d0d5a6027d3e418bd67230288cc1c021faea8b2f15ecabd",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 910,
+    "height": 1008,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/c19ec695f4b31cfd5b2a7914a9139d1d.png",
+    "local": "/templates/cinematic/canva-assets/c91646fff831b1c64f323f15.webp",
+    "bytes": 52814,
+    "sha256": "1391b351869c2c373f70e7880ec55e4e636aa9fde9da6857036852ea6a44cbb6",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 278,
+    "height": 337,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/a9751bf58974c18241234f4fce4e8a3f.png",
+    "local": "/templates/cinematic/canva-assets/1720e100814b7f2c9f6280d1.webp",
+    "bytes": 62122,
+    "sha256": "ce7d93f46ecb29bd4322c98447c2cd51faf95011ad9fc3e0819039d58784eac8",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 277,
+    "height": 356,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/a30520da1b1135dbba44bc7bbf368904.png",
+    "local": "/templates/cinematic/canva-assets/8d64f06508ea1667e5f733b6.webp",
+    "bytes": 297778,
+    "sha256": "944ec80ad2330160050ebbf151cb6369f807f1398af8242369d48215fd529c8e",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1024,
+    "height": 1536,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/ea978da8a94611da909b44d48cd57608.png",
+    "local": "/templates/cinematic/canva-assets/2290a055bee07108f30b0771.webp",
+    "bytes": 109110,
+    "sha256": "abffbba742f3f50cfba476a86cc0c56701a6cdecaa0632bba2cb86d7b1038851",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 610,
+    "height": 168,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/990dac34c227334a644ce0124631a60b.png",
+    "local": "/templates/cinematic/canva-assets/23d609757f3a5b4fe9ae3a51.webp",
+    "bytes": 310512,
+    "sha256": "027a81ad78d6fa935861383d9d3f40dba4e0ffb957559505bbdb253cf7f3d5e7",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 736,
+    "height": 1102,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/86a38a6a969852dffbbe9447dd7f3fd1.png",
+    "local": "/templates/cinematic/canva-assets/5c888b43614dc6e7193fceb0.webp",
+    "bytes": 34580,
+    "sha256": "0791e18a59f68fb756d2a82269b319814161f31866d66123b18ec765c2719bb0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 366,
+    "height": 503,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/757a4ce130d918a1204d9fd5616e447b.png",
+    "local": "/templates/cinematic/canva-assets/3fa48d2c78c9124ee7b96801.webp",
+    "bytes": 7330,
+    "sha256": "d6e0f1a867eabc2912b51c212102fdb6b4dedf8d897c0eb6bdd013530e3a5c95",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 797,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/a933de529614b76fa269bb907091f34d.png",
+    "local": "/templates/cinematic/canva-assets/6c2e7f1badb46016cf02c86f.webp",
+    "bytes": 441654,
+    "sha256": "1845c007168fed4dd8041d85aaa286f6524fb1702486d02b339d5c1b1b11fc19",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/0eeea9b3105ea19304bca95dcfdffdd0.png",
+    "local": "/templates/cinematic/canva-assets/7a1015b24f9d2012b6fcc327.webp",
+    "bytes": 281980,
+    "sha256": "8eb0866c0966ca92d5de8c318f13cca9718f1bd7e10bce13b90d1a9f42515b51",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/2755ada4fba3eaf1a65959dd1fb055fe.png",
+    "local": "/templates/cinematic/canva-assets/9b882bf1881a553ff103d022.webp",
+    "bytes": 247526,
+    "sha256": "6ed21ef4109d23352f73f5e7346e7222c4626fcd72b62991135fa9b1783bbac5",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 722,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/452b8709b75be694968291370f33cd1f.png",
+    "local": "/templates/cinematic/canva-assets/b8641ec805ef04f6d13b084d.webp",
+    "bytes": 104108,
+    "sha256": "ffb7393a776b36f2ba0e10e9b70dbc4a5527fc33764aeb3502ae6319390ccf65",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky/_assets/media/94cccc565f442e12497912232d13a6f4.png",
+    "local": "/templates/cinematic/canva-assets/8da88bde95ef12b223d66fdd.webp",
+    "bytes": 247928,
+    "sha256": "7de126f5944eb1c2f359f70df817f6b58debaabfc1a956eda800147202e9add2",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 534,
+    "height": 800,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/953ce03bf52e53db1b5940d8fc71ee83.png",
+    "local": "/templates/cinematic/canva-assets/45ef5ea2a0511c7dc3c30b91.webp",
+    "bytes": 3501956,
+    "sha256": "e29e096eee7f2b961f5add86631128fb30f42ddcdcee24bda9f1d00ec98789e3",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2400,
+    "height": 1402,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/f0e61ee4d61ffc9f22832e17e78a8812.png",
+    "local": "/templates/cinematic/canva-assets/3b33051fea733c061b0cc5f3.webp",
+    "bytes": 21600,
+    "sha256": "b61e1336bbb4ff2b4b1225c08eb81a26e7297fe0fcf38f903bb55f8c62f72251",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 178,
+    "height": 178,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/opened/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/opened/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/opened/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/opened/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/opened/_assets/fonts/a445cd2ddaf7372e3304bd6a0e770a29.woff",
+    "local": "/templates/cinematic/canva-assets/0528bc1141b68c6ba1c06be7.woff",
+    "bytes": 242376,
+    "sha256": "0528bc1141b68c6ba1c06be7ef21ec8c0837513aa88f1c7d7af4414739b90b90",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/opened/_assets/fonts/2159c80e5f8c6a775c453cdae15cc01e.woff",
+    "local": "/templates/cinematic/canva-assets/b6c4ed2144dda73c0f54e172.woff",
+    "bytes": 132248,
+    "sha256": "b6c4ed2144dda73c0f54e17239cbf99061e286d6266bb75c1e499f43e25667bb",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/opened/_assets/fonts/bdedf4a1efb281648bb2cda5c31c85c1.woff",
+    "local": "/templates/cinematic/canva-assets/942834849fc3ec0dd653eb0e.woff",
+    "bytes": 93828,
+    "sha256": "942834849fc3ec0dd653eb0e67eedc451f222738d90b8bf3af783d37ccba15c6",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/opened/_assets/fonts/bcf845bc9976372da10183c67cc300c0.woff",
+    "local": "/templates/cinematic/canva-assets/1a53338a25ecd71f1e9095a5.woff",
+    "bytes": 25472,
+    "sha256": "1a53338a25ecd71f1e9095a5e2f53fbd3dd92c9eb0a80a74e3c97b9a8776767e",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/opened/_assets/fonts/445618f2a6a85260184217d78e419cf6.woff",
+    "local": "/templates/cinematic/canva-assets/83a239fd65b89adb54219637.woff",
+    "bytes": 42872,
+    "sha256": "83a239fd65b89adb54219637383d2358112881f97e52853012c9b10ea511024a",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/f41615849cd167eb69a460f6799a07f9.png",
+    "local": "/templates/cinematic/canva-assets/1b2c9a4a0d30452b48e4a21f.webp",
+    "bytes": 58938,
+    "sha256": "f1b9f87cd83c0090f9a8132ddce3ab8c635b74996946b73301294440062df649",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 500,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/e62f170535bf4f2d9f54d5f3a53121b9.png",
+    "local": "/templates/cinematic/canva-assets/b381ab2ee30363173de71d5d.webp",
+    "bytes": 157066,
+    "sha256": "3b2aa2011d575b0df2ac89aab17930fb14740aef35c56df3e6515827accb408d",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 536,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/0072cd471e5d6d5a6c61cec1a2e3fc9c.png",
+    "local": "/templates/cinematic/canva-assets/381ee673e8a7fd98e74b4b3d.webp",
+    "bytes": 550792,
+    "sha256": "c95691e119662458cb0632d425fac0080d8453078f76d7c85b97f9eefe08eacd",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 687,
+    "height": 1024,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/c7d3f1754ee0b78cceb68d2df08184db.png",
+    "local": "/templates/cinematic/canva-assets/cf6929064d48e2930c5df415.webp",
+    "bytes": 356134,
+    "sha256": "0d5a1c61e29f54a5de23bdcb256b82ab05267e9fa17e74e6e8141a9a66cc1fbc",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 799,
+    "height": 536,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/747bcdc359a7e46008b9dff1cdadbf58.png",
+    "local": "/templates/cinematic/canva-assets/c944685750440314b094681a.webp",
+    "bytes": 625072,
+    "sha256": "ca1741ba604bbe46073841365bc2f1fb5e1e0fcf4c194b6ee8d6199d5b8c4f6a",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1068,
+    "height": 1186,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/424efbd9220028b9d784afe3e2d60038.png",
+    "local": "/templates/cinematic/canva-assets/7240ba561cbf1d1f2cdc7182.webp",
+    "bytes": 340976,
+    "sha256": "eae75dc042be5de6ee9c0dfccfd7ec92f93803330f1f83df7a5b727586189091",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 687,
+    "height": 1024,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/7354ac62c65838b3d877fac5b1c15774.png",
+    "local": "/templates/cinematic/canva-assets/4626d6639248ac1aff51df24.webp",
+    "bytes": 107292,
+    "sha256": "c5e51988df4365fd1608c2c2bcadf6548786c66eeebf0b6cc246216174998970",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 610,
+    "height": 168,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/73473fbf95e3d6941536cc92901d7cba.jpg",
+    "local": "/templates/cinematic/canva-assets/1533272db6a0e4b4bae0c3ff.webp",
+    "bytes": 2105984,
+    "sha256": "b164f89c99ee0bb900196585e3c3e4359b4fdb79101edf74d53d7c0a6bb76a2b",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1199,
+    "height": 1679,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/86a38a6a969852dffbbe9447dd7f3fd1.png",
+    "local": "/templates/cinematic/canva-assets/5c888b43614dc6e7193fceb0.webp",
+    "bytes": 34580,
+    "sha256": "0791e18a59f68fb756d2a82269b319814161f31866d66123b18ec765c2719bb0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 366,
+    "height": 503,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/3472575e2ab28441605ae95c.webp",
+    "bytes": 4258,
+    "sha256": "bbf422b302f8169952f3f607526cbcb7e8800fd534cc7d1055ec24875d01be8c",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1380,
+    "height": 512,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/d14ee24fa90c8140ec322170.webp",
+    "bytes": 74,
+    "sha256": "f1fc6d9da7222a203bac1d8593449a8e970ec99741bd6335bc15e78693f64869",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 902,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/9a3188e4ee9643e1a36ce152.webp",
+    "bytes": 74,
+    "sha256": "4ac20612f6962dd4aff2a12d50dcbc96db9ddc005308ac25c925e8afdb8393c7",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 902,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/ced80b0762eb08b8b1973aa0fa595964.png",
+    "local": "/templates/cinematic/canva-assets/d3e38a59b6f18197c043e6ba.webp",
+    "bytes": 355552,
+    "sha256": "b45d75e1be4e2dc5b10e8f2a5b759af8d6e645fc4ededb329def9175567af3f0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 536,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/d5ee69949141692060af36e83cb32eaa.png",
+    "local": "/templates/cinematic/canva-assets/ff267b0d45d0fc0a62705766.webp",
+    "bytes": 313246,
+    "sha256": "8e6d3e0290d5f2b4efaf2ce4683a660bc57a78f795ef36e8d145e90067255f9b",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 720,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac/_assets/media/c3e44dc62c0490854017e384346bca5d.png",
+    "local": "/templates/cinematic/canva-assets/aa0f7c727e48efe7ec1d033d.webp",
+    "bytes": 251552,
+    "sha256": "e4d293854cd6aaf37a54b00d156c2498d0eb6c788dd931d7f06ff8b68ee65171",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 536,
+    "height": 799,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/51b6e235173c5ad692ceba3e.webp",
+    "bytes": 82,
+    "sha256": "17870d9c609fc18b8519319537ad668662ebe9b74f77f044f9eab7e852d03ea8",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1146,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/4eb5bffee47b64641c35140b.webp",
+    "bytes": 82,
+    "sha256": "42b8955005138abf45e210f4c565b03c923959b29134c29859494c17b2172c15",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1146,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/5e24e3e202cf1c3e58d255967fddd1b5.png",
+    "local": "/templates/cinematic/canva-assets/875d06943faa419801945959.webp",
+    "bytes": 2960392,
+    "sha256": "9685a6c1d5deca457e1258f519ec5663209e22a82864933daff78d3dbe77116f",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2399,
+    "height": 1371,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/f0f3c51a51d9db02e8a71da8369f569a.png",
+    "local": "/templates/cinematic/canva-assets/f7657d91776f6504c31bc49a.webp",
+    "bytes": 22864,
+    "sha256": "2b388b08e90eeb42b682faa50941d9cb2cd0aa53fe4ec92033cfbdce4d0c543c",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 218,
+    "height": 237,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/opened/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/opened/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/opened/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/opened/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/opened/_assets/fonts/a445cd2ddaf7372e3304bd6a0e770a29.woff",
+    "local": "/templates/cinematic/canva-assets/0528bc1141b68c6ba1c06be7.woff",
+    "bytes": 242376,
+    "sha256": "0528bc1141b68c6ba1c06be7ef21ec8c0837513aa88f1c7d7af4414739b90b90",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/opened/_assets/fonts/bdedf4a1efb281648bb2cda5c31c85c1.woff",
+    "local": "/templates/cinematic/canva-assets/942834849fc3ec0dd653eb0e.woff",
+    "bytes": 93828,
+    "sha256": "942834849fc3ec0dd653eb0e67eedc451f222738d90b8bf3af783d37ccba15c6",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/opened/_assets/fonts/2159c80e5f8c6a775c453cdae15cc01e.woff",
+    "local": "/templates/cinematic/canva-assets/b6c4ed2144dda73c0f54e172.woff",
+    "bytes": 132248,
+    "sha256": "b6c4ed2144dda73c0f54e17239cbf99061e286d6266bb75c1e499f43e25667bb",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/opened/_assets/fonts/bcf845bc9976372da10183c67cc300c0.woff",
+    "local": "/templates/cinematic/canva-assets/1a53338a25ecd71f1e9095a5.woff",
+    "bytes": 25472,
+    "sha256": "1a53338a25ecd71f1e9095a5e2f53fbd3dd92c9eb0a80a74e3c97b9a8776767e",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/opened/_assets/fonts/445618f2a6a85260184217d78e419cf6.woff",
+    "local": "/templates/cinematic/canva-assets/83a239fd65b89adb54219637.woff",
+    "bytes": 42872,
+    "sha256": "83a239fd65b89adb54219637383d2358112881f97e52853012c9b10ea511024a",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/3a6d93da63cb3ae6276fad77d1b2a010.png",
+    "local": "/templates/cinematic/canva-assets/d0483fc02b00ee219785085a.webp",
+    "bytes": 19160,
+    "sha256": "d6a3da8193b338c04cbf5ee72fa364b76cc1b7cbe2a91148e380178606f40612",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1593,
+    "height": 1600,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/69235c3085cf5eb44f91f70b77c26055.png",
+    "local": "/templates/cinematic/canva-assets/a8830ed8808561316616d381.webp",
+    "bytes": 951572,
+    "sha256": "65b8669f66bac0b1ed3a11def3c10549fb6057d3244a80f414acc64450eb3f67",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1024,
+    "height": 1536,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/f41615849cd167eb69a460f6799a07f9.png",
+    "local": "/templates/cinematic/canva-assets/1b2c9a4a0d30452b48e4a21f.webp",
+    "bytes": 58938,
+    "sha256": "f1b9f87cd83c0090f9a8132ddce3ab8c635b74996946b73301294440062df649",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 500,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/74428b24df5abb12623fd7fb52fd5065.png",
+    "local": "/templates/cinematic/canva-assets/eb62da975936aeb81a9a4fa8.webp",
+    "bytes": 181196,
+    "sha256": "7fbf2cd258548ec21e0decfaa8c338f776380615732e94c4542aa449c6a950b5",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/9e5ddf4337d9634db14f275d9b3d5b5b.png",
+    "local": "/templates/cinematic/canva-assets/02b8a17b34c7266a6af79e61.webp",
+    "bytes": 430826,
+    "sha256": "42da334c8a265e6fdb7fab8b28e7ad6eb06c15cb0694e52ad73c9516ddc180df",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 800,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/5d0eb89934d978971dddcebe9cb06228.png",
+    "local": "/templates/cinematic/canva-assets/6e3a17c3086a07fb488c88a4.webp",
+    "bytes": 367664,
+    "sha256": "b83acb7fc3dc599285d7b5ee3fb3bbde49c741d420842b9468daaaada801438d",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 910,
+    "height": 1008,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/c19ec695f4b31cfd5b2a7914a9139d1d.png",
+    "local": "/templates/cinematic/canva-assets/c91646fff831b1c64f323f15.webp",
+    "bytes": 52814,
+    "sha256": "1391b351869c2c373f70e7880ec55e4e636aa9fde9da6857036852ea6a44cbb6",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 278,
+    "height": 337,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/a9751bf58974c18241234f4fce4e8a3f.png",
+    "local": "/templates/cinematic/canva-assets/1720e100814b7f2c9f6280d1.webp",
+    "bytes": 62122,
+    "sha256": "ce7d93f46ecb29bd4322c98447c2cd51faf95011ad9fc3e0819039d58784eac8",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 277,
+    "height": 356,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/c39a25f7d0a2c985ba4230e44d1852e6.png",
+    "local": "/templates/cinematic/canva-assets/06c3e736d282461c534dd9d2.webp",
+    "bytes": 427808,
+    "sha256": "3458e51e4043c2f596ef0cc51e20556e0c74a295e383d9cb1adb22fd41d422bb",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 800,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/b7cabc0ebe7ff78adbfcdc9834f9e473.png",
+    "local": "/templates/cinematic/canva-assets/88d59c6d5e14ee155c1bdbfc.webp",
+    "bytes": 101832,
+    "sha256": "432438e12d06f054692a7cf34364f1f8b99290f50160c9beeb364570b58435c1",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 610,
+    "height": 168,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/50e2888062c011e466031cf4f197b026.jpg",
+    "local": "/templates/cinematic/canva-assets/b59b2cf521407706107f5abd.webp",
+    "bytes": 98796,
+    "sha256": "017c302a98a810ebeb60e5ab940f0a1710e1bf4ac37c9d1d25865fa277e5e729",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 736,
+    "height": 446,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/86a38a6a969852dffbbe9447dd7f3fd1.png",
+    "local": "/templates/cinematic/canva-assets/5c888b43614dc6e7193fceb0.webp",
+    "bytes": 34580,
+    "sha256": "0791e18a59f68fb756d2a82269b319814161f31866d66123b18ec765c2719bb0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 366,
+    "height": 503,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/757a4ce130d918a1204d9fd5616e447b.png",
+    "local": "/templates/cinematic/canva-assets/3fa48d2c78c9124ee7b96801.webp",
+    "bytes": 7330,
+    "sha256": "d6e0f1a867eabc2912b51c212102fdb6b4dedf8d897c0eb6bdd013530e3a5c95",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 797,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/af68696d10ab40c9fa3b99fb911e1d74.png",
+    "local": "/templates/cinematic/canva-assets/88d7023a228cb8db652ec9dc.webp",
+    "bytes": 296394,
+    "sha256": "1762b1b841719f91b648ffa3417cf8312b83422ace43ecc843838fa7e6eea862",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue/_assets/media/4c36b9ea3201804fe8f96a9eb4ed3389.png",
+    "local": "/templates/cinematic/canva-assets/df916fe487c626ff904ff0a2.webp",
+    "bytes": 255144,
+    "sha256": "063d9c90ef2d0a6b3c256ec4b881708d87677fc38207c0c907e32c789aadbf4f",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 722,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/4e1c67c5928a1e4c2b2e5a4a.webp",
+    "bytes": 84,
+    "sha256": "5ff725753e6de71520b4fb517b743d8fcebe6eaffe1f1fa8bb80e5c280ee81fa",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1234,
+    "alpha": false
+  },
+  {
+    "source": "captured vector artwork",
+    "local": "/templates/cinematic/canva-assets/3d400bc4286d3e1ae034543d.webp",
+    "bytes": 84,
+    "sha256": "afb2873a39fa17f410d62219e35883671e7f6f024bd7d55989c2e4c418d7ea43",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 780,
+    "height": 1234,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/d7485fa1e657273ab5421ca238281994.png",
+    "local": "/templates/cinematic/canva-assets/e12166b5c02969e4689ddd6a.webp",
+    "bytes": 5361934,
+    "sha256": "6edac1e38b4ee5954a6c4157201f023a7a30fb196e4cc4dd2f28fc974f3c2385",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 2399,
+    "height": 1371,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/aa432abc7c85c34df0980ef043b7a3a9.png",
+    "local": "/templates/cinematic/canva-assets/ec47b7652e05a42b224f650d.webp",
+    "bytes": 36098,
+    "sha256": "947c1b28a3f11373ed9c54a788daa8956ca3b3cd89382083b463b7a4a00b9da9",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 198,
+    "height": 238,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/opened/_assets/fonts/2d101356f9cf078e899302fd24f74655.woff",
+    "local": "/templates/cinematic/canva-assets/6c805e6b6299b078ff20ab62.woff",
+    "bytes": 143856,
+    "sha256": "6c805e6b6299b078ff20ab625180f7fbc10196f0bfc18f3bf3d38d7720b94ae7",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/opened/_assets/fonts/f121278586461e8065c2390a5f80c666.woff",
+    "local": "/templates/cinematic/canva-assets/5950c626cfb2a7cc6368335a.woff",
+    "bytes": 33084,
+    "sha256": "5950c626cfb2a7cc6368335a2b46b7e89778ba89eff977d78c5157776c0c4eb1",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/opened/_assets/fonts/529ecd3cc672c565bc6ce05779a66a60.woff",
+    "local": "/templates/cinematic/canva-assets/f695354be5fa474e3e0fd5d4.woff",
+    "bytes": 60140,
+    "sha256": "f695354be5fa474e3e0fd5d45ae5af544f1de305cc36a099568efd857cdf1a29",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/opened/_assets/fonts/05b650c342dd796b79fc0cb9f9f59788.woff",
+    "local": "/templates/cinematic/canva-assets/23b8bac3471f4925838ddae3.woff",
+    "bytes": 61148,
+    "sha256": "23b8bac3471f4925838ddae3d7f0c9a610ad0cd91bfe2eb99d776b701c2597a3",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/opened/_assets/fonts/a445cd2ddaf7372e3304bd6a0e770a29.woff",
+    "local": "/templates/cinematic/canva-assets/0528bc1141b68c6ba1c06be7.woff",
+    "bytes": 242376,
+    "sha256": "0528bc1141b68c6ba1c06be7ef21ec8c0837513aa88f1c7d7af4414739b90b90",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/opened/_assets/fonts/bdedf4a1efb281648bb2cda5c31c85c1.woff",
+    "local": "/templates/cinematic/canva-assets/942834849fc3ec0dd653eb0e.woff",
+    "bytes": 93828,
+    "sha256": "942834849fc3ec0dd653eb0e67eedc451f222738d90b8bf3af783d37ccba15c6",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/opened/_assets/fonts/2159c80e5f8c6a775c453cdae15cc01e.woff",
+    "local": "/templates/cinematic/canva-assets/b6c4ed2144dda73c0f54e172.woff",
+    "bytes": 132248,
+    "sha256": "b6c4ed2144dda73c0f54e17239cbf99061e286d6266bb75c1e499f43e25667bb",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/opened/_assets/fonts/bcf845bc9976372da10183c67cc300c0.woff",
+    "local": "/templates/cinematic/canva-assets/1a53338a25ecd71f1e9095a5.woff",
+    "bytes": 25472,
+    "sha256": "1a53338a25ecd71f1e9095a5e2f53fbd3dd92c9eb0a80a74e3c97b9a8776767e",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/opened/_assets/fonts/445618f2a6a85260184217d78e419cf6.woff",
+    "local": "/templates/cinematic/canva-assets/83a239fd65b89adb54219637.woff",
+    "bytes": 42872,
+    "sha256": "83a239fd65b89adb54219637383d2358112881f97e52853012c9b10ea511024a",
+    "usageRights": "Commercial reuse requires independent verification"
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/3a6d93da63cb3ae6276fad77d1b2a010.png",
+    "local": "/templates/cinematic/canva-assets/d0483fc02b00ee219785085a.webp",
+    "bytes": 19160,
+    "sha256": "d6a3da8193b338c04cbf5ee72fa364b76cc1b7cbe2a91148e380178606f40612",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1593,
+    "height": 1600,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/29e3126d2af2ffeefab81e91abb167c2.png",
+    "local": "/templates/cinematic/canva-assets/6c6a9bafe473acd401d74817.webp",
+    "bytes": 628304,
+    "sha256": "45c76257cfb6e4713eae38eef8e469dcb6711183abfd5f616c900c4bc08c113f",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1024,
+    "height": 1536,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/f41615849cd167eb69a460f6799a07f9.png",
+    "local": "/templates/cinematic/canva-assets/1b2c9a4a0d30452b48e4a21f.webp",
+    "bytes": 58938,
+    "sha256": "f1b9f87cd83c0090f9a8132ddce3ab8c635b74996946b73301294440062df649",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 500,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/b95375b8cbf977a3fc229ca8e50042d1.png",
+    "local": "/templates/cinematic/canva-assets/df0114d5583b3059f9efa17c.webp",
+    "bytes": 530836,
+    "sha256": "a97bf203139ac6e003c414cb0b0d6a128fe80b28651db73a4f83d87cf415fd54",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1024,
+    "height": 1536,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/a39442a1c7b9cd0c85d0f4a7d470f2cb.png",
+    "local": "/templates/cinematic/canva-assets/c912aac37c11b0361ea67c08.webp",
+    "bytes": 118614,
+    "sha256": "2f61307e28d14ea2041fe7759c1f9de3a4346ed6873eef53b7eb574169fe9346",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/b862a89b812d7571e9e48ba4d7bd67ed.png",
+    "local": "/templates/cinematic/canva-assets/686a7668a67791046aeee3fd.webp",
+    "bytes": 485020,
+    "sha256": "405a961fc57bb869c8137675e5082d7423a2881948f37c8ffacaa525abd74e70",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 800,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/080b551e6dcd86e8175618a574394361.png",
+    "local": "/templates/cinematic/canva-assets/8b6d7ce001a0baa9b4b7a22c.webp",
+    "bytes": 885856,
+    "sha256": "3ff57ea761bdfa24896072bbbab08ba21d22c2c07d7a5fc8a9394a970c2333af",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1600,
+    "height": 914,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/88d19ba29634a084f3b82931e8d67ad5.png",
+    "local": "/templates/cinematic/canva-assets/f33496ceb9eee575a22d0850.webp",
+    "bytes": 398638,
+    "sha256": "0972d7efb6aea931dca134ebd07cdb77102cacacb4a6a9e953c3c90ba9aae31b",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 736,
+    "height": 1104,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/6b42f7ec2485b587ae1b2ac0476c07d6.png",
+    "local": "/templates/cinematic/canva-assets/144691a95a6c1f7ed626ed1f.webp",
+    "bytes": 90246,
+    "sha256": "afa60e45d697bfa1d3801d356394fe215ef930f03b133ee0c6da93983ca3daf7",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 610,
+    "height": 168,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/73473fbf95e3d6941536cc92901d7cba.jpg",
+    "local": "/templates/cinematic/canva-assets/1533272db6a0e4b4bae0c3ff.webp",
+    "bytes": 2105984,
+    "sha256": "b164f89c99ee0bb900196585e3c3e4359b4fdb79101edf74d53d7c0a6bb76a2b",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 1199,
+    "height": 1679,
+    "alpha": false
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/86a38a6a969852dffbbe9447dd7f3fd1.png",
+    "local": "/templates/cinematic/canva-assets/5c888b43614dc6e7193fceb0.webp",
+    "bytes": 34580,
+    "sha256": "0791e18a59f68fb756d2a82269b319814161f31866d66123b18ec765c2719bb0",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 366,
+    "height": 503,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/757a4ce130d918a1204d9fd5616e447b.png",
+    "local": "/templates/cinematic/canva-assets/3fa48d2c78c9124ee7b96801.webp",
+    "bytes": 7330,
+    "sha256": "d6e0f1a867eabc2912b51c212102fdb6b4dedf8d897c0eb6bdd013530e3a5c95",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 797,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/59dcd9eb8e410ac8004c17e991890d48.png",
+    "local": "/templates/cinematic/canva-assets/1f69b1110d7621ec719fec60.webp",
+    "bytes": 224054,
+    "sha256": "2530ac75cfe33e23f6679e2592ca3e7a33cfcf74a1620d49c73a49c3c1761db9",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/819d106795fd418cd4a54ec9386b6dee.png",
+    "local": "/templates/cinematic/canva-assets/29f9c8c0026a040881475481.webp",
+    "bytes": 193716,
+    "sha256": "157e0204edeeb43982e34f8acba2f4837bd0dd7ae3179cc7b629a2c226b683be",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/5067fdbc31518495f285cbbdddaa8931.png",
+    "local": "/templates/cinematic/canva-assets/0f4e5925748ce537398ba1e7.webp",
+    "bytes": 203854,
+    "sha256": "7ecbff5f0cb8a30e33518c6022d1fc90cd7b5893917c3db5624c34b9233e31c6",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 800,
+    "height": 457,
+    "alpha": true
+  },
+  {
+    "source": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy/_assets/media/71176545dc74600fb0a62c42fb545ead.png",
+    "local": "/templates/cinematic/canva-assets/c484266b6cc2d43104a8f1bf.webp",
+    "bytes": 252544,
+    "sha256": "9cb7016206063e1ce3dd5766e87911f019882e67497135e49b898bbfac666d62",
+    "usageRights": "Commercial reuse requires independent verification",
+    "width": 533,
+    "height": 800,
+    "alpha": true
+  }
+]

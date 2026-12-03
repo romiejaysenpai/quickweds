@@ -1,0 +1,53 @@
+'use client';
+
+import Link from 'next/link';
+import { CINEMATIC_INVITATIONS } from '@/lib/cinematic-invitations';
+import { makeTemplateReviewWedding } from '@/lib/template-review';
+import type { Wedding } from '@/types/wedding';
+import { renderWeddingTemplate } from './TemplateRenderer';
+
+const portraits = ['/templates/cinematic/assets/f90fba07163e0ff8.jpg', '/templates/cinematic/assets/f702e35787cb30f5.jpg', '/templates/cinematic/assets/428a47815ea493be.jpg'];
+const emeraldPhotos = ['/templates/cinematic/assets/97a23e33d3e033ee.jpg', '/templates/cinematic/assets/7d863d2902445627.jpg', '/templates/cinematic/assets/2fa877d8cae6d65d.jpg'];
+
+export function cinematicDemoWedding(slug: string): Wedding {
+  const design = CINEMATIC_INVITATIONS.find(item => item.slug === slug)!;
+  const base = makeTemplateReviewWedding(design.templateId, design.id, { photos: true });
+  const data = slug === 'wisteria' ? { bride_name: 'Olivia', groom_name: 'James', wedding_date: '2027-07-13', wedding_time: '5:00 PM', venue_name: 'Villa Belvedere', venue_address: 'Florence, Italy' }
+    : slug === 'amalfi' ? { bride_name: 'Sofia', groom_name: 'Marco', wedding_date: '2027-06-19', wedding_time: '5:30 PM', venue_name: 'Villa Le Agavi', venue_address: 'Positano, Amalfi Coast' }
+      : slug === 'emerald-lace' ? { bride_name: 'Valeria', groom_name: 'Alexander', wedding_date: '2027-09-25', wedding_time: '4:00 PM', venue_name: 'Chiesa di Santa Maria', venue_address: 'Bellagio, Lake Como, Italy' }
+      : { bride_name: design.demoNames?.[0] || 'Olivia', groom_name: design.demoNames?.[1] || 'James', wedding_date: '2027-06-12', wedding_time: '4:00 PM', venue_name: 'Villa Belvedere', venue_address: 'Florence, Italy' };
+  const palette = design.demoPalette || (slug === 'emerald-lace' ? ['#2F3D2C', '#A4B49A', '#737A46', '#DFCFAA', '#69503D'] : slug === 'amalfi' ? ['#DCC875', '#A4B49A', '#A8C7E0', '#D7B9AD'] : ['#7A6898', '#A9B79C', '#D9C89E', '#D8BFCC']);
+  const attire = { attire: slug === 'amalfi' ? 'Black tie' : 'Formal Attire', color: palette[0], colors: palette, notes: 'Elegant evening wear in our wedding colours. Please choose comfortable shoes for the celebration.' };
+  return { ...base, ...data, id: 'preview', motif_color: design.accent, font_style: design.fontStyle,
+    logo_initials: '', hero_image: portraits[0], couple_photo: portraits[0], gallery_images: slug === 'emerald-lace' ? emeraldPhotos : portraits,
+    maps_link: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.venue_name + ', ' + data.venue_address)}`,
+    reception_venue_name: 'Villa Aurora', reception_venue_address: 'Bellagio, Italy',
+    reception_maps_link: 'https://www.google.com/maps/search/?api=1&query=Bellagio+Italy',
+    story: 'A summer evening by the sea became a conversation neither of us wanted to end.\nThrough shared adventures and ordinary afternoons, we found a home in each other.\nNow we look forward to celebrating our next chapter with the people we love.',
+    quote: 'Together is our favourite place to be.',
+    dress_code: JSON.stringify({ v: 3, sponsors: attire, guests: attire, bridesmaids: { ...attire, attire: 'Long or midi dress' }, groomsmen: { ...attire, attire: 'Suit, tie optional' } }),
+    program_timeline: '4:00 PM - Guests arrive | Welcome drinks in the garden\n5:00 PM - Ceremony | Together with our families\n6:30 PM - Aperitivo | Drinks and conversation\n8:00 PM - Dinner | An evening around the table\n10:30 PM - Dancing | Our first dance and yours',
+    gift_bank: 'Sample bank', gift_account_name: `${data.bride_name} & ${data.groom_name}`, gift_account_number: 'DEMO · NOT A REAL ACCOUNT',
+    contact_person: 'Sophie · Sample wedding coordinator', rsvp_search_guest_list: false,
+    faq_items: design.renderer === 'canva' ? [] : [
+      ...(design.renderer === 'expanded' ? [
+        { question: 'Story moments', answer: '2022 | The first hello | A summer evening together\n2024 | Side by side | A home and a thousand shared adventures\n2026 | The question | The easiest yes' },
+        { question: 'Traditions', answer: 'Something old | A treasured piece of family history.\nSomething new | The beginning of our next chapter together.\nSomething borrowed | A little kindness shared by someone we love.\nSomething blue | A ribbon in the colours of our day.' },
+        { question: 'Recovery day', answer: 'Join us for a relaxed brunch the following morning.' },
+      ] : []),
+      { question: 'Menu', answer: 'Aperitivo | Seasonal crostini | With a glass of Prosecco\nPrimo | Truffle risotto | Freshly grated parmesan\nSecondo | Roasted seasonal vegetables | Garden herbs\nDolce | Our wedding cake | Fresh berries' },
+      { question: 'Transport', answer: 'A guest coach will depart from the town square at 4:00 PM. Return transport will be available after the celebration.' },
+      { question: 'Welcome event', answer: 'Join us for a relaxed evening of drinks and sea views before the wedding.' },
+      { question: 'Welcome date', answer: 'Friday, 18 June' }, { question: 'Welcome venue', answer: 'Terrazza dei Limoni' }, { question: 'Welcome address', answer: 'Positano' }, { question: 'Welcome time', answer: '8:00 PM' },
+      { question: 'Venue note', answer: 'A garden ceremony with views of the sea, followed by dinner and dancing under the stars.' },
+      { question: 'Accommodation', answer: 'Hotel Le Sirene | Guest rate available | Positano | https://www.google.com/maps/search/?api=1&query=Positano\nCasa Marina | Contact the hotel | Positano | https://www.google.com/maps/search/?api=1&query=Positano' },
+      { question: 'Photo captions', answer: 'The day we met\nOur first trip\nThe proposal' }, { question: 'Reception time', answer: '5:30 PM' },
+      ...(slug === 'emerald-lace' ? [{ question: 'When should I arrive?', answer: 'Please arrive thirty minutes before the ceremony.' }, { question: 'What should I wear?', answer: 'We look forward to seeing you in formal evening attire.' }, { question: 'Is this a real wedding?', answer: 'This is a QuickWeds sample. No RSVP is sent from this preview.' }] : []),
+    ],
+  };
+}
+
+export default function CinematicInvitationDemo({ slug }: { slug: string }) {
+  const wedding = cinematicDemoWedding(slug);
+  return <div className="wedding-page"><aside data-cinematic-preview className="fixed bottom-3 right-3 z-[90] rounded-full border border-black/10 bg-white/95 px-4 py-2 text-xs text-neutral-800 shadow-md">Sample · <Link href="/templates/cinematic" className="underline">All designs</Link> · <Link href="/builder" className="underline">Your builder</Link></aside>{renderWeddingTemplate({ wedding, gallery: wedding.gallery_images as string[], isExpired: false })}</div>;
+}

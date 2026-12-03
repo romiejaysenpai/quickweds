@@ -19,6 +19,8 @@ import UpgradeModal from './UpgradeModal';
 import LivePreview from './LivePreview';
 import { REFERENCE_INVITATIONS } from '@/lib/reference-invitations';
 import { CANVA_WEDDING_DESIGNS, getCanvaWeddingDesign } from '@/lib/canva-wedding-designs';
+import { CINEMATIC_INVITATIONS, getCinematicInvitation } from '@/lib/cinematic-invitations';
+import CinematicInvitationFields from '@/components/CinematicInvitationFields';
 import { UNCUSTOMIZED_DESIGN, PRESERVED_DESIGN, selectBuilderReference, getBuilderRecapSettings, readBuilderDesignCustomization } from '@/lib/builder-design-selection';
 import { BUILDER_DRAFT_STORAGE_KEY } from '@/lib/builder-storage';
 import { builderDraftKey, readLegacyBuilderDraft, loadBuilderDraft, saveBuilderDraft, deleteBuilderDraft, type BuilderDraftSnapshot } from '@/lib/builder-drafts';
@@ -2127,6 +2129,7 @@ export default function BuilderForm() {
                 );
             case 1: {
                 const selectedCanvaDesign = getCanvaWeddingDesign({ template: formData.template, template_style: formData.templateStyle });
+                const selectedCinematicDesign = getCinematicInvitation({ template: formData.template, template_style: formData.templateStyle });
                 const styleVariants = getTemplateStyleVariants(formData.template);
                 const selectedStyleAvailable = isTemplateStyleAvailable(formData.template, formData.templateStyle);
                 const activeTemplateMeta = TEMPLATES.find((tmpl) => tmpl.id === formData.template);
@@ -2170,6 +2173,23 @@ export default function BuilderForm() {
                                 {CANVA_WEDDING_DESIGNS.map(design => { const locked = !isPremium && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} disabled={locked}>{design.name}{locked ? ' · Premium' : ''}</option>; })}
                             </select>
                             <a href="/templates/canva-style" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Preview all Canva-style Wedding Pages</a>
+                        </div>
+                        <div className="rounded-2xl border border-border bg-white p-4">
+                            <label htmlFor="cinematic-invitation" className="block text-sm font-bold text-foreground">Cinematic Invitations</label>
+                            <p className="mt-1 text-xs leading-5 text-text-secondary">Illustrated stationery with opening doors, a coastal bow reveal or a chandelier you can light.</p>
+                            <select id="cinematic-invitation" value={selectedCinematicDesign?.id || ''} onChange={event => {
+                                const design = CINEMATIC_INVITATIONS.find(item => item.id === event.target.value);
+                                if (!design || (!isPremium && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]))) return;
+                                setFormData((previous: typeof formData) => selectBuilderReference(previous, design));
+                            }} className="mt-3 min-h-12 w-full rounded-xl border border-border bg-neutral px-3 text-sm">
+                                <option value="">Browse cinematic invitations</option>
+                                {['Wedding invitations', 'Cinematic save the dates', 'Stationery save the dates'].map((label, index) => <optgroup key={label} label={label}>{CINEMATIC_INVITATIONS.filter(design => index === 0 ? !design.format || design.format === 'invitation' : index === 1 ? design.format === 'save-the-date' && design.renderer !== 'canva' : design.renderer === 'canva').map(design => { const locked = !isPremium && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} disabled={locked}>{design.name}{locked ? ' · Premium' : ''}</option>; })}</optgroup>)}
+                            </select>
+                            <a href="/templates/cinematic" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Preview Cinematic Invitations</a>
+                            {selectedCinematicDesign && <CinematicInvitationFields slug={selectedCinematicDesign.slug} notes={formData.faqItems || []} onChange={(question, answer) => setFormData((previous: typeof formData) => {
+                                const found = previous.faqItems.some((item: { question: string }) => item.question.trim().toLowerCase() === question.toLowerCase());
+                                return { ...previous, faqItems: found ? previous.faqItems.map((item: { question: string; answer: string }) => item.question.trim().toLowerCase() === question.toLowerCase() ? { ...item, answer } : item) : [...previous.faqItems, { question, answer }] };
+                            })} />}
                         </div>
                         {/* ── Mobile: Collapsible Template List ── */}
                         <div className="sm:hidden space-y-1">
@@ -2413,7 +2433,7 @@ export default function BuilderForm() {
                                             key={variant.id}
                                             type="button"
                                             onClick={() => {
-                                                const reference = CANVA_WEDDING_DESIGNS.find(item => item.id === variant.id) || REFERENCE_INVITATIONS.find(item => item.id === variant.id);
+                                                const reference = CINEMATIC_INVITATIONS.find(item => item.id === variant.id) || CANVA_WEDDING_DESIGNS.find(item => item.id === variant.id) || REFERENCE_INVITATIONS.find(item => item.id === variant.id);
                                                 setFormData((prev: any) => reference ? selectBuilderReference(prev, reference) : { ...prev, templateStyle: variant.id });
                                             }}
                                             className={`group relative rounded-2xl border p-4 text-left transition-all ${
@@ -2424,7 +2444,7 @@ export default function BuilderForm() {
                                         >
                                             <div className="flex items-center justify-between gap-2 mb-1.5">
                                                 <span className="text-[9px] font-black uppercase tracking-[0.22em] text-primary">
-                                                    {CANVA_WEDDING_DESIGNS.some(item => item.id === variant.id) ? 'Canva-style Wedding Pages' : variant.id.startsWith('reference-') ? `Reference ${variant.id.slice(-2)}` : `Variation ${variant.variationKey?.toUpperCase() || 'V1'}`}
+                                                    {CINEMATIC_INVITATIONS.some(item => item.id === variant.id) ? 'Cinematic Invitations' : CANVA_WEDDING_DESIGNS.some(item => item.id === variant.id) ? 'Canva-style Wedding Pages' : variant.id.startsWith('reference-') ? `Reference ${variant.id.slice(-2)}` : `Variation ${variant.variationKey?.toUpperCase() || 'V1'}`}
                                                 </span>
                                                 {isSelected && (
                                                     <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-0.5 text-[9px] font-bold text-white">

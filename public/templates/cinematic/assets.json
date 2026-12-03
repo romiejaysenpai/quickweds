@@ -1,0 +1,422 @@
+[
+  {
+    "source": "https://framerusercontent.com/images/IEFxPShnEdo1YekFgPmTF9zR6so.webp",
+    "local": "/templates/cinematic/assets/482fce2a8b2f81f7.webp",
+    "bytes": 929088,
+    "sha256": "81e94310503257da3019df3167589b07a1dab9cec54f5b190c1c0317239623dc"
+  },
+  {
+    "source": "https://framerusercontent.com/images/ijuqvqMqoNu0iCQbrqbMlDNqcjU.webp",
+    "local": "/templates/cinematic/assets/52c782dbb9f77b0b.webp",
+    "bytes": 711502,
+    "sha256": "e390fbd28b6b812e5400443ef9d3cfd7bdccdd1a9d3d7c49d4da0a886ecf80be"
+  },
+  {
+    "source": "https://framerusercontent.com/images/LpsLi9rVMWS1QHl1jkGPAcJU.webp",
+    "local": "/templates/cinematic/assets/c46b6619db8cebad.webp",
+    "bytes": 616118,
+    "sha256": "0a92460554e85bc9ecc6db1a71b3e0e6e47fc966fe617bd9d436ec8db8c1177d"
+  },
+  {
+    "source": "https://framerusercontent.com/images/0FLyKBzIQe2E5zbUJaYGKItB7s.webp",
+    "local": "/templates/cinematic/assets/a4afed5a25dc03a6.webp",
+    "bytes": 519800,
+    "sha256": "6628e8c8bad995afcd98e42109e8a5a455b17a054a0b75c055d78606c3d6ee6d"
+  },
+  {
+    "source": "https://framerusercontent.com/images/vrJQ8HuWG5BJyQcz3F1Zftk110E.webp",
+    "local": "/templates/cinematic/assets/517c9e855036776a.webp",
+    "bytes": 1655826,
+    "sha256": "18214aaf3d1cd429db34a37b12610f5a23c00186b122715ea7b9dd2142bbb2e9"
+  },
+  {
+    "source": "https://framerusercontent.com/images/JtsdskCgrvn8c97p4unsMQJfGZ8.webp",
+    "local": "/templates/cinematic/assets/889c6dd5172b54bf.webp",
+    "bytes": 842608,
+    "sha256": "d9dd8da179a33c1a0d1bd812ae57911e8f2920c7beef39621e34110b1da14104"
+  },
+  {
+    "source": "https://framerusercontent.com/images/PAqVZZ0YDMKUC0hV0zsdlH79CU.webp",
+    "local": "/templates/cinematic/assets/ec23082ca312ebbb.webp",
+    "bytes": 1253064,
+    "sha256": "154aa6c45d8f1f370195b27ac7237136fdc9caa82e1531ecb5c377d75fc7c699"
+  },
+  {
+    "source": "https://framerusercontent.com/images/TulxinQ6NQBv3BLJA7jFTPMNJc.webp",
+    "local": "/templates/cinematic/assets/52ed7f8e54632f0d.webp",
+    "bytes": 964142,
+    "sha256": "c8b2ced805fb617ec27f464585eb88775b777b48b0181a21dcc237eeafcd72cc"
+  },
+  {
+    "source": "https://framerusercontent.com/images/mOXQitbZTVU9a2qKeYr9gL7HI.webp",
+    "local": "/templates/cinematic/assets/c7895c1133a17725.webp",
+    "bytes": 940576,
+    "sha256": "218a4fceb2cae6fea48c5d83fba13c00cd268f744ff3987bd8be4c3df79c0788"
+  },
+  {
+    "source": "https://framerusercontent.com/images/oUH64e7eqmgzT1udkjn1Egf3E.webp",
+    "local": "/templates/cinematic/assets/e16f43ce503cbd7f.webp",
+    "bytes": 862123,
+    "sha256": "f0976e1ceadbe095b6e7513ca4bfe09d09bd4e15028bf72187f6489daa4f85d6"
+  },
+  {
+    "source": "https://framerusercontent.com/images/QStZTYjaOrIu5J2RGedI1vTRbqg.png",
+    "local": "/templates/cinematic/assets/e220c9746aa6400f.png",
+    "bytes": 93857,
+    "sha256": "d2a86f1fde07c85f45bb786b8c7874d1497fbf64d78eb4b19c2aadf70f54ef3f"
+  },
+  {
+    "source": "https://framerusercontent.com/images/xaZKHTOO4bMho6fXm9PELRjc4fc.webp",
+    "local": "/templates/cinematic/assets/c0de2ac14fc133ef.webp",
+    "bytes": 387693,
+    "sha256": "b9dff37bb8834e0f098b6c00a799ea6e1f7e996ed4359d844dd34f7618e0a033"
+  },
+  {
+    "source": "https://framerusercontent.com/images/09136NPbr9Akk4iyCgT7QkpsRQ4.webp",
+    "local": "/templates/cinematic/assets/16f4704f18f533a7.webp",
+    "bytes": 946464,
+    "sha256": "a4d64c20c183ece0380c3b31e3b4072883acc75db100bb22f73884bc998b5bef"
+  },
+  {
+    "source": "https://framerusercontent.com/images/qdyJ9u0N6wqDR5h7QjBXVZ78.webp",
+    "local": "/templates/cinematic/assets/9bd0ab6e03f738d6.webp",
+    "bytes": 1022316,
+    "sha256": "3ce2e53e494122246d079743602968471a8c17bf452b49ac0245ace8799a6a67"
+  },
+  {
+    "source": "https://framerusercontent.com/images/wh3gQMyh2XOkbGEmHIa5uw6Xesg.webp",
+    "local": "/templates/cinematic/assets/ac36c530fe5fac6f.webp",
+    "bytes": 896468,
+    "sha256": "16251fd75bbbccd1ede2d39d835f343732ab89367bce8d2b1536ddcc3d4961fc"
+  },
+  {
+    "source": "https://framerusercontent.com/images/QlaOW1GfUEMx3zd2VpVyb1u5mE.png",
+    "local": "/templates/cinematic/assets/207888cf2cfbc034.png",
+    "bytes": 195792,
+    "sha256": "4ed0e8fe3e76061a4e862627f183e4b8169513312870b879bd8ac7c1806aa13f"
+  },
+  {
+    "source": "https://framerusercontent.com/images/j8Tdoh1rDKkGAjJ1K8fbSJazF4.png",
+    "local": "/templates/cinematic/assets/f06b77fe0c34fb54.png",
+    "bytes": 314020,
+    "sha256": "50a17bc42a904fd1e9cedb69b188e0bf1be3b9652e2f39e3665258d4f2fbf709"
+  },
+  {
+    "source": "https://framerusercontent.com/images/yjV8f0COBwK10pzBeo6vc5wuGdw.png",
+    "local": "/templates/cinematic/assets/5232c2be6daffcc3.png",
+    "bytes": 194129,
+    "sha256": "4f9aa7d19b1242d209acc2d63141f598a259c7b01ddb3b37f84671174620585c"
+  },
+  {
+    "source": "https://framerusercontent.com/images/uEbuAnzdRL2pXBBP0BlgV0FtZ0.png",
+    "local": "/templates/cinematic/assets/7255ccd5f2e85a34.png",
+    "bytes": 93972,
+    "sha256": "b505c8c5b62155ad805834fd2a31701f61f80420c51e7a2d5527e6e90d9062ef"
+  },
+  {
+    "source": "https://framerusercontent.com/images/IVLimBpaN3viFM0zd1IOm7Rjc.png",
+    "local": "/templates/cinematic/assets/00b7936561ca77f6.png",
+    "bytes": 251576,
+    "sha256": "9ccb0d7b2743412b4a552f414025715554435b74ffc5b0c47465bf476bd4cfb1"
+  },
+  {
+    "source": "https://framerusercontent.com/images/hQDHjV7o1mg5vjrg0nSMO6ZA.png",
+    "local": "/templates/cinematic/assets/cf255fed41890d87.png",
+    "bytes": 309693,
+    "sha256": "f641c75cbc66ed625458baee7d229851f4f445d1f258753c94db12ba5e0950ca"
+  },
+  {
+    "source": "https://framerusercontent.com/images/GQvUdpYrkK5cq07jGTzqgkvnIk.png",
+    "local": "/templates/cinematic/assets/dbb99fbd939ad9ec.png",
+    "bytes": 259893,
+    "sha256": "4c2cd5bbed69b7764c6a8f0910f5506191890a464d85510f64f92dd0ca798252"
+  },
+  {
+    "source": "https://framerusercontent.com/images/YaiB81Gx1bId7tIDagBZ4zdE858.jpg",
+    "local": "/templates/cinematic/assets/7142f71b540eff2c.jpg",
+    "bytes": 333126,
+    "sha256": "0e0fa4ede84e6df5762789a39b12721061c550344afef69fe135373a739f86ef"
+  },
+  {
+    "source": "https://framerusercontent.com/images/mA1a9vlycshXd8BcG8BqKtaQ2c.png",
+    "local": "/templates/cinematic/assets/bb4886faed2bf446.png",
+    "bytes": 354912,
+    "sha256": "1d902d5e33b04b76fa2679b49e03029f7dc4e7ccd494ed34fa6c39387eb17011"
+  },
+  {
+    "source": "https://framerusercontent.com/images/O76b1zxhgr0sRGTxWCQGI7LZG5Q.jpg",
+    "local": "/templates/cinematic/assets/f90fba07163e0ff8.jpg",
+    "bytes": 342066,
+    "sha256": "531529d559af310f8e2bb342c05370b2b22a4f017e895a50ca5ea8f250bc8f92"
+  },
+  {
+    "source": "https://framerusercontent.com/images/5Ok9niPQwEQrX1gshEMs0l3KEk.jpg",
+    "local": "/templates/cinematic/assets/f702e35787cb30f5.jpg",
+    "bytes": 325596,
+    "sha256": "ef5870245ca2fffa8f939b9410aed9de2a8424a1ba98721a71d72c949dcf1f39"
+  },
+  {
+    "source": "https://framerusercontent.com/images/Jry3rbZJbI738lTif3yvTwNcO20.jpg",
+    "local": "/templates/cinematic/assets/428a47815ea493be.jpg",
+    "bytes": 169663,
+    "sha256": "2fefe398caedc7155fb784558288a95b667144aa1deedc31e06eb2435eb60315"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jDOjw.ttf",
+    "local": "/templates/cinematic/assets/374c6c52ce838c05.ttf",
+    "bytes": 293036,
+    "sha256": "0b9a8a33cfaa624d30f70f9b6686da769b319b8c37a55af16e29fef690108bbf"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd5wDDOjw.ttf",
+    "local": "/templates/cinematic/assets/73152f8d0c78aab8.ttf",
+    "bytes": 293244,
+    "sha256": "14efb9443652199ade5bc6ba8637b4084acce40a58368a3808f84f55667e3e90"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_v86GnM.ttf",
+    "local": "/templates/cinematic/assets/bb8f3c3b0ca40380.ttf",
+    "bytes": 290236,
+    "sha256": "6d37a86241a25d63f8fe6018b4c083449886b7165c1acb15edd0f574f690ecf7"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_s06GnM.ttf",
+    "local": "/templates/cinematic/assets/75407d22188550d6.ttf",
+    "bytes": 290496,
+    "sha256": "1724047c8988ca5155bff667bc48fa52e97d57aabc6b42eebbf986f21a4be20b"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_iE9GnM.ttf",
+    "local": "/templates/cinematic/assets/705776b6237d1fd4.ttf",
+    "bytes": 290392,
+    "sha256": "69e7ae35cba23d962227b86f99217c250e642e4c6f6104b4f3ec465039e4e2d8"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/ebgaramond/v33/SlGFmQSNjdsmc35JDF1K5GRwUjcdlttVFm-rI7e8QI96.ttf",
+    "local": "/templates/cinematic/assets/0fb425c58bfeabd6.ttf",
+    "bytes": 339240,
+    "sha256": "9d2ca86044b885d085059c7e3bed21d6e31456a81a47761e7ade8cd390ebe71d"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/ebgaramond/v33/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-6_RUAw.ttf",
+    "local": "/templates/cinematic/assets/09ea70d82d0ff88a.ttf",
+    "bytes": 389868,
+    "sha256": "934aa932b4bc1a75d883f7c3d4d5bbc8278e5e7fcc96d5440bbffd61050cf958"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/ebgaramond/v33/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-2fRUAw.ttf",
+    "local": "/templates/cinematic/assets/01985dcde7eef1ad.ttf",
+    "bytes": 392064,
+    "sha256": "45fad23db0ff6cc8f2ce5a6f9802d499e8ab737c039a7944a6f2f617d224af14"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/parisienne/v14/E21i_d3kivvAkxhLEVZpcy8.ttf",
+    "local": "/templates/cinematic/assets/87ed8e7262ba2090.ttf",
+    "bytes": 57588,
+    "sha256": "c392ecb4825fe6eaf091f69927c732379dd63b794b37f64e5ecc2745a729841e"
+  },
+  {
+    "source": "https://framerusercontent.com/images/p6J4ThdiE06igo5PvBhDZN1Sug.jpg",
+    "local": "/templates/cinematic/assets/cbfad144f81c2a9f.jpg",
+    "bytes": 205522,
+    "sha256": "be9f7d46c13fd3b543dd9444e854e7c31b2891eea967c81c612711404a83b717"
+  },
+  {
+    "source": "https://framerusercontent.com/images/WGOPQEsDkmrWOSHj8tl34zHSpU.jpg",
+    "local": "/templates/cinematic/assets/c8262c3b9aa0a6d2.jpg",
+    "bytes": 822555,
+    "sha256": "65a30dc00569c2a877acdd7e14a685161e8fcec826ff1851b4d94e3163da467e"
+  },
+  {
+    "source": "https://framerusercontent.com/images/FjwKLngRq53MACtZn9z4SZVazk4.jpg",
+    "local": "/templates/cinematic/assets/1e09e064e2f6baca.jpg",
+    "bytes": 654809,
+    "sha256": "3e7729b4dcc4925e79166c00504bce74ba81f8d60065a85e023b9e3813a0bbb9"
+  },
+  {
+    "source": "https://framerusercontent.com/images/LqbbKp4Na7NrZq5p8n87fpOhHRc.webp",
+    "local": "/templates/cinematic/assets/35f1ae563e334a8e.webp",
+    "bytes": 245184,
+    "sha256": "0806df353d0e84ea8f96478a7e3d41ac99f5261ef604df8489f449553e41366c"
+  },
+  {
+    "source": "https://framerusercontent.com/images/W8vG1gxtFYdQCdX4GgBv4JbxLY.jpg",
+    "local": "/templates/cinematic/assets/d509ba58cdf4e327.jpg",
+    "bytes": 915590,
+    "sha256": "39602628a34b4cbdd50cf246001e125b3f6a0c093123df73f8fbee63a9692dd8"
+  },
+  {
+    "source": "https://framerusercontent.com/assets/BAvK0OremL6nskDHlfIHIEkZ2Y.mp4",
+    "local": "/templates/cinematic/assets/87c948b8f2d9cc98.mp4",
+    "bytes": 12422649,
+    "sha256": "e6f7bd78d5b1f05207cdc3b1c7af99bd1544eb94f715044f230773998d50f934"
+  },
+  {
+    "source": "https://framerusercontent.com/images/9vGq4DwhTjDpjtcHLbgpSSGxXM.webp",
+    "local": "/templates/cinematic/assets/a962f08540ad2f12.webp",
+    "bytes": 328144,
+    "sha256": "1f8916cce3f636b129bb44b38f5e3ab95e5d6d571acf69bf7a3eab30968ad421"
+  },
+  {
+    "source": "https://framerusercontent.com/images/9JorqbFufMQvusv6atlcdPVEA8o.webp",
+    "local": "/templates/cinematic/assets/44199fe1c10c8380.webp",
+    "bytes": 152180,
+    "sha256": "d3db2a66aeff55f63e4db627848c87d5d7a2dec359128c46306d32ffea204196"
+  },
+  {
+    "source": "https://framerusercontent.com/images/RVcmNFAi37VHxwReg7L5K3Bmcs.webp",
+    "local": "/templates/cinematic/assets/69d91bba716aac8c.webp",
+    "bytes": 584046,
+    "sha256": "a871882a32b6496fe0c3a2e6dd85df94da5492b102d854b47943716544986b91"
+  },
+  {
+    "source": "https://framerusercontent.com/images/tVNtWnhAMhj3qLbxc1y6hJMOH6c.webp",
+    "local": "/templates/cinematic/assets/4b18e70cc11117ce.webp",
+    "bytes": 624210,
+    "sha256": "be7f0bc041eda14109953cc48a2cd15377fb999fcd75056546c1a4e46eb8ca27"
+  },
+  {
+    "source": "https://framerusercontent.com/images/WSdIUZDgF3XMWQD4wMK8sPBrbM.webp",
+    "local": "/templates/cinematic/assets/a502e73c9d02aa2d.webp",
+    "bytes": 188618,
+    "sha256": "1070c39853bdf447bc9241072c0e88b3f6665c3b94ac427988dc0cd19b8431ed"
+  },
+  {
+    "source": "https://framerusercontent.com/images/G6GAi4bVvPcuSCYVl4GRulIf7fU.webp",
+    "local": "/templates/cinematic/assets/6950ce62eb6a3047.webp",
+    "bytes": 183770,
+    "sha256": "245575381e19d9b6a22ad97765d1599d50205658c3325c6d91275fd325276921"
+  },
+  {
+    "source": "https://framerusercontent.com/images/NFYTJOBnXfA6nGVPagdvMxbNYL4.webp",
+    "local": "/templates/cinematic/assets/3efa13c82707133f.webp",
+    "bytes": 376034,
+    "sha256": "2a9f136fc02086c2254f448d8c36b5183fc202d888c5ba0f5ee8bba5245146ef"
+  },
+  {
+    "source": "https://framerusercontent.com/images/6sQHNlNc838ZyHYlbfTVGoyKA.webp",
+    "local": "/templates/cinematic/assets/a091bc3ae985cc17.webp",
+    "bytes": 182380,
+    "sha256": "6e5b4026aae9fb0eb9e693591f1198a8e72f86eb3dc34a2bae98914cb852d523"
+  },
+  {
+    "source": "https://framerusercontent.com/images/jPQOUeFUUVxptlltInQMdORj3Q4.webp",
+    "local": "/templates/cinematic/assets/bf6d56e871a371a3.webp",
+    "bytes": 216574,
+    "sha256": "1f3aa134aeb5043487cfc31e4e4c347c331bd96fb71f53f5e59e9a8b0fe83ae8"
+  },
+  {
+    "source": "https://framerusercontent.com/images/kYXNnjtL1whVkftXZdO3FoHRRTw.webp",
+    "local": "/templates/cinematic/assets/660de6b3320535a5.webp",
+    "bytes": 151076,
+    "sha256": "933d62bd5e1efc7afbf631f40321ab550bb1b1b79244010e82b5e1e5be32c193"
+  },
+  {
+    "source": "https://framerusercontent.com/images/Eq4QzVHzt14RcQWJJf3elfEZEBQ.webp",
+    "local": "/templates/cinematic/assets/a5adb362c1a0bb26.webp",
+    "bytes": 569292,
+    "sha256": "a31ffb9477163311ba06c98693148858a28239895955e6e50056b544cd59bcfd"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/ebgaramond/v33/SlGFmQSNjdsmc35JDF1K5GRwUjcdlttVFm-rI7eOQI96.ttf",
+    "local": "/templates/cinematic/assets/fdf3ff256ae9324e.ttf",
+    "bytes": 341640,
+    "sha256": "1051266691bf470e46920bb64e81c901cf82111caa81ff45fcbe50e2bccb274e"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/ebgaramond/v33/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-NfNUAw.ttf",
+    "local": "/templates/cinematic/assets/28171f661fabac94.ttf",
+    "bytes": 392328,
+    "sha256": "b536adfa0f5746cfbd148d8a1a669540366edef2c85c4b49450798a037bd928c"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/gildadisplay/v20/t5tmIRoYMoaYG0WEOh7HwMeR7Tk.ttf",
+    "local": "/templates/cinematic/assets/b089f0d176cf74c7.ttf",
+    "bytes": 65160,
+    "sha256": "ee1c6ab3c8a735157d040202f5b7d086e18fab60898c742b42b271c6aaa7295e"
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/pinyonscript/v24/6xKpdSJbL9-e9LuoeQiDRQR8aOI.ttf",
+    "local": "/templates/cinematic/assets/817ee20ba8ab0ebc.ttf",
+    "bytes": 144584,
+    "sha256": "3683830e3bb3f1a2138b6098f8663ca5ceb66b1f397a4f30639aae139e344bb8"
+  },
+  {
+    "source": "https://framerusercontent.com/images/mU4SAvANUUIIlflSN4OwQYdeUgI.jpg",
+    "local": "/templates/cinematic/assets/2aa08d6a6e967066.jpg",
+    "bytes": 57613,
+    "sha256": "fc50602d982898a3358c9cc66fa3176c77814d4a554f0bbd875c05417270f08b"
+  },
+  {
+    "source": "https://framerusercontent.com/images/J0swWXo5rLsx77pmZ4mN61XQvI.jpg",
+    "local": "/templates/cinematic/assets/c3802a56d446ff62.jpg",
+    "bytes": 262610,
+    "sha256": "d8345a11ddf15d9fc06bccf6b3d5b2a8b2fd7064f0cff6a3dda7a4585f7193cc"
+  },
+  {
+    "source": "https://framerusercontent.com/images/RaLVf1EHtDx3YtmAUQsa801obI.jpg",
+    "local": "/templates/cinematic/assets/6a0ee23c50d81dd7.jpg",
+    "bytes": 609539,
+    "sha256": "dddda583cf8e207debc667c45f0cd6165d0648bc7565a2464cb2d687b97fa995"
+  },
+  {
+    "source": "https://framerusercontent.com/images/GNGUcFxH56FPV5tOOZ37JfX8Ao.jpg",
+    "local": "/templates/cinematic/assets/1d5c736d20452137.jpg",
+    "bytes": 162843,
+    "sha256": "13942f9d32da785c1aca26fbe6b94fe19603f42d3924f984b02f72f6b344bc00"
+  },
+  {
+    "source": "https://framerusercontent.com/images/VqWkpqD0UHBDl4aiI0xWM6lVsY.jpg",
+    "local": "/templates/cinematic/assets/aca40002b387d232.jpg",
+    "bytes": 208890,
+    "sha256": "a6abd535b88374c25cce0c76c68be6b5a9f5d4a6c5f5ab7b75d2b6354b092ef6"
+  },
+  {
+    "source": "https://framerusercontent.com/images/TAtTr6nquWKuSfjwZeYVFtZ5v0.jpg",
+    "local": "/templates/cinematic/assets/52810658ae0c8473.jpg",
+    "bytes": 135792,
+    "sha256": "8bf13e578de89d2bc97fdcd6f39646e326b1a6f7ce5127e5aca506582dd6345f"
+  },
+  {
+    "source": "https://framerusercontent.com/images/OULqAb9uwj4Rao1dgyleIhd8.jpg",
+    "local": "/templates/cinematic/assets/97a23e33d3e033ee.jpg",
+    "bytes": 290412,
+    "sha256": "54bcaf847e9f84b5fb6223f5c388e21f77325cd1e4ab3157bec16bb08ecb5a07"
+  },
+  {
+    "source": "https://framerusercontent.com/images/afINqBuHfbnjOdCcaNVNPRnuqXU.jpg",
+    "local": "/templates/cinematic/assets/7d863d2902445627.jpg",
+    "bytes": 119433,
+    "sha256": "bcffebd685f0425d234e6aa2d586e3c509043cee4fe2ac549b68bbec8ba9ae5e"
+  },
+  {
+    "source": "https://framerusercontent.com/images/T5p2ewHvcyk2mPX0coOAkaxYKkc.jpg",
+    "local": "/templates/cinematic/assets/2fa877d8cae6d65d.jpg",
+    "bytes": 193583,
+    "sha256": "8e6b24dc9d5574199bb623d54e5dd61701096d635a9506b448adc9a0175442a5"
+  },
+  {
+    "source": "https://framerusercontent.com/images/rYSVHzLp4u5bq8Am9AJv8iKb2A.jpg",
+    "local": "/templates/cinematic/assets/e5fa59865e09788e.jpg",
+    "bytes": 77835,
+    "sha256": "5847dd55c62844f12e58bb8922fa28ef463c704adfc4c930c1c6a27ffbbadca7"
+  },
+  {
+    "source": "https://framerusercontent.com/images/lYofOg9LmeyGn2LFZrnLgBYqTtM.jpg",
+    "local": "/templates/cinematic/assets/41187f615a705e45.jpg",
+    "bytes": 58256,
+    "sha256": "b4e6b96e1492cc2dbc124a5f78ec04c90b1e67bf40014bc2eba7af9a418c4ce7"
+  },
+  {
+    "source": "https://framerusercontent.com/images/R3cNIqRMswTvB9wyWASgbUygCmI.jpg",
+    "local": "/templates/cinematic/assets/9eb8e7f6ecc131dd.jpg",
+    "bytes": 306782,
+    "sha256": "f6cd8930a2e5582f65db1c0db824b5493f938a8a744ffc9780bf574207163bba"
+  },
+  {
+    "source": "https://framerusercontent.com/images/Vc0EN5FB205nhDygmc4URT7oW8o.jpg",
+    "local": "/templates/cinematic/assets/47c9078d849f0e14.jpg",
+    "bytes": 832736,
+    "sha256": "e31f7545849a3d62f2fb140bbaa09f219686c5a68dcb68ba1f5384aa688b4e73"
+  }
+]

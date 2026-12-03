@@ -1,4 +1,5 @@
 import { CANVA_WEDDING_DESIGNS } from './canva-wedding-designs';
+import { CINEMATIC_INVITATIONS } from './cinematic-invitations';
 import { REFERENCE_INVITATIONS } from './reference-invitations';
 import { resolveTemplateFamily } from './theme-engine';
 
@@ -247,7 +248,7 @@ const REFERENCE_STYLE_VARIANTS: TemplateStyleVariant[] = REFERENCE_INVITATIONS.m
     previewGradient: `linear-gradient(145deg, ${reference.paper} 25%, ${reference.accent})`,
 }));
 
-const SPECIAL_STYLE_VARIANTS: TemplateStyleVariant[] = CANVA_WEDDING_DESIGNS.map(design => ({
+const SPECIAL_STYLE_VARIANTS: TemplateStyleVariant[] = [...CANVA_WEDDING_DESIGNS, ...CINEMATIC_INVITATIONS].map(design => ({
     id: design.id, templateId: design.templateId, variationKey: 'v1', name: design.name,
     desc: 'Artwork-led wedding pages with editable names, photographs, dates, venues and guest information.',
     source: design.source, accent: design.accent, heroLayout: 'Original layered invitation artwork', typography: 'Local reference fonts with editable font settings',

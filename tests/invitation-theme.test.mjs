@@ -1,3 +1,4 @@
+import { cinematicRegistry } from './helpers/cinematic-registry.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -70,9 +71,10 @@ test('public page gradient cannot paint over an explicit builder background', ()
     'next/dynamic': { default: () => null }, 'react/jsx-runtime': {},
     'framer-motion': { MotionConfig: ({ children }) => children },
     '@/components/wedding/SectionTemplateElement': { WeddingAccentProvider: ({ children }) => children },
+    '@/lib/cinematic-invitations': cinematicRegistry,
     '@/lib/invitation-theme': presentation, './InvitationTheme.module.css': { default: {} },
     '@/lib/template-design': load('src/lib/template-design.ts'),
-    '@/lib/canva-wedding-designs': load('src/lib/canva-wedding-designs.ts'),
+    '@/lib/canva-wedding-designs': load('src/lib/canva-wedding-designs.ts', { './cinematic-invitations': cinematicRegistry }),
     '@/lib/sofia-sand': load('src/lib/sofia-sand.ts'),
     '@/lib/reference-invitations': references, '@/lib/theme-engine': engine,
     '@/components/WeddingFontProvider': { FONT_STYLE_OVERRIDES: {}, getWeddingFontStyleVariables: () => ({}) },

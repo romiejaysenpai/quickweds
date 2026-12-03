@@ -20,6 +20,7 @@ interface GuestBookEntry {
 interface GuestBookProps {
     weddingId: string;
     wedding?: Wedding;
+    onEntryCreated?: () => void;
 }
 
 const INITIAL_VISIBLE_COUNT = 6;
@@ -31,7 +32,7 @@ function formatEntryDate(value?: string) {
     return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
-export default function GuestBook({ weddingId, wedding }: GuestBookProps) {
+export default function GuestBook({ weddingId, wedding, onEntryCreated }: GuestBookProps) {
     const { registerSection, unregisterSection } = useSectionActions();
     const visual = getTemplateVisualProfile(wedding?.template || 'classic', wedding?.motif_color || '#D16C78', false, wedding?.card_style);
     const titleStyle = wedding ? getSectionTitleStyle(wedding, visual.headingClass) : { className: visual.headingClass, style: undefined };
@@ -136,6 +137,7 @@ export default function GuestBook({ weddingId, wedding }: GuestBookProps) {
             if (response.ok && data.entry) {
                 setEntries((prev) => [data.entry, ...prev]);
                 setSubmitted(true);
+                onEntryCreated?.();
                 setName('');
                 setMessage('');
                 if (submitTimerRef.current !== null) {

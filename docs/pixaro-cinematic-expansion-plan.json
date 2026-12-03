@@ -1,0 +1,1079 @@
+{
+  "checkedAt": "2026-12-03",
+  "timezone": "Asia/Tokyo",
+  "category": "Cinematic Invitations",
+  "collectionSource": "https://www.etsy.com/shop/PixaroWeddingInvites",
+  "status": "release-candidate-functional-checks-passed",
+  "counts": {
+    "shopListingsInventoried": 48,
+    "fullInvitationListings": 18,
+    "framerSaveTheDateListings": 18,
+    "canvaSaveTheDateListings": 12,
+    "existingFullInvitationsToPreserve": 3,
+    "missingFullInvitations": 15,
+    "missingSaveTheDatePresentations": 30,
+    "plannedNewPresentations": 45,
+    "newDesignFamilies": 27,
+    "uniqueLivePreviewsVisited": 48,
+    "unverifiedPreviewUrls": 0
+  },
+  "researchVerification": {
+    "completed": [
+      "Read both shop pages and inventoried all 48 distinct listing IDs; featured items were deduplicated.",
+      "Compared canonical reference URLs with src/lib/cinematic-invitations.ts and existing Canva design sources. Only Wisteria, Amalfi and Emerald Lace are already represented by the same full-invitation references.",
+      "Visited all 48 product pages. Read 45 expanded descriptions; the last three descriptions were blocked by Etsy. Velvet Save the Date was independently visited using the user's supplied URL.",
+      "Visited 34 Framer live previews and 12 Canva live previews. Read available headings, section structure, controls, media and public links; sampled opening interactions.",
+      "Opened all 12 Canva announcements beyond their closed envelope pages and inspected their date, photo, address-prompt and contact text.",
+      "Used the real scratch interaction to unlock Velvet's date and inspect the remaining sections through the closing section.",
+      "Measured Bordeaux's opening video duration from the live video element: 5.118567 seconds. Amalfi's save-the-date opening video reports 5.184 seconds.",
+      "Preserved existing local app changes. No template implementation, database operation, RSVP submission, purchase, commit or deployment was performed in this research task.",
+      "Captured closed and opened desktop/mobile states for all 33 additional Framer presentations and all 12 Canva envelope/announcement presentations."
+    ],
+    "limits": [
+      "Reference layouts and asset manifests are implemented locally. Automated functional checks do not establish pixel-perfect or frame-by-frame motion parity.",
+      "A visited live preview is not a claim that every interactive control was exercised. No third-party reply or wishes form was submitted.",
+      "Wisteria Save the Date and Rosette Save the Date were subsequently verified directly through their matching live Framer pages; both desktop and mobile captures are available.",
+      "Imported source samples contain inconsistent dates, initials and placeholder contact links. Reproduce presentation while binding all public content to actual saved wedding data.",
+      "The Bordeaux listing restricts commercial/client reuse and extracting included graphics. Exact source artwork, video and font reuse in QuickWeds requires appropriate commercial rights; publicly accessible files do not establish those rights."
+    ]
+  },
+  "existingTemplateIdsToPreserve": [
+    "cinematic-wisteria",
+    "cinematic-amalfi",
+    "cinematic-emerald-lace"
+  ],
+  "sharedImplementationRequirements": [
+    "Use one family identity with explicit Invitation and Save the Date presentations. Do not duplicate an existing full invitation just to provide its announcement format.",
+    "Preserve each reference's own section order, paper contours, frames, typography, image crops, layering and motion rather than applying one generic page layout to every design.",
+    "Create an asset manifest for each design with provenance, usage rights, dimensions, alpha masks, focal points, poster frames and media duration. Keep reusable licensed assets local and deduplicate identical files.",
+    "Keep editable names, initials, dates, places, venue details, timelines, photos, gifts, contacts and guest information separate from decorative imagery. Never bake live text into an image.",
+    "Scope selectors, custom properties, keyframes, font aliases and SVG IDs per design. Velvet and Navy Velvet use ti-* selectors that collide with existing Wisteria; importing their styles unchanged would cause regressions.",
+    "Use capability metadata for optional builder fields and interactions instead of adding a long chain of slug-specific conditions. Preserve existing stored template/style IDs and legacy data fallbacks.",
+    "Retain source attire frames and replace source outfit pictures with QuickWeds AttireIllustration, saved group settings, per-person colours, reference images and palette bindings, as in the current three templates.",
+    "Use QuickWeds RSVPForm and /api/public/rsvp with the current wedding ID. Preserve guest verification, invitation limits, dietary details, duplicate protection, access tokens and management links. Demo forms stay read-only.",
+    "Play a rose-growth or other success animation only after QuickWeds confirms a successful submission. Keep guest input after a failed request and show a retry state.",
+    "Use QuickWeds guest-book persistence for wishes where supported. Do not silently replace a real submission with a local animation, vendor WhatsApp link or sample email destination.",
+    "Provide keyboard and reduced-motion equivalents for doors, curtains, cloud swipes, scratch reveals, photo flips, charm selections and palettes. Essential wedding details must remain reachable if video playback fails.",
+    "Add family grouping and Invitation/Save the Date filters to the catalog and builder so 45 additional presentations do not become 45 indistinguishable cards. Keep existing selections and published websites stable."
+  ],
+  "dataCapabilitiesToInspectBeforeImplementation": [
+    {
+      "capability": "Structured story milestones and traditions",
+      "neededBy": [
+        "bordeaux-jewel",
+        "something-blue",
+        "pearl-lace"
+      ],
+      "plan": "Expose editable dated/photo story items and tradition cards; do not retain source sample biography. Inspect existing wedding storage and use a backward-compatible representation."
+    },
+    {
+      "capability": "Day-after event",
+      "neededBy": [
+        "embroidered-garden",
+        "something-blue"
+      ],
+      "plan": "Inspect existing event RSVP support before adding recovery-day/brunch participation. Keep dates, times, venues and replies connected to the right event."
+    },
+    {
+      "capability": "Drink, shuttle and overnight questions",
+      "neededBy": [
+        "painted-sky",
+        "ivory-seal",
+        "embroidered-garden"
+      ],
+      "plan": "The shared RSVP form currently does not expose all of these structured source fields. Audit supported storage and API validation before adding controls; no answer may be discarded. Explain any required backward-compatible migration before applying it."
+    },
+    {
+      "capability": "Guest wishes",
+      "neededBy": [
+        "painted-sky",
+        "rose-gate"
+      ],
+      "plan": "Review the existing guest-book API, moderation/privacy settings and ownership boundaries, then connect the themed wish interaction to supported persistence."
+    },
+    {
+      "capability": "Mailing-address request",
+      "neededBy": [
+        "all Canva save-the-date designs"
+      ],
+      "plan": "Observed source address prompts lead to another site panel/contact information rather than a verified address collection form. Choose a supported QuickWeds contact/address flow before implementation; do not reproduce a misleading placeholder action."
+    }
+  ],
+  "implementationPhases": [
+    {
+      "phase": 0,
+      "name": "Freeze references and resolve asset/data prerequisites",
+      "deliverables": [
+        "Desktop and mobile captures for closed cover, opening milestones and every section through the footer",
+        "Verified source asset rights and measured scene geometry",
+        "Resolve the two missing save-the-date preview URLs",
+        "Capability and API/storage audit for additional questions and wishes"
+      ],
+      "completionGate": "Every implemented reference has a source, asset manifest, content map and interaction checklist; unresolved references remain explicitly pending."
+    },
+    {
+      "phase": 1,
+      "name": "User-requested designs first",
+      "families": [
+        "bordeaux-jewel",
+        "secret-garden",
+        "velvet"
+      ],
+      "newPresentations": 6,
+      "completionGate": "Build each full invitation plus its observed save-the-date screen, including the 5.118567-second Bordeaux media opening and Velvet's scratch reveal."
+    },
+    {
+      "phase": 2,
+      "name": "Stationery, garden and curtain families",
+      "families": [
+        "midnight-seal",
+        "ivory-chateau",
+        "oliveto",
+        "rosette",
+        "satin-ribbon"
+      ],
+      "newPresentations": 10,
+      "completionGate": "Check each family independently; Rosette's announcement remains pending until its separate preview is verified."
+    },
+    {
+      "phase": 3,
+      "name": "Distinct interactive families",
+      "families": [
+        "something-blue",
+        "pearl-lace",
+        "painted-sky",
+        "rose-gate",
+        "embroidered-garden",
+        "navy-velvet",
+        "ivory-seal"
+      ],
+      "newPresentations": 14,
+      "completionGate": "Exercise the unique textile, jewellery, cloud, gate, photo and envelope interactions; verify RSVP and wishes persistence before displaying success."
+    },
+    {
+      "phase": 4,
+      "name": "Announcement variants for existing families",
+      "families": [
+        "wisteria",
+        "amalfi",
+        "emerald-lace"
+      ],
+      "newPresentations": 3,
+      "completionGate": "Reuse existing family artwork and opening logic while matching the separate save-the-date presentation. Existing full invitation IDs and appearance remain stable. Wisteria's separate announcement preview must first be verified."
+    },
+    {
+      "phase": 5,
+      "name": "Canva stationery announcement collection",
+      "newPresentations": 12,
+      "completionGate": "Recreate each individual envelope, photo frame, date card and contact panel; keep actual public details editable and navigation functional."
+    },
+    {
+      "phase": 6,
+      "name": "Final catalog integration and verification",
+      "deliverables": [
+        "Format-aware catalog and builder selection with previews",
+        "Save/reload and live preview checks for every new presentation",
+        "Side-by-side comparison at 390 and 1440 pixels plus 320-pixel overflow checks",
+        "Opening, keyboard, reduced-motion and unavailable-media checks",
+        "Mocked RSVP success/error/retry/correct-wedding-ID tests and safe guest-book checks",
+        "Regression coverage for the existing three Cinematic templates",
+        "TypeScript, npm run lint, relevant Playwright tests, production build and final diff review"
+      ],
+      "completionGate": "Only claim visual and motion parity for states actually compared. No deployment is included in this planning task."
+    }
+  ],
+  "framerFamilies": [
+    {
+      "id": "bordeaux-jewel",
+      "name": "Bordeaux Jewel",
+      "existingFullInvitation": false,
+      "phase": 1,
+      "storefront": "https://www.etsy.com/listing/4609053484",
+      "preview": "https://bordeaux-jewel-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4609833722",
+      "saveTheDatePreview": "https://bordeaux-jewel-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Burgundy velvet jewellery box",
+        "Silver hardware and ribbons",
+        "White orchids",
+        "Ivory invitation and stationery",
+        "Script typography"
+      ],
+      "opening": "Tap starts a 5.118567-second video, then reveals the invitation card and names. Preserve video framing and the final still alignment.",
+      "sectionOrder": [
+        "Opening/invitation",
+        "Welcome letter",
+        "Countdown/calendar",
+        "Story milestones/photos",
+        "Ceremony/reception",
+        "Timeline",
+        "Attire",
+        "Gifts",
+        "RSVP",
+        "Closing"
+      ],
+      "uniqueWork": [
+        "Layer the orchids and satin details around each original panel",
+        "Bind story milestones and both venue cards",
+        "Use QuickWeds artwork inside the two attire frames"
+      ],
+      "saveTheDatePlan": "Retain the same box opening and reproduce the compact announcement card with saved names, date and place."
+    },
+    {
+      "id": "secret-garden",
+      "name": "Secret Garden",
+      "existingFullInvitation": false,
+      "phase": 1,
+      "storefront": "https://www.etsy.com/listing/4605642334",
+      "preview": "https://secretgarden-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4610447525",
+      "saveTheDatePreview": "https://secret-garden-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Champagne beaded curtains",
+        "Pearl tassels",
+        "Cypress garden",
+        "Long candlelit table",
+        "Yellow/white roses",
+        "Golden venue frame"
+      ],
+      "opening": "Beaded strands part in layers; preserve their depth, drift and candle flicker over the garden dinner.",
+      "sectionOrder": [
+        "Opening/garden invitation",
+        "Countdown",
+        "Venue",
+        "Programme",
+        "Transport",
+        "Gifts",
+        "Attire",
+        "RSVP",
+        "Closing"
+      ],
+      "uniqueWork": [
+        "Rebuild the long-table scene and candle glow without flattening editable names",
+        "Retain the golden venue/photo frame",
+        "Use the actual transport and banking data"
+      ],
+      "saveTheDatePlan": "Use the same beaded opening with the observed short garden announcement; distinguish it from unrelated QuickWeds templates also named Secret Garden."
+    },
+    {
+      "id": "velvet",
+      "name": "Velvet",
+      "existingFullInvitation": false,
+      "phase": 1,
+      "storefront": "https://www.etsy.com/listing/4604912028",
+      "preview": "https://velvet-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4610439626",
+      "saveTheDatePreview": "https://velvet-save-the-date.framer.website/",
+      "saveTheDatePreviewSource": "user-provided URL; Etsy description blocked",
+      "assetsAndFrames": [
+        "Burgundy velvet theatre curtains",
+        "Gold tassels",
+        "Ivory paper",
+        "Wave/scalloped dividers",
+        "Burgundy line illustrations",
+        "Three golden date coins"
+      ],
+      "opening": "Curtains gather to the sides. The full invitation then requires scratching three coins to reveal the date and unlock the remaining sections; this interaction was exercised.",
+      "sectionOrder": [
+        "Curtain/invitation",
+        "Scratch date/calendar",
+        "Countdown",
+        "Venue",
+        "Programme",
+        "Menu",
+        "Attire",
+        "Gifts",
+        "Transport",
+        "Couple photo/quote",
+        "RSVP",
+        "Closing"
+      ],
+      "uniqueWork": [
+        "Provide a keyboard and reduced-motion reveal equivalent",
+        "Keep essential details reachable when scratch gestures are unavailable",
+        "Scope ti-* styles away from Wisteria"
+      ],
+      "saveTheDatePlan": "Match the separate theatrical announcement screen and its staged typography; do not add full-invitation sections absent from this source."
+    },
+    {
+      "id": "midnight-seal",
+      "name": "Midnight Seal",
+      "existingFullInvitation": false,
+      "phase": 2,
+      "storefront": "https://www.etsy.com/listing/4605957073",
+      "preview": "https://midnight-seal-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4610369427",
+      "saveTheDatePreview": "https://midnight-seal-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Navy linen gatefold",
+        "Gold monogram seal",
+        "Embossed ivory paper",
+        "Navy arch photo frame",
+        "Gold line art",
+        "Starry closing card"
+      ],
+      "opening": "Seal splits with gold particles and thick gatefold panels swing open in perspective.",
+      "sectionOrder": [
+        "Gatefold/invitation",
+        "Welcome",
+        "Countdown",
+        "Arch photo",
+        "Celebration",
+        "Timeline",
+        "Photo/story stack",
+        "Attire",
+        "Gifts",
+        "RSVP",
+        "Starry closing"
+      ],
+      "uniqueWork": [
+        "Scroll-following timeline marker",
+        "Swipeable photo stack",
+        "Preserve arch crop and navy/gold stationery proportions"
+      ],
+      "saveTheDatePlan": "Use the compact navy gatefold announcement with its own wording and names/date composition."
+    },
+    {
+      "id": "ivory-chateau",
+      "name": "Ivory Château",
+      "existingFullInvitation": false,
+      "phase": 2,
+      "storefront": "https://www.etsy.com/listing/4606230923",
+      "preview": "https://ivory-chateau-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4610392875",
+      "saveTheDatePreview": "https://ivory-chateau-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Floral embossed ivory envelope",
+        "Golden seal",
+        "Cream damask",
+        "Watercolour château",
+        "Floral photo wreath",
+        "Gift envelope"
+      ],
+      "opening": "Four envelope flaps lift in sequence with visible paper thickness.",
+      "sectionOrder": [
+        "Envelope/château invitation",
+        "Welcome",
+        "Countdown",
+        "Wreath photo",
+        "Celebration",
+        "Timeline",
+        "Photo/story stack",
+        "Attire",
+        "Gifts",
+        "RSVP",
+        "Closing"
+      ],
+      "uniqueWork": [
+        "Correct flap stacking and shadows",
+        "Swipeable photos",
+        "Opening gift envelope around saved gift details"
+      ],
+      "saveTheDatePlan": "Reuse the envelope mechanism while reproducing the separate compact château announcement."
+    },
+    {
+      "id": "oliveto",
+      "name": "Oliveto",
+      "existingFullInvitation": false,
+      "phase": 2,
+      "storefront": "https://www.etsy.com/listing/4605209975",
+      "preview": "https://oliveto-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4610423674",
+      "saveTheDatePreview": "https://oliveto-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Embossed olive book cover",
+        "Oval monogram window",
+        "Tuscan watercolour landscape",
+        "Cypresses, olives, lemons and lavender",
+        "Curved typography"
+      ],
+      "opening": "Book-like cover swings open over the landscape, followed by layered name and date entrances.",
+      "sectionOrder": [
+        "Cover/Tuscan invitation",
+        "Calendar/countdown",
+        "Venue",
+        "Programme",
+        "Menu",
+        "Transport",
+        "Attire",
+        "Gifts",
+        "Accommodation",
+        "Photo/story gallery",
+        "RSVP",
+        "Contacts",
+        "Closing"
+      ],
+      "uniqueWork": [
+        "Dynamic curved text fitting for real names",
+        "Swipe gallery",
+        "Editable hotels and tap-to-call contacts",
+        "Deduplicate source desktop/mobile markup while retaining both compositions"
+      ],
+      "saveTheDatePlan": "Match the curved place label, monogram and compact Tuscan announcement instead of hiding arbitrary full-site sections."
+    },
+    {
+      "id": "rosette",
+      "name": "Rosette Stained Glass",
+      "existingFullInvitation": false,
+      "phase": 2,
+      "storefront": "https://www.etsy.com/listing/4604999725",
+      "preview": "https://rosette-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4610437113",
+      "saveTheDatePreview": "https://rosette-save-the-date.framer.website/",
+      "saveTheDateStatus": "verified-direct-live-preview; captured desktop and mobile",
+      "assetsAndFrames": [
+        "Art Nouveau stained-glass doors",
+        "Terracotta/sage panes",
+        "Gold lead lines",
+        "Rosette monogram",
+        "Tuscan garden",
+        "Stained-glass venue/photo frames"
+      ],
+      "opening": "Glass doors swing open in perspective; preserve translucent layers and the garden behind them.",
+      "sectionOrder": [
+        "Glass doors/invitation",
+        "Welcome/calendar",
+        "Countdown",
+        "Venue",
+        "Programme",
+        "Menu",
+        "Attire",
+        "Gifts",
+        "Transport",
+        "Photo/quote",
+        "Gallery",
+        "RSVP",
+        "Contacts",
+        "Closing"
+      ],
+      "uniqueWork": [
+        "Tap-triggered petals",
+        "Correct masks inside glass frames",
+        "Responsive source composition without duplicate IDs"
+      ],
+      "saveTheDatePlan": "Inventory the listing now, but verify its separate live preview before claiming announcement layout or motion parity.",
+      "saveTheDatePreviewSource": "direct matching live page, verified during implementation"
+    },
+    {
+      "id": "satin-ribbon",
+      "name": "Satin Ribbon",
+      "existingFullInvitation": false,
+      "phase": 2,
+      "storefront": "https://www.etsy.com/listing/4605884307",
+      "preview": "https://satin-ribbon-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4610410755",
+      "saveTheDatePreview": "https://satin-ribbon-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Chocolate velvet curtains",
+        "Gold ropes/tassels",
+        "Cream stage",
+        "Satin bows",
+        "Silk photo frame"
+      ],
+      "opening": "Curtains open and gather into tied-back folds with staggered typography.",
+      "sectionOrder": [
+        "Curtain/invitation",
+        "Welcome/photo",
+        "Countdown",
+        "Invitation card",
+        "Celebration",
+        "Attire",
+        "Programme",
+        "Story",
+        "Gifts",
+        "RSVP",
+        "Closing"
+      ],
+      "uniqueWork": [
+        "Preserve drape geometry and tied-back final state",
+        "Retain silk photo framing",
+        "Bind story and both venue details"
+      ],
+      "saveTheDatePlan": "Reproduce the short chocolate/cream theatre announcement with the same curtain framing."
+    },
+    {
+      "id": "something-blue",
+      "name": "Something Blue",
+      "existingFullInvitation": false,
+      "phase": 3,
+      "storefront": "https://www.etsy.com/listing/4606525742",
+      "preview": "https://something-blue-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4610340719",
+      "saveTheDatePreview": "https://something-blue-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Ivory curtains",
+        "Navy fabric",
+        "Vintage lace",
+        "Satin bow",
+        "Embroidery hoop",
+        "Linen labels",
+        "Measuring tape",
+        "Pinned fabric swatches"
+      ],
+      "opening": "Ivory curtains part to reveal the navy lace invitation.",
+      "sectionOrder": [
+        "Curtain/invitation",
+        "Four tradition cards",
+        "Embroidered date/countdown",
+        "Stitched story",
+        "Venue labels",
+        "Measuring-tape timeline",
+        "Attire/swatches",
+        "Gift envelope",
+        "RSVP/brunch",
+        "Vintage-car closing"
+      ],
+      "uniqueWork": [
+        "Four cards flip to editable tradition text",
+        "Date stitches animate in the hoop",
+        "Running-stitch story and tape timeline",
+        "Preserve fabric swatches around QuickWeds attire artwork"
+      ],
+      "saveTheDatePlan": "Use the separate navy lace announcement presentation, sharing its family assets and opening."
+    },
+    {
+      "id": "pearl-lace",
+      "name": "Pearl Lace",
+      "existingFullInvitation": false,
+      "phase": 3,
+      "storefront": "https://www.etsy.com/listing/4606345320",
+      "preview": "https://pearl-lace-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4610383043",
+      "saveTheDatePreview": "https://pearl-lace-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Ivory lace doors",
+        "Mother-of-pearl medallion",
+        "Crystal lamp/flowers",
+        "Pearl name frame",
+        "Gold date foil",
+        "Charm bracelet",
+        "Pearl necklace"
+      ],
+      "opening": "Lace doors and pearl medallion reveal the invitation; retain lamp and petal details.",
+      "sectionOrder": [
+        "Lace doors/invitation",
+        "Scratch date",
+        "Vintage-clock countdown",
+        "Charm-bracelet story",
+        "Venue objects",
+        "Pearl timeline",
+        "Attire/bead palette",
+        "FAQ",
+        "Gift envelope",
+        "RSVP",
+        "Closing"
+      ],
+      "uniqueWork": [
+        "Scratch reveal with accessible alternative",
+        "Selectable story charms and photos",
+        "Pearl timeline",
+        "Palette bead interactions and gift envelope",
+        "Keep jewellery framing around live attire artwork"
+      ],
+      "saveTheDatePlan": "Match the pearl medallion/lamp announcement rather than including the full site's interactive sections."
+    },
+    {
+      "id": "painted-sky",
+      "name": "Painted Sky",
+      "existingFullInvitation": false,
+      "phase": 3,
+      "storefront": "https://www.etsy.com/listing/4609216496",
+      "preview": "https://painted-sky-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4609749509",
+      "saveTheDatePreview": "https://painted-sky-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Painted peach clouds",
+        "Pastel blue sky",
+        "Rococo oval frame",
+        "Swan envelope",
+        "Arched mirror/calendar",
+        "Watercolour postcards",
+        "Quill"
+      ],
+      "opening": "Clouds move apart with a swipe or accessible activation; names appear inside the oval frame.",
+      "sectionOrder": [
+        "Cloud/frame invitation",
+        "Swan welcome envelope",
+        "Mirror calendar/countdown",
+        "Flipping venue postcards",
+        "Painted timeline",
+        "Attire",
+        "Gifts",
+        "RSVP",
+        "Cloud wish",
+        "Quill closing"
+      ],
+      "uniqueWork": [
+        "Opening envelope and postcard flips",
+        "Heart calendar and paint-on-scroll illustrations",
+        "Animated cloud wish connected to supported QuickWeds persistence",
+        "Audit drink-choice storage"
+      ],
+      "saveTheDatePlan": "Retain the cloud opening and ornate frame for the compact announcement."
+    },
+    {
+      "id": "rose-gate",
+      "name": "Rose Gate",
+      "existingFullInvitation": false,
+      "phase": 3,
+      "storefront": "https://www.etsy.com/listing/4609697597",
+      "preview": "https://rose-gate-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4609754204",
+      "saveTheDatePreview": "https://rose-gate-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Wrought-iron gate",
+        "Ivory stone walls",
+        "Climbing roses/wisteria",
+        "Watercolour villa garden",
+        "Date ribbon",
+        "Rose wreath",
+        "Painted venue cards"
+      ],
+      "opening": "Gate leaves open in perspective and the scene moves into the garden; names and date ribbon enter in stages.",
+      "sectionOrder": [
+        "Gate/garden invitation",
+        "Welcome",
+        "Wreath date/countdown",
+        "Painted timeline",
+        "Tabbed locations",
+        "Attire",
+        "Gifts",
+        "FAQ",
+        "Plant-your-rose RSVP",
+        "Gate wishes",
+        "Closing photo"
+      ],
+      "uniqueWork": [
+        "Scroll-rotating wreath/calendar",
+        "Ceremony/celebration/stay tabs",
+        "Grow a named rose only after RSVP success",
+        "Persist wishes through QuickWeds and retain error recovery"
+      ],
+      "saveTheDatePlan": "Match the announcement's short garden scene with the same gate opening and date ribbon."
+    },
+    {
+      "id": "embroidered-garden",
+      "name": "Embroidered Garden",
+      "existingFullInvitation": false,
+      "phase": 3,
+      "storefront": "https://www.etsy.com/listing/4605783039",
+      "preview": "https://embroidered-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4610356443",
+      "saveTheDatePreview": "https://embroidered-garden-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Sage linen cover",
+        "Raised embroidered plaque",
+        "Satin-stitch roses",
+        "Lilac wisteria",
+        "Embroidered curtains/villa",
+        "Pearl details",
+        "Oval photo frame"
+      ],
+      "opening": "Preserve the linen-cover-to-embroidered-curtain scene. A live video element is present; verify its full duration, poster and transitions during the reference freeze.",
+      "sectionOrder": [
+        "Cover/curtain invitation",
+        "Welcome",
+        "Oval photo",
+        "Countdown",
+        "Invitation wording",
+        "Floral-arch venue",
+        "Attire",
+        "Story",
+        "Embroidered timeline",
+        "Recovery day",
+        "Gifts",
+        "RSVP",
+        "Closing"
+      ],
+      "uniqueWork": [
+        "Raised stitch textures remain bitmap artwork",
+        "Keep oval/floral-arch masks",
+        "Add editable recovery-day details",
+        "Audit shuttle and day-after RSVP data support"
+      ],
+      "saveTheDatePlan": "Use the separate compact embroidered announcement and share only the matching family media."
+    },
+    {
+      "id": "navy-velvet",
+      "name": "Navy Velvet",
+      "existingFullInvitation": false,
+      "phase": 3,
+      "storefront": "https://www.etsy.com/listing/4608859379",
+      "preview": "https://navy-velvet-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4610427307",
+      "saveTheDatePreview": "https://navy-velvet-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Midnight navy velvet curtains",
+        "Golden tassels",
+        "Ivory stage",
+        "Navy ink drawings",
+        "Golden date coins",
+        "Ribbon menu frame"
+      ],
+      "opening": "Navy curtains gather to the sides, followed by the invitation and scratch-date presentation.",
+      "sectionOrder": [
+        "Curtain/invitation",
+        "Scratch date",
+        "Countdown",
+        "Venue",
+        "Programme",
+        "Menu",
+        "Attire",
+        "Gifts",
+        "Transport",
+        "Photo/quote",
+        "RSVP",
+        "Closing"
+      ],
+      "uniqueWork": [
+        "Keep the navy design's own artwork and composition even where interaction helpers are shared with Velvet",
+        "Scope ti-* selectors",
+        "Provide keyboard/reduced-motion reveal"
+      ],
+      "saveTheDatePlan": "Match the separate navy theatrical announcement with its own stage and name proportions."
+    },
+    {
+      "id": "ivory-seal",
+      "name": "Ivory Seal",
+      "existingFullInvitation": false,
+      "phase": 3,
+      "storefront": "https://www.etsy.com/listing/4609602767",
+      "preview": "https://ivory-seal-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4609762132",
+      "saveTheDatePreview": "https://ivory-seal-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Embossed botanical gatefold",
+        "Gold seal",
+        "Black-and-white portrait",
+        "Ivory paper",
+        "Clean initials typography",
+        "Opening gift box"
+      ],
+      "opening": "Tap the seal to open the full-screen gatefold and reveal the couple portrait and initials.",
+      "sectionOrder": [
+        "Gatefold/portrait invitation",
+        "Welcome",
+        "Heart calendar/countdown",
+        "Colour-reveal photos",
+        "Drawn timeline",
+        "Location",
+        "Attire",
+        "Gift box",
+        "Contacts",
+        "RSVP",
+        "Closing photo"
+      ],
+      "uniqueWork": [
+        "Tap photos to reveal colour",
+        "Draw timeline icons on entry",
+        "Interactive palette and opening gift box",
+        "Audit drinks and overnight-stay storage"
+      ],
+      "saveTheDatePlan": "Preserve the separate portrait-based announcement and its gold-seal entrance."
+    },
+    {
+      "id": "wisteria",
+      "name": "Wisteria",
+      "existingFullInvitation": true,
+      "phase": 4,
+      "storefront": "https://www.etsy.com/listing/4605126662",
+      "preview": "https://wisteria-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4609909505",
+      "saveTheDatePreview": "https://wisteria-save-the-date.framer.website/",
+      "saveTheDateStatus": "verified-direct-live-preview; captured desktop and mobile",
+      "assetsAndFrames": [
+        "Existing lilac conservatory artwork",
+        "Ivory ribbon envelope",
+        "Wax monogram",
+        "Drapery and butterflies"
+      ],
+      "opening": "Preserve the existing QuickWeds full-invitation opening and attire/RSVP integrations.",
+      "sectionOrder": [],
+      "uniqueWork": [
+        "No duplicate full invitation",
+        "Regression-check the current renderer"
+      ],
+      "saveTheDatePlan": "Verify the separate announcement preview first, then reuse matching family artwork with the measured announcement composition.",
+      "saveTheDatePreviewSource": "direct matching live page, verified during implementation"
+    },
+    {
+      "id": "amalfi",
+      "name": "Amalfi",
+      "existingFullInvitation": true,
+      "phase": 4,
+      "storefront": "https://www.etsy.com/listing/4605556443",
+      "preview": "https://amalfi-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4610328037",
+      "saveTheDatePreview": "https://amalfi-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Existing painted coastline",
+        "Linen bow",
+        "Torn paper",
+        "Olive branches/cypresses"
+      ],
+      "opening": "The save-the-date demo has a 5.184-second video. Compare its media and final alignment with the existing full-invitation assets before reusing files.",
+      "sectionOrder": [],
+      "uniqueWork": [
+        "No duplicate full invitation",
+        "Keep existing attire and RSVP behavior"
+      ],
+      "saveTheDatePlan": "Recreate the separate compact coastal announcement with editable names, date and place."
+    },
+    {
+      "id": "emerald-lace",
+      "name": "Emerald Lace",
+      "existingFullInvitation": true,
+      "phase": 4,
+      "storefront": "https://www.etsy.com/listing/4609106997",
+      "preview": "https://emerald-lace-invitation.framer.website/",
+      "saveTheDateStorefront": "https://www.etsy.com/listing/4609850539",
+      "saveTheDatePreview": "https://emerald-lace-save-the-date.framer.website/",
+      "assetsAndFrames": [
+        "Existing emerald velvet room",
+        "Crystal chandelier",
+        "Pull cord",
+        "Gold invitation frame"
+      ],
+      "opening": "Retain the pull-cord and sequential candle lighting; match the shorter announcement presentation.",
+      "sectionOrder": [],
+      "uniqueWork": [
+        "No duplicate full invitation",
+        "Preserve the two live QuickWeds attire frames in the existing invitation"
+      ],
+      "saveTheDatePlan": "Reproduce the dedicated framed announcement after the lighting sequence; retain real saved names, date and city."
+    }
+  ],
+  "canvaSaveTheDateSharedPlan": {
+    "phase": 5,
+    "referenceStructure": [
+      "Closed envelope",
+      "Opened photo/name/date composition",
+      "Destination/date card and address prompt",
+      "Contact/return panel"
+    ],
+    "opening": "Use the actual per-design linked seal/envelope behavior. Some source opening text is decorative while only the seal or cover is linked; make the QuickWeds opening clearly operable and accessible.",
+    "binding": [
+      "Names and initials",
+      "Wedding date/time",
+      "Destination",
+      "Couple photo",
+      "Public contact chosen by the owner",
+      "Configured address/contact action"
+    ],
+    "notes": [
+      "These are distinct source designs, not the existing Framer family variants.",
+      "Their public previews do not establish that the advertised countdown or address collection works; implement only verified, connected QuickWeds behavior.",
+      "Use source-specific image assets and masks for lace, embossing, velvet and pearl details; preserve live text separately."
+    ]
+  },
+  "canvaSaveTheDates": [
+    {
+      "id": "sage-whisper",
+      "name": "Sage Whisper",
+      "storefront": "https://www.etsy.com/listing/4604200920",
+      "preview": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-whisper/",
+      "visualChecklist": [
+        "Sage linen envelope with raised white wildflowers",
+        "Ivory wax seal",
+        "Scalloped letterpress card",
+        "Lace oval photo frame and silk bow",
+        "White rose/peony bouquet and French doily"
+      ]
+    },
+    {
+      "id": "blush-toile",
+      "name": "Blush Toile",
+      "storefront": "https://www.etsy.com/listing/4604306483",
+      "preview": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-blush-toile",
+      "visualChecklist": [
+        "Ivory lace-trimmed envelope and rose seal",
+        "Blue toile arched card",
+        "Embossed scalloped date card",
+        "Pearl photo frame",
+        "Blush swan seal and blue delphinium"
+      ]
+    },
+    {
+      "id": "navy-toile",
+      "name": "Navy Toile",
+      "storefront": "https://www.etsy.com/listing/4601642941",
+      "preview": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-navy-toile",
+      "visualChecklist": [
+        "Rose-embossed navy envelope",
+        "Dusty-blue monogram seal",
+        "French toile card and blue ribbon",
+        "Draped pearl necklace",
+        "Die-cut paper framing"
+      ]
+    },
+    {
+      "id": "velvet-bow",
+      "name": "Velvet Bow",
+      "storefront": "https://www.etsy.com/listing/4601634467",
+      "preview": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-velvet-bow",
+      "visualChecklist": [
+        "Deep burgundy embossed envelope",
+        "Blush seal",
+        "Lace photo frame",
+        "Damask card",
+        "Burgundy velvet bow"
+      ],
+      "sourceIssue": "Sample numeric date and written date disagree; both must use the same saved wedding date."
+    },
+    {
+      "id": "sky-blue",
+      "name": "Sky Blue",
+      "storefront": "https://www.etsy.com/listing/4601648453",
+      "preview": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-sky/",
+      "visualChecklist": [
+        "Dusty-blue rose envelope and rose wax seal",
+        "Scalloped French toile card",
+        "Silver oval frame and silk bow",
+        "Watercolour heart tag",
+        "Hydrangea/delphinium/ivory rose bouquet"
+      ]
+    },
+    {
+      "id": "rose-and-sage",
+      "name": "Rose & Sage",
+      "storefront": "https://www.etsy.com/listing/4604216268",
+      "preview": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-rose-sage",
+      "visualChecklist": [
+        "Dusty-rose wildflower envelope",
+        "Ivory seal",
+        "Olive-branch sage card",
+        "Blush velvet and pearl photo frame",
+        "Scalloped date card and silk bow"
+      ],
+      "sourceIssue": "Cover initials and opened names are inconsistent; bind both to the same saved names."
+    },
+    {
+      "id": "merlot",
+      "name": "Merlot Burgundy",
+      "storefront": "https://www.etsy.com/listing/4604364110",
+      "preview": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-burgundy",
+      "visualChecklist": [
+        "Ivory rose-embossed envelope",
+        "Blush seal",
+        "Burgundy scalloped card",
+        "Antique ivory oval frame",
+        "Lace heart doily and baby's breath"
+      ]
+    },
+    {
+      "id": "pearl-and-sage",
+      "name": "Pearl & Sage",
+      "storefront": "https://www.etsy.com/listing/4604347847",
+      "preview": "https://pixaroinvites-savethedateolive.my.canva.site/dahznlcxgtm",
+      "visualChecklist": [
+        "Ivory linen envelope with vintage scalloped lace",
+        "Single pearl closure",
+        "Ivory and sage scalloped cards",
+        "Pearl photo frame and satin bow",
+        "Calla lilies, roses and hanging amaranthus"
+      ]
+    },
+    {
+      "id": "sage-and-sky",
+      "name": "Sage & Sky",
+      "storefront": "https://www.etsy.com/listing/4604193300",
+      "preview": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sage-sky",
+      "visualChecklist": [
+        "Powder-blue embossed wildflower envelope",
+        "Ivory seal",
+        "Deckled blue floral card",
+        "Sage velvet oval frame with blue flowers and pearls",
+        "Sage crochet doily and silk bow"
+      ]
+    },
+    {
+      "id": "lilac",
+      "name": "Lilac",
+      "storefront": "https://www.etsy.com/listing/4601575828",
+      "preview": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date---lilac",
+      "visualChecklist": [
+        "Lavender embossed floral envelope and seal",
+        "French toile card",
+        "Antique pearl frame",
+        "Lace accents",
+        "Lilac, wisteria and ivory rose bouquet"
+      ]
+    },
+    {
+      "id": "dusty-blue",
+      "name": "Dusty Blue",
+      "storefront": "https://www.etsy.com/listing/4601237280",
+      "preview": "https://pixaroinvites-savethedateolive.my.canva.site/copia-de-save-the-date-dusty-blue",
+      "visualChecklist": [
+        "Ivory embossed floral envelope",
+        "Cream wax seal",
+        "Blue gingham",
+        "Delicate lace frames",
+        "Blue/white floral bouquet"
+      ]
+    },
+    {
+      "id": "burgundy-envelope",
+      "name": "Burgundy & Chocolate",
+      "storefront": "https://www.etsy.com/listing/4601138567",
+      "preview": "https://pixaroinvites-savethedateolive.my.canva.site/save-the-date-sobre-burgundy",
+      "visualChecklist": [
+        "Chocolate textured envelope",
+        "Blush seal",
+        "Rich wine stationery",
+        "Vintage lace",
+        "Antique photo/date frames"
+      ],
+      "sourceIssue": "Sample date/place/contact text is inconsistent across panels. Use one saved wedding record and owner-approved public contacts."
+    }
+  ],
+  "verificationStatus": {
+    "storefrontInventory": "PASS: 48 unique listing IDs",
+    "sourceDeduplication": "PASS: three matching full-invitation references already exist",
+    "livePreviewVisits": "PASS: 46 distinct URLs visited; two remaining preview URLs explicitly unresolved",
+    "desktopMobileVisualParity": "NOT RUN: scheduled for implementation reference freeze and QA",
+    "newTemplateCode": "NOT RUN: planning request only",
+    "lintBuildPlaywright": "NOT RUN for this research-only task; no application code changed",
+    "databaseImpact": "none"
+  },
+  "implementation": {
+    "newPresentations": 45,
+    "fullInvitations": 15,
+    "framerSaveTheDates": 18,
+    "canvaSaveTheDates": 12,
+    "databaseImpact": "none",
+    "deployment": "Approved release candidate; deployment revision and status are recorded in Git and Vercel.",
+    "commercialAssetRights": "unverified; provenance retained in asset manifests",
+    "verification": {
+      "browserTestsPassed": 245,
+      "unitTestsPassed": 130,
+      "typeScript": "PASS: npx tsc --noEmit",
+      "lint": "PASS: npm run lint (0 errors, 755 existing warnings)",
+      "productionBuild": "PASS: npx next build --webpack (301 routes); local npm run build encounters the host Turbopack port-binding restriction.",
+      "visualReview": "All 15 new full-invitation attire sections inspected on mobile; all 45 new presentations exercised at 390 and 1440 through closing sections. Exact pixel and frame-by-frame animation parity is not certified.",
+      "builder": "All 48 cinematic presentations selected in mocked authenticated builder; save/reload verified with synthetic data",
+      "writes": "RSVP, guest-book and wedding-save requests mocked; no real guest replies, emails or wedding records written",
+      "database": "none",
+      "localPreview": "http://127.0.0.1:3120/templates/cinematic",
+      "finalExpandedSuite": "PASS: 130 expanded-template browser tests on the final compiled build after SVG compatibility correction",
+      "svgCompatibility": "PASS: targeted development browser inspection reports no console errors for Something Blue, Rose Gate and Embroidered Garden",
+      "diffReview": "PASS: git diff --check; existing dirty work preserved",
+      "finalReleaseReview": {
+        "date": "2026-12-03",
+        "mainBrowserSuite": "198 passed, including one mobile Canva loop passing on clean rerun after a transient rendering failure; added runtime diagnostics.",
+        "regressionSuite": "47 passed: cash funds, payment links, empty gift lists, photo visibility and background music",
+        "unitSuite": "130 passed, 0 skipped (includes local PGlite security and RSVP-route coverage)",
+        "typeScript": "PASS after the build regenerated Next.js route types",
+        "lint": "PASS: 0 errors, 755 existing warnings",
+        "secrets": "No credential findings among changed files",
+        "database": "No migrations, RLS changes, or production data writes",
+        "releaseFixes": [
+          "Keep cash-fund/payment-link-only gift sections available and hide empty serialized gift lists.",
+          "Honor thank-you photo settings in both cinematic renderers.",
+          "Retain the shared music player for Canva announcement variants.",
+          "Load the real cinematic registry in existing unit-test harnesses."
+        ]
+      }
+    }
+  }
+}

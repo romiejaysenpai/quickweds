@@ -1,0 +1,944 @@
+[
+  {
+    "id": "cinematic-bordeaux-jewel",
+    "slug": "bordeaux-jewel",
+    "family": "bordeaux-jewel",
+    "format": "invitation",
+    "name": "Bordeaux Jewel",
+    "templateId": "royal",
+    "accent": "#5B1424",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://bordeaux-jewel-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Burgundy velvet jewellery box, Silver hardware and ribbons, White orchids.",
+    "preview": "/templates/cinematic/previews/bordeaux-jewel.webp",
+    "demoNames": [
+      "Isabella",
+      "Alexander"
+    ],
+    "capabilities": [
+      "welcome",
+      "countdown",
+      "story",
+      "venue",
+      "timeline",
+      "attire",
+      "gift",
+      "rsvp",
+      "closing"
+    ],
+    "demoPalette": [
+      "#5b1424",
+      "#2b2b30",
+      "#9a9aa2",
+      "#c9b8a6",
+      "#1f2a44"
+    ]
+  },
+  {
+    "id": "cinematic-bordeaux-jewel-save-the-date",
+    "slug": "bordeaux-jewel-save-the-date",
+    "family": "bordeaux-jewel",
+    "format": "save-the-date",
+    "name": "Bordeaux Jewel · Save the Date",
+    "templateId": "royal",
+    "accent": "#5B1424",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://bordeaux-jewel-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Burgundy velvet jewellery box, Silver hardware and ribbons, White orchids.",
+    "preview": "/templates/cinematic/previews/bordeaux-jewel-save-the-date.webp",
+    "demoNames": [
+      "Isabella",
+      "Alexander"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-secret-garden",
+    "slug": "secret-garden",
+    "family": "secret-garden",
+    "format": "invitation",
+    "name": "Secret Garden",
+    "templateId": "classic",
+    "accent": "#9B8849",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://secretgarden-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Champagne beaded curtains, Pearl tassels, Cypress garden.",
+    "preview": "/templates/cinematic/previews/secret-garden.webp",
+    "demoNames": [
+      "Clara",
+      "Nour"
+    ],
+    "capabilities": [
+      "countdown",
+      "venue",
+      "timeline",
+      "travel",
+      "gift",
+      "attire",
+      "rsvp",
+      "closing"
+    ]
+  },
+  {
+    "id": "cinematic-secret-garden-save-the-date",
+    "slug": "secret-garden-save-the-date",
+    "family": "secret-garden",
+    "format": "save-the-date",
+    "name": "Secret Garden · Save the Date",
+    "templateId": "classic",
+    "accent": "#9B8849",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://secret-garden-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Champagne beaded curtains, Pearl tassels, Cypress garden.",
+    "preview": "/templates/cinematic/previews/secret-garden-save-the-date.webp",
+    "demoNames": [
+      "Clara",
+      "Nour"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-velvet",
+    "slug": "velvet",
+    "family": "velvet",
+    "format": "invitation",
+    "name": "Velvet",
+    "templateId": "royal",
+    "accent": "#681B26",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://velvet-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Burgundy velvet theatre curtains, Gold tassels, Ivory paper.",
+    "preview": "/templates/cinematic/previews/velvet.webp",
+    "demoNames": [
+      "Olivia",
+      "James"
+    ],
+    "capabilities": [
+      "calendar",
+      "countdown",
+      "venue",
+      "timeline",
+      "menu",
+      "attire",
+      "gift",
+      "rsvp",
+      "closing"
+    ],
+    "demoPalette": [
+      "#1f1a17",
+      "#6e1f1f",
+      "#c9b7a0",
+      "#2f3b32"
+    ]
+  },
+  {
+    "id": "cinematic-velvet-save-the-date",
+    "slug": "velvet-save-the-date",
+    "family": "velvet",
+    "format": "save-the-date",
+    "name": "Velvet · Save the Date",
+    "templateId": "royal",
+    "accent": "#681B26",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://velvet-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Burgundy velvet theatre curtains, Gold tassels, Ivory paper.",
+    "preview": "/templates/cinematic/previews/velvet-save-the-date.webp",
+    "demoNames": [
+      "Olivia",
+      "James"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-midnight-seal",
+    "slug": "midnight-seal",
+    "family": "midnight-seal",
+    "format": "invitation",
+    "name": "Midnight Seal",
+    "templateId": "royal",
+    "accent": "#1E2D49",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://midnight-seal-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Navy linen gatefold, Gold monogram seal, Embossed ivory paper.",
+    "preview": "/templates/cinematic/previews/midnight-seal.webp",
+    "demoNames": [
+      "Élise",
+      "Julien"
+    ],
+    "capabilities": [
+      "welcome",
+      "countdown",
+      "photo",
+      "venue",
+      "timeline",
+      "story",
+      "attire",
+      "gift",
+      "rsvp",
+      "closing"
+    ],
+    "demoPalette": [
+      "#13244a",
+      "#3a4f7a",
+      "#a9b7cc",
+      "#e9e2d3",
+      "#b8964f"
+    ]
+  },
+  {
+    "id": "cinematic-midnight-seal-save-the-date",
+    "slug": "midnight-seal-save-the-date",
+    "family": "midnight-seal",
+    "format": "save-the-date",
+    "name": "Midnight Seal · Save the Date",
+    "templateId": "royal",
+    "accent": "#1E2D49",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://midnight-seal-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Navy linen gatefold, Gold monogram seal, Embossed ivory paper.",
+    "preview": "/templates/cinematic/previews/midnight-seal-save-the-date.webp",
+    "demoNames": [
+      "Élise",
+      "Julien"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-ivory-chateau",
+    "slug": "ivory-chateau",
+    "family": "ivory-chateau",
+    "format": "invitation",
+    "name": "Ivory Château",
+    "templateId": "classic",
+    "accent": "#8D7957",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://ivory-chateau-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Floral embossed ivory envelope, Golden seal, Cream damask.",
+    "preview": "/templates/cinematic/previews/ivory-chateau.webp",
+    "demoNames": [
+      "Charlotte",
+      "Henry"
+    ],
+    "capabilities": [
+      "welcome",
+      "countdown",
+      "photo",
+      "venue",
+      "timeline",
+      "story",
+      "attire",
+      "gift",
+      "rsvp",
+      "closing"
+    ],
+    "demoPalette": [
+      "#f3ede2",
+      "#e3d5be",
+      "#c9b48e",
+      "#a8b49a",
+      "#7f8f74",
+      "#b08d57"
+    ]
+  },
+  {
+    "id": "cinematic-ivory-chateau-save-the-date",
+    "slug": "ivory-chateau-save-the-date",
+    "family": "ivory-chateau",
+    "format": "save-the-date",
+    "name": "Ivory Château · Save the Date",
+    "templateId": "classic",
+    "accent": "#8D7957",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://ivory-chateau-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Floral embossed ivory envelope, Golden seal, Cream damask.",
+    "preview": "/templates/cinematic/previews/ivory-chateau-save-the-date.webp",
+    "demoNames": [
+      "Charlotte",
+      "Henry"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-oliveto",
+    "slug": "oliveto",
+    "family": "oliveto",
+    "format": "invitation",
+    "name": "Oliveto",
+    "templateId": "riviera",
+    "accent": "#59633A",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://oliveto-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Embossed olive book cover, Oval monogram window, Tuscan watercolour landscape.",
+    "preview": "/templates/cinematic/previews/oliveto.webp",
+    "demoNames": [
+      "Olivia",
+      "James"
+    ],
+    "capabilities": [
+      "calendar",
+      "countdown",
+      "venue",
+      "timeline",
+      "menu",
+      "travel",
+      "attire",
+      "gift",
+      "stay",
+      "photo",
+      "story",
+      "rsvp",
+      "contact",
+      "closing"
+    ],
+    "demoPalette": [
+      "#a9b48a",
+      "#d9c9a3",
+      "#e7b9a0",
+      "#b9c7d6"
+    ]
+  },
+  {
+    "id": "cinematic-oliveto-save-the-date",
+    "slug": "oliveto-save-the-date",
+    "family": "oliveto",
+    "format": "save-the-date",
+    "name": "Oliveto · Save the Date",
+    "templateId": "riviera",
+    "accent": "#59633A",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://oliveto-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Embossed olive book cover, Oval monogram window, Tuscan watercolour landscape.",
+    "preview": "/templates/cinematic/previews/oliveto-save-the-date.webp",
+    "demoNames": [
+      "Olivia",
+      "James"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-rosette",
+    "slug": "rosette",
+    "family": "rosette",
+    "format": "invitation",
+    "name": "Rosette Stained Glass",
+    "templateId": "classic",
+    "accent": "#915A42",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://rosette-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Art Nouveau stained-glass doors, Terracotta/sage panes, Gold lead lines.",
+    "preview": "/templates/cinematic/previews/rosette.webp",
+    "demoNames": [
+      "Olivia",
+      "James"
+    ],
+    "capabilities": [
+      "calendar",
+      "countdown",
+      "venue",
+      "timeline",
+      "menu",
+      "attire",
+      "gift",
+      "travel",
+      "photo",
+      "story",
+      "rsvp",
+      "contact",
+      "closing"
+    ],
+    "demoPalette": [
+      "#f4e6d8",
+      "#e2a285",
+      "#a8b59a",
+      "#8a4a35"
+    ]
+  },
+  {
+    "id": "cinematic-rosette-save-the-date",
+    "slug": "rosette-save-the-date",
+    "family": "rosette",
+    "format": "save-the-date",
+    "name": "Rosette Stained Glass · Save the Date",
+    "templateId": "classic",
+    "accent": "#915A42",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://rosette-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Art Nouveau stained-glass doors, Terracotta/sage panes, Gold lead lines.",
+    "preview": "/templates/cinematic/previews/rosette-save-the-date.webp",
+    "demoNames": [
+      "Olivia",
+      "James"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-satin-ribbon",
+    "slug": "satin-ribbon",
+    "family": "satin-ribbon",
+    "format": "invitation",
+    "name": "Satin Ribbon",
+    "templateId": "classic",
+    "accent": "#594034",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://satin-ribbon-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Chocolate velvet curtains, Gold ropes/tassels, Cream stage.",
+    "preview": "/templates/cinematic/previews/satin-ribbon.webp",
+    "demoNames": [
+      "Camille",
+      "Mateo"
+    ],
+    "capabilities": [
+      "welcome",
+      "photo",
+      "countdown",
+      "venue",
+      "attire",
+      "timeline",
+      "story",
+      "gift",
+      "rsvp",
+      "closing"
+    ],
+    "demoPalette": [
+      "#f4ede1",
+      "#e3cdae",
+      "#d6b4a2",
+      "#8c6650",
+      "#4a3022"
+    ]
+  },
+  {
+    "id": "cinematic-satin-ribbon-save-the-date",
+    "slug": "satin-ribbon-save-the-date",
+    "family": "satin-ribbon",
+    "format": "save-the-date",
+    "name": "Satin Ribbon · Save the Date",
+    "templateId": "classic",
+    "accent": "#594034",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://satin-ribbon-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Chocolate velvet curtains, Gold ropes/tassels, Cream stage.",
+    "preview": "/templates/cinematic/previews/satin-ribbon-save-the-date.webp",
+    "demoNames": [
+      "Camille",
+      "Mateo"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-something-blue",
+    "slug": "something-blue",
+    "family": "something-blue",
+    "format": "invitation",
+    "name": "Something Blue",
+    "templateId": "classic",
+    "accent": "#233D60",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://something-blue-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Ivory curtains, Navy fabric, Vintage lace.",
+    "preview": "/templates/cinematic/previews/something-blue.webp",
+    "demoNames": [
+      "Charlotte",
+      "Henry"
+    ],
+    "capabilities": [
+      "welcome",
+      "calendar",
+      "story",
+      "venue",
+      "timeline",
+      "attire",
+      "gift",
+      "rsvp",
+      "closing"
+    ],
+    "demoPalette": [
+      "#f3ede2",
+      "#e3d5be",
+      "#c9b48e",
+      "#a8b49a",
+      "#7f8f74",
+      "#b08d57"
+    ]
+  },
+  {
+    "id": "cinematic-something-blue-save-the-date",
+    "slug": "something-blue-save-the-date",
+    "family": "something-blue",
+    "format": "save-the-date",
+    "name": "Something Blue · Save the Date",
+    "templateId": "classic",
+    "accent": "#233D60",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://something-blue-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Ivory curtains, Navy fabric, Vintage lace.",
+    "preview": "/templates/cinematic/previews/something-blue-save-the-date.webp",
+    "demoNames": [
+      "Charlotte",
+      "Henry"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-pearl-lace",
+    "slug": "pearl-lace",
+    "family": "pearl-lace",
+    "format": "invitation",
+    "name": "Pearl Lace",
+    "templateId": "classic",
+    "accent": "#A07874",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://pearl-lace-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Ivory lace doors, Mother-of-pearl medallion, Crystal lamp/flowers.",
+    "preview": "/templates/cinematic/previews/pearl-lace.webp",
+    "demoNames": [
+      "Isabella",
+      "Matteo"
+    ],
+    "capabilities": [
+      "calendar",
+      "countdown",
+      "story",
+      "venue",
+      "timeline",
+      "attire",
+      "faq",
+      "gift",
+      "rsvp",
+      "closing"
+    ],
+    "demoPalette": [
+      "#e8b4b8",
+      "#b5c2a5",
+      "#d9c2a0",
+      "#c98b8b",
+      "#a9b8cf"
+    ]
+  },
+  {
+    "id": "cinematic-pearl-lace-save-the-date",
+    "slug": "pearl-lace-save-the-date",
+    "family": "pearl-lace",
+    "format": "save-the-date",
+    "name": "Pearl Lace · Save the Date",
+    "templateId": "classic",
+    "accent": "#A07874",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://pearl-lace-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Ivory lace doors, Mother-of-pearl medallion, Crystal lamp/flowers.",
+    "preview": "/templates/cinematic/previews/pearl-lace-save-the-date.webp",
+    "demoNames": [
+      "Isabella",
+      "Matteo"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-painted-sky",
+    "slug": "painted-sky",
+    "family": "painted-sky",
+    "format": "invitation",
+    "name": "Painted Sky",
+    "templateId": "classic",
+    "accent": "#6F91AF",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://painted-sky-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Painted peach clouds, Pastel blue sky, Rococo oval frame.",
+    "preview": "/templates/cinematic/previews/painted-sky.webp",
+    "demoNames": [
+      "Charlotte",
+      "Henry"
+    ],
+    "capabilities": [
+      "calendar",
+      "venue",
+      "timeline",
+      "attire",
+      "gift",
+      "rsvp",
+      "wishes",
+      "closing"
+    ],
+    "demoPalette": [
+      "#a9c6e4",
+      "#f3ead8",
+      "#e9c3cb",
+      "#b7c4a6",
+      "#e4cfa6"
+    ]
+  },
+  {
+    "id": "cinematic-painted-sky-save-the-date",
+    "slug": "painted-sky-save-the-date",
+    "family": "painted-sky",
+    "format": "save-the-date",
+    "name": "Painted Sky · Save the Date",
+    "templateId": "classic",
+    "accent": "#6F91AF",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://painted-sky-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Painted peach clouds, Pastel blue sky, Rococo oval frame.",
+    "preview": "/templates/cinematic/previews/painted-sky-save-the-date.webp",
+    "demoNames": [
+      "Charlotte",
+      "Henry"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-rose-gate",
+    "slug": "rose-gate",
+    "family": "rose-gate",
+    "format": "invitation",
+    "name": "Rose Gate",
+    "templateId": "classic",
+    "accent": "#797B57",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://rose-gate-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Wrought-iron gate, Ivory stone walls, Climbing roses/wisteria.",
+    "preview": "/templates/cinematic/previews/rose-gate.webp",
+    "demoNames": [
+      "Charlotte",
+      "William"
+    ],
+    "capabilities": [
+      "welcome",
+      "timeline",
+      "venue",
+      "attire",
+      "gift",
+      "faq",
+      "rsvp",
+      "wishes",
+      "closing"
+    ],
+    "demoPalette": [
+      "#fafafa",
+      "#000000"
+    ]
+  },
+  {
+    "id": "cinematic-rose-gate-save-the-date",
+    "slug": "rose-gate-save-the-date",
+    "family": "rose-gate",
+    "format": "save-the-date",
+    "name": "Rose Gate · Save the Date",
+    "templateId": "classic",
+    "accent": "#797B57",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://rose-gate-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Wrought-iron gate, Ivory stone walls, Climbing roses/wisteria.",
+    "preview": "/templates/cinematic/previews/rose-gate-save-the-date.webp",
+    "demoNames": [
+      "Charlotte",
+      "William"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-embroidered-garden",
+    "slug": "embroidered-garden",
+    "family": "embroidered-garden",
+    "format": "invitation",
+    "name": "Embroidered Garden",
+    "templateId": "classic",
+    "accent": "#78836A",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://embroidered-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Sage linen cover, Raised embroidered plaque, Satin-stitch roses.",
+    "preview": "/templates/cinematic/previews/embroidered-garden.webp",
+    "demoNames": [
+      "Élise",
+      "Julien"
+    ],
+    "capabilities": [
+      "welcome",
+      "photo",
+      "countdown",
+      "venue",
+      "attire",
+      "story",
+      "timeline",
+      "welcome-event",
+      "gift",
+      "rsvp",
+      "closing"
+    ]
+  },
+  {
+    "id": "cinematic-embroidered-garden-save-the-date",
+    "slug": "embroidered-garden-save-the-date",
+    "family": "embroidered-garden",
+    "format": "save-the-date",
+    "name": "Embroidered Garden · Save the Date",
+    "templateId": "classic",
+    "accent": "#78836A",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://embroidered-garden-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Sage linen cover, Raised embroidered plaque, Satin-stitch roses.",
+    "preview": "/templates/cinematic/previews/embroidered-garden-save-the-date.webp",
+    "demoNames": [
+      "Élise",
+      "Julien"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-navy-velvet",
+    "slug": "navy-velvet",
+    "family": "navy-velvet",
+    "format": "invitation",
+    "name": "Navy Velvet",
+    "templateId": "royal",
+    "accent": "#233B59",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://navy-velvet-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Midnight navy velvet curtains, Golden tassels, Ivory stage.",
+    "preview": "/templates/cinematic/previews/navy-velvet.webp",
+    "demoNames": [
+      "Olivia",
+      "James"
+    ],
+    "capabilities": [
+      "calendar",
+      "countdown",
+      "venue",
+      "timeline",
+      "menu",
+      "attire",
+      "gift",
+      "rsvp",
+      "closing"
+    ],
+    "demoPalette": [
+      "#1f1a17",
+      "#1f2b4d",
+      "#c9b7a0",
+      "#2f3b32"
+    ]
+  },
+  {
+    "id": "cinematic-navy-velvet-save-the-date",
+    "slug": "navy-velvet-save-the-date",
+    "family": "navy-velvet",
+    "format": "save-the-date",
+    "name": "Navy Velvet · Save the Date",
+    "templateId": "royal",
+    "accent": "#233B59",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://navy-velvet-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Midnight navy velvet curtains, Golden tassels, Ivory stage.",
+    "preview": "/templates/cinematic/previews/navy-velvet-save-the-date.webp",
+    "demoNames": [
+      "Olivia",
+      "James"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-ivory-seal",
+    "slug": "ivory-seal",
+    "family": "ivory-seal",
+    "format": "invitation",
+    "name": "Ivory Seal",
+    "templateId": "classic",
+    "accent": "#6E665B",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://ivory-seal-invitation.framer.website/",
+    "renderer": "expanded",
+    "description": "Embossed botanical gatefold, Gold seal, Black-and-white portrait.",
+    "preview": "/templates/cinematic/previews/ivory-seal.webp",
+    "demoNames": [
+      "Sofia",
+      "Daniel"
+    ],
+    "capabilities": [
+      "welcome",
+      "calendar",
+      "story",
+      "timeline",
+      "venue",
+      "attire",
+      "gift",
+      "contact",
+      "rsvp",
+      "closing"
+    ],
+    "demoPalette": [
+      "#d6c8b6",
+      "#ab9a86",
+      "#5c5e4c",
+      "#3a3734"
+    ]
+  },
+  {
+    "id": "cinematic-ivory-seal-save-the-date",
+    "slug": "ivory-seal-save-the-date",
+    "family": "ivory-seal",
+    "format": "save-the-date",
+    "name": "Ivory Seal · Save the Date",
+    "templateId": "classic",
+    "accent": "#6E665B",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://ivory-seal-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Embossed botanical gatefold, Gold seal, Black-and-white portrait.",
+    "preview": "/templates/cinematic/previews/ivory-seal-save-the-date.webp",
+    "demoNames": [
+      "Sofia",
+      "Daniel"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-wisteria-save-the-date",
+    "slug": "wisteria-save-the-date",
+    "family": "wisteria",
+    "format": "save-the-date",
+    "name": "Wisteria · Save the Date",
+    "templateId": "classic",
+    "accent": "#7A6898",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://wisteria-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Existing lilac conservatory artwork, Ivory ribbon envelope, Wax monogram.",
+    "preview": "/templates/cinematic/previews/wisteria-save-the-date.webp",
+    "demoNames": [
+      "Olivia",
+      "James"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-amalfi-save-the-date",
+    "slug": "amalfi-save-the-date",
+    "family": "amalfi",
+    "format": "save-the-date",
+    "name": "Amalfi · Save the Date",
+    "templateId": "riviera",
+    "accent": "#5A6234",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://amalfi-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Existing painted coastline, Linen bow, Torn paper.",
+    "preview": "/templates/cinematic/previews/amalfi-save-the-date.webp",
+    "demoNames": [
+      "Sofia",
+      "Marco"
+    ],
+    "capabilities": []
+  },
+  {
+    "id": "cinematic-emerald-lace-save-the-date",
+    "slug": "emerald-lace-save-the-date",
+    "family": "emerald-lace",
+    "format": "save-the-date",
+    "name": "Emerald Lace · Save the Date",
+    "templateId": "royal",
+    "accent": "#2F3D2C",
+    "paper": "#F7F3E9",
+    "fontStyle": "Traditional",
+    "titleFontStyle": "romantic-script",
+    "source": "https://emerald-lace-save-the-date.framer.website/",
+    "renderer": "expanded",
+    "description": "Existing emerald velvet room, Crystal chandelier, Pull cord.",
+    "preview": "/templates/cinematic/previews/emerald-lace-save-the-date.webp",
+    "demoNames": [
+      "Valeria",
+      "Alexander"
+    ],
+    "capabilities": []
+  }
+]

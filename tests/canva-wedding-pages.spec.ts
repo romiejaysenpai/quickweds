@@ -7,7 +7,7 @@ for (const width of [320, 1440]) test(`every Canva-style wedding design navigate
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const errors: string[] = [];
-    page.on('pageerror', error => errors.push(error.message));
+    page.on('pageerror', error => { errors.push(error.message); console.error(`Canva runtime at ${width}: ${error.stack}`); });
     for (const design of CANVA_WEDDING_DESIGNS.filter(d => d.id !== 'sofia-sand')) {
         await test.step(design.name, async () => {
             await mockWeddingPage(page, design.templateId, { template_style: design.id, font_style: design.fontStyle, motif_color: design.accent, logo_initials: '', venue_address: 'Kyoto, Japan', faq_items: [{ question: 'Flights', answer: 'Our own flight note.' }, { question: 'Can I bring a guest?', answer: 'Use the invitation guest list.' }] });

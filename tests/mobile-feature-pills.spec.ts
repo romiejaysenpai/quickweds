@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('mobile feature pills begin below the hero and fall below the Core Features heading', async ({ page }) => {
+test('mobile feature pills begin below the hero and fall between the demo heading and video', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -18,9 +18,9 @@ test('mobile feature pills begin below the hero and fall below the Core Features
     return page.evaluate(() => {
       const pills = Array.from(document.querySelectorAll<HTMLElement>('[data-qw-feature-pill]'));
       const hero = document.querySelector<HTMLElement>('main section');
-      const eyebrow = document.querySelector<HTMLElement>('#features p');
-      const heading = document.querySelector<HTMLElement>('#features h2');
-      const firstContent = document.querySelector<HTMLElement>('#features video');
+      const eyebrow = document.querySelector<HTMLElement>('#demo-video p');
+      const heading = document.querySelector<HTMLElement>('#demo-video h2');
+      const firstContent = document.querySelector<HTMLElement>('#demo-video video');
       const firstPillStyle = pills[0] ? getComputedStyle(pills[0]) : null;
 
       return {
@@ -122,6 +122,8 @@ test('mobile feature pills stay still with reduced motion',async({page})=>{
  await page.goto('/');
  const pills=page.locator('[data-qw-feature-pill]');
  await expect(pills.first()).toHaveClass(/qw-mobile-js-scroll-fallback/);
+ await expect(page.locator('[data-qw-pill-driver-ready]')).toHaveAttribute('data-qw-pill-driver-ready','true');
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  const before=await pills.evaluateAll(elements=>elements.map(element=>getComputedStyle(element).transform));
  await page.evaluate(()=>window.scrollTo(0,950));
  await page.waitForTimeout(100);

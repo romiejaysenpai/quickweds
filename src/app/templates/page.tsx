@@ -15,6 +15,7 @@ import {
   siteOrigin,
 } from '@/lib/seo';
 import { useAuth } from '@/context/AuthContext';
+import CinematicInvitationCatalog from '@/components/CinematicInvitationCatalog';
 
 const CATALOG_FILTERS: { id: TemplateFilter; label: string }[] = [
   { id: 'all', label: 'All Designs' },
@@ -93,6 +94,7 @@ export default function TemplatesPage() {
           </p>
         </div>
 
+        <CinematicInvitationCatalog />
         {/* Featured Highlight: Canva-style Interactive Wedding Pages (Top of /templates) */}
         <section aria-labelledby="canva-featured-heading" className="mb-14 rounded-3xl border border-primary/20 bg-white p-5 shadow-[0_20px_54px_rgba(87,55,62,0.08)] sm:mb-16 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

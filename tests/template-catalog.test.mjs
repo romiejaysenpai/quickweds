@@ -1,3 +1,4 @@
+import { cinematicRegistry } from './helpers/cinematic-registry.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,7 +16,7 @@ function load(file, imports = {}) {
 }
 const theme = load('src/lib/theme-engine.ts');
 const references = load('src/lib/reference-invitations.ts');
-const catalog = load('src/lib/template-catalog.ts', { './theme-engine': theme, './canva-wedding-designs': load('src/lib/canva-wedding-designs.ts'), './reference-invitations': references });
+const catalog = load('src/lib/template-catalog.ts', { './cinematic-invitations': cinematicRegistry, './theme-engine': theme, './canva-wedding-designs': load('src/lib/canva-wedding-designs.ts', { './cinematic-invitations': cinematicRegistry }), './reference-invitations': references });
 
 test('every catalog design is discoverable in at least one style category', () => {
   const ids = catalog.TEMPLATES.map(template => template.id);
@@ -44,7 +45,7 @@ test('all 62 references are selectable under an existing template without displa
     assert.ok(catalog.getTemplateStyleVariants(reference.templateId).some(item => item.id === reference.id));
     assert.equal(catalog.isTemplateStyleAvailable(reference.templateId, reference.id), true);
     assert.ok(catalog.getTemplateStyleLabel(reference.id).includes(reference.name));
-    assert.equal(catalog.getTemplateStyleVariants(reference.templateId).filter(item => !item.id.startsWith('reference-') && !load('src/lib/canva-wedding-designs.ts').CANVA_WEDDING_DESIGNS.some(design => design.id === item.id)).length, 5);
+    assert.equal(catalog.getTemplateStyleVariants(reference.templateId).filter(item => !cinematicRegistry.CINEMATIC_INVITATIONS.some(design => design.id === item.id) && !item.id.startsWith('reference-') && !load('src/lib/canva-wedding-designs.ts', { './cinematic-invitations': cinematicRegistry }).CANVA_WEDDING_DESIGNS.some(design => design.id === item.id)).length, 5);
   }
   assert.equal(catalog.isTemplateStyleAvailable('minimal', 'reference-01'), false);
 });
@@ -71,5 +72,16 @@ test('third collection adds 12 distinct source designs and keeps the underwater 
   for (const item of additions) {
     assert.ok(item.fontStyle && item.titleFontStyle && item.sourceImage);
     if (item.artwork) assert.ok(fs.existsSync(`public${item.artwork}`), item.artwork);
+  }
+});
+
+
+test('all 48 cinematic presentations are selectable and preserve their saved family identity', () => {
+  assert.equal(cinematicRegistry.CINEMATIC_INVITATIONS.length, 48);
+  for (const design of cinematicRegistry.CINEMATIC_INVITATIONS) {
+    assert.equal(catalog.isTemplateStyleAvailable(design.templateId, design.id), true, design.id);
+    assert.ok(catalog.getTemplateStyleLabel(design.id).includes(design.name), design.id);
+    assert.equal(cinematicRegistry.getCinematicInvitation({ template: design.templateId, template_style: design.id }).id, design.id);
+    assert.equal(cinematicRegistry.getCinematicInvitation({ template: 'minimal', template_style: design.id }), undefined);
   }
 });

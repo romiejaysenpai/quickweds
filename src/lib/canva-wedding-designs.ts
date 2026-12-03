@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Wedding } from '@/types/wedding';
+import { CINEMATIC_INVITATIONS } from './cinematic-invitations';
 
 export const CANVA_LAYOUT_REVISION = '2026-12-02-6-reference';
 
@@ -669,7 +670,8 @@ export const CANVA_WEDDING_DESIGNS = [
 
 export type CanvaWeddingDesign = typeof CANVA_WEDDING_DESIGNS[number];
 export function getCanvaWeddingDesign(wedding: Pick<Wedding, 'template' | 'template_style'>) {
-    return CANVA_WEDDING_DESIGNS.find(design => design.id === wedding.template_style && design.templateId === wedding.template);
+    return CANVA_WEDDING_DESIGNS.find(design => design.id === wedding.template_style && design.templateId === wedding.template)
+        || CINEMATIC_INVITATIONS.find(design => design.renderer === 'canva' && design.id === wedding.template_style && design.templateId === wedding.template);
 }
 export function getCanvaWeddingPageStyle(wedding: Wedding): CSSProperties & Record<`--${string}`, string> {
     const design = getCanvaWeddingDesign(wedding);

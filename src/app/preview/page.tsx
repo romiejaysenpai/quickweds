@@ -7,6 +7,7 @@ import { Heart } from 'lucide-react';
 import DecorativeLayer from '@/components/DecorativeLayer';
 import WeddingFontProvider from '@/components/WeddingFontProvider';
 import { getCanvaWeddingDesign } from '@/lib/canva-wedding-designs';
+import { getCinematicInvitation } from '@/lib/cinematic-invitations';
 import WeddingFooter from '@/components/wedding/WeddingFooter';
 import {
     EntranceReveal,
@@ -179,7 +180,7 @@ export default function PreviewPage() {
         <WeddingFontProvider fontStyle={wedding.font_style} logoFont={wedding.logo_font}>
             <div inert={reviewMode} className={`wedding-page min-h-screen relative selection-dynamic ${invitationThemeClass} template-${template} overflow-x-clip`} style={pageStyle} {...invitationThemeAttributes}>
 
-                {!reviewMode && <EntranceReveal
+                {!reviewMode && !getCinematicInvitation(wedding) && <EntranceReveal
                     weddingId={wedding.id}
                     initials={wedding.logo_initials || (`${wedding.bride_name?.trim()?.[0] || ''}${wedding.groom_name?.trim()?.[0] || ''}` || 'QW')}
                     motifColor={wedding.motif_color}
@@ -212,7 +213,7 @@ export default function PreviewPage() {
                     {renderWeddingTemplate({ wedding, gallery, isExpired })}
                 </Suspense>
 
-                {!getCanvaWeddingDesign(wedding) && <>
+                {!getCanvaWeddingDesign(wedding) && !getCinematicInvitation(wedding) && <>
                     <FAQSection id="faq" faqItems={wedding.faq_items} wedding={wedding} />
                     <TemplateNavigation wedding={wedding} />
                     <WeddingFooter wedding={wedding} />

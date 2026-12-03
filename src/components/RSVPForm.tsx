@@ -87,7 +87,10 @@ function getEmailTypoSuggestion(rawEmail: string): string | null {
     return null;
 }
 
-export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToken, onUpdatedAccessToken }: { weddingId: string; wedding?: WeddingPreview; verifiedGuest?: SearchedGuest; accessToken?: string; onUpdatedAccessToken?: (nextToken: string, manageUrl: string) => void }) {
+export type RsvpExtraQuestion = { id: string; label: string; options: string[] };
+
+export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToken, onUpdatedAccessToken, extraQuestions = [], onSubmitted }: { weddingId: string; wedding?: WeddingPreview; verifiedGuest?: SearchedGuest; accessToken?: string; onUpdatedAccessToken?: (nextToken: string, manageUrl: string) => void; extraQuestions?: RsvpExtraQuestion[]; onSubmitted?: () => void }) {
+    const [extraAnswers, setExtraAnswers] = useState<Record<string, string>>({});
     const events = (() => {
         if (Array.isArray(wedding?.rsvp_events)) return wedding.rsvp_events.filter((event) => event?.id && event?.name);
         if (typeof wedding?.rsvp_events !== 'string') return [];
@@ -269,6 +272,10 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        // Existing dashboard, notifications and RSVP management all retain these answers
+        // through the supported message field; no new data boundary or migration is needed.
+        const savedMessage = [formData.message, ...extraQuestions.filter(question => isAttending && extraAnswers[question.id]).map(question => `${question.label}: ${extraAnswers[question.id]}`)].filter(Boolean).join('\n\n');
+        if (savedMessage.length > 2000) { setSubmitError('Please shorten your message so your reply fits within 2,000 characters.'); return; }
         const trimmedEmail = formData.guestEmail.trim();
         if (!activeVerifiedGuest && trimmedEmail && trimmedEmail.toLowerCase().endsWith('.con')) {
             const suggested = getEmailTypoSuggestion(trimmedEmail);
@@ -306,7 +313,7 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
                     numGuests: isAttending ? (allowPlusOnes ? safeNumGuests : 1) : 1,
                     mealPreference: formData.mealPreference,
                     dietaryDetails: formData.dietaryDetails,
-                    message: formData.message,
+                    message: savedMessage,
                     plusOneNames: isAttending && allowPlusOnes && safeNumGuests > 1 ? formData.plusOneNames : '',
                     songRequest: formData.songRequest,
                     childrenCount: isAttending && allowChildren ? safeChildrenCount : 0,
@@ -341,6 +348,7 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
             setSubmittedEmail(formData.guestEmail.trim());
             setEmailDeliveryOk(result.notifications?.success !== false);
             setIsSubmitted(true);
+            onSubmitted?.();
 
             // Celebrate attending responses with lazily loaded confetti
             if (isAttending && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -871,6 +879,10 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
                     </div>
                 )}
 
+                {isAttending && extraQuestions.map(question => <fieldset key={question.id} className="space-y-2.5" data-rsvp-extra-question={question.id}>
+                    <legend className={labelClass}>{question.label}</legend>
+                    <div className="flex flex-wrap gap-2">{question.options.map(option => <button key={option} type="button" data-wedding-control="quiet" aria-pressed={extraAnswers[question.id] === option} onClick={() => setExtraAnswers(previous => ({ ...previous, [question.id]: option }))} className={`min-h-11 rounded-lg border px-4 py-2 text-sm ${extraAnswers[question.id] === option ? 'border-current bg-current/10 font-bold' : 'border-current/20'}`}>{option}</button>)}</div>
+                </fieldset>)}
                 {/* Message for the Couple */}
                 <div className="space-y-2">
                     <label className={labelClass}>Message for the Couple</label>

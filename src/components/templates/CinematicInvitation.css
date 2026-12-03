@@ -1,0 +1,50 @@
+/* QuickWeds bindings and accessibility around the three isolated reference presentations. */
+.qw-cinematic { position: relative; width: 100%; min-width: 0; isolation: isolate; }
+.qw-cinematic :is(section,.ti-rest,.am-rest,.es) { content-visibility: visible !important; contain-intrinsic-size: auto !important; }
+.qw-cinematic button:focus-visible,.qw-cinematic a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.qw-cinematic-loading { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; background: var(--qw-paper); font: 22px Georgia,serif; }
+.qw-cinematic-loading button { border: 1px solid currentColor; padding: 12px 24px; border-radius: 50px; }
+.qw-cinematic-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.qw-cinematic-butterflies { position: fixed; z-index: 25; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.qw-cinematic :is(.ti-h-b,.ti-h-d,.am-hero-n,.am-arch-n,.el-names .n1,.el-names .n2) { overflow-wrap: anywhere; }
+.qw-cinematic .el-frame { width: 100%; height: 100%; }
+.qw-cinematic .el-fit { max-width: 92%; }
+.qw-cinematic .el-tassel { outline-offset: 2px; }
+.qw-cinematic .ti-cal-day { color: inherit; text-decoration: none; }
+.qw-cinematic .es-day { text-decoration: none; font-weight: 400; }
+.qw-cinematic .es-day b { position: relative; z-index: 1; font-weight: inherit; }
+.qw-cinematic .es-day.special { position: relative; display: grid; place-items: center; color: #fff8e9; }
+.qw-cinematic .es-day.special svg { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); fill: var(--ink); }
+.qw-cinematic .es-wd { text-transform: lowercase; font-size: 14px; }
+.qw-cinematic .am-week-heart { position: relative; display: grid; place-items: center; }
+.qw-cinematic .am-week-heart svg { position: absolute; width: 60px; height: 58px; }
+.qw-cinematic .am-week-heart b { position: relative; }
+.qw-cinematic .am-hotel { padding: 30px 24px; }
+.qw-cinematic .am-story p { white-space: pre-line; }
+.qw-cinematic .am-music.is-visible { opacity: 1; pointer-events: auto; }
+.qw-cinematic .qw-extra-faq { max-width: 600px; margin: 0 auto 50px; }
+.qw-cinematic .qw-extra-faq h2 { font: italic 40px var(--serif); text-align: center; }
+.qw-cinematic .ti-gal-item { position: relative; }
+.qw-cinematic-reply { width: min(100%,520px); margin: 28px auto 0; font-family: var(--body); text-align: left; color: var(--ink,var(--c-text)); }
+.qw-cinematic[data-cinematic-invitation=wisteria] .qw-cinematic-reply { --qw-field-radius: 6px; --qw-button-radius: 999px; text-align: center; }
+.qw-cinematic[data-cinematic-invitation=amalfi] .qw-cinematic-reply { --qw-field-radius: 0px; --qw-button-radius: 2px; }
+.qw-cinematic[data-cinematic-invitation=emerald-lace] .qw-cinematic-reply { --qw-field-radius: 2px; --qw-button-radius: 999px; max-width: 440px; text-align: center; }
+.qw-cinematic-reply :is(input,select,textarea) { border-radius: var(--qw-field-radius,3px) !important; border: 1px solid var(--line,rgba(47,61,44,.3)) !important; background: #fffaf2 !important; color: #3f4a3a !important; font: 18px var(--body) !important; box-shadow: none !important; text-align: inherit; }
+.qw-cinematic-reply label { color: inherit !important; }
+.qw-cinematic[data-cinematic-invitation] .qw-cinematic-reply [data-wedding-control=primary] { background: var(--wine,var(--c-head,var(--ink))) !important; color: #fffaf0 !important; border-radius: var(--qw-button-radius,3px) !important; font-family: var(--body) !important; letter-spacing: .12em; }
+.qw-cinematic-reply [class*=rounded-2xl] { border-radius: 3px; }
+.qw-preview-note { margin: 0 0 18px !important; font-size: 14px; text-align: center; }
+.qw-cinematic .qw-cinematic-attire { min-width: 0; }
+.qw-cinematic .ti-rest .ti-illus.qw-cinematic-attire { display: block; }
+.qw-cinematic .am-art-guests.qw-cinematic-attire { width: min(620px,100%); max-width: 100%; }
+.qw-cinematic :is(.ti-palette,.am-palette,.es-chips) { flex-wrap: wrap; }
+.qw-cinematic .es-look-ph:has([data-attire-reference]) { aspect-ratio: auto; }
+.qw-cinematic .qw-cinematic-attire [data-attire-illustration] img { object-fit: contain; }
+.qw-cinematic .qw-cinematic-attire [data-attire-reference] img { height: auto; object-fit: contain; }
+.elw .qw-cinematic-reply { color: #f1e6c8; }
+.qw-cinematic-reply input:focus-visible,.qw-cinematic-reply textarea:focus-visible { outline: 2px solid var(--wine,var(--c-head,#a89763)); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .qw-cinematic[data-cinematic-invitation] *, .qw-cinematic[data-cinematic-invitation] *::before, .qw-cinematic[data-cinematic-invitation] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  .qw-cinematic .ti-opened .ti-doors { display: none; }
+  .qw-cinematic :is(.ti-rv,.am-rv,.es-rv,.es-step) { opacity: 1 !important; transform: none !important; filter: none !important; }
+}

@@ -13,6 +13,7 @@ import {
 import { getWeddingPageStyle, getWeddingThemeAttributes, hasInlineMusicPlayer, renderWeddingTemplate } from '@/components/templates/TemplateRenderer';
 import WeddingFontProvider from '@/components/WeddingFontProvider';
 import { getCanvaWeddingDesign } from '@/lib/canva-wedding-designs';
+import { getCinematicInvitation } from '@/lib/cinematic-invitations';
 import type { Wedding } from '@/types/wedding';
 import { trackWeddingEvent } from '@/lib/wedding-features';
 
@@ -74,7 +75,7 @@ export default function WeddingPageClient({
                 {...invitationThemeAttributes}
             >
 
-                <EntranceReveal
+                {!getCinematicInvitation(wedding) && <EntranceReveal
                     weddingId={wedding.id}
                     initials={wedding.logo_initials || (`${wedding.bride_name?.trim()?.[0] || ''}${wedding.groom_name?.trim()?.[0] || ''}` || 'QW')}
                     motifColor={wedding.motif_color}
@@ -84,7 +85,7 @@ export default function WeddingPageClient({
                     heroImage={wedding.hero_image || wedding.couple_photo}
                     template={template}
                     wedding={wedding}
-                />
+                />}
 
                 {wedding.voice_greeting_url && (
                     <VoiceGreeting
@@ -125,7 +126,7 @@ export default function WeddingPageClient({
                     {renderWeddingTemplate({ wedding, gallery, isExpired })}
                 </Suspense>
 
-                {!getCanvaWeddingDesign(wedding) && <>
+                {!getCanvaWeddingDesign(wedding) && !getCinematicInvitation(wedding) && <>
                     <FAQSection id="faq" faqItems={wedding.faq_items} wedding={wedding} />
                     <TemplateNavigation wedding={wedding} />
                     <WeddingFooter wedding={wedding} />

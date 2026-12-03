@@ -12,6 +12,7 @@ type AttireIllustrationProps = {
     variant?: AttireIllustrationVariant;
     className?: string;
     artwork?: AttireArtworkSettings;
+    layout?: 'lineup' | 'portrait';
 };
 
 type AttireAssetSet = {
@@ -100,6 +101,7 @@ export default function AttireIllustration({
     variant = 'guests',
     className = '',
     artwork,
+    layout = 'lineup',
 }: AttireIllustrationProps) {
     const resolvedVariant = variant === 'builder' ? 'guests' : variant;
     const asset = getAttireAsset(resolvedVariant, artwork?.style);
@@ -115,13 +117,21 @@ export default function AttireIllustration({
         const regions = ATTIRE_COLOR_REGIONS[mask] || [0, 1];
         return regions.slice(0, -1).map((start, index) => <span key={index} data-attire-tint={kind} data-attire-person={index + 1} className="pointer-events-none absolute inset-0 block opacity-90" style={{ ...maskLayerStyle(mask, normalizeColor(colors[index], fallback)), clipPath: `inset(0 ${(1 - regions[index + 1]) * 100}% 0 ${start * 100}%)` }} />);
     };
+    const layers = () => <>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset.base} alt="" width={asset.width} height={asset.height} loading="lazy" decoding="async" className="pointer-events-none block h-full w-full object-contain" />
+        {asset.dressMask && tintLayers('dress', asset.dressMask, dressTint)}
+        {asset.suitMask && suitTint && tintLayers('suit', asset.suitMask, suitTint)}
+    </>;
     return (
         <div className="min-w-0" data-attire-artwork-style={artwork?.style || 'formal'}>
-            <div aria-hidden="true" data-attire-illustration={resolvedVariant} className={`relative mx-auto ${asset.aspectClass} w-full isolate select-none ${className}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset.base} alt="" width={asset.width} height={asset.height} loading="lazy" decoding="async" className="pointer-events-none block h-full w-full object-contain" />
-                {asset.dressMask && tintLayers('dress', asset.dressMask, dressTint)}
-                {asset.suitMask && suitTint && tintLayers('suit', asset.suitMask, suitTint)}
+            <div aria-hidden="true" data-attire-illustration={resolvedVariant} data-attire-layout={layout} className={`relative mx-auto ${layout === 'portrait' ? 'aspect-[3/4]' : asset.aspectClass} w-full isolate select-none ${className}`}>
+                {layout === 'portrait' ? <div className="grid h-full grid-rows-2">
+                    {/* Keep the six-person artwork and colour masks aligned in two rows of three. */}
+                    {[0, 1].map(row => <div key={row} className="relative mx-auto aspect-square w-2/3 overflow-hidden">
+                        <div className="absolute top-0 h-full w-[200%]" style={{ left: row === 0 ? 0 : '-100%' }}>{layers()}</div>
+                    </div>)}
+                </div> : layers()}
             </div>
             {reference && <AttireReference key={reference} src={reference} caption={artwork?.referenceCaption} />}
         </div>

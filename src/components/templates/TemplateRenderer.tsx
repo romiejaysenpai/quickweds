@@ -14,6 +14,7 @@ import invitationStyles from './InvitationTheme.module.css';
 import { getReferenceInvitation } from '@/lib/reference-invitations';
 import { getTemplateVisualProfile } from '@/lib/theme-engine';
 import { FONT_STYLE_OVERRIDES, getWeddingFontStyleVariables } from '@/components/WeddingFontProvider';
+import { getCinematicInvitation } from '@/lib/cinematic-invitations';
 
 const ComposedTemplate = dynamic(() => import('./ComposedTemplate'));
 
@@ -26,6 +27,7 @@ const StationeryTemplate = dynamic(() => import('./StationeryTemplate'));
 const PremiumTemplate = dynamic(() => import('./PremiumTemplate'));
 const CanvaWeddingTemplate = dynamic(() => import('./CanvaWeddingTemplate'));
 const SofiaSandTemplate = dynamic(() => import('./SofiaSandTemplate'));
+const CinematicInvitationTemplate = dynamic(() => import('./CinematicInvitationRouter'));
 
 export type TemplateId = keyof typeof TEMPLATE_COMPONENTS;
 export type ThemeFontVars = Record<'--font-serif' | '--font-sans', string>;
@@ -191,7 +193,7 @@ export function getWeddingThemeAttributes(wedding: Wedding) {
         'data-invitation-decoration': theme?.reference.decoration,
         'data-builder-template': normalizeTemplateId(wedding.template),
         'data-design-family': getTemplateDesignFamily(normalizeTemplateId(wedding.template)),
-        'data-special-template': getCanvaWeddingDesign(wedding)?.id,
+        'data-special-template': getCanvaWeddingDesign(wedding)?.id || getCinematicInvitation(wedding)?.id,
         'data-builder-background': wedding.background_style,
         'data-builder-card': wedding.card_style || 'default',
         'data-builder-font': wedding.font_style,
@@ -247,6 +249,8 @@ export function getWeddingPageStyle(wedding: Wedding, options?: { includeGradien
 }
 
 export function hasInlineMusicPlayer(wedding: Wedding): boolean {
+    const cinematic = getCinematicInvitation(wedding);
+    if (cinematic) return cinematic.renderer !== 'canva';
     const template = normalizeTemplateId(wedding.template);
     if (template !== 'envelope-wax-seal' && template !== 'velure-editorial') return false;
     const reference = getReferenceInvitation(wedding.template_style);
@@ -269,6 +273,6 @@ export function renderWeddingTemplate(props: TemplateProps) {
     const composition = props.wedding.template_style?.match(/(?:^|_)v([2-5])$/)?.[1] || (!hasPortrait && !hasStationeryFallback ? '5' : undefined);
     const composed = Boolean(composition && (template !== 'classic' || !hasPortrait));
     return <MotionConfig reducedMotion="user"><WeddingAccentProvider accent={props.wedding.accent_style}><div className="wedding-template" data-template={template} data-template-style={props.wedding.template_style || 'default'}>
-        {isSofiaSand(props.wedding) ? <SofiaSandTemplate {...props} /> : getCanvaWeddingDesign(props.wedding) ? <CanvaWeddingTemplate {...props} /> : isReference ? <ReferenceComponent {...props} /> : composed ? <ComposedTemplate {...props} composition={`v${composition}` as 'v2' | 'v3' | 'v4' | 'v5'} /> : <Component {...props} />}
+        {getCinematicInvitation(props.wedding) ? <CinematicInvitationTemplate key={props.wedding.template_style} {...props} /> : isSofiaSand(props.wedding) ? <SofiaSandTemplate {...props} /> : getCanvaWeddingDesign(props.wedding) ? <CanvaWeddingTemplate {...props} /> : isReference ? <ReferenceComponent {...props} /> : composed ? <ComposedTemplate {...props} composition={`v${composition}` as 'v2' | 'v3' | 'v4' | 'v5'} /> : <Component {...props} />}
     </div></WeddingAccentProvider></MotionConfig>;
 }

@@ -55,10 +55,7 @@ const plannerProDisplayPrice = '₱850';
 const defaultCoreFeatureImageUrl = 'https://jioouyzzitvtlpzqqbkz.supabase.co/storage/v1/object/public/quickweds/landing_page_images/scrool%20images/IMG_4415.JPG';
 const newFeaturesImageUrl = 'https://jioouyzzitvtlpzqqbkz.supabase.co/storage/v1/object/public/quickweds/landing_page_images/079f3b98-6106-45fe-8d55-407f65fe4d9f.png';
 
-import { landingTemplatePreviews } from '@/lib/landing-templates';
-import { CANVA_WEDDING_DESIGNS } from '@/lib/canva-wedding-designs';
-import { featuredWeddingDesigns } from '@/lib/featured-wedding-designs';
-import { templateMatchesFilter, type TemplateFilter } from '@/lib/template-catalog';
+import HomeTemplateShowcase from '@/components/HomeTemplateShowcase';
 
 const featureCards = [
   {
@@ -703,6 +700,29 @@ function CoreFeaturesSidebar({ scrollYProgress }: { scrollYProgress: MotionValue
   );
 }
 
+function HomepageDemoSection() {
+  return (
+    <section id="demo-video" aria-labelledby="homepage-demo-title" className="relative sticky-feature-section -mt-28 overflow-visible bg-neutral px-3 pb-4 pt-44 sm:mt-0 sm:px-6 sm:pb-8 sm:pt-24 lg:px-8 lg:pt-28">
+      <div className="relative mx-auto max-w-[1380px]">
+        <div className="relative z-40 mx-auto max-w-4xl text-center">
+          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.18em] text-primary sm:text-xs">QuickWeds in action</p>
+          <h2 id="homepage-demo-title" className={`${landingSectionTitleClass} mx-auto max-w-[21rem] sm:max-w-4xl`} style={landingTitleStyle}>
+            QuickWeds is designed <Accent>to make</Accent> wedding planning feel calmer than spreadsheets.
+          </h2>
+        </div>
+        <div className="h-[140px] min-[390px]:h-[170px] sm:h-[450px] lg:h-[420px]" aria-hidden="true" />
+
+        <div className="relative z-20 mx-auto mt-6 w-full max-w-4xl px-2 sm:mt-10 sm:px-4 lg:max-w-5xl">
+          <div className="relative overflow-hidden rounded-[1.6rem] border border-[#d9c9bf] bg-white p-2 sm:rounded-[2.25rem] sm:p-3.5 shadow-[0_20px_50px_rgba(82,40,50,0.12)]">
+            <AppDemoVideo className="w-full" autoPlay />
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
 function CoreFeaturesSection() {
   const containerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -711,25 +731,17 @@ function CoreFeaturesSection() {
   });
 
   return (
-    <section ref={containerRef} id="features" className="relative sticky-feature-section -mt-28 overflow-visible bg-neutral px-3 pb-12 pt-44 sm:mt-0 sm:px-6 sm:pb-20 sm:pt-24 lg:px-8 lg:pb-16 lg:pt-28">
+    <section ref={containerRef} id="features" className="relative sticky-feature-section overflow-visible bg-neutral px-3 py-16 sm:px-6 sm:py-24 lg:px-8">
       <CoreFeaturesSidebar scrollYProgress={scrollYProgress} />
       <div className="mx-auto max-w-[1380px] relative">
         <div className="relative z-40 mx-auto max-w-4xl text-center">
           <p className="mb-3 text-[11px] font-black uppercase tracking-[0.18em] text-primary sm:text-xs">Core features</p>
           <h2 className={`${landingSectionTitleClass} mx-auto max-w-[21rem] sm:max-w-4xl`} style={landingTitleStyle}>
-            QuickWeds is designed <Accent>to make</Accent> wedding planning feel calmer than spreadsheets.
+            Your wedding tools, <Accent>in one place.</Accent>
           </h2>
         </div>
 
-        <div className="h-[140px] min-[390px]:h-[170px] sm:h-[450px] lg:h-[420px]" aria-hidden="true" />
-
-        <div className="relative z-20 mx-auto mt-6 mb-16 w-full max-w-4xl px-2 sm:mt-10 sm:mb-24 sm:px-4 lg:max-w-5xl">
-          <div className="relative overflow-hidden rounded-[1.6rem] border border-[#d9c9bf] bg-white p-2 sm:rounded-[2.25rem] sm:p-3.5 shadow-[0_20px_50px_rgba(82,40,50,0.12)]">
-            <AppDemoVideo className="w-full" autoPlay />
-          </div>
-        </div>
-
-        <div className="sticky-feature-stack mx-auto w-full max-w-full pb-20 sm:max-w-[860px] sm:pb-32 lg:max-w-[1260px] lg:pb-24">
+        <div className="sticky-feature-stack mx-auto mt-12 w-full max-w-full pb-20 sm:max-w-[860px] sm:pb-32 lg:max-w-[1260px] lg:pb-24">
           {featureCards.map((feature, index) => (
             <AnimatedFeatureCard key={feature.title} feature={feature} index={index} />
           ))}
@@ -1243,8 +1255,6 @@ export default function Home({ initialReviews }: { initialReviews?: AppReview[] 
     initialReviews && initialReviews.length > 0 ? initialReviews : DEFAULT_TESTIMONIALS,
   );
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
-  const [selectedCatalogFilter, setSelectedCatalogFilter] = useState<TemplateFilter>('all');
-  const [catalogVisibleCount, setCatalogVisibleCount] = useState<number>(12);
   const { user, isAdmin, logout } = useAuth();
   const router = useRouter();
   const showDashboardLink = Boolean(user && hasWeddingSite);
@@ -1506,200 +1516,14 @@ export default function Home({ initialReviews }: { initialReviews?: AppReview[] 
         <div className="relative overflow-visible">
           <LandingHero onDemoClick={openDemo} />
           <FeaturePillBridge />
-          <CoreFeaturesSection />
+          <HomepageDemoSection />
         </div>
 
-        <section id="templates" className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#fff8f5] to-[#fbdce3] px-4 py-16 sm:px-6 sm:py-24">
-          <div className="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
-          <div className="pointer-events-none absolute -right-24 bottom-8 h-80 w-80 rounded-full bg-secondary/15 blur-3xl" aria-hidden="true" />
-          <div className="relative mx-auto max-w-7xl">
-            <div className="mb-8 text-center sm:mb-12">
-              <div className="mx-auto mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-primary">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Design Catalog</span>
-              </div>
-              <h2 className={landingSectionTitleClass} style={landingTitleStyle}>
-                Find the design that feels <Accent>like your day.</Accent>
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-7 text-text-secondary sm:mt-5 sm:text-lg sm:leading-8">
-                Start with a polished layout, then make it entirely your own with your story, photos, schedule, and RSVP details. Browse our collection of {landingTemplatePreviews.length} handcrafted designs plus {CANVA_WEDDING_DESIGNS.length} interactive stationery &amp; envelope suites.
-              </p>
-
-              {/* Featured Interactive Stationery & Envelope Suites Spotlight */}
-              <div className="mt-8 rounded-[1.75rem] border border-primary/15 bg-white/85 p-4 text-left shadow-[0_20px_54px_rgba(87,55,62,0.09)] backdrop-blur-sm sm:mt-10 sm:p-6">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                  <div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-primary">
-                      <Sparkles className="h-3 w-3" />
-                      New · Interactive Envelope &amp; Stationery
-                    </span>
-                    <h3 className="mt-2 font-serif text-xl font-bold text-foreground sm:text-2xl">
-                      Canva-Style Multi-Page Wedding Suites
-                    </h3>
-                    <p className="mt-1 max-w-xl text-xs leading-relaxed text-text-secondary sm:text-sm">
-                      Clickable wax-sealed envelopes, editorial broadsheets, and animated stationery cards — synced directly with QuickWeds RSVP, maps, attire, and calendar.
-                    </p>
-                  </div>
-                  <Link
-                    href="/templates/canva-style"
-                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover sm:px-5 sm:text-sm"
-                  >
-                    Explore all {CANVA_WEDDING_DESIGNS.length} suites
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-
-                <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-                  {featuredWeddingDesigns.map((design) => (
-                    <Link
-                      key={design.id}
-                      href={`/preview/canva/${design.id}#envelope`}
-                      aria-label={`Preview ${design.name} interactive envelope suite`}
-                      className="group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-white transition duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_18px_40px_rgba(87,55,62,0.14)]"
-                    >
-                      <div className="relative aspect-[4/5] overflow-hidden" style={{ backgroundColor: design.paper }}>
-                        <Image
-                          src={design.preview}
-                          alt={`${design.name} interactive wedding stationery preview`}
-                          fill
-                          sizes="(max-width: 639px) calc(50vw - 2rem), 280px"
-                          className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                        />
-                        <span className="absolute left-2 top-2 rounded-full bg-white/92 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.14em] text-primary shadow-sm sm:left-3 sm:top-3">
-                          Envelope Reveal
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between gap-2 p-3 sm:p-4">
-                        <div className="min-w-0">
-                          <h4 className="truncate font-serif text-xs font-bold text-foreground sm:text-base">{design.name}</h4>
-                          <p className="mt-0.5 text-[10px] font-semibold text-primary sm:text-xs">Open envelope →</p>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Category Filter Pills */}
-              <div className="mt-8 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 sm:pb-0">
-                {[
-                  { id: 'all', label: 'All Designs' },
-                  { id: 'classic', label: 'Classic' },
-                  { id: 'modern', label: 'Modern' },
-                  { id: 'romantic', label: 'Romantic' },
-                  { id: 'destination', label: 'Destination' },
-                  { id: 'bold', label: 'Bold' },
-                ].map((filter) => {
-                  const isActive = selectedCatalogFilter === filter.id;
-                  const count =
-                    filter.id === 'all'
-                      ? landingTemplatePreviews.length
-                      : landingTemplatePreviews.filter((t) =>
-                          templateMatchesFilter(t.id, filter.id as TemplateFilter)
-                        ).length;
-
-                  return (
-                    <button
-                      key={filter.id}
-                      type="button"
-                      onClick={() => {
-                        setSelectedCatalogFilter(filter.id as TemplateFilter);
-                        setCatalogVisibleCount(12);
-                      }}
-                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition duration-200 ${
-                        isActive
-                          ? 'bg-primary text-white shadow-md shadow-primary/25'
-                          : 'border border-border/80 bg-white text-text-secondary hover:border-primary/40 hover:text-primary'
-                      }`}
-                    >
-                      <span>{filter.label}</span>
-                      <span
-                        className={`rounded-full px-1.5 py-0.5 text-[10px] font-black ${
-                          isActive ? 'bg-white/20 text-white' : 'bg-primary/10 text-primary'
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              {landingTemplatePreviews
-                .filter((t) => templateMatchesFilter(t.id, selectedCatalogFilter))
-                .slice(0, catalogVisibleCount)
-                .map((template, index) => (
-                  <motion.article
-                    key={template.id}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.05 }}
-                    transition={{ duration: 0.35, delay: Math.min((index % 8) * 0.03, 0.2), ease: [0.16, 1, 0.3, 1] }}
-                    className="h-full"
-                  >
-                    <Link
-                      href={`/templates/${template.id}`}
-                      className="group flex flex-col h-full overflow-hidden rounded-2xl border border-white/80 bg-white shadow-[0_16px_42px_rgba(87,55,62,0.10)] transition duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_24px_58px_rgba(87,55,62,0.16)] sm:rounded-[1.75rem]"
-                      aria-label={`Preview the ${template.name} wedding website template`}
-                    >
-                      <div className="relative shrink-0 aspect-[4/5] overflow-hidden bg-neutral">
-                        <Image
-                          src={template.image}
-                          alt={`${template.name} wedding website template preview`}
-                          fill
-                          sizes="(max-width: 639px) calc(50vw - 1rem), (max-width: 1023px) calc(50vw - 2rem), 300px"
-                          className="object-cover object-top transition duration-500 group-hover:scale-[1.035]"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
-                        <span className="absolute bottom-2 left-2 hidden items-center gap-1.5 rounded-full bg-white px-2 py-1.5 text-[8px] font-black uppercase tracking-[0.16em] text-primary opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:bottom-4 sm:left-4 sm:inline-flex sm:px-3 sm:py-2 sm:text-[10px]">
-                          Use this template <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                        </span>
-                      </div>
-                      <div className="flex flex-1 flex-col justify-between p-3 sm:flex-row sm:items-start sm:gap-3 sm:p-5">
-                        <div className="min-w-0">
-                          <p className="truncate text-[8px] font-black uppercase tracking-[0.15em] text-primary/65 sm:text-[10px] sm:tracking-[0.18em]">{template.mood}</p>
-                          <h3 className="mt-0.5 font-serif text-[11px] font-bold leading-tight text-foreground sm:mt-1 sm:text-xl">{template.name}</h3>
-                        </div>
-                        <ArrowRight className="mt-1 hidden h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1 sm:block sm:h-5 sm:w-5" />
-                      </div>
-                    </Link>
-                  </motion.article>
-                ))}
-            </div>
-
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 text-center sm:mt-14">
-              {(() => {
-                const totalFiltered = landingTemplatePreviews.filter((t) =>
-                  templateMatchesFilter(t.id, selectedCatalogFilter)
-                ).length;
-                return (
-                  catalogVisibleCount < totalFiltered && (
-                    <button
-                      type="button"
-                      onClick={() => setCatalogVisibleCount((prev) => prev + 12)}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-primary/25 bg-white px-6 py-3 text-sm font-bold text-primary shadow-md transition hover:-translate-y-0.5 hover:bg-primary/5 active:scale-95 sm:px-7 sm:text-base"
-                    >
-                      Show more designs ({totalFiltered - catalogVisibleCount} remaining)
-                      <ChevronDown className="h-4 w-4" />
-                    </button>
-                  )
-                );
-              })()}
-              <Link
-                href="/templates"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover active:scale-95 sm:px-7 sm:text-base"
-              >
-                Explore all {landingTemplatePreviews.length} templates
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
+        <HomeTemplateShowcase />
+        <CoreFeaturesSection />
 
         <section className="relative isolate overflow-hidden bg-gradient-to-b from-primary/25 via-[#fbe4e8] to-white px-4 pb-8 pt-20 sm:px-6 sm:pb-16 sm:pt-28">
-          <SectionTopClouds fillClass="text-[#fbdce3]" bgClass="bg-[#fbdce3]" />
+          <SectionTopClouds />
           <div className="group relative mx-auto flex min-h-[320px] max-w-7xl items-center justify-center overflow-hidden rounded-[1.75rem] border border-white/30 px-6 py-12 shadow-[0_24px_70px_rgba(87,55,62,0.16)] sm:min-h-[500px] sm:rounded-[2.5rem] sm:px-10 sm:py-16">
             <motion.div
               className="absolute inset-0"

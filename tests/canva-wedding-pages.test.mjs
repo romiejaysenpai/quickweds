@@ -1,3 +1,4 @@
+import { cinematicRegistry } from './helpers/cinematic-registry.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,8 +10,8 @@ function load(file, imports = {}) {
     vm.runInNewContext(ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, { module: loaded, exports: loaded.exports, require: name => { assert.ok(name in imports, name); return imports[name]; } });
     return loaded.exports;
 }
-const collection = load('src/lib/canva-wedding-designs.ts');
-const catalog = load('src/lib/template-catalog.ts', { './canva-wedding-designs': collection, './reference-invitations': load('src/lib/reference-invitations.ts'), './theme-engine': load('src/lib/theme-engine.ts') });
+const collection = load('src/lib/canva-wedding-designs.ts', { './cinematic-invitations': cinematicRegistry });
+const catalog = load('src/lib/template-catalog.ts', { './cinematic-invitations': cinematicRegistry, './canva-wedding-designs': collection, './reference-invitations': load('src/lib/reference-invitations.ts'), './theme-engine': load('src/lib/theme-engine.ts') });
 const selection = load('src/lib/builder-design-selection.ts');
 const scenes = load('src/lib/canva-scene.ts');
 const dressCode = load('src/lib/dress-code.ts');

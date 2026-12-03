@@ -1,3 +1,4 @@
+import { cinematicRegistry } from './helpers/cinematic-registry.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ function load(file, imports = {}) {
 }
 const sofia = load('src/lib/sofia-sand.ts');
 const references = load('src/lib/reference-invitations.ts');
-const catalog = load('src/lib/template-catalog.ts', { './canva-wedding-designs': load('src/lib/canva-wedding-designs.ts'), './reference-invitations': references, './theme-engine': load('src/lib/theme-engine.ts') });
+const catalog = load('src/lib/template-catalog.ts', { './cinematic-invitations': cinematicRegistry, './canva-wedding-designs': load('src/lib/canva-wedding-designs.ts', { './cinematic-invitations': cinematicRegistry }), './reference-invitations': references, './theme-engine': load('src/lib/theme-engine.ts') });
 const selection = load('src/lib/builder-design-selection.ts');
 
 test('Sofia Sand is an additional saved Elopement style and does not replace existing styles', () => {

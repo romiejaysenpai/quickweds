@@ -2,6 +2,7 @@ import type { Wedding } from '@/types/wedding';
 import { getTemplateStyleVariants, TEMPLATES } from './template-catalog';
 import { serializeDressCodeValue, type AttireArtworkStyle } from './dress-code';
 import { CANVA_WEDDING_DESIGNS } from './canva-wedding-designs';
+import { CINEMATIC_INVITATIONS } from './cinematic-invitations';
 
 export const TEMPLATE_REVIEW_DESIGNS = TEMPLATES.flatMap(template => getTemplateStyleVariants(template.id).map(style => ({
     key: `${template.id}:${style.id}`, template: template.id, style: style.id, name: template.name, styleName: style.name,
@@ -9,7 +10,7 @@ export const TEMPLATE_REVIEW_DESIGNS = TEMPLATES.flatMap(template => getTemplate
 
 /** Synthetic content only: this gallery never loads a couple's wedding. */
 export function makeTemplateReviewWedding(template: string, style: string, options: { longNames?: boolean; photos?: boolean; attireStyle?: AttireArtworkStyle } = {}): Wedding {
-    const canvaDesign = CANVA_WEDDING_DESIGNS.find(design => design.id === style && design.templateId === template);
+    const canvaDesign = [...CANVA_WEDDING_DESIGNS, ...CINEMATIC_INVITATIONS].find(design => design.id === style && design.templateId === template);
     const palette = ['#657A54', '#A65572', '#6B8EAA', '#C86D51', '#B57EDC', '#D8C5A6'];
     const artwork = { style: options.attireStyle || 'formal', dressColors: palette, suitColors: ['#1D2330', '#276749', '#6A1A24', '#324F73', '#8B8589', '#744210'] };
     return {
