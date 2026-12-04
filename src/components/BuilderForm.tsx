@@ -84,6 +84,7 @@ const Collapsible = memo(function Collapsible({ title, children, isOpen, onToggl
         <button
             type="button"
             onClick={onToggle}
+            aria-expanded={isOpen}
             className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-primary/5 transition-colors"
         >
             <div className="flex items-center gap-3">
@@ -2523,7 +2524,7 @@ export default function BuilderForm() {
                                      value={formData.motifColor}
                                      onChange={(e) => applyMotifColor(e.target.value)}
                                      placeholder="#HEX"
-                                     className="flex-1 px-3 py-2 rounded-xl border border-border bg-neutral/30 text-sm font-mono outline-none focus:bg-white transition-all"
+                                     className="min-w-0 flex-1 px-3 py-2 rounded-xl border border-border bg-neutral/30 text-sm font-mono outline-none focus:bg-white transition-all"
                                      pattern="^#[0-9A-Fa-f]{6}$"
                                  />
                              </div>
@@ -3287,13 +3288,13 @@ export default function BuilderForm() {
                                     <p className="text-[10px] font-black uppercase tracking-[0.22em] text-primary">{group.label}</p>
                                     <p className="mt-1 text-sm leading-6 text-text-secondary">{group.description}</p>
                                 </div>
-                                <div className="flex items-center gap-1.5">
+                                <div className="flex shrink-0 items-center gap-1.5">
                                     <span className="h-9 w-9 shrink-0 rounded-xl border-2 border-white shadow-md" style={{ backgroundColor: colorValue }} title="Dress color" />
                                     <span className="h-9 w-9 shrink-0 rounded-xl border-2 border-white shadow-md" style={{ backgroundColor: suitColorValue }} title="Suit color" />
                                 </div>
                             </div>
 
-                            <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
+                            <div className="grid gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:items-stretch">
                                 <div className="space-y-5 rounded-xl bg-neutral/45 p-3 sm:rounded-2xl sm:p-5">
                                     <div className="space-y-2">
                                         <label htmlFor={`${group.id}-attire`} className="ml-1 text-xs font-bold uppercase tracking-widest text-text-secondary">Attire Type</label>
@@ -4224,61 +4225,45 @@ return (
             {isGenerating && <GenerationLoading />}
         </AnimatePresence>
 
-        <div className="w-full max-w-6xl mx-auto p-4 sm:p-6 flex flex-col lg:flex-row gap-6 sm:gap-8 items-start">
-            <div className="qw-builder w-full lg:w-3/5 bg-white/80 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-8 soft-shadow border border-primary/10 flex-shrink-0">
-                {/* Mobile Stepper Header */}
-                <div className="lg:hidden mb-6">
-                    <div className="flex justify-between items-end mb-2">
-                        <div>
-                            <p className="text-[10px] uppercase tracking-[0.2em] font-black text-primary/60">Step {currentStep + 1} of {STEPS.length}</p>
-                            <h2 className="text-xl font-serif font-bold text-foreground">{STEPS[currentStep].title}</h2>
-                        </div>
-                        <div className="flex gap-1 items-center">
-                            {STEPS.map((step, idx) => (
+        <div className="qw-builder-layout w-full max-w-7xl mx-auto grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start">
+            <div className="qw-builder min-w-0 w-full bg-white/80 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-8 soft-shadow border border-primary/10">
+                <nav aria-label="Builder steps" className="qw-builder-steps mb-4 lg:mb-6">
+                    <div className="lg:mb-3 flex items-baseline justify-between gap-2">
+                        <h2 className="sr-only lg:not-sr-only lg:text-xl lg:font-serif lg:font-bold lg:text-foreground">{STEPS[currentStep].title}</h2>
+                        <p className="hidden text-xs font-bold text-text-secondary lg:block">Step {currentStep + 1} of {STEPS.length}</p>
+                    </div>
+                    <select
+                        aria-label="Jump to builder step"
+                        value={currentStep}
+                        onChange={(event) => setCurrentStep(Number(event.target.value))}
+                        className="min-h-11 w-full rounded-xl border border-primary/20 bg-neutral px-3 py-2 text-base font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+                    >
+                        {STEPS.map((step, idx) => (
+                            <option key={step.id} value={idx}>Step {idx + 1} of {STEPS.length} · {step.title}</option>
+                        ))}
+                    </select>
+                    <ol className="hidden grid-cols-5 gap-2 lg:grid">
+                        {STEPS.map((step, idx) => (
+                            <li key={step.id} className="min-w-0">
                                 <button
-                                    key={idx}
                                     type="button"
                                     onClick={() => setCurrentStep(idx)}
-                                    aria-label={`Jump to step ${idx + 1}: ${step.title}`}
-                                    className={`h-2 rounded-full transition-all duration-300 ${idx === currentStep ? 'bg-primary w-4' : idx < currentStep ? 'bg-secondary w-2 hover:opacity-80' : 'bg-neutral border border-border w-2 hover:opacity-80'}`}
-                                />
-                            ))}
-                        </div>
+                                    aria-label={step.title}
+                                    aria-current={idx === currentStep ? 'step' : undefined}
+                                    className={`qw-builder-step flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${idx === currentStep ? 'bg-primary/10 text-primary' : 'text-text-secondary hover:bg-neutral hover:text-primary'}`}
+                                >
+                                    <span aria-hidden="true" className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${idx === currentStep ? 'bg-primary text-white' : idx < currentStep ? 'bg-secondary text-foreground' : 'border border-border bg-neutral'}`}>
+                                        {idx < currentStep ? <CheckCircle2 className="h-4 w-4" /> : idx + 1}
+                                    </span>
+                                    <span className="hidden max-w-full text-[10px] font-bold leading-tight sm:block">{step.title}</span>
+                                </button>
+                            </li>
+                        ))}
+                    </ol>
+                    <div role="progressbar" aria-label="Builder progress" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={currentStep + 1} className="mt-3 h-1 overflow-hidden rounded-full bg-neutral">
+                        <motion.div className="h-full bg-primary" animate={{ width: `${((currentStep + 1) / STEPS.length) * 100}%` }} transition={{ duration: 0.3 }} />
                     </div>
-                    <div className="w-full h-1 bg-neutral rounded-full overflow-hidden">
-                        <motion.div 
-                            className="h-full bg-primary" 
-                            initial={{ width: 0 }}
-                            animate={{ width: `${((currentStep + 1) / STEPS.length) * 100}%` }}
-                            transition={{ duration: 0.5, ease: "circOut" }}
-                        />
-                    </div>
-                </div>
-
-                {/* Desktop Stepper */}
-                <div className="hidden lg:flex justify-between items-start mb-12 gap-2">
-                    {STEPS.map((step, idx) => (
-                        <div key={step.id} className="flex flex-col items-center relative flex-1 min-w-0">
-                            <button
-                                type="button"
-                                onClick={() => setCurrentStep(idx)}
-                                aria-label={`Jump to step ${idx + 1}: ${step.title}`}
-                                className={`w-10 h-10 rounded-full flex items-center justify-center z-10 flex-shrink-0 transition-all duration-500 cursor-pointer hover:opacity-90 ${idx === currentStep ? 'bg-primary text-white scale-110 shadow-[0_0_20px_rgba(192,128,129,0.3)]' : idx < currentStep ? 'bg-secondary text-foreground' : 'bg-neutral text-text-secondary border border-border hover:border-primary/40'}`}
-                            >
-                                {idx < currentStep ? <CheckCircle2 className="w-5 h-5" /> : <step.icon className="w-5 h-5" />}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setCurrentStep(idx)}
-                                className={`text-[9px] uppercase tracking-widest mt-3 font-bold text-center leading-tight transition-colors duration-500 whitespace-nowrap cursor-pointer hover:text-primary ${idx === currentStep ? 'text-primary' : 'text-text-secondary'}`}
-                            >
-                                {step.title}
-                            </button>
-                            {idx < STEPS.length - 1 && <div className={`absolute top-5 left-[60%] w-[80%] h-[2px] -z-0 ${idx < currentStep ? 'bg-secondary' : 'bg-border'}`} />}
-                        </div>
-                    ))}
-                </div>
-
+                </nav>
 
                 {/* Undo/Redo Controls */}
                 <div className="flex items-center justify-between mb-4 px-1">
@@ -4371,7 +4356,7 @@ return (
                     )}
 
                     <AnimatePresence mode="wait">
-                        <motion.div key={currentStep} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }} className="min-h-[300px]">
+                        <motion.div key={currentStep} data-builder-step={currentStep} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} className="min-h-[300px] min-w-0">
                             {renderStep()}
                         </motion.div>
                     </AnimatePresence>
@@ -4390,8 +4375,8 @@ return (
                         />
                     )}
 
-                    <div className="sticky bottom-0 sm:relative bg-white/90 backdrop-blur-md sm:bg-transparent -mx-4 sm:mx-0 px-4 py-4 sm:p-0 border-t sm:border-t-0 border-border z-20 flex justify-between items-center pt-6 sm:pt-8 gap-2 sm:gap-4">
-                        <button type="button" onClick={prevStep} className={`flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-2 rounded-lg sm:rounded-xl text-primary font-bold text-sm sm:text-base min-h-[44px] min-w-[44px] ${currentStep === 0 ? 'opacity-0 pointer-events-none' : 'hover:bg-neutral transition-colors'}`}>
+                    <div className="qw-builder-actions sticky bottom-0 sm:relative bg-white/95 backdrop-blur-md sm:bg-transparent mt-6 py-3 sm:pb-0 border-t border-border z-20 flex flex-wrap justify-between items-center sm:pt-6 gap-2 sm:gap-4">
+                        <button type="button" onClick={prevStep} aria-label="Previous step" className={`flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-2 rounded-lg sm:rounded-xl text-primary font-bold text-sm sm:text-base min-h-[44px] min-w-[44px] ${currentStep === 0 ? 'opacity-0 pointer-events-none' : 'hover:bg-neutral transition-colors'}`}>
                             <ArrowLeft className="w-4 h-4 flex-shrink-0" /> <span className="hidden sm:inline">Back</span>
                         </button>
                         {editId && (
@@ -4415,7 +4400,7 @@ return (
 
             {/* Desktop Preview */}
             {isDesktopPreview && (
-                <div className="hidden lg:block w-full lg:w-2/5 sticky top-8">
+                <div className="hidden lg:block min-w-0 w-full sticky top-8">
                     <LivePreview formData={formData} previews={previews} hasMonogramPro={hasMonogramPro} />
                 </div>
             )}
