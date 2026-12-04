@@ -115,7 +115,7 @@
 .px-pearl-lace--pl-opened .px-pearl-lace--pl-a5 { transition-delay: 2.9s !important; }
 .px-pearl-lace--pl-opened .px-pearl-lace--pl-a6 { transition-delay: 3.15s !important; }
 .px-pearl-lace--pl-opened .px-pearl-lace--pl-a7 { transition-delay: 3.6s !important; }
-.px-pearl-lace--pl-root .px-pearl-lace--pl-names span.px-pearl-lace--pl-a2, .px-pearl-lace--pl-root .px-pearl-lace--pl-names span.px-pearl-lace--pl-a4 { background-image: ; background-position-x: ; background-position-y: ; background-size: ; background-repeat: ; background-attachment: ; background-origin: ; background-color: ; background-clip: text; -webkit-text-fill-color: transparent; }
+.px-pearl-lace--pl-root .px-pearl-lace--pl-names span.px-pearl-lace--pl-a2, .px-pearl-lace--pl-root .px-pearl-lace--pl-names span.px-pearl-lace--pl-a4 { background-image: linear-gradient(100deg, var(--ink) 40%, var(--gold) 50%, var(--ink) 60%); background-size: 250% 100%; background-position: 0px 0px; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .px-pearl-lace--pl-opened .px-pearl-lace--pl-names span.px-pearl-lace--pl-a2, .px-pearl-lace--pl-opened .px-pearl-lace--pl-names span.px-pearl-lace--pl-a4 { animation: 2.6s ease 3.5s 1 normal both running px-pearl-lace--plShine; }
 @keyframes px-pearl-lace--plShine { 
   0% { background-position: 100% 0px; }
@@ -131,7 +131,7 @@
 .px-pearl-lace--pl-opened .px-pearl-lace--pl-door-r { transform: translateZ(2px) rotateY(86deg); transition-delay: 0.55s; }
 .px-pearl-lace--pl-door > * { transition: opacity 1s 2.6s; }
 .px-pearl-lace--pl-opened .px-pearl-lace--pl-door > * { opacity: 0; }
-.px-pearl-lace--pl-face { position: absolute; inset: 0px; background-image: ; background-position-x: ; background-position-y: ; background-repeat: ; background-attachment: ; background-origin: ; background-clip: ; background-color: ; background-size: 200% 100%; overflow: hidden; }
+.px-pearl-lace--pl-face { position: absolute; inset: 0px; background-color: var(--cream); background-image: var(--doorT); background-repeat: no-repeat; background-size: 200% 100%; overflow: hidden; }
 @container (min-width: 760px) {
   .px-pearl-lace--pl-face { background-image: var(--doorW); }
 }

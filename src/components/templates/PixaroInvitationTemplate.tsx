@@ -17,11 +17,31 @@ import { toSafeHttpUrl } from '@/lib/url-safety';
 import { getWeddingVenues, isVenueStorageNote, type WeddingVenue } from '@/lib/wedding-venues';
 import { useCountdown } from './shared';
 import { FONT_STYLE_OVERRIDES } from '@/components/WeddingFontProvider';
+import { getWeddingFontVariables } from './TemplateRenderer';
 import './CinematicInvitation.css';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import InvitationContentSections from './InvitationContentSections';
 import { INVITATION_CONTENT_REVISION, invitationInitials, isInvitationContentNote } from '@/lib/invitation-content';
 import './PixaroInvitation.css';
+
+function formatSwatchLabel(hex?: string) {
+  if (!hex) return '';
+  if (!hex.startsWith('#')) return hex;
+  const presets: Record<string, string> = {
+    '#d16c78': 'Dusty Rose', '#8b5e3c': 'Warm Bronze', '#1e2c4d': 'Midnight Navy',
+    '#4a3e33': 'Espresso Bark', '#5a3836': 'Burgundy Pearl', '#7a6898': 'Wisteria',
+    '#8a4a35': 'Terracotta Rose', '#5e6b3a': 'Olive Leaf', '#b08d57': 'Champagne Gold',
+    '#2f4b3c': 'Emerald Forest', '#c9a063': 'Warm Gold', '#1d2330': 'Charcoal Suit',
+    '#ffffff': 'Ivory White', '#000000': 'Classic Black',
+  };
+  return presets[hex.toLowerCase()] || 'Selected palette tone';
+}
+
+function scalePx(val: string | number | undefined, factor: number): string | undefined {
+  if (val === undefined) return undefined;
+  const match = String(val).trim().match(/^(-?[\d.]+)px$/);
+  return match ? `${Number(match[1]) * factor}px` : String(val);
+}
 
 type Element = Exclude<PixaroNode, string>;
 type Context = { section?: string; venue?: WeddingVenue; row?: Record<string, string>; tradition?: Record<string, string>; index?: number; ancestors?: { node: Element; key: string }[] };
@@ -38,7 +58,7 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
   const [phase, setPhase] = useState<'closed' | 'opening' | 'open'>(wedding.is_thank_you_mode ? 'open' : 'closed');
   const [reduced, setReduced] = useState(false), [music, setMusic] = useState(false), [status, setStatus] = useState('');
   const [active, setActive] = useState<Record<string, boolean>>({}), [selected, setSelected] = useState(''), [submitted, setSubmitted] = useState(false), [wishSent, setWishSent] = useState(false);
-  const [memory, setMemory] = useState(0), [venueTab, setVenueTab] = useState(0);
+  const [memory, setMemory] = useState(0), [venueTab, setVenueTab] = useState(0), [deckOffset, setDeckOffset] = useState(0);
   const prefix = `px-${design.slug}--`;
   const cx = (classes = '') => classes.split(/\s+/).filter(Boolean).map(name => prefix + name).join(' ');
   const notes = useMemo(() => parseFAQItems(wedding.faq_items), [wedding.faq_items]);
@@ -47,28 +67,31 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
   const venues = getWeddingVenues(wedding);
   const attire = parseDressCodeValue(wedding.dress_code, design.accent), palette = getAttirePalette(attire.guests);
   const chosen = palette.includes(selected) ? selected : palette[0] || design.accent;
-  const { timeLeft } = useCountdown(wedding.wedding_date, wedding.wedding_time);
+  const { timeLeft, isPast } = useCountdown(wedding.wedding_date, wedding.wedding_time);
   const calendar = buildSmartCalendarLinks(wedding);
   const hasExtraGifts = Boolean(wedding.gift_qr_image || hasList(wedding.gift_registry_links) || hasList(wedding.cash_funds) || hasList(wedding.payment_links));
   const date = new Date(`${wedding.wedding_date?.slice(0, 10)}T12:00:00`), validDate = Number.isFinite(date.getTime());
   const formatDate = (options: Intl.DateTimeFormatOptions) => validDate ? date.toLocaleDateString('en-GB', options) : '';
   const names = `${wedding.bride_name} & ${wedding.groom_name}`;
   const [brideInitial, groomInitial] = invitationInitials(wedding);
+  const destination = (wedding.venue_address || wedding.venue_name || '').split(',').slice(-2).join(',').trim();
+  const dateNumeric = validDate ? `${String(date.getDate()).padStart(2, '0')}.${String(date.getMonth() + 1).padStart(2, '0')}.${date.getFullYear()}` : '';
   const values: Record<string, string> = {
     bride: wedding.bride_name, groom: wedding.groom_name, names, brideInitial, groomInitial,
     monogram: [brideInitial, groomInitial].filter(Boolean).join(' & '),
-    date: formatDate({ day: 'numeric', month: 'long', year: 'numeric' }), dateNumeric: validDate ? `${String(date.getDate()).padStart(2, '0')}.${String(date.getMonth() + 1).padStart(2, '0')}.${date.getFullYear()}` : '',
+    date: formatDate({ day: 'numeric', month: 'long', year: 'numeric' }), dateNumeric,
+    dateDestination: [destination, dateNumeric || formatDate({ day: 'numeric', month: 'long', year: 'numeric' })].filter(Boolean).join(' · '),
     weekday: formatDate({ weekday: 'long' }), day: validDate ? String(date.getDate()) : '', month: formatDate({ month: 'long' }), year: validDate ? String(date.getFullYear()) : '', time: wedding.wedding_time || '',
     venue: wedding.venue_name || '', address: wedding.venue_address || '', receptionVenue: wedding.reception_venue_name || '', receptionAddress: wedding.reception_venue_address || '',
-    destination: (wedding.venue_address || wedding.venue_name || '').split(',').slice(-2).join(',').trim(),
+    destination,
     accountName: wedding.gift_account_name || names, account: wedding.gift_account_number || '', bank: wedding.gift_bank || '', bankCode: note('bank code'),
     deadline: wedding.rsvp_deadline ? `Kindly reply by ${new Date(`${wedding.rsvp_deadline.slice(0, 10)}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : '',
     attireNotes: attire.guests.notes || attire.guests.attire, giftNote: note('gift note') || 'Your presence means so much to us. If you wish to give a gift, our details are below.',
     dressCode: attire.guests.attire, womenNotes: attire.bridesmaids?.attire || attire.guests.attire, menNotes: attire.groomsmen?.attire || attire.guests.attire,
-    monthYear: formatDate({ month: 'long', year: 'numeric' }), receptionTime: note('reception time'),
+    monthYear: formatDate({ month: 'long', year: 'numeric' }), receptionTime: note('reception time'), welcomeTime: note('welcome time'),
     recovery: note('recovery day') || note('welcome event'), welcomeVenue: note('welcome venue'), welcomeAddress: note('welcome address'), welcomeDate: note('welcome date'),
     welcome: wedding.is_thank_you_mode ? wedding.thank_you_message || 'Thank you for celebrating with us.' : note('welcome message') || 'Together with our families, we invite you to celebrate our wedding.',
-    traditionsIntro: 'A few traditions for our wedding day.', invitation: note('invitation wording'), venueNote: note('venue note'), story: wedding.story || '', quote: wedding.quote || '', transport: note('transport') || note('travel'), contact: wedding.contact_person || '', chosenColor: chosen,
+    traditionsIntro: 'A few traditions for our wedding day.', invitation: note('invitation wording'), venueNote: note('venue note'), story: wedding.story || '', quote: wedding.quote || '', transport: note('transport') || note('travel'), contact: wedding.contact_person || '', chosenColor: formatSwatchLabel(chosen),
     ...Object.fromEntries(Object.entries(timeLeft).map(([key, value]) => [`count.${key}`, String(value).padStart(2, '0')])),
   };
   const rows: Record<string, Record<string, string>[]> = {
@@ -117,9 +140,22 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
     return () => clearTimeout(fallback);
   }, [phase, reduced, hasVideo]);
   useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin === window.location.origin && event.data?.type === 'REPLAY_ENTRANCE') {
+        setPhase(wedding.is_thank_you_mode ? 'open' : 'closed');
+      }
+    };
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [wedding.is_thank_you_mode]);
+  useEffect(() => {
     if (!root.current || !tree || !styled) return;
     const elements = root.current.querySelectorAll<HTMLElement>('[data-pixaro-reveal]');
-    const show = (el: HTMLElement) => { for (const state of ['in', 'on', 'show', 'ti-in', 'am-in', 'is-visible']) el.classList.add(prefix + state); };
+    const show = (el: HTMLElement) => {
+      for (const state of ['in', 'on', 'show', 'ti-in', 'am-in', 'eg-in', 'sg-in', 'is-visible', 'pl-vis', 'sb-vis', 'mn-vis', 'ic-vis']) {
+        el.classList.add(prefix + state);
+      }
+    };
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { show(entry.target as HTMLElement); observer.unobserve(entry.target); } }), { threshold: .05 });
     elements.forEach(el => { if (reduced) show(el); else observer.observe(el); });
     return () => observer.disconnect();
@@ -146,8 +182,14 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
     setPhase(reduced ? 'open' : 'opening');
     if (audio.current) void audio.current.play().then(() => setMusic(true)).catch(() => setStatus('Tap the music button to play your song.'));
   };
+  const safeAudioUrl = wedding.background_music_url && wedding.id === 'preview' && wedding.background_music_url.startsWith('blob:')
+    ? wedding.background_music_url
+    : toSafeHttpUrl(wedding.background_music_url);
   const extraQuestions: RsvpExtraQuestion[] = [];
-  if (['painted-sky', 'ivory-seal'].includes(design.family || '')) extraQuestions.push({ id: 'drinks', label: 'Drink preference', options: (note('drink choices') || 'Wine, Champagne, Non-alcoholic').split(',').map(value => value.trim()).filter(Boolean).slice(0, 10) });
+  const drinkNote = note('drink choices').trim();
+  if (['painted-sky', 'ivory-seal'].includes(design.family || '') && drinkNote.toLowerCase() !== 'none') {
+    extraQuestions.push({ id: 'drinks', label: 'Drink preference', options: (drinkNote || 'Wine, Champagne, Non-alcoholic').split(',').map(value => value.trim()).filter(Boolean).slice(0, 10) });
+  }
   if (design.family === 'ivory-seal' && rows.stay.length) extraQuestions.push({ id: 'stay', label: 'Will you stay overnight?', options: ['Yes', 'No'] });
   if (design.family === 'embroidered-garden' && values.transport.trim()) extraQuestions.push({ id: 'shuttle', label: 'Would you like a seat on the shuttle?', options: ['Yes', 'No'] });
   if (['midnight-seal', 'satin-ribbon'].includes(design.family || '') && (venues.reception.hasContent || rows.timeline.length)) extraQuestions.push({ id: 'late', label: 'Will you stay until the last song?', options: ['Yes', 'I will leave after dinner'] });
@@ -190,6 +232,8 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
     }
     const section = contextNext.section;
     if (node.section && (wedding.is_thank_you_mode && !['welcome', 'story', 'photo', 'closing'].includes(node.section)
+      || wedding.is_save_the_date && ['timeline', 'menu', 'gift', 'travel', 'welcome-event', 'stay', 'story', 'traditions'].includes(node.section)
+      || node.section === 'countdown' && (!validDate || isPast)
       || node.section === 'attire' && !wedding.dress_code || node.section === 'timeline' && !rows.timeline.length
       || node.section === 'menu' && !rows.menu.length || node.section === 'travel' && !values.transport
       || node.section === 'stay' && !rows.stay.length || node.section === 'story' && !wedding.story && !rows.story.length
@@ -219,22 +263,78 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
     if (section === 'attire' && style['--c']) style['--c'] = palette[Number(key.split('-').at(-1)) % Math.max(1, palette.length)] || chosen;
     for (const name of Object.keys(style)) if (typeof style[name] === 'string') style[name] = String(style[name]).replace(/url\(#([^)]*)\)/g, (_, id: string) => `url(#${prefix}${id})`);
     attrs['data-pixaro-node'] = node.uid;
+    const refWidth = viewport.width < 700 ? 390 : 1440;
+    const rx = viewport.width / refWidth;
+    const ry = viewport.height / 1000;
+    const rc = Math.max(rx, ry);
+    const rf = Math.min(rx, ry);
     if (node === tree) {
-      const refWidth = viewport.width < 700 ? 390 : 1440;
-      for (const variable of ['--cw', '--card-w']) if (typeof style[variable] === 'string' && String(style[variable]).endsWith('px')) style[variable] = `${parseFloat(String(style[variable])) * viewport.width / refWidth}px`;
+      for (const variable of ['--cw', '--card-w']) if (typeof style[variable] === 'string' && String(style[variable]).endsWith('px')) style[variable] = `${parseFloat(String(style[variable])) * rx}px`;
       if (wedding.motif_color && wedding.motif_color.toLowerCase() !== design.accent.toLowerCase()) {
         for (const variable of ['--ink', '--c-head', '--wine', '--olive']) style[variable] = wedding.motif_color;
       }
       if (wedding.font_style && wedding.font_style !== design.fontStyle) {
-        const font = FONT_STYLE_OVERRIDES[wedding.font_style]?.['--font-serif'];
+        const font = getWeddingFontVariables(wedding.font_style)['--font-serif'] || FONT_STYLE_OVERRIDES[wedding.font_style]?.['--font-serif'];
         if (font) for (const variable of ['--script', '--names', '--serif', '--titles', '--body', '--fn', '--ft']) style[variable] = font;
       }
     }
     if (/^(?:bj|ps|el|is)(?:\s|$)|\b(?:ti|eg|mn|ic|sb|pl|rg|sg|am)-hero\b/.test(node.className.trim())) style.height = viewport.height;
+    if (/\bti-hero-photo\b/.test(node.className) && (wedding.hero_image || wedding.couple_photo)) {
+      style.backgroundImage = `url("${wedding.hero_image || wedding.couple_photo}")`;
+    }
+    if (/\bbj-cam\b/.test(node.className) && typeof style.transform === 'string') {
+      style.transform = style.transform.replace(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/, (_, x, y) => `translate(${Number(x) * rx}px, ${Number(y) * ry}px)`);
+    }
+    if (/\b(?:rg-fg|el-room)\b/.test(node.className)) {
+      const scaledW = parseFloat(String(style.width || refWidth)) * rc;
+      style.width = `${scaledW}px`;
+      if (style.height) style.height = scalePx(style.height, rc) || style.height;
+      style.left = `${(viewport.width - scaledW) / 2}px`;
+      if (style.top) style.top = scalePx(style.top, rc) || style.top;
+      if (typeof style.transformOrigin === 'string') {
+        style.transformOrigin = style.transformOrigin.replace(/([-\d.]+)px\s+([-\d.]+)px/, (_, x, y) => `${Number(x) * rc}px ${Number(y) * rc}px`);
+      }
+    }
+    if (/\b(?:el-flame|el-warm)\b/.test(node.className)) {
+      if (style.left) style.left = scalePx(style.left, rc) || style.left;
+      if (style.top) style.top = scalePx(style.top, rc) || style.top;
+      if (style.width) style.width = scalePx(style.width, rc) || style.width;
+      if (style.height) style.height = scalePx(style.height, rc) || style.height;
+    }
+    if (/\bel-cord\b/.test(node.className)) {
+      if (style.left) style.left = `${viewport.width / 2}px`;
+      if (style.top) style.top = scalePx(style.top, ry) || style.top;
+    }
+    if (/\bis-card\b/.test(node.className)) {
+      style.width = viewport.width;
+      style.height = viewport.height;
+    }
+    if (node.tag === 'img' && context.ancestors?.some(item => /\bis-door-front\b/.test(item.node.className))) {
+      const imgW = parseFloat(String(style.width || '0')) * rc;
+      const imgH = parseFloat(String(style.height || '0')) * rc;
+      if (imgW) style.width = `${imgW}px`;
+      if (imgH) style.height = `${imgH}px`;
+      const isRightDoor = context.ancestors.some(item => /(?:^|\s)r(?:\s|$)/.test(item.node.className));
+      if (imgW) style.left = `${isRightDoor ? -imgW / 2 : -(imgW - viewport.width) / 2}px`;
+      if (imgH && style.top) style.top = `${-(imgH - viewport.height) / 2}px`;
+    }
+    if (/\bps-oval\b/.test(node.className)) {
+      if (style.width) style.width = scalePx(style.width, rf) || style.width;
+      if (style.height) style.height = scalePx(style.height, rf) || style.height;
+    }
+    if (/\bel-card\b/.test(node.className)) {
+      if (style.width) style.width = scalePx(style.width, rf) || style.width;
+      if (style.height) style.height = scalePx(style.height, rf) || style.height;
+      if (style.left) style.left = scalePx(style.left, rx) || style.left;
+      if (style.top) style.top = scalePx(style.top, ry) || style.top;
+    }
+    if (/\bel-frame\b/.test(node.className) && node.tag === 'svg') {
+      attrs.width = '100%';
+      attrs.height = '100%';
+    }
     if (!section && /hint|tap/.test(node.className)) {
-      const refWidth = viewport.width < 700 ? 390 : 1440;
-      if (typeof style.left === 'string' && style.left.endsWith('px')) style.left = `${parseFloat(style.left) * viewport.width / refWidth}px`;
-      if (typeof style.top === 'string' && style.top.endsWith('px')) style.top = `${parseFloat(style.top) * viewport.height / 1000}px`;
+      if (typeof style.left === 'string' && style.left.endsWith('px')) style.left = `${parseFloat(style.left) * rx}px`;
+      if (typeof style.top === 'string' && style.top.endsWith('px')) style.top = `${parseFloat(style.top) * ry}px`;
     }
     if (/\b(?:[a-z]+-rv|[a-z]+-step|rg-tl-item)\b/.test(node.className)) attrs['data-pixaro-reveal'] = true;
     if (node.portraitFrame) { style['--sel'] = chosen; attrs['data-pixaro-portrait-frame'] = true; }
@@ -247,20 +347,30 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
       else { attrs.role = 'button'; attrs.tabIndex = 0; attrs.onKeyDown = (event: { key: string; preventDefault: () => void }) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } }; }
       if (phase !== 'closed') { attrs.tabIndex = -1; attrs['aria-hidden'] = true; }
     }
-    if (node.section === 'contact') return values.contact ? createElement(node.tag, { ...attrs, key }, <h2 key="heading">Contact</h2>, <p key="contact">{values.contact}</p>) : null;
+    if (node.section === 'contact') {
+      if (!values.contact) return null;
+      const phone = note('public phone');
+      const groupUrl = toSafeHttpUrl(note('guest group'));
+      return createElement(node.tag, { ...attrs, key },
+        <h2 key="heading" style={{ fontFamily: 'var(--titles, inherit)' }}>Contact</h2>,
+        <p key="contact" style={{ fontWeight: 500 }}>{values.contact}</p>,
+        phone && <p key="phone"><a href={`tel:${phone.replace(/[^\d+]/g, '')}`} style={{ color: 'inherit', textDecoration: 'underline' }}>{phone}</a></p>,
+        groupUrl && <p key="group"><a href={groupUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Join our guest group</a></p>,
+      );
+    }
     if (node.slot === 'decoration') return phase === 'open' && !reduced ? <FloatingDecoration key={key} petals={/petal/.test(node.className)} /> : null;
     if (section === 'attire' && /tint|shade|splash/.test(node.className)) return null;
     if (section === 'wishes' && ['input', 'textarea', 'button'].includes(node.tag)) return null;
     if (section === 'wishes' && /\bps-wcloud\b/.test(node.className)) return null;
     if (node.slot === 'language') return null;
     if (node.slot === 'music') {
-      if (!wedding.background_music_enabled || !toSafeHttpUrl(wedding.background_music_url)) return null;
+      if (!wedding.background_music_enabled || !safeAudioUrl) return null;
       return <button key={key} type="button" className={cx(`${node.className} on`)} title={wedding.background_music_title || 'Wedding music'} aria-label={music ? 'Pause music' : 'Play music'} aria-pressed={music} onClick={() => { if (music) { audio.current?.pause(); setMusic(false); } else void audio.current?.play().then(() => setMusic(true)).catch(() => setStatus('Music is unavailable. Please try again.')); }}>{music ? 'Ⅱ' : '♫'}</button>;
     }
     if (node.slot === 'rsvp') return <div key={key} className={`qw-cinematic-reply ${submitted ? 'qw-pixaro-replied' : ''}`} data-pixaro-reply>
       {isExpired ? <p>Replies for this invitation are closed.</p> : <div onSubmitCapture={wedding.id === 'preview' ? event => { event.preventDefault(); event.stopPropagation(); } : undefined}>
         {wedding.id === 'preview' && <p className="qw-preview-note">Sample invitation · replies are not sent.</p>}
-        <RSVPForm weddingId={wedding.id} wedding={{ ...wedding, background_style: 'paper', ...(wedding.id === 'preview' ? { rsvp_search_guest_list: false } : {}) }} extraQuestions={extraQuestions} onSubmitted={() => setSubmitted(true)} />
+        <RSVPForm weddingId={wedding.id} wedding={{ ...wedding, template: 'classic', background_style: 'paper', ...(wedding.id === 'preview' ? { rsvp_search_guest_list: false } : {}) }} extraQuestions={extraQuestions} onSubmitted={() => setSubmitted(true)} />
         {submitted && design.family === 'rose-gate' && <p className="qw-pixaro-rose" role="status">❀ Your rose is growing. Thank you for your reply.</p>}
       </div>}
     </div>;
@@ -269,7 +379,7 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
     if (node.slot === 'attire-portrait') return <div key={key} {...attrs} className={`${cx(node.className)} qw-pixaro-portrait-art`}>{artwork(portraitRole(node, tree), true)}</div>;
     if (node.slot === 'palette' || /\bpl-beads\b/.test(node.className) && !node.children.some(child => typeof child !== 'string' && /pl-bead-x/.test(child.className))) {
       const template = node.children.find((child): child is Element => typeof child !== 'string');
-      return <div key={key} {...attrs} className={`${cx(node.className)} qw-pixaro-palette`}>{palette.map(color => <button key={color} type="button" className={cx(`${template?.className || ''} ${color === chosen ? 'on' : ''}`)} aria-label={color} aria-pressed={color === chosen} style={{ backgroundColor: color, '--c': color } as CSSProperties} onClick={() => setSelected(color)} />)}</div>;
+      return <div key={key} {...attrs} className={`${cx(node.className)} qw-pixaro-palette`}>{palette.map(color => <button key={color} type="button" className={cx(`${template?.className || ''} ${color === chosen ? 'on' : ''}`)} aria-label={formatSwatchLabel(color)} aria-pressed={color === chosen} style={{ backgroundColor: color, '--c': color } as CSSProperties} onClick={() => setSelected(color)} />)}</div>;
     }
     if (node.slot === 'stay-list') return <div {...attrs} key={key}>{rows.stay.map((hotel, i) => <article key={i}><h3>{hotel.title}</h3><p>{hotel.detail}</p>{toSafeHttpUrl(hotel.url) && <a href={toSafeHttpUrl(hotel.url)!} target="_blank" rel="noopener noreferrer">Booking details</a>}</article>)}</div>;
     if (node.slot === 'calendar') {
@@ -279,19 +389,49 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
       const offset = validDate ? (new Date(date.getFullYear(), date.getMonth(), 1).getDay() + (sundayFirst ? 0 : 6)) % 7 : 0;
       const weekdays = node.children.filter(child => typeof child !== 'string' && /^(Mo|Tu|We|Th|Fr|Sa|Su|Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/i.test(textOf(child).trim()));
       const selectedDay = node.children.find((child): child is Element => typeof child !== 'string' && /hday|is-day|special/.test(child.className));
-      return <div key={key} {...attrs} data-cinematic-calendar>{weekdays.map((child, i) => render(child, `${key}-weekday-${i}`, contextNext))}{Array.from({ length: offset }, (_, index) => <span key={`space-${index}`} />)}{Array.from({ length: count }, (_, index) => index + 1).map(day => <a key={day} data-calendar-day={day} className={cx(day === date.getDate() && selectedDay ? selectedDay.className : template?.className || '')} href={calendar?.google} target="_blank" rel="noopener noreferrer" aria-label={`Save ${values.date} to calendar`}>{day === date.getDate() && selectedDay?.children.filter((child): child is Element => typeof child !== 'string' && child.tag === 'svg').map((child, i) => render(child, `${key}-heart-${i}`, contextNext))}<i>{day}</i></a>)}</div>;
+      return <div key={key} {...attrs} data-cinematic-calendar>{weekdays.map((child, i) => render(child, `${key}-weekday-${i}`, contextNext))}{Array.from({ length: offset }, (_, index) => <span key={`space-${index}`} />)}{Array.from({ length: count }, (_, index) => index + 1).map(day => {
+        const isWeddingDay = validDate && day === date.getDate();
+        const inner = <>{isWeddingDay && selectedDay?.children.filter((child): child is Element => typeof child !== 'string' && child.tag === 'svg').map((child, i) => render(child, `${key}-heart-${i}`, contextNext))}<b>{day}</b></>;
+        return isWeddingDay && calendar ? <a key={day} data-calendar-day={day} className={cx(selectedDay ? selectedDay.className : template?.className || '')} href={calendar.google} target="_blank" rel="noopener noreferrer" aria-label={`Save ${values.date} to calendar`}>{inner}</a> : <span key={day} data-calendar-day={day} className={cx(isWeddingDay && selectedDay ? selectedDay.className : template?.className || '')}>{inner}</span>;
+      })}</div>;
     }
     if (node.slot === 'scratch') return <ScratchDate key={key} className={cx(node.className.replace(/\boff\b/, ''))} label="Reveal date" reduced={reduced} />;
     const toggle = () => {
-      const target = /card-in|envbox|gift-env/.test(node.className) ? [...context.ancestors || []].reverse().find(item => /(?:^|\s)(?:ps-card|ps-env|ic-gift|sb-gift)(?:\s|$)/.test(item.node.className))?.key || key : key;
+      const target = /card-in|envbox|gift-env|is-gift|pl-env/.test(node.className) ? [...context.ancestors || []].reverse().find(item => /(?:^|\s)(?:ps-card|ps-env|ic-gift|sb-gift|is-sec|pl-sec)(?:\s|$)/.test(item.node.className))?.key || key : key;
       setActive(previous => ({ ...previous, [target]: !previous[target] }));
     };
-    if (active[key]) attrs.className = cx(`${node.className.replace(/\bs0\b/, '')} on open dev active s2 clink ring`);
+    const siblingTarget = /\b(?:is-gift|is-bank|pl-env|pl-fold)\b/.test(node.className)
+      ? [...context.ancestors || []].reverse().find(item => /(?:^|\s)(?:is-sec|pl-sec)(?:\s|$)/.test(item.node.className))?.key
+      : undefined;
+    if (active[key] || (siblingTarget && active[siblingTarget])) {
+      attrs.className = cx(`${node.className.replace(/\bs0\b/, '')} on open dev active s2 clink ring`);
+    }
+    if (/\b(?:mn-pc|ic-pc)\b/.test(node.className)) {
+      const cards = context.ancestors?.at(-1)?.node.children.filter((child): child is Element => typeof child !== 'string' && /\b(?:mn-pc|ic-pc)\b/.test(child.className)) || [];
+      const cardIndex = cards.findIndex(child => child.uid === node.uid);
+      if (cards.length > 1 && cardIndex >= 0) {
+        const slotIndex = (cardIndex + deckOffset) % cards.length;
+        const deckTransforms = [
+          { transform: 'translate(0px, 12px) rotate(1.5deg) scale(0.92)', zIndex: '8' },
+          { transform: 'translate(0px, 6px) rotate(5deg) scale(0.96)', zIndex: '9' },
+          { transform: 'translate(0px, 0px) rotate(-4deg) scale(1)', zIndex: '10' },
+        ];
+        const pose = deckTransforms[slotIndex % deckTransforms.length];
+        style.transform = pose.transform;
+        style.zIndex = pose.zIndex;
+        style.cursor = 'pointer';
+        attrs.onClick = () => setDeckOffset(prev => (prev + 1) % cards.length);
+        attrs.role = 'button';
+        attrs.tabIndex = 0;
+        attrs.onKeyDown = (event: { key: string; preventDefault: () => void }) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setDeckOffset(prev => (prev + 1) % cards.length); } };
+      }
+    }
     const label = textOf(node).trim();
+    const matchLabel = `${label} ${node.attrs['aria-label'] || ''}`.trim();
     if (node.tag === 'button' && node.action !== 'open') {
       attrs.type = 'button';
       if (/copy/i.test(label)) { attrs.onClick = () => { const row = context.ancestors?.at(-1)?.node; const field = row?.children.find((child): child is Element => typeof child !== 'string' && Boolean(child.binding)); void copyToClipboard(field?.binding ? values[field.binding] || '' : values.account).then(ok => setStatus(ok ? 'Copied' : 'Could not copy. Please select the details.')); }; }
-      else if (/env|gift|card-in|charm|pol\b|shot\b|trad-c|faq-q|bead|glasses/.test(node.className)) { attrs.onClick = toggle; attrs['aria-pressed'] = Boolean(active[key]); }
+      else if (/env|gift|card-in|charm|pol\b|shot\b|trad-c|faq-q|bead|glasses/.test(node.className)) { attrs.onClick = toggle; attrs['aria-pressed'] = Boolean(active[key] || (siblingTarget && active[siblingTarget])); }
       else if (!attrs.onClick) attrs.onClick = toggle;
       if (section === 'story' && /Previous|Next/i.test(label || node.attrs['aria-label'] || '')) attrs.onClick = () => setMemory(value => (value + (/Previous/i.test(label || node.attrs['aria-label']) ? -1 : 1) + Math.max(1, gallery.length)) % Math.max(1, gallery.length));
       if (/\bpl-charm\b/.test(node.className)) {
@@ -310,7 +450,7 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
     else if (node.tag === 'a') {
       const venueCalendar = venue?.time ? buildSmartCalendarLinks({ ...wedding, venue_name: venue.name, venue_address: venue.address, wedding_time: venue.time }) : null;
       const welcomeLocation = section === 'welcome-event' ? [values.welcomeVenue, values.welcomeAddress].filter(Boolean).join(', ') : '';
-      const href = /calendar|save the date|save the day|tap the heart/i.test(label) ? venue ? venueCalendar?.google : calendar?.google : /map|direction/i.test(label) ? design.family === 'rose-gate' && tab === 2 ? toSafeHttpUrl(rows.stay[0]?.url) : venue?.directions || (welcomeLocation ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(welcomeLocation)}` : null) : context.row?.url ? toSafeHttpUrl(context.row.url) : null;
+      const href = /calendar|save the date|save the day|tap the heart|tap the wreath/i.test(matchLabel) ? venue ? venueCalendar?.google : calendar?.google : /map|direction/i.test(matchLabel) ? design.family === 'rose-gate' && tab === 2 ? toSafeHttpUrl(rows.stay[0]?.url) : venue?.directions || (welcomeLocation ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(welcomeLocation)}` : null) : context.row?.url ? toSafeHttpUrl(context.row.url) : null;
       if (!href) return null;
       attrs.href = href; attrs.target = '_blank'; attrs.rel = 'noopener noreferrer';
     }
@@ -340,7 +480,7 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
       const milestone = rows.story[memory % Math.max(1, rows.story.length)];
       if (node.tag === 'h3' || /caption|pol-cap/.test(node.className)) children = [milestone?.title || 'Our story'];
       else if (/^\d{4}$/.test(textOf(node).trim())) children = [milestone?.year || ''];
-      else if (node.tag === 'p' && !/label|kicker|eyebrow|date/.test(node.className)) children = [milestone?.detail || values.story];
+      else if (node.tag === 'p' && !/label|kicker|eyebrow|date|hint/.test(node.className)) children = [milestone?.detail || values.story];
     }
     if (context.tradition && ['b', 'em'].includes(node.tag)) children = [node.tag === 'b' ? context.tradition.title : context.tradition.detail];
     if (design.family === 'rose-gate' && section === 'venue') {
@@ -349,14 +489,16 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
       if (/\brg-card-time\b/.test(node.className)) children = [tab === 2 ? '' : tabVenue.time];
     }
     if (design.family === 'pearl-lace' && section === 'story' && !context.row) {
-      if (node.tag === 'h3') children = [rows.story[memory % Math.max(1, rows.story.length)]?.title || 'Our story'];
-      if (node.tag === 'p') children = [rows.story[memory % Math.max(1, rows.story.length)]?.detail || values.story];
+      const milestone = rows.story[memory % Math.max(1, rows.story.length)];
+      if (node.tag === 'h3') children = [milestone?.title || 'Our story'];
+      else if (/\bpl-br-year\b/.test(node.className)) children = [milestone?.year || ''];
+      else if (/\bpl-body-t\b/.test(node.className)) children = [milestone?.detail || values.story];
     }
     if (section === 'faq' && /\bpl-faq\b|\brg-qa\b/.test(node.className)) children = [<div key="faq" className="qw-pixaro-faq">{faq.map((item, i) => <details key={i}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>];
     if (section === 'wishes' && !hasSlot(node, 'wishes') && /\bps-panel-in\b|\brg-paper\b/.test(node.className)) children.push(<div key="wishes" className={`qw-pixaro-wish ${wishSent ? 'qw-pixaro-wish-sent' : ''}`}><GuestBook weddingId={wedding.id} wedding={{ ...wedding, template: 'classic', background_style: 'paper' }} onEntryCreated={() => setWishSent(true)} /></div>);
     if (/\bps-env\b/.test(node.className) && active[key]) children.push(<div key="letter" className="qw-pixaro-letter"><h2>{names}</h2><p>{values.welcome}</p><p>{values.date}</p></div>);
     if (node.section === 'attire' && !hasSlot(node, 'attire-portrait') && !hasSlot(node, 'attire-lineup')) children.push(<div key="live-attire">{artwork('guests')}</div>);
-    if (node.section === 'gift' && hasExtraGifts) children.push(<GiftSection key="other-gifts" id="gift-options" wedding={{ ...wedding, gift_account_number: '', gift_bank: '', gift_account_name: '' }} />);
+    if (node.section === 'gift' && hasExtraGifts) children.push(<GiftSection key="other-gifts" id="gift-options" wedding={{ ...wedding, template: 'classic', background_style: 'paper', gift_account_number: '', gift_bank: '', gift_account_name: '' }} />);
     if (node.tag === 'video') return <video {...attrs} key={key} ref={video} src={node.attrs.src} poster={node.attrs.poster} muted playsInline preload="metadata" onEnded={() => setPhase('open')} onError={() => { if (phase === 'opening') setPhase('open'); }} />;
     if (node.tag === 'img') {
       if (node.photo && wedding.is_thank_you_mode && wedding.show_photos_in_thank_you_mode === false) return null;
@@ -373,15 +515,15 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
     <h1 className="qw-cinematic-sr">{names}</h1>
     {tree && styled && <div id="details">{render(tree)}</div>}
     {design.format === 'save-the-date' && phase === 'open' && <div className="qw-pixaro-announcement-actions"><InvitationContentSections wedding={wedding} gallery={gallery} designId={design.id} />{!wedding.is_thank_you_mode && <a href={calendar?.google} target="_blank" rel="noopener noreferrer">Save to calendar</a>}{wedding.contact_person && <p>{wedding.contact_person}</p>}</div>}
-    {wedding.background_music_enabled && toSafeHttpUrl(wedding.background_music_url) && <audio ref={audio} src={wedding.background_music_url} loop preload="none" />}
+    {wedding.background_music_enabled && safeAudioUrl && <audio ref={audio} src={safeAudioUrl} loop preload="none" />}
     <p className="qw-cinematic-sr" role="status">{status}</p>
   </div>;
 }
 
 const dualVenueFamilies = new Set(['bordeaux-jewel', 'midnight-seal', 'ivory-chateau', 'satin-ribbon', 'something-blue', 'pearl-lace', 'painted-sky', 'rose-gate']);
 function isVenuePhoto(node: Element, context: Context): boolean {
-  // Borders, botanical sprigs and interactive chapel/toast objects remain decorative artwork.
-  if (/\b(?:sg-frame-img|rg-sprig|pl-cp-l|pl-cp-r)\b/.test(node.className)) return false;
+  // Borders, botanical sprigs, watercolor illustrations and interactive chapel/toast objects remain decorative artwork.
+  if (/\b(?:sg-frame-img|rg-sprig|rg-art|pl-cp-l|pl-cp-r|ti-illus|ti-orn|ti-art|eg-art|sg-art|mn-art|ic-art|sb-art|pl-obj|bj-art|ps-art)\b/.test(node.className)) return false;
   if (context.ancestors?.some(item => /\bpl-ven-obj\b/.test(item.node.className))) return false;
   return true;
 }

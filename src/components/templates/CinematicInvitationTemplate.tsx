@@ -16,6 +16,7 @@ import { copyToClipboard } from '@/lib/client-clipboard';
 import { toSafeHttpUrl } from '@/lib/url-safety';
 import type { TemplateProps } from '@/types/wedding';
 import { formatWeddingDate, useCountdown } from './shared';
+import { getWeddingFontVariables } from './TemplateRenderer';
 import { FONT_STYLE_OVERRIDES } from '@/components/WeddingFontProvider';
 import './CinematicReference.css';
 import './CinematicInvitation.css';
@@ -63,7 +64,10 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
   const [translations, setTranslations] = useState<Record<string, string>>({});
   const mobileEmerald = design.slug === 'emerald-lace' && viewport.width < 700;
   const sceneId = mobileEmerald ? 'emerald-lace-mobile' : design.slug;
-  const locale = language === 'en' ? 'en-GB' : language;
+  const locale = language === 'fr' ? 'fr-FR' : language === 'it' ? 'it-IT' : language === 'es' ? 'es-ES' : 'en-GB';
+  const safeAudioUrl = wedding.background_music_url && wedding.id === 'preview' && wedding.background_music_url.startsWith('blob:')
+    ? wedding.background_music_url
+    : toSafeHttpUrl(wedding.background_music_url);
   const faq = useMemo(() => parseFAQItems(wedding.faq_items), [wedding.faq_items]);
   const note = (name: string) => faq.find(item => item.question.trim().toLowerCase() === name)?.answer || '';
   const questions = faq.filter(item => !reservedNotes.test(item.question.trim()) && !isVenueStorageNote(item.question) && !isInvitationContentNote(item.question));
@@ -110,6 +114,16 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
   const later = useCallback((fn: () => void, delay: number) => { timers.current.push(setTimeout(fn, delay)); }, []);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   useEffect(() => { if (wedding.is_thank_you_mode) setPhase('open'); }, [wedding.is_thank_you_mode]);
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin === window.location.origin && event.data?.type === 'REPLAY_ENTRANCE') {
+        setLit(0);
+        setPhase(wedding.is_thank_you_mode ? 'open' : 'closed');
+      }
+    };
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [wedding.is_thank_you_mode]);
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setReduced(media.matches);
@@ -242,11 +256,12 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
     }
     if (['ti-lang', 'am-lang', 'el-lang'].some(name => hasClass(node, name))) {
       const other = design.slug === 'wisteria' ? 'fr' : design.slug === 'amalfi' ? 'it' : 'es';
-      return <div key={path} className={classes(node, design.slug === 'emerald-lace' && phase === 'open' ? 'on' : '')} role="group" aria-label="Language">{['en', other].map(lang => <button key={lang} type="button" aria-pressed={language === lang} className={language === lang ? design.slug === 'emerald-lace' ? 'sel' : 'on' : ''} onClick={() => setLanguage(lang)}>{lang.toUpperCase()}</button>)}</div>;
+      const extraClass = phase === 'open' ? (design.slug === 'emerald-lace' ? 'on' : design.slug === 'amalfi' ? 'is-shown' : '') : '';
+      return <div key={path} className={classes(node, extraClass)} role="group" aria-label="Language">{['en', other].map(lang => <button key={lang} type="button" aria-pressed={language === lang} className={language === lang ? design.slug === 'emerald-lace' ? 'sel' : 'on' : ''} onClick={() => setLanguage(lang)}>{lang.toUpperCase()}</button>)}</div>;
     }
     if (['ti-music', 'am-music', 'el-music'].some(name => hasClass(node, name))) {
-      if (!wedding.background_music_enabled || !toSafeHttpUrl(wedding.background_music_url)) return null;
-      return <button key={path} type="button" className={classes(node, phase === 'open' ? `on is-visible ${music ? 'is-on' : ''}` : '')} title={wedding.background_music_title || 'Wedding music'} aria-label={music ? 'Pause music' : 'Play music'} aria-pressed={music} onClick={() => { if (music) { audioRef.current?.pause(); setMusic(false); } else void playMusic(); }}>{music ? <Music2 size={20} /> : <VolumeX size={20} />}</button>;
+      if (!wedding.background_music_enabled || !safeAudioUrl) return null;
+      return <button key={path} type="button" className={classes(node, phase === 'open' ? `on is-visible is-shown ${music ? 'is-on' : ''}` : '')} title={wedding.background_music_title || 'Wedding music'} aria-label={music ? 'Pause music' : 'Play music'} aria-pressed={music} onClick={() => { if (music) { audioRef.current?.pause(); setMusic(false); } else void playMusic(); }}>{music ? <Music2 size={20} /> : <VolumeX size={20} />}</button>;
     }
     if (node.tag === 'form') return <div key={path} className="qw-cinematic-reply">{isExpired ? <p>Replies for this invitation are closed.</p> : wedding.id === 'preview' ? <><p className="qw-preview-note">Sample invitation · replies are not sent.</p><div onSubmitCapture={event => { event.preventDefault(); event.stopPropagation(); }}><RSVPForm weddingId="preview" wedding={{ ...wedding, background_style: 'paper', rsvp_search_guest_list: false }} /></div></> : <RSVPForm weddingId={wedding.id} wedding={{ ...wedding, background_style: 'paper' }} />}</div>;
     if (hasClass(node, 'ti-cal') || hasClass(node, 'es-cal')) return <div key={path} style={{ width: '100%' }}>{monthCalendar()}</div>;
@@ -309,7 +324,7 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
         else style['--ink'] = wedding.motif_color;
       }
       if (wedding.font_style && wedding.font_style !== design.fontStyle) {
-        const font = FONT_STYLE_OVERRIDES[wedding.font_style]?.['--font-serif'];
+        const font = getWeddingFontVariables(wedding.font_style)['--font-serif'] || FONT_STYLE_OVERRIDES[wedding.font_style]?.['--font-serif'];
         if (font) { style['--script'] = font; style['--names'] = font; style['--serif'] = font; style['--titles'] = font; style['--body'] = font; }
       }
       attrs.lang = language;
@@ -394,6 +409,11 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
         const middle = node.children.find(child => typeof child !== 'string' && ['i', 'span'].includes(child.tag));
         children = [binding === 'monogram' ? values.brideInitial : values.bride, middle ? renderNode(middle, `${path}-amp`) : ' & ', binding === 'monogram' ? values.groomInitial : values.groom];
       } else children = [context.venue && ['venue', 'receptionVenue'].includes(binding) ? context.venue.name : context.venue && ['address', 'receptionAddress', 'destination'].includes(binding) ? context.venue.address : context.venue && ['time', 'receptionTime'].includes(binding) ? context.venue.time : context.venue && binding === 'dateTime' ? [values.fullDate, context.venue.time].filter(Boolean).join(' · ') : values[binding] || ''];
+    } else if (section === 'venue' && context.venue && venues.available.length > 1) {
+      const rawText = textOf(node).trim();
+      if (/^(The celebration will take place at|Ceremony|Where we celebrate)$/i.test(rawText) && node.children.every(c => typeof c === 'string')) {
+        children = [context.venue.label];
+      }
     }
     if (context.text?.[node.uid] !== undefined) children = [context.text[node.uid]];
     if (section === 'venue' && design.slug === 'wisteria' && context.venue?.photos.length) children.push(<div key={`${path}-venue-photos`} className="qw-venue-photos" style={{ maxWidth: '24rem', margin: '1.5rem auto' }}>{context.venue.photos.map((src, index) => <SafeWeddingImage key={index} src={src} alt={`${context.venue?.label} venue`} loading="lazy" style={{ width: '100%', maxHeight: '22rem', objectFit: 'cover', borderRadius: '.75rem', marginTop: '.75rem' }} />)}</div>);
@@ -414,12 +434,12 @@ export default function CinematicInvitationTemplate({ wedding, gallery, isExpire
     return section === 'closing' ? <Fragment key={path}><InvitationContentSections wedding={wedding} gallery={photos} designId={design.id} />{element}</Fragment> : element;
   }
 
-  return <div ref={rootRef} data-cinematic-invitation={design.slug} data-cinematic-phase={phase} className="qw-cinematic" style={{ '--primary': design.accent, '--color-primary': design.accent, '--qw-paper': design.paper } as CSSProperties}>
+  return <div ref={rootRef} data-cinematic-invitation={design.slug} data-cinematic-phase={phase} className="qw-cinematic" style={{ '--primary': wedding.motif_color || design.accent, '--color-primary': wedding.motif_color || design.accent, '--qw-paper': design.paper } as CSSProperties}>
     {!tree && <div className="qw-cinematic-loading" role="status">{loadError ? <><p>The invitation could not load.</p><button type="button" onClick={() => setRetry(value => value + 1)}>Try again</button></> : <p>Preparing your invitation…</p>}</div>}
     {tree && renderNode(tree)}
     {design.slug === 'amalfi' && <h1 className="qw-cinematic-sr">{names}</h1>}
     {tree && design.slug === 'wisteria' && phase !== 'closed' && !reduced && <Butterflies />}
-    {wedding.background_music_enabled && toSafeHttpUrl(wedding.background_music_url) && <audio ref={audioRef} src={wedding.background_music_url} loop preload="none" />}
+    {wedding.background_music_enabled && safeAudioUrl && <audio ref={audioRef} src={safeAudioUrl} loop preload="none" />}
     <p className="qw-cinematic-sr" role="status">{copied || musicError}</p>
   </div>;
 }

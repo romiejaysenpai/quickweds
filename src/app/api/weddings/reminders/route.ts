@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
         }
 
         const wedding = access.wedding;
-        const isAdmin = isKnownAdminEmail(user.email);
+        const isAdmin = Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email));
 
         const guests: Array<any> = [];
         for(let offset=0;offset<=5000;offset+=1000){

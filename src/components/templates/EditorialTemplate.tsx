@@ -171,7 +171,7 @@ export default function EditorialTemplate({ wedding, gallery, isExpired }: Templ
                         initial={{ scale: 1.1, filter: 'blur(20px)' }}
                         animate={{ scale: 1, filter: 'blur(0px)' }}
                         transition={{ duration: 1.5 }}
-                        className="absolute inset-0 -z-10"
+                        className="absolute inset-0 z-0"
                     >
                         <WeddingHeroVisual
                             wedding={wedding}

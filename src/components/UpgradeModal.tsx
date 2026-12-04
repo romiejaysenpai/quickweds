@@ -16,6 +16,10 @@ export interface UpgradeModalProps {
     description?: string;
     featureHighlight?: string;
     features?: string[];
+    secondaryAction?: {
+        label: string;
+        onClick: () => void;
+    };
 }
 
 const DEFAULT_PLANNER_FEATURES = [
@@ -42,6 +46,7 @@ export default function UpgradeModal({
     description,
     featureHighlight,
     features,
+    secondaryAction,
 }: UpgradeModalProps) {
     const iosAppShell = useSyncExternalStore(subscribeNoop, isIosAppShell, () => false);
 
@@ -158,6 +163,15 @@ export default function UpgradeModal({
                             className="w-full justify-center py-3.5 text-sm sm:text-base shadow-xl"
                             label={isAccount ? 'Unlock Account Pro for ₱850' : 'Unlock Planner Pro for ₱850'}
                         />
+                    )}
+                    {secondaryAction && (
+                        <button
+                            type="button"
+                            onClick={secondaryAction.onClick}
+                            className="w-full rounded-xl border border-border bg-neutral/60 px-4 py-3 text-xs sm:text-sm font-bold text-foreground hover:bg-neutral transition-colors"
+                        >
+                            {secondaryAction.label}
+                        </button>
                     )}
                     <button
                         type="button"

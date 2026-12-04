@@ -240,7 +240,7 @@ export async function GET(req: NextRequest) {
 
         if (wedding.user_id === user.id || isAdmin) {
             accessRole = 'owner';
-        } else if (user.email) {
+        } else if (user.email_confirmed_at && user.email) {
             const { data: collaborator } = await db
                 .from('wedding_collaborators')
                 .select('status, role')
@@ -270,55 +270,58 @@ export async function GET(req: NextRequest) {
             })();
 
         const profileUserId = wedding.user_id || user.id;
-        const accountProfile = await safePlannerMaybeSingle(
-            db
-                .from('user_app_profiles')
-                .select('is_pro, plan_type, payment_status')
-                .eq('user_id', profileUserId)
-                .maybeSingle(),
-            'account profile'
-        );
+        // These reads depend on access above, but not on each other's results.
+        const [accountProfile, entourageInvitationsForAccess, plannerLists, planUsage] = await Promise.all([
+            safePlannerMaybeSingle(
+                db
+                    .from('user_app_profiles')
+                    .select('is_pro, plan_type, payment_status')
+                    .eq('user_id', profileUserId)
+                    .maybeSingle(),
+                'account profile'
+            ),
 
-        const entourageInvitationsForAccess = accessRole === 'owner' || accessRole === 'partner'
-            ? await (async () => {
-                const fullResult = await db
-                    .from('entourage_invitations')
-                    .select('id, wedding_id, member_key, name, email, role, message, template_key, card_theme, proposal_title, proposal_hero_image_url, response_details, status, sent_at, responded_at, created_at, updated_at')
-                    .eq('wedding_id', resolvedWeddingId)
-                    .order('created_at', { ascending: false })
-                    .limit(500);
-                if (!fullResult.error) return fullResult.data || [];
-                if (isSchemaMissingError(fullResult.error)) {
-                    return safePlannerList(
-                        db
-                            .from('entourage_invitations')
-                            .select('id, wedding_id, member_key, name, email, role, message, template_key, status, sent_at, responded_at, created_at, updated_at')
-                            .eq('wedding_id', resolvedWeddingId)
-                            .order('created_at', { ascending: false })
-                            .limit(500),
-                        'entourage invitations'
-                    );
-                }
-                throw fullResult.error;
-            })()
-            : [];
+            accessRole === 'owner' || accessRole === 'partner'
+                ? (async () => {
+                    const fullResult = await db
+                        .from('entourage_invitations')
+                        .select('id, wedding_id, member_key, name, email, role, message, template_key, card_theme, proposal_title, proposal_hero_image_url, response_details, status, sent_at, responded_at, created_at, updated_at')
+                        .eq('wedding_id', resolvedWeddingId)
+                        .order('created_at', { ascending: false })
+                        .limit(500);
+                    if (!fullResult.error) return fullResult.data || [];
+                    if (isSchemaMissingError(fullResult.error)) {
+                        return safePlannerList(
+                            db
+                                .from('entourage_invitations')
+                                .select('id, wedding_id, member_key, name, email, role, message, template_key, status, sent_at, responded_at, created_at, updated_at')
+                                .eq('wedding_id', resolvedWeddingId)
+                                .order('created_at', { ascending: false })
+                                .limit(500),
+                            'entourage invitations'
+                        );
+                    }
+                    throw fullResult.error;
+                })()
+                : [],
 
-        const [tasks, budgets, vendors, events, foodDrinks, googleCalendarConnection, honeymoonItems, rsvps] = await Promise.all([
-            safePlannerList(db.from('planner_tasks').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'checklist tasks'),
-            safePlannerList(db.from('planner_budgets').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'budgets'),
-            safePlannerList(db.from('planner_vendors').select('*').eq('wedding_id', resolvedWeddingId).limit(1000), 'vendors'),
-            safePlannerList(db.from('planner_events').select('*').eq('wedding_id', resolvedWeddingId).order('starts_at', { ascending: true }).limit(1000), 'calendar events'),
-            safePlannerList(db.from('planner_food_drinks').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'food and drinks'),
-            safePlannerMaybeSingle(db.from('planner_google_calendar_connections').select('connected_at, last_synced_at, google_calendar_id, revoked_at').eq('wedding_id', resolvedWeddingId).eq('user_id', user.id).is('revoked_at', null).maybeSingle(), 'Google calendar connection'),
-            safePlannerList(db.from('planner_honeymoon_items').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'honeymoon items'),
-            safePlannerList(db.from('rsvps').select('num_guests, rsvp_status, attendance').eq('wedding_id', resolvedWeddingId).limit(5000), 'RSVPs'),
+            Promise.all([
+                safePlannerList(db.from('planner_tasks').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'checklist tasks'),
+                safePlannerList(db.from('planner_budgets').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'budgets'),
+                safePlannerList(db.from('planner_vendors').select('*').eq('wedding_id', resolvedWeddingId).limit(1000), 'vendors'),
+                safePlannerList(db.from('planner_events').select('*').eq('wedding_id', resolvedWeddingId).order('starts_at', { ascending: true }).limit(1000), 'calendar events'),
+                safePlannerList(db.from('planner_food_drinks').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'food and drinks'),
+                safePlannerMaybeSingle(db.from('planner_google_calendar_connections').select('connected_at, last_synced_at, google_calendar_id, revoked_at').eq('wedding_id', resolvedWeddingId).eq('user_id', user.id).is('revoked_at', null).maybeSingle(), 'Google calendar connection'),
+                safePlannerList(db.from('planner_honeymoon_items').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'honeymoon items'),
+                safePlannerList(db.from('rsvps').select('num_guests, rsvp_status, attendance').eq('wedding_id', resolvedWeddingId).limit(5000), 'RSVPs'),
+            ]),
+            getPlannerUsage(db, resolvedWeddingId),
         ]);
+        const [tasks, budgets, vendors, events, foodDrinks, googleCalendarConnection, honeymoonItems, rsvps] = plannerLists;
 
         const confirmedGuests = rsvps
             .filter((rsvp: any) => rsvp.rsvp_status === 'confirmed' || rsvp.rsvp_status === 'confirmed_manual' || rsvp.attendance === 'Yes')
             .reduce((count: number, rsvp: any) => count + (rsvp.num_guests || 1), 0);
-
-        const planUsage = await getPlannerUsage(db, resolvedWeddingId);
 
         return NextResponse.json({
             accessRole,

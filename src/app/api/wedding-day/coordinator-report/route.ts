@@ -55,7 +55,7 @@ export async function GET(req: NextRequest) {
             budgets,
             events
         ] = await Promise.all([
-            db.from('wedding_day_settings').select('emergency_contacts, coordinator_notes, checkin_enabled, photo_upload_enabled').eq('wedding_id', resolvedWeddingId).maybeSingle(),
+            db.from('wedding_day_settings').select('emergency_contacts, coordinator_notes, check_in_enabled, photo_upload_enabled').eq('wedding_id', resolvedWeddingId).maybeSingle(),
             safeQueryList(
                 db
                     .from('rsvps')

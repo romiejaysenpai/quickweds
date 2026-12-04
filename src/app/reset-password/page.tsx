@@ -62,13 +62,6 @@ export default function ResetPasswordPage() {
                 : null;
 
             if (code) {
-                const { session: preExistingSession } = await getSafeSupabaseSession();
-                if (!active) return;
-                if (preExistingSession) {
-                    setRecoveryState('ready');
-                    return;
-                }
-
                 const { error: exchangeError } = await exchangeRecoveryCodeOnce(code);
                 if (!active) return;
                 if (exchangeError) {

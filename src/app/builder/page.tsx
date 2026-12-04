@@ -6,8 +6,8 @@ import { Suspense } from 'react';
 export default function BuilderPage() {
     return (
         <WeddingFontProvider>
-        <div className="mobile-safe-screen mobile-safe-px mobile-safe-bottom py-6 sm:py-12 flex flex-col items-center bg-neutral">
-            <div className="text-center mb-8 sm:mb-12 animate-in fade-in slide-in-from-top-4 duration-1000 px-2 sm:px-6">
+        <div className="qw-builder-page mobile-safe-screen mobile-safe-bottom py-4 sm:py-10 flex flex-col items-center bg-neutral">
+            <div className="text-center mb-5 sm:mb-8 animate-in fade-in slide-in-from-top-4 duration-1000 px-2 sm:px-6">
                 <div className="flex justify-center mb-4 sm:mb-6">
                     <Link href="/">
                         <img src="/logo.png" alt="QuickWeds Logo" className="h-16 sm:h-24 w-auto object-contain hover:scale-105 transition-transform" />

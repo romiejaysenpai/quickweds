@@ -31,7 +31,7 @@ export async function hydratePhotoUrls<
     const chunk = validPaths.slice(i, i + SIGNED_URL_BATCH_SIZE);
     const { data, error } = await db.storage
       .from("quickweds-guest-photos")
-      .createSignedUrls(chunk, 300);
+      .createSignedUrls(chunk, 3600);
     if (error) throw error;
     for (const item of data || []) {
       if (item.error || !item.signedUrl) {

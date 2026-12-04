@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { CINEMATIC_INVITATIONS } from '@/lib/cinematic-invitations';
 import CinematicInvitationDemo from '@/components/templates/CinematicInvitationDemo';
 
-export const metadata: Metadata = { title: 'Cinematic Invitation Preview | QuickWeds', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'Cinematic Invitation Preview', robots: { index: false, follow: false } };
 export function generateStaticParams() { return CINEMATIC_INVITATIONS.map(design => ({ design: design.slug })); }
 export default async function CinematicPreview({ params }: { params: Promise<{ design: string }> }) {
   const { design } = await params;

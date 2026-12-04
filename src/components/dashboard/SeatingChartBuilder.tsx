@@ -231,6 +231,7 @@ export default function SeatingChartBuilder({
     const lastTableDragPositionRef = useRef<Pick<Table, 'position_x' | 'position_y'> | null>(null);
     const lastObjectDragPositionRef = useRef<Pick<VenueObject, 'x' | 'y'> | null>(null);
     const hasLoadedSeatingDataRef = useRef(false);
+    const loadGenerationRef = useRef(0);
     const [loading, setLoading] = useState(true);
     const [guests, setGuests] = useState<EnhancedRSVP[]>([]);
     const [tables, setTables] = useState<Table[]>([]);
@@ -317,6 +318,7 @@ export default function SeatingChartBuilder({
     }, []);
 
     const loadData = useCallback(async (showSpinner = true) => {
+        const generation = ++loadGenerationRef.current;
         if (showSpinner || !hasLoadedSeatingDataRef.current) setLoading(true);
         try {
             const [guestsRes, tablesRes, assignmentsRes, layoutRes] = await Promise.all([
@@ -331,6 +333,7 @@ export default function SeatingChartBuilder({
                 supabase.from('seating_layouts').select('*').eq('wedding_id', weddingId).maybeSingle(),
             ]);
 
+            if (generation !== loadGenerationRef.current) return;
             if (guestsRes.error) throw guestsRes.error;
             if (tablesRes.error) throw tablesRes.error;
             if (assignmentsRes.error) throw assignmentsRes.error;
@@ -364,14 +367,15 @@ export default function SeatingChartBuilder({
             setAssignments((assignmentsRes.data || []) as Assignment[]);
             hasLoadedSeatingDataRef.current = true;
         } catch (err) {
-            console.error('Error loading seating data:', err);
+            if (generation === loadGenerationRef.current) console.error('Error loading seating data:', err);
         } finally {
-            if (showSpinner || !hasLoadedSeatingDataRef.current) setLoading(false);
+            if (generation === loadGenerationRef.current && (showSpinner || !hasLoadedSeatingDataRef.current)) setLoading(false);
         }
     }, [spreadDefaultPositions, weddingId]);
 
     useEffect(() => {
-        void loadData();
+        void loadData(!hasLoadedSeatingDataRef.current);
+        return () => { loadGenerationRef.current += 1; };
     }, [loadData]);
 
     useEffect(() => {

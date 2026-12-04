@@ -13,6 +13,7 @@ import {
 import { calculateReviewStats } from '@/lib/reviews';
 import { getServerApprovedReviews } from '@/lib/reviews-server';
 import HomeClient from './HomeClient';
+import HomeTemplateShowcase from '@/components/HomeTemplateShowcase';
 
 export const revalidate = 300;
 
@@ -171,7 +172,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(landingStructuredData) }} />
-      <HomeClient initialReviews={reviews} />
+      <HomeClient initialReviews={reviews} templateShowcase={<HomeTemplateShowcase />} />
     </>
   );
 }

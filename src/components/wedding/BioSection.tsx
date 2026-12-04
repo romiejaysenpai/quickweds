@@ -25,17 +25,6 @@ function getStoryHeading(mood: string) {
 export default function BioSection({ wedding, id, hideStory = false, hideQuote = false }: BioSectionProps) {
     const { registerSection, unregisterSection } = useSectionActions();
 
-    useEffect(() => {
-        registerSection(id, 'Bio');
-        return () => unregisterSection(id);
-    }, [id, registerSection, unregisterSection]);
-
-    const template = wedding.template || 'classic';
-    const motifColor = wedding.motif_color || '#D16C78';
-    const visual = getTemplateVisualProfile(template, motifColor, false, wedding.card_style);
-    const titleStyle = getSectionTitleStyle(wedding, visual.headingClass);
-    const { isSharp, isDark, isVintage } = visual;
-
     const primaryPhoto = wedding.couple_photo?.trim() || wedding.hero_image?.trim() || '';
     const secondaryInsetPhoto =
         wedding.couple_photo?.trim() &&
@@ -44,9 +33,24 @@ export default function BioSection({ wedding, id, hideStory = false, hideQuote =
             ? wedding.hero_image.trim()
             : '';
 
-    const storyText =
-        wedding.story?.trim() ||
-        'They say when you know, you know. For us, every moment since we met has been a quiet step toward this day.';
+    const storyText = !hideStory ? (wedding.story?.trim() || '') : '';
+    const quoteText = !hideQuote ? (wedding.quote?.trim() || '') : '';
+    const hasBioContent = Boolean(storyText || quoteText || primaryPhoto);
+
+    useEffect(() => {
+        if (!hasBioContent) return;
+        registerSection(id, 'Bio');
+        return () => unregisterSection(id);
+    }, [hasBioContent, id, registerSection, unregisterSection]);
+
+    if (!hasBioContent) return null;
+
+    const template = wedding.template || 'classic';
+    const motifColor = wedding.motif_color || '#D16C78';
+    const visual = getTemplateVisualProfile(template, motifColor, false, wedding.card_style);
+    const titleStyle = getSectionTitleStyle(wedding, visual.headingClass);
+    const { isSharp, isDark, isVintage } = visual;
+
     const useDropCap = storyText.length > 90;
 
     const imageStyle = `aspect-[4/5] ${visual.imageFrameClass} ${isVintage ? 'sepia-[0.12]' : ''}`;
@@ -121,7 +125,7 @@ export default function BioSection({ wedding, id, hideStory = false, hideQuote =
                         {getStoryHeading(visual.mood)}
                     </h2>
                     <div data-wedding-divider="true" className={`mx-auto mb-8 md:mx-0 ${visual.dividerClass}`} />
-                    {!hideStory && (
+                    {storyText && (
                         <div className="mb-8 max-w-prose md:mb-10">
                             <p
                                 className={`whitespace-pre-line break-words text-left text-base leading-[1.9] md:text-lg ${textColorBody} ${
@@ -134,11 +138,11 @@ export default function BioSection({ wedding, id, hideStory = false, hideQuote =
                             </p>
                         </div>
                     )}
-                    {!hideQuote && (
+                    {quoteText && (
                         <div className="flex items-start gap-4 border-l border-primary/40 pl-6 text-left">
                             <Quote className="mt-1 h-4 w-4 shrink-0 text-primary opacity-65" aria-hidden="true" />
                             <p className={`font-serif text-base italic leading-relaxed md:text-xl ${textColorHeading}`}>
-                                {wedding.quote || 'A successful marriage requires falling in love many times, always with the same person.'}
+                                {quoteText}
                             </p>
                         </div>
                     )}

@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        const isAdmin = isKnownAdminEmail(user.email);
+        const isAdmin = Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email));
         let canManage = isAdmin || wedding.user_id === user.id;
 
         if (!canManage && user.email) {

@@ -90,7 +90,7 @@ function TextLayer({ layer, wedding }: { layer: CanvaLayer; wedding: Wedding }) 
     const value = contentValue;
     const leadingSpace = (layer.leadingLines || 0) * (layer.lineHeight || (layer.fontSize || 20) * 1.3);
     const design = getCanvaWeddingDesign(wedding);
-    const customAccent = design && wedding.motif_color && wedding.motif_color.toLowerCase() !== design.accent;
+    const customAccent = design && wedding.motif_color && wedding.motif_color.toLowerCase() !== design.accent.toLowerCase();
     const rgb = layer.color?.match(/\d+/g)?.slice(0, 3).map(Number) || [];
     const isAccent = rgb.length === 3 && Math.max(...rgb) - Math.min(...rgb) > 25;
     useEffect(() => {
@@ -235,33 +235,17 @@ function getFooterPresentation(designId: string, templateId: string): { style: F
     return { style: 'botanical', divider: '/templates/elements/accents/divider-botanical-v1.webp' };
 }
 
-function CanvaCountdown({ weddingDate }: { weddingDate?: string }) {
-    const [remaining, setRemaining] = useState<{ days: number; hours: number; minutes: number } | null>(null);
-    useEffect(() => {
-        if (!weddingDate) return;
-        const target = new Date(`${weddingDate.slice(0, 10)}T12:00:00`).getTime();
-        if (Number.isNaN(target)) return;
-        const update = () => {
-            const diff = target - Date.now();
-            if (diff <= 0) { setRemaining(null); return; }
-            const totalMinutes = Math.floor(diff / 60000);
-            const days = Math.floor(totalMinutes / 1440);
-            const hours = Math.floor((totalMinutes % 1440) / 60);
-            const minutes = totalMinutes % 60;
-            setRemaining({ days, hours, minutes });
-        };
-        update();
-        const interval = window.setInterval(update, 60000);
-        return () => window.clearInterval(interval);
-    }, [weddingDate]);
-    if (!remaining) return null;
+function CanvaCountdown({ weddingDate, weddingTime }: { weddingDate?: string; weddingTime?: string }) {
+    const { timeLeft, isPast } = useCountdown(weddingDate || '', weddingTime);
+    if (!weddingDate || isPast) return null;
     return (
         <section className={styles.countdownStrip} data-canva-countdown aria-label="Wedding countdown">
             <p className={styles.countdownLabel}>Counting down to our forever</p>
-            <div className={styles.countdownGrid}>
-                <div><strong>{remaining.days}</strong><span>Days</span></div>
-                <div><strong>{remaining.hours}</strong><span>Hours</span></div>
-                <div><strong>{remaining.minutes}</strong><span>Minutes</span></div>
+            <div className={styles.countdownGrid} style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+                <div><strong>{timeLeft.days}</strong><span>Days</span></div>
+                <div><strong>{timeLeft.hours}</strong><span>Hours</span></div>
+                <div><strong>{timeLeft.minutes}</strong><span>Minutes</span></div>
+                <div><strong>{timeLeft.seconds}</strong><span>Seconds</span></div>
             </div>
         </section>
     );
@@ -294,7 +278,10 @@ function NativeRegion({ region, wedding, gallery }: { region: CanvaRegion; weddi
     const travel = faqs.filter(item => isSofiaTravelQuestion(item.question));
     const isTravel = region.kind === 'travel' || region.kind === 'stay';
     if (isTravel && !travel.length && !wedding.contact_person) return null;
-    if (region.kind === 'story') return <section id={`bio-${region.id}`} className={styles.story}><h2 className={title.className} style={title.style}>{region.heading || 'Our story'}</h2>{wedding.quote && <blockquote>{wedding.quote}</blockquote>}{wedding.story && <p>{wedding.story}</p>}{gallery[0] && <SafeWeddingImage src={wedding.couple_photo || gallery[0]} alt={`${wedding.bride_name} and ${wedding.groom_name}`} />}</section>;
+    if (region.kind === 'story') {
+        const storyPhoto = wedding.couple_photo || wedding.hero_image || gallery[0];
+        return <section id="bio" className={styles.story}><h2 className={title.className} style={title.style}>{region.heading || 'Our story'}</h2>{wedding.quote && <blockquote>{wedding.quote}</blockquote>}{wedding.story && <p>{wedding.story}</p>}{storyPhoto && <SafeWeddingImage src={storyPhoto} alt={`${wedding.bride_name} and ${wedding.groom_name}`} />}</section>;
+    }
     if (region.kind === 'details') return <CanvaVenueDetails wedding={wedding} />;
     if (region.kind === 'gift') return <GiftSection wedding={wedding} id="gift" />;
     if (region.kind === 'attire') return <AttireSection wedding={wedding} id="attire" />;
@@ -341,7 +328,7 @@ function Region({
     const fluid = region.kind !== 'scene';
     const fontOverride = wedding.font_style && wedding.font_style !== 'Calligraphy';
     const design = getCanvaWeddingDesign(wedding);
-    const customAccent = design && wedding.motif_color && wedding.motif_color.toLowerCase() !== design.accent;
+    const customAccent = design && wedding.motif_color && wedding.motif_color.toLowerCase() !== design.accent.toLowerCase();
     const titleOverride = wedding.section_title_font_style && wedding.section_title_font_style !== 'default';
     const layerHrefs = useMemo(
         () => resolveCanvaRegionHrefs(region, pageView, { continuous, hasEnvelope, hasStory }),
@@ -406,9 +393,20 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
         const resize = () => setMobile(media.matches);
         const navigate = () => { if (envelopeTimerRef.current) window.clearTimeout(envelopeTimerRef.current); setOpeningEnvelope(false); setHash(location.hash); setReview(new URLSearchParams(location.search).get('review') === '1'); };
         resize(); navigate(); media.addEventListener('change', resize); window.addEventListener('hashchange', navigate);
+        const onMessage = (event: MessageEvent) => {
+            if (event.origin !== window.location.origin) return;
+            if (event.data?.type === 'REPLAY_ENTRANCE') {
+                setOpeningEnvelope(false);
+                if (window.location.hash !== '#envelope') window.location.hash = '#envelope';
+                setHash('#envelope');
+                setNavSeq(seq => seq + 1);
+            }
+        };
+        window.addEventListener('message', onMessage);
         return () => {
             media.removeEventListener('change', resize);
             window.removeEventListener('hashchange', navigate);
+            window.removeEventListener('message', onMessage);
             if (envelopeTimerRef.current) window.clearTimeout(envelopeTimerRef.current);
         };
     }, []);
@@ -478,6 +476,13 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
     const showReferenceTools = view === 'details' || view === 'story' || review || scene.presentation !== 'reference' || !hasReferenceDetails || /^#(?:details|attire|timeline|gift|faq|travel|venue|entourage|guestbook|invitation-images)$/.test(hash);
     const coupleLabel = `${getFirstName(wedding.bride_name)} & ${getFirstName(wedding.groom_name)}`;
     const isDarkPaper = ['#141826', '#610d22'].includes(design.paper.toLowerCase()) && (!wedding.background_style || wedding.background_style === 'gradient');
+    const nativeWedding: Wedding = isDarkPaper ? wedding : { ...wedding, template: 'classic', background_style: wedding.background_style || 'paper' };
+    const hasVenue = getWeddingVenues(wedding).available.length > 0;
+    const hasAttire = Boolean(wedding.dress_code || wedding.motif_color);
+    const hasTimeline = Boolean(wedding.program_timeline?.trim());
+    const hasGift = Boolean(wedding.gift_bank?.trim() || wedding.gift_account_name?.trim() || wedding.gift_account_number?.trim() || wedding.gift_qr_image || (typeof wedding.gift_registry_links === 'string' ? wedding.gift_registry_links.trim() : Array.isArray(wedding.gift_registry_links) && wedding.gift_registry_links.length > 0));
+    const hasNonTravelFaq = faqs.some(item => !isSofiaTravelQuestion(item.question));
+    const compactCalendarUrl = compact && !wedding.is_thank_you_mode ? buildSmartCalendarLinks(wedding)?.google : undefined;
     const cleanHashtag = wedding.hashtag?.trim().replace(/^#/, '');
     const title = getSectionTitleStyle(wedding);
     const footerPresentation = getFooterPresentation(design.id, design.templateId);
@@ -541,19 +546,19 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
         {pages.map(page => <div key={page.view} id={page.view === 'details' ? 'page-details' : page.view === 'rsvp' ? 'page-rsvp' : page.view} data-canva-page={page.view} hidden={!review && page.view !== view}>
             {!review && page.view === 'details' && (
                 <nav aria-label="Wedding details sections" className={styles.detailsSubNav} data-canva-details-nav>
-                    <a href="#details" onClick={event => handleNavigate('#details', event)}>Venue</a>
+                    {hasVenue && <a href="#details" onClick={event => handleNavigate('#details', event)}>Venue</a>}
                     {invites.length > 0 && <a href="#invitation-images" onClick={event => handleNavigate('#invitation-images', event)}>Invitation</a>}
                     {hasTravel && <a href="#travel" onClick={event => handleNavigate('#travel', event)}>Travel</a>}
-                    <a href="#attire" onClick={event => handleNavigate('#attire', event)}>Attire</a>
-                    <a href="#timeline" onClick={event => handleNavigate('#timeline', event)}>Timeline</a>
-                    <a href="#gift" onClick={event => handleNavigate('#gift', event)}>Gifts</a>
-                    <a href="#faq" onClick={event => handleNavigate('#faq', event)}>FAQ</a>
+                    {hasAttire && <a href="#attire" onClick={event => handleNavigate('#attire', event)}>Attire</a>}
+                    {hasTimeline && <a href="#timeline" onClick={event => handleNavigate('#timeline', event)}>Timeline</a>}
+                    {hasGift && <a href="#gift" onClick={event => handleNavigate('#gift', event)}>Gifts</a>}
+                    {hasNonTravelFaq && <a href="#faq" onClick={event => handleNavigate('#faq', event)}>FAQ</a>}
                     {!compact && !wedding.is_thank_you_mode && <a href="#rsvp" onClick={event => handleNavigate('#rsvp', event)}>RSVP</a>}
                 </nav>
             )}
-            {page.sections.map(source => { const region = resolveReferenceVenueRegion(source, wedding); return region && <div key={region.id} hidden={region.kind !== 'scene' && !showReferenceTools}><Region region={region} pageView={page.view} active={!review && page.view === view && (region.kind === 'scene' || showReferenceTools)} openingEnvelope={openingEnvelope} continuous={scene.continuous} hasEnvelope={hasEnvelope} hasStory={hasStory} wedding={wedding} gallery={photos} isExpired={isExpired} onNavigate={handleNavigate} /></div>; })}
+            {page.sections.map(source => { const region = resolveReferenceVenueRegion(source, wedding); return region && <div key={region.id} hidden={region.kind !== 'scene' && !showReferenceTools}><Region region={region} pageView={page.view} active={!review && page.view === view && (region.kind === 'scene' || showReferenceTools)} openingEnvelope={openingEnvelope} continuous={scene.continuous} hasEnvelope={hasEnvelope} hasStory={hasStory} wedding={region.kind === 'scene' ? wedding : nativeWedding} gallery={photos} isExpired={isExpired} onNavigate={handleNavigate} /></div>; })}
             {!review && scene.presentation !== 'reference' && page.view === 'invitation' && !compact && !wedding.is_thank_you_mode && (
-                <CanvaCountdown weddingDate={wedding.wedding_date} />
+                <CanvaCountdown weddingDate={wedding.wedding_date} weddingTime={wedding.wedding_time} />
             )}
             {page.view === 'details' && showReferenceTools && invites.length > 0 && (
                 <section id="invitation-images" className={styles.invitationScans} data-canva-invitation-scans>
@@ -567,7 +572,7 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
                     </div>
                 </section>
             )}
-            {page.view === 'story' && <div className={styles.extras}><VideoSection wedding={wedding} id="video" video={wedding.teaser_video} poster={wedding.hero_image} template={wedding.template} motifColor={wedding.motif_color} />{photos.length > 0 && <GallerySection wedding={wedding} id="gallery" gallery={photos} template={wedding.template} motifColor={wedding.motif_color} galleryLayout={wedding.gallery_layout} cardStyle={wedding.card_style} />}</div>}
+            {(page.view === 'story' || (!hasStory && (page.view === 'details' || (scene.continuous && page.view === 'invitation')))) && (wedding.teaser_video || photos.length > 0) && <div className={styles.extras}><VideoSection wedding={nativeWedding} id="video" video={wedding.teaser_video} poster={wedding.hero_image} template={nativeWedding.template} motifColor={wedding.motif_color} />{photos.length > 0 && <GallerySection wedding={nativeWedding} id="gallery" gallery={photos} template={nativeWedding.template} motifColor={wedding.motif_color} galleryLayout={wedding.gallery_layout} cardStyle={wedding.card_style} />}</div>}
             {!review && (page.view === 'story' || page.view === 'details') && (
                 <div className={styles.pageActions} data-canva-page-actions>
                     <a href="#invitation" onClick={event => handleNavigate('#invitation', event)}>← Back to invitation</a>
@@ -583,10 +588,15 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
             )}
         </div>)}
         {!compact && <div data-canva-page="rsvp" hidden={!review && view !== 'rsvp' && !(view === 'details' && showReferenceTools) && !(scene.continuous && view === 'invitation')} className={styles.extras}>
-            <SharedNewSections wedding={wedding} isExpired={isExpired} id={design.id} showRsvp={!hasReferenceRsvp} />
+            <SharedNewSections wedding={nativeWedding} isExpired={isExpired} id={design.id} showRsvp={!hasReferenceRsvp} />
         </div>}
-        {(compact && view === 'invitation' || view === 'details' || wedding.is_thank_you_mode || scene.continuous && view === 'invitation') && <InvitationContentSections wedding={wedding} gallery={photos} designId={wedding.template_style || design.id} native />}
-        {compact && !wedding.is_thank_you_mode && view === 'invitation' && <div className={styles.calendarActions} data-invitation-announcement><a href={buildSmartCalendarLinks(wedding)?.google} target="_blank" rel="noopener noreferrer">Save to calendar</a>{wedding.contact_person && <p>{wedding.contact_person}</p>}</div>}
+        {compact && !wedding.is_thank_you_mode && !isExpired && view === 'invitation' && !hasReferenceRsvp && (
+            <section id="rsvp" className={styles.extras} data-canva-compact-rsvp>
+                <RSVPForm weddingId={nativeWedding.id} wedding={nativeWedding} />
+            </section>
+        )}
+        {(compact && view === 'invitation' || view === 'details' || wedding.is_thank_you_mode || scene.continuous && view === 'invitation') && <InvitationContentSections wedding={nativeWedding} gallery={photos} designId={wedding.template_style || design.id} native />}
+        {compact && !wedding.is_thank_you_mode && view === 'invitation' && (compactCalendarUrl || wedding.contact_person) && <div className={styles.calendarActions} data-invitation-announcement>{compactCalendarUrl && <a href={compactCalendarUrl} target="_blank" rel="noopener noreferrer">Save to calendar</a>}{wedding.contact_person && <p>{wedding.contact_person}</p>}</div>}
         <footer data-wedding-footer data-canva-footer-style={footerPresentation.style} className={styles.footer}>
             <div className={styles.footerInner}>
                 {footerPresentation.divider && (

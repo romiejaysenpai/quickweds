@@ -1,0 +1,192 @@
+.qw-world{position:relative;isolation:isolate;min-height:100svh;background:var(--world-bg);color:var(--world-ink);font-family:"Cormorant Garamond",Georgia,serif;--font-pinyon:"Pinyon Script";--font-cormorant:"Cormorant Garamond";--font-cinzel:"Cinzel";--font-dancing:"Dancing Script";--font-italiana:"Italiana";--font-playfair:"Playfair Display";--font-caveat:"Caveat";--font-lobster:"Lobster";--font-deco:"Limelight";--font-poiret:"Poiret One";--font-parisienne:"Parisienne"}
+.qw-world *{box-sizing:border-box}
+.qw-world .world-invitation[hidden]{display:none!important}
+.qw-world .world-invitation{position:relative;width:100%;margin:0 auto;overflow:clip;color:var(--world-ink);background:var(--world-bg);font-size:20px;line-height:1.6}
+.qw-world .world-invitation:not(.ivt):not(.world-vineyard){max-width:760px;background-image:var(--world-scroll);background-size:100% auto;background-repeat:repeat-y}
+.qw-world h1,.qw-world h2,.qw-world h3,.qw-world p,.qw-world figure{margin:0}
+.qw-world h1,.qw-world h2,.qw-world h3{font-weight:400}
+.qw-world a{color:inherit;text-underline-offset:4px}
+.qw-world button{cursor:pointer}
+.qw-world button:focus-visible,.qw-world a:focus-visible{outline:3px solid var(--world-accent);outline-offset:5px}
+.qw-world .world-cover{position:relative;display:grid;place-items:center;min-height:100svh;width:100%;overflow:hidden;perspective:1400px;background:var(--world-bg);color:var(--world-ink)}
+.qw-world .world-cover-art,.qw-world .world-opening-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.qw-world .world-cover:has(.world-cover-art){max-width:760px;margin:auto}
+.qw-world .world-opening-film{z-index:4}
+.qw-world .world-open{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;width:min(84%,420px);min-height:240px;padding:28px 24px;border:0;background:transparent;color:inherit;text-align:center;line-height:1.3;font-family:inherit}
+.qw-world .world-open strong{font-family:"Pinyon Script",Georgia,serif;font-size:clamp(32px,5vw,54px);font-weight:400;overflow-wrap:anywhere}
+.qw-world .world-cover:has(.world-cover-art) .world-open{align-self:end;margin-bottom:8svh;color:#fff8eb;text-shadow:0 2px 14px #000}
+.qw-world .world-cover:has(.world-cover-art) .world-open strong{display:none}
+.qw-world .world-cover-kicker,.qw-world .world-open-label,.qw-world .world-small{font:400 11px/1.8 "Manrope","Inter",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.qw-world .world-open-label{padding:12px 18px;border:1px solid currentColor;border-radius:30px;letter-spacing:.13em}
+.qw-world .world-skip{position:absolute;right:20px;bottom:24px;z-index:8;border:1px solid #fff9;padding:12px 18px;border-radius:30px;background:#201914bb;color:white;font:14px Arial,sans-serif}
+.qw-world .world-cover-panel{position:absolute;top:0;bottom:0;width:50%;border:1px solid var(--world-accent);background:linear-gradient(90deg,var(--world-bg2),var(--world-paper),var(--world-bg2));transition:transform 1.8s cubic-bezier(.22,.8,.24,1);backface-visibility:hidden}
+.qw-world .world-cover-left{left:0;transform-origin:left}
+.qw-world .world-cover-right{right:0;transform-origin:right}
+.qw-world .world-cover-opening .world-cover-left{transform:rotateY(-105deg)}
+.qw-world .world-cover-opening .world-cover-right{transform:rotateY(105deg)}
+.qw-world .world-cover-curtain{background:#0e1a22}
+.qw-world .world-cover-curtain .world-cover-panel{border:0;background:repeating-linear-gradient(90deg,#8e773e 0%,#e6c378 6%,#9e874b 10%,#c0a259 14%);box-shadow:inset 0 60px 70px #5e4f2e55;transform-origin:center}
+.qw-world .world-cover-curtain .world-open{color:#f8ead0}
+.qw-world .world-cover-curtain.world-cover-opening .world-cover-left{transform:translateX(-100%)}
+.qw-world .world-cover-curtain.world-cover-opening .world-cover-right{transform:translateX(100%)}
+.qw-world .world-cover-ticket .world-open{border:1px solid #b38f46;border-radius:12px;background:#352222;box-shadow:0 0 0 7px #1a0f0f,0 0 0 8px #715a36;transform:rotate(-3deg);padding-right:85px;color:#e0b23c;min-height:210px}
+.qw-world .world-ticket-number{position:absolute;inset:0 0 0 auto;width:70px;border-left:2px dashed #b38f46;display:grid;place-items:center;background:#d0ac5b;color:#25170d;font:24px Georgia,serif}
+.qw-world .world-cover-ticket .world-cover-panel{display:none}
+.qw-world .world-cover-ticket.world-cover-opening:after{content:"";position:absolute;inset:0;background:var(--world-bg);animation:world-ticket-open 1.9s both}
+.qw-world .world-cover-scroll .world-open{background:#fffaf3;box-shadow:0 16px 40px #5a392533;border-top:18px ridge #966140;border-bottom:18px ridge #966140}
+.qw-world .world-cover-scroll .world-cover-panel{display:none}
+.qw-world .world-cover-scroll.world-cover-opening:after{content:"";position:absolute;left:calc(50% - 200px);width:400px;height:300px;background:#fffaf3;border-top:18px ridge #966140;border-bottom:18px ridge #966140;animation:world-scroll-open 1.9s both}
+.qw-world .world-hero{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100svh;width:100%;padding:70px 24px 100px;overflow:hidden}
+.qw-world .world-hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center}
+.qw-world .world-hero-paper{position:relative;width:min(82%,440px);padding:clamp(26px,5vw,60px) 24px;text-align:center;color:var(--world-ink);background:var(--world-paper);border:1px solid var(--world-accent);border-radius:180px 180px 24px 24px;box-shadow:0 18px 45px #31232733;outline:1px solid color-mix(in srgb,var(--world-accent) 45%,transparent);outline-offset:-9px;z-index:2}
+.qw-world .world-hero .world-names{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(38px,7vw,80px);line-height:.98;letter-spacing:-.035em;margin:22px 0;overflow-wrap:anywhere;max-width:100%;width:100%;font-weight:400}
+.qw-world .world-names span{max-width:100%}
+.qw-world .world-invitation .world-hero .world-names{display:flex;align-items:center;justify-content:center;text-align:center}
+.qw-world .world-invitation .world-hero .world-names>span{display:block;text-align:center;width:100%}
+.qw-world .world-invitation .world-hero .world-names>em{display:block;text-align:center;width:100%}
+.qw-world .world-names em{font-size:.5em;line-height:1.5;font-weight:400}
+.qw-world .world-hero .world-names:focus{outline:none}
+.qw-world .world-hero .hero-kicker,.qw-world .world-hero .wedding-label{font:11px/1.8 "Manrope",Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.qw-world .world-hero .hero-date{margin-top:22px;font-size:22px}
+.qw-world .world-hero .hero-place{font-size:17px;margin-top:8px}
+.qw-world .world-hero .hero-introduction{font-size:19px;line-height:1.4;margin-top:20px}
+.qw-world .world-background-scene{position:sticky;top:0;height:100svh;margin-bottom:-100svh;background-size:cover;background-position:center;pointer-events:none;z-index:0}
+.qw-world .world-sprig{display:block;width:85px;height:30px;color:var(--world-accent);margin:12px auto}
+.qw-world .world-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:18px;padding:10px 18px;white-space:nowrap;font:11px/1.4 "Manrope",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:var(--world-paper);color:var(--world-ink);border-radius:30px;border:1px solid var(--world-accent)}
+.qw-world .world-hero .hero-arch{position:relative;z-index:2;display:grid;place-items:center;width:360px;max-width:100%;height:520px}
+.qw-world .world-hero .hero-inner{text-align:center;width:85%;position:relative}
+.qw-world .ivt .world-hero .world-names{font-family:var(--f-script);font-size:64px;line-height:1.12;margin:24px 0}
+.qw-world .world-hero .h-welcome{font:36px/1.1 var(--f-script);color:var(--accent2)}
+.qw-world .world-hero .h-kind,.qw-world .world-hero .h-date{font:11px/1.8 var(--f-caps);letter-spacing:.22em}
+.qw-world .world-hero .h-date{margin-top:20px}
+.qw-world .world-hero .hero-wreath{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.qw-world .world-section{position:relative;padding:74px 22px;isolation:isolate;scroll-margin-top:25px}
+.qw-world .world-section:nth-of-type(even){background:color-mix(in srgb,var(--world-bg2) 32%,transparent)}
+.qw-world .world-section .world-paper{position:relative;z-index:2;width:min(100%,600px);max-width:600px;margin:0 auto;padding:44px 32px;background:var(--world-paper);border:1px solid color-mix(in srgb,var(--world-accent) 42%,transparent);border-radius:24px;box-shadow:0 12px 32px #21181114;color:var(--world-ink);text-align:center;line-height:1.6;overflow:visible}
+.qw-world .world-paper-content{position:relative;z-index:2}
+.qw-world .world-section-heading{margin-bottom:30px}
+.qw-world .world-section-heading h2{font:400 clamp(30px,5vw,46px)/1.15 "Cormorant Garamond",Georgia,serif}
+.qw-world .world-section h3{font:400 28px/1.25 "Cormorant Garamond",Georgia,serif;margin:12px 0}
+.qw-world .world-section .sec-head{position:relative;z-index:2;margin:0 auto 28px;display:flex;align-items:center;justify-content:center;gap:20px;max-width:600px}
+.qw-world .world-section .sec-title{font:400 24px/1.2 var(--f-caps);text-align:center}
+.qw-world .world-section .sh-line{flex:1;height:1px;background:var(--line)}
+.qw-world .world-section .sec-divart{position:relative;inset:auto;display:block;width:140px;height:48px;margin:-14px auto 22px;opacity:.85;pointer-events:none}
+.qw-world .world-section .sec-divart img{width:100%;height:100%;object-fit:contain}
+.qw-world .world-section .sec-motif{pointer-events:none;opacity:.7;z-index:0}
+.qw-world .world-section .card-frame{pointer-events:none}
+.qw-world .world-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;margin:20px 4px 0;border:1px solid var(--world-accent);border-radius:28px;text-decoration:none;font:11px/1.4 "Manrope",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.qw-world .world-prose{white-space:pre-line;overflow-wrap:anywhere}
+.qw-world .world-date-day{font:400 100px/1.2 "Cormorant Garamond",Georgia,serif}
+.qw-world .world-date-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px auto;max-width:420px}
+.qw-world .world-date-tile{position:relative;isolation:isolate;aspect-ratio:10/11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;background:transparent;border:1px solid var(--world-accent);color:inherit;border-radius:8px;touch-action:pan-y}
+.qw-world .world-date-tile strong{font:400 clamp(18px,4vw,34px)/1.1 Georgia,serif;max-width:100%;overflow-wrap:anywhere}
+.qw-world .world-date-tile small{font:9px/1.4 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.qw-world .world-date-tile canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.qw-world .world-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:460px;margin:15px auto}
+.qw-world .world-countdown strong{font:400 clamp(27px,6vw,55px)/1.2 "Cormorant Garamond",Georgia,serif;display:block}
+.qw-world .world-countdown small{font:9px/1.4 "Manrope",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.qw-world .world-timeline{list-style:none;padding:0;margin:10px auto;text-align:left;max-width:450px}
+.qw-world .world-timeline li{display:grid;grid-template-columns:80px 1fr;gap:20px;position:relative;padding:0 0 32px}
+.qw-world .world-timeline li:before{content:"";position:absolute;left:87px;top:12px;bottom:0;border-left:1px solid var(--world-accent);opacity:.5}
+.qw-world .world-timeline li:last-child:before{display:none}
+.qw-world .world-timeline time{padding-top:5px;font:12px/1.6 "Manrope",Arial,sans-serif}
+.qw-world .world-timeline h3{margin:0 0 6px;font-size:25px}
+.qw-world .world-timeline p{font-size:18px}
+.qw-world .world-venues{display:grid;gap:36px}
+.qw-world .world-venues article+article{padding-top:30px;border-top:1px solid var(--line)}
+.qw-world .world-venues img{width:100%;max-height:380px;object-fit:cover;border-radius:180px 180px 12px 12px;margin:20px auto}
+.qw-world .world-attire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
+.qw-world .world-attire h3{font-size:22px}
+.qw-world .world-attire p{font-size:17px}
+.qw-world .world-attire-frame{position:relative;display:grid;place-items:center;min-height:220px;border:1px solid var(--world-accent);border-radius:120px 120px 12px 12px;padding:14px 0;margin:18px 0;background:#fff7ee;overflow:hidden}
+.qw-world .world-attire-frame img,.qw-world .world-attire-frame svg{max-height:250px;object-fit:contain;width:100%}
+.qw-world .world-palette{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:26px 0 8px}
+.qw-world .world-palette button{width:42px;height:42px;min-width:42px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #91816b;transition:transform .2s}
+.qw-world .world-palette button[aria-pressed=true]{transform:scale(1.15);outline:2px solid var(--world-accent);outline-offset:3px}
+.qw-world .world-story{padding:0;list-style:none;margin:28px 0 0;display:grid;gap:28px}
+.qw-world .world-story>li{border-top:1px solid var(--line);padding-top:22px}
+.qw-world .world-story span{font:11px "Manrope",Arial,sans-serif;letter-spacing:.15em}
+.qw-world blockquote{font-style:italic;margin:28px auto 0;max-width:420px}
+.qw-world .world-gallery figure{margin:0;max-width:460px;margin-inline:auto}
+.qw-world .world-gallery figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:9px solid #fff;box-shadow:0 9px 24px #21181129}
+.qw-world .world-gallery figcaption{font-style:italic;padding:18px 4px}
+.qw-world .world-gallery-controls{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:24px;font:12px "Manrope",Arial,sans-serif}
+.qw-world .world-gallery-controls button{min-width:44px;min-height:44px;border:1px solid var(--world-accent);border-radius:50%;background:transparent;color:inherit;font-size:22px}
+.qw-world .world-native-content{position:relative;z-index:2}
+.qw-world .world-native-content .qw-invitation-content{color:var(--world-ink);--qw-content-ink:var(--world-ink);--qw-content-accent:var(--world-accent)}
+.qw-world .world-native-content .qw-content-chapter{background:var(--world-paper);color:var(--world-ink);border-color:var(--world-accent);max-width:600px;margin:40px auto;border-radius:20px}
+.qw-world .world-native-content .qw-content-chapter h2,.qw-world .world-native-content .qw-content-chapter h3{color:var(--world-ink)}
+.qw-world .world-native-content .qw-content-chapter a{color:var(--world-ink)}
+.qw-world .world-reply{text-align:left;font:14px/1.6 "Manrope","Inter",Arial,sans-serif;color:#332e29;background:#fffaf2;padding:24px;border-radius:10px;--color-foreground:#332e29;--color-text-secondary:#63584e;--color-primary:var(--world-accent)}
+.qw-world .world-reply>.world-small{text-align:center;margin-bottom:22px}
+.qw-world .world-reply form{color:#332e29}
+.qw-world .world-reply input,.qw-world .world-reply textarea,.qw-world .world-reply select{color:#332e29;background:#fffdf8;border-color:#bfb19f}
+.qw-world .world-reply input[type=radio],.qw-world .world-reply input[type=checkbox]{accent-color:var(--world-accent)}
+.qw-world .world-reply label{color:#54493f}
+.qw-world .world-wishes>section{padding:20px 0!important;background:transparent!important}
+.qw-world .world-wishes>section>div{padding-inline:0!important}
+.qw-world .world-footer{position:relative;z-index:2;padding:80px 24px;text-align:center;color:var(--world-ink);background:var(--world-paper)}
+.qw-world .world-footer-names{font:46px/1.3 "Pinyon Script",Georgia,serif;margin:16px 0}
+.qw-world .world-footer>a{display:inline-block;margin-top:28px;font:11px "Manrope",Arial,sans-serif;letter-spacing:.1em}
+.qw-world .world-music{position:fixed;right:18px;bottom:22px;width:46px;height:46px;z-index:45;background:var(--world-paper);color:var(--world-ink);border:1px solid var(--world-accent);border-radius:50%;font-size:22px}
+.qw-world .world-music-error{position:fixed;bottom:78px;right:18px;z-index:45;background:#fffaf2;color:#332e29;padding:14px;border-radius:8px;max-width:260px;font:13px Arial,sans-serif}
+.qw-world .world-floating{position:absolute;z-index:3;max-width:20%;height:auto;pointer-events:none;animation:world-float 8s ease-in-out infinite}
+.qw-world .world-floating-0{right:0;top:12%;width:140px;transform:rotate(12deg)}
+.qw-world .world-floating-1{left:1%;bottom:14%;width:110px;animation-delay:-3s}
+.qw-world .world-floating-2{right:5%;bottom:12%;width:85px;animation-delay:-5s}
+.qw-world .world-packed-butterfly{position:absolute;right:13%;top:24%;z-index:3;width:70px;aspect-ratio:320/282;pointer-events:none;animation:world-float 8s ease-in-out infinite}
+.qw-world .world-packed-butterfly img,.qw-world .world-packed-butterfly canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.qw-world .world-packed-butterfly canvas{opacity:0}
+.qw-world .world-packed-butterfly video{display:none}
+.qw-world .world-chapter-decoration{position:absolute;width:110px;max-width:19%;right:0;bottom:20px;z-index:3;pointer-events:none;animation:world-float 10s ease-in-out infinite}
+.qw-world .world-atmosphere{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.qw-world .world-atmosphere i{position:absolute;left:var(--particle-x);top:-10%;width:3px;height:3px;background:#fff0c1;border-radius:50%;box-shadow:0 0 8px #fff0b7;animation:world-fall var(--particle-duration) linear var(--particle-delay) infinite;opacity:.6}
+.qw-world.world-friendsgiving-table .world-atmosphere i,.qw-world.world-wildflower-harvest .world-atmosphere i,.qw-world.world-vineyard .world-atmosphere i{width:11px;height:6px;border-radius:0 90% 0 90%;background:var(--world-accent);box-shadow:none;opacity:.5}
+.qw-world.world-winter-tale .world-atmosphere i{width:5px;height:5px;background:white;box-shadow:0 0 5px #fff9}
+.qw-world.world-petal-paper .world-hero-paper,.qw-world.world-petal-paper .world-section .world-paper{border-radius:8px;outline:1px solid #bb929255;outline-offset:-10px}
+.qw-world.world-enchanted-sketchbook .world-hero-paper{border:0;box-shadow:none;outline:none;background:transparent;width:78%;padding-top:100px}
+.qw-world.world-enchanted-sketchbook .world-section .world-paper{border-radius:2px;background:#f6f1df;box-shadow:0 10px 25px #392d1a18}
+.qw-world.world-dune-and-moon .world-hero-paper{background:#fff9eeeb;border:0;outline:none;border-radius:180px 180px 16px 16px;box-shadow:0 10px 35px #725b3f25}
+.qw-world.world-moonlit-rose .world-section .world-paper{border-radius:150px 150px 110px 110px;padding:65px 34px;background-image:var(--world-card-top),var(--world-card-bottom),var(--world-card-middle);background-position:top,bottom,center;background-size:100% auto;background-repeat:no-repeat,no-repeat,repeat-y}
+.qw-world.world-moonlit-rose .world-invitation .world-hero .world-hero-paper{outline:none}
+.qw-world.world-moonlit-rose .world-invitation .world-hero :is(.hero-kicker,.wedding-label,.hero-date,.hero-place){color:#fff1e4;text-shadow:0 2px 10px #281a31}
+.qw-world.world-wildflower-harvest .world-hero:after{content:"";position:absolute;inset:10% 12%;z-index:-1;background:radial-gradient(ellipse,#fff7e3c9 0,transparent 68%);pointer-events:none}
+.qw-world.world-winter-tale .world-invitation .world-hero .hero-inner,.qw-world.world-premiere-night .world-invitation .world-hero .hero-inner{text-shadow:0 2px 4px #1d1b25,0 0 14px #1d1b2580}
+.qw-world.world-winter-tale .world-invitation .world-hero .h-welcome{color:#f5faff}
+.qw-world.world-enchanted-forest .world-hero-paper{border-radius:150px 150px 15px 15px;outline:1px solid #a38a4b88;background:#f7f0ddf5}
+.qw-world.world-premiere-night .ivt{--f-script:"Lobster",serif;--f-caps:"Limelight",serif;--f-serif:"Poiret One",serif}
+.qw-world.world-premiere-night .world-invitation .world-hero .world-names{max-width:202px;font-size:46px;margin-inline:auto;translate:8px -2px}
+.qw-world.world-wildflower-harvest .ivt,.qw-world.world-friendsgiving-table .ivt{--f-script:"Caveat","Pinyon Script",serif;--f-caps:"Italiana",serif;--f-serif:"Playfair Display",serif}
+.qw-world.world-shadowbox-diorama .ivt{--f-script:"Dancing Script","Pinyon Script",serif;--f-caps:"Italiana",serif;--f-serif:"Playfair Display",serif}
+.qw-world.world-winter-tale .ivt{--f-script:"Parisienne","Pinyon Script",serif;--f-caps:"Italiana",serif}
+.qw-world.world-wildflower-harvest .world-section .world-paper{border-radius:0;transform:rotate(-.4deg);box-shadow:0 9px 25px #4d311f24;border:9px solid #fffaf2}
+.qw-world.world-friendsgiving-table .world-section .world-paper{border-radius:24px;box-shadow:0 10px 28px #54351e1c}
+.qw-world.world-winter-tale .world-section .world-paper{border-radius:34px;outline:1px dashed var(--world-accent);outline-offset:-12px}
+.qw-world.world-vineyard .world-invitation{background:#f4ece0;color:#2b1a17}
+.qw-world.world-vineyard .world-hero{background:#4c1722}
+.qw-world .world-vineyard-photo{opacity:.3}
+.qw-world.world-vineyard .world-hero-paper{background:#fcf8f1;color:#44151c;border:1px solid #6e1f2b;outline:1px solid #6e1f2b;outline-offset:-9px;border-radius:0;width:min(92%,520px);padding:42px 30px;box-shadow:none}
+.qw-world.world-vineyard .world-hero .world-names{flex-direction:row;flex-wrap:wrap;gap:10px;font-size:clamp(35px,6vw,66px)}
+.qw-world.world-vineyard .world-invitation .world-hero .world-names{font-family:Georgia,serif;font-weight:500}
+.qw-world .world-grape-crest{display:grid;place-items:center;width:66px;height:76px;margin:0 auto 18px;border:1px solid #6e1f2b;border-radius:50%;background:#6e1f2b;outline:1px solid #6e1f2b;outline-offset:4px}
+.qw-world .world-grape-crest img{width:42px;height:46px}
+.qw-world .world-vine-corner{position:absolute;width:21px;height:21px;opacity:.75;pointer-events:none}
+.qw-world .world-vine-corner-0{top:18px;left:18px}
+.qw-world .world-vine-corner-1{top:18px;right:18px;transform:scaleX(-1)}
+.qw-world .world-vine-corner-2{bottom:18px;left:18px;transform:scaleY(-1)}
+.qw-world .world-vine-corner-3{bottom:18px;right:18px;transform:scale(-1)}
+.qw-world .world-vintage-label{display:flex;align-items:center;gap:14px;margin:24px 0;color:#6e1f2b}
+.qw-world .world-vintage-label:before,.qw-world .world-vintage-label:after{content:"";flex:1;height:1px;background:#6e1f2b55}
+.qw-world.world-vineyard .world-invitation .world-hero .world-names>span,.qw-world.world-vineyard .world-invitation .world-hero .world-names>em{width:auto}
+.qw-world.world-vineyard .world-hero .wedding-label{font:40px/1.2 "Pinyon Script",Georgia,serif;color:#b7802f;text-transform:none;letter-spacing:0}
+.qw-world.world-vineyard .world-section .world-paper{border-radius:0;background:#fcf8f1;border:1px solid #6e1f2b;outline:1px solid #6e1f2b55;outline-offset:-9px;box-shadow:none}
+.qw-world [data-world-reveal]{opacity:1}
+@media(prefers-reduced-motion:no-preference){.qw-world[data-cinematic-phase=open] .world-hero-paper,.qw-world[data-cinematic-phase=open] .hero-inner{animation:world-ink-reveal 1.5s .1s both}.qw-world [data-world-reveal]:not(.world-visible){opacity:.01;transform:translateY(22px)}.qw-world [data-world-reveal]{transition:opacity .8s,transform .8s}.qw-world .world-visible{opacity:1;transform:none}}
+.qw-world.world-reduced *,.qw-world.world-reduced *:before,.qw-world.world-reduced *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@keyframes world-float{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -16px;rotate:4deg}}
+@keyframes world-fall{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.65}100%{transform:translateY(115svh) rotate(180deg);opacity:0}}
+@keyframes world-ink-reveal{from{opacity:0;filter:blur(5px);translate:0 10px}to{opacity:1;filter:blur(0);translate:0 0}}
+@keyframes world-scroll-open{0%{scale:1 1}75%,100%{scale:1 0;opacity:0}}
+@keyframes world-ticket-open{0%{opacity:1;clip-path:inset(0)}100%{opacity:0;clip-path:inset(0 50%)}}
+@media(max-width:600px){.qw-world .world-invitation{font-size:19px}.qw-world .world-hero{padding:60px 12px 90px;min-height:100svh}.qw-world .world-hero-paper{width:86%;padding:30px 22px}.qw-world .world-section{padding:52px 15px}.qw-world .world-section .world-paper{padding:32px 22px}.qw-world .world-reply{padding:18px 12px;margin:0 -8px}.qw-world .world-attire{gap:22px 14px}.qw-world .world-attire-frame{min-height:180px}.qw-world .world-attire-frame img,.qw-world .world-attire-frame svg{max-height:210px}.qw-world .world-attire h3{font-size:19px}.qw-world .world-countdown{gap:6px}.qw-world .world-countdown small{font-size:8px;letter-spacing:.04em}.qw-world .world-date-tiles{gap:8px}.qw-world .world-native-content .qw-content-chapter{margin:30px 15px}.qw-world .world-hero .world-names{font-size:54px}.qw-world .ivt .world-hero .world-names{font-size:57px}.qw-world .world-timeline li{grid-template-columns:62px 1fr;gap:20px}.qw-world .world-timeline li:before{left:68px}.qw-world.world-moonlit-rose .world-section .world-paper{padding:55px 24px}.qw-world .world-cover-scroll.world-cover-opening:after{left:8%;width:84%}}
+@media(prefers-reduced-motion:reduce){.qw-world *,.qw-world *:before,.qw-world *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.qw-world [data-world-reveal]{opacity:1!important;transform:none!important}}

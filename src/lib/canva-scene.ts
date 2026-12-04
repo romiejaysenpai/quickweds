@@ -26,8 +26,8 @@ export type CanvaScene = {
 
 export function canvaViewForHash(hash: string, entry: CanvaView): CanvaView {
     const id = hash.replace(/^#/, '');
-    if (['story', 'page-story', 'bio', 'gallery', 'video'].includes(id)) return 'story';
-    if (['details', 'page-details', 'attire', 'gift', 'timeline', 'faq', 'travel', 'venue', 'reception-venue', 'entourage', 'guestbook', 'invitation-images'].includes(id)) return 'details';
+    if (['story', 'page-story', 'bio', 'gallery', 'video', 'memories'].includes(id)) return 'story';
+    if (['details', 'page-details', 'attire', 'gift', 'timeline', 'faq', 'travel', 'stay', 'venue', 'reception-venue', 'entourage', 'guestbook', 'invitation-images'].includes(id)) return 'details';
     if (id === 'rsvp' || id === 'page-rsvp') return 'rsvp';
     if (['invitation', 'home', 'top'].includes(id)) return 'invitation';
     if (id === 'envelope') return 'envelope';

@@ -13,8 +13,11 @@ function notes(value: unknown): GuestNote[] {
   if (typeof value === 'string') { try { return notes(JSON.parse(value)); } catch { return []; } }
   return Array.isArray(value) ? value.filter((item): item is GuestNote => Boolean(item && typeof item.question === 'string' && typeof item.answer === 'string')) : [];
 }
+export function venueNoteRaw(value: unknown, question: string) {
+  return notes(value).find(item => item.question.trim().toLowerCase() === question.toLowerCase())?.answer || '';
+}
 export function venueNote(value: unknown, question: string) {
-  return notes(value).find(item => item.question.trim().toLowerCase() === question.toLowerCase())?.answer.trim() || '';
+  return venueNoteRaw(value, question).trim();
 }
 export function setVenueNote(value: unknown, question: string, answer: string): GuestNote[] {
   const items = notes(value), found = items.some(item => item.question.trim().toLowerCase() === question.toLowerCase());

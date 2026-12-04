@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
             .eq('user_id', wedding.user_id)
             .maybeSingle();
         const hasPlannerPro = hasPlannerProAccess({
-            isAdmin: isKnownAdminEmail(user.email),
+            isAdmin: Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email)),
             wedding,
             accountProfile: ownerProfile,
         });

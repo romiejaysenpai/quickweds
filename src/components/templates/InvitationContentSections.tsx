@@ -12,6 +12,7 @@ import SafeWeddingImage from '@/components/wedding/SafeWeddingImage';
 import WeddingPartySection from '@/components/wedding/WeddingParty';
 import VideoSection from '@/components/wedding/VideoSection';
 import PostWeddingMemories from '@/components/wedding/PostWeddingMemories';
+import GuestBook from '@/components/wedding/GuestBook';
 import './InvitationContentSections.css';
 
 type Props = { wedding: Wedding; gallery: string[]; designId: string; native?: boolean };
@@ -24,6 +25,7 @@ function list(value: unknown): unknown[] {
 export default function InvitationContentSections({ wedding, gallery, designId, native = false }: Props) {
   const contract = getInvitationContentContract(designId);
   const compact = contract?.format === 'save-the-date';
+  const world = contract?.renderer === 'world';
   const bindings = new Set(native ? [] : contract?.bindings || []);
   const sections = new Set(native ? [] : contract?.sections || []);
   const notes = invitationNotes(wedding);
@@ -54,7 +56,7 @@ export default function InvitationContentSections({ wedding, gallery, designId, 
     if (!compact) {
       prose('venue note', 'About the venue', notes['venue note'], covered('venueNote'));
       // A source milestone carousel may show only one moment at a time. Keep the complete saved narrative available.
-      prose('story', 'Our story', wedding.story, native);
+      prose('story', 'Our story', wedding.story, native || covered('story') || bindings.has('repeat.story') || (world && sections.has('story')));
       prose('quote', 'A few words from us', wedding.quote, covered('quote') || native);
       if (notes['story moments'] && !bindings.has('repeat.story')) rows('story moments', 'Our story in moments', notes['story moments']);
       if (notes.menu && !sections.has('menu')) rows('menu', 'The menu', notes.menu);
@@ -67,17 +69,24 @@ export default function InvitationContentSections({ wedding, gallery, designId, 
       prose('recovery day', 'The day after', notes['recovery day'] || notes['day-after event']);
       if (notes.traditions && (!sections.has('traditions') || lines(notes.traditions).length > 4)) rows('traditions', 'Our traditions', notes.traditions);
       prose('attire guidance', 'Attire guidance', notes['attire guidance']);
-      if (wedding.dress_code && !native) {
+      if (wedding.dress_code && !native && !(world && sections.has('attire'))) {
         const attire = parseDressCodeValue(wedding.dress_code, wedding.motif_color);
         const portraits = bindings.has('slot.attire-portrait') || designId === 'cinematic-emerald-lace';
-        const groups = (['sponsors', 'guests', 'bridesmaids', 'groomsmen'] as const).filter(key => attire[key]);
+        const hasNativeAttire = sections.has('attire');
+        const groups = (['sponsors', 'guests', 'bridesmaids', 'groomsmen'] as const).filter(key => {
+          if (!attire[key]) return false;
+          if (!hasNativeAttire) return true;
+          if (key === 'guests') return false;
+          if ((key === 'bridesmaids' || key === 'groomsmen') && portraits) return false;
+          return true;
+        });
         if (groups.length) chapter('dress_code', 'Wedding attire', <div className="qw-content-rows">{groups.map(key => {
           const group = attire[key]!;
           return <article key={key} data-invitation-attire={key}><h3>{{ sponsors: 'Principal sponsors', guests: 'Guests', bridesmaids: 'Bridesmaids', groomsmen: 'Groomsmen' }[key]}</h3>{(key === 'sponsors' || key === 'guests' && portraits || (key === 'bridesmaids' || key === 'groomsmen') && !portraits) && <AttireIllustration variant={key} color={group.dressColor || group.color} suitColor={group.suitColor} artwork={group.artwork} />}<p>{group.attire}</p>{group.notes && <p>{group.notes}</p>}</article>;
         })}</div>);
       }
       prose('gift note', 'Gifts', notes['gift note'], bindings.has('giftNote') && Boolean(wedding.gift_account_number));
-      prose('gift_bank', 'Bank', wedding.gift_bank, native || bindings.has('bank') || bindings.has('bankLabel'));
+      prose('gift_bank', 'Bank', wedding.gift_bank, native || world || bindings.has('bank') || bindings.has('bankLabel'));
       prose('bank code', 'Bank BIC / SWIFT', notes['bank code'], bindings.has('bankCode') && Boolean(wedding.gift_account_number));
       if (!native && wedding.include_entourage_section !== false) {
         const members = list(wedding.wedding_party).flatMap(item => {
@@ -92,18 +101,20 @@ export default function InvitationContentSections({ wedding, gallery, designId, 
         return [{ question: item.question, answer: item.answer }];
       });
       if (!native && contract?.renderer !== 'original' && !sections.has('faq') && publicFaqs.length) chapter('faq_items', 'Good to know', <div className="qw-content-faq">{publicFaqs.map((item, i) => <details key={i}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>);
+      if (!native && !sections.has('wishes')) chapters.push(<GuestBook key="guestbook" weddingId={wedding.id} wedding={{ ...wedding, template: 'classic', background_style: 'paper' }} />);
       prose('contact_person', 'Contact', wedding.contact_person, bindings.has('contact') || native);
       prose('public phone', 'Contact telephone', notes['public phone']);
       if (notes['guest group']) { const groupUrl = toSafeHttpUrl(notes['guest group']); chapter('guest group', 'Stay in touch', groupUrl ? <a href={groupUrl} target="_blank" rel="noopener noreferrer">Join our guest group</a> : <p>{notes['guest group']}</p>); }
-      prose('hashtag', 'Share the celebration', wedding.hashtag, native);
+      prose('hashtag', 'Share the celebration', wedding.hashtag, native || world && covered('hashtag'));
       if (!native && toSafeHttpUrl(wedding.spotify_playlist_url)) chapter('spotify_playlist_url', 'Our playlist', <a href={toSafeHttpUrl(wedding.spotify_playlist_url)!} target="_blank" rel="noopener noreferrer">Listen to our wedding playlist</a>);
     }
     const primaryPhotos = [...new Set([wedding.hero_image, wedding.couple_photo].filter((url): url is string => Boolean(url) && !gallery.includes(url!)))];
     const photos = [...primaryPhotos, ...gallery];
     const captions = lines(notes['photo captions']);
-    if ((!native || compact || captions.length) && photos.length) chapter('gallery_images', compact ? 'A moment together' : 'Our memories', <div className="qw-content-photos" data-gallery-layout={wedding.gallery_layout}>{photos.map((src, i) => { const caption = i >= primaryPhotos.length ? captions[i - primaryPhotos.length] || '' : ''; return <figure key={`${src}-${i}`}><SafeWeddingImage src={src} alt={caption || `Our memory ${i + 1}`} loading="lazy" />{caption && <figcaption>{caption}</figcaption>}</figure>; })}</div>);
+    const galleryCovered = !compact && sections.has('gallery') && !captions.length && photos.length <= Math.max(contract?.photoSlots || 0, 6);
+    if ((!native || compact || captions.length) && photos.length && !galleryCovered && !(world && sections.has('gallery'))) chapter('gallery_images', compact ? 'A moment together' : 'Our memories', <div className="qw-content-photos" data-gallery-layout={wedding.gallery_layout}>{photos.map((src, i) => { const caption = i >= primaryPhotos.length ? captions[i - primaryPhotos.length] || '' : ''; return <figure key={`${src}-${i}`}><SafeWeddingImage src={src} alt={caption || `Our memory ${i + 1}`} loading="lazy" />{caption && <figcaption>{caption}</figcaption>}</figure>; })}</div>);
     if (!native && wedding.teaser_video) chapters.push(<VideoSection key="video" wedding={wedding} id="invitation-video" video={wedding.teaser_video} poster={wedding.hero_image} />);
-    const scans = list(wedding.invitation_image?.trim().startsWith('[') ? wedding.invitation_image : wedding.invitation_image ? [wedding.invitation_image] : []).filter((value): value is string => typeof value === 'string' && Boolean(toSafeHttpUrl(value)));
+    const scans = list(wedding.invitation_image?.trim().startsWith('[') ? wedding.invitation_image : wedding.invitation_image ? [wedding.invitation_image] : []).filter((value): value is string => typeof value === 'string' && (Boolean(toSafeHttpUrl(value)) || (wedding.id === 'preview' && value.startsWith('blob:'))));
     if (!compact && !native && scans.length) chapter('invitation_image', 'Your invitation', <div className="qw-content-photos">{scans.map(src => <a key={src} href={src} target="_blank" rel="noopener noreferrer"><SafeWeddingImage src={src} alt="Wedding invitation" loading="lazy" /></a>)}</div>);
   }
   if (!chapters.length) return null;

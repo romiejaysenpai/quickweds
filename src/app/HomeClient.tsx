@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { HOME_FAQS, rsvpWordingPath } from '@/lib/seo';
@@ -54,8 +54,6 @@ const landingTitleStyle = { fontFamily: 'var(--font-montserrat), Arial, sans-ser
 const plannerProDisplayPrice = '₱850';
 const defaultCoreFeatureImageUrl = 'https://jioouyzzitvtlpzqqbkz.supabase.co/storage/v1/object/public/quickweds/landing_page_images/scrool%20images/IMG_4415.JPG';
 const newFeaturesImageUrl = 'https://jioouyzzitvtlpzqqbkz.supabase.co/storage/v1/object/public/quickweds/landing_page_images/079f3b98-6106-45fe-8d55-407f65fe4d9f.png';
-
-import HomeTemplateShowcase from '@/components/HomeTemplateShowcase';
 
 const featureCards = [
   {
@@ -1247,7 +1245,7 @@ function LandingHero({ onDemoClick }: { onDemoClick: () => void }) {
   );
 }
 
-export default function Home({ initialReviews }: { initialReviews?: AppReview[] } = {}) {
+export default function Home({ initialReviews, templateShowcase }: { initialReviews?: AppReview[]; templateShowcase: ReactNode }) {
   const [isDemoOpen, setIsDemoOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hasWeddingSite, setHasWeddingSite] = useState(false);
@@ -1314,6 +1312,11 @@ export default function Home({ initialReviews }: { initialReviews?: AppReview[] 
     const target = document.getElementById(sectionId);
     if (!target) return;
 
+    // Resolve deferred section heights before measuring the anchor. Otherwise
+    // mobile sections expand after the jump and move the destination off-screen.
+    target.closest('main')?.querySelectorAll<HTMLElement>('section').forEach((section) => {
+      section.style.contentVisibility = 'visible';
+    });
     window.history.pushState(null, '', `#${sectionId}`);
     const clearance = window.matchMedia('(min-width: 640px)').matches ? 104 : 88;
     window.scrollTo({ top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - clearance), behavior: 'instant' });
@@ -1519,7 +1522,7 @@ export default function Home({ initialReviews }: { initialReviews?: AppReview[] 
           <HomepageDemoSection />
         </div>
 
-        <HomeTemplateShowcase />
+        {templateShowcase}
         <CoreFeaturesSection />
 
         <section className="relative isolate overflow-hidden bg-gradient-to-b from-primary/25 via-[#fbe4e8] to-white px-4 pb-8 pt-20 sm:px-6 sm:pb-16 sm:pt-28">

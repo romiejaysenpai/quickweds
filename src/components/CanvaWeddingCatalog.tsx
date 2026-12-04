@@ -43,7 +43,12 @@ export default function CanvaWeddingCatalog() {
 
     return <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
         <Link href="/templates" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">All template collections</Link>
-        <h1 className="mt-5 font-serif text-3xl sm:text-5xl">Canva-style Wedding Pages</h1>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+            <h1 className="font-serif text-3xl sm:text-5xl">Canva-style Wedding Pages</h1>
+            <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+                Free to build &amp; preview · Pro to publish
+            </span>
+        </div>
         <p className="mt-5 max-w-3xl text-base leading-7 text-text-secondary">Layered stationery, illustrated envelopes, floral artwork and travel keepsakes. Explore {CANVA_WEDDING_DESIGNS.length} designs, then personalise your names, photos, wedding details and RSVP in QuickWeds.</p>
 
         <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter Canva-style wedding designs">

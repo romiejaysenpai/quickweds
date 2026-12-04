@@ -32,5 +32,11 @@ const contracts = plan.templates.map(template => {
   }
   return { id: template.id, templateId: template.templateId, format: template.format, renderer: template.renderer, bindingScopes, sections: [...new Set(sections)].sort(), bindings: [...new Set(bindings)].sort(), photoSlots };
 });
+for (const design of JSON.parse(fs.readFileSync('src/lib/cinematic-world-designs.json'))) {
+  contracts.push({ id: design.id, templateId: design.templateId, format: 'invitation', renderer: 'world',
+    bindingScopes: { quote: [['story']], venueNote: [['venue']] },
+    sections: ['attire', 'countdown', 'date', 'gallery', 'rsvp', 'story', 'timeline', 'venue', 'wishes'],
+    bindings: ['names', 'date', 'invitation', 'welcome', 'venueNote', 'repeat.timeline', 'repeat.story', 'quote', 'hashtag'], photoSlots: 1 });
+}
 fs.writeFileSync('src/lib/invitation-content-contracts.json', JSON.stringify(contracts, null, 2) + '\n');
 console.log(`Generated ${contracts.length} invitation content contracts.`);

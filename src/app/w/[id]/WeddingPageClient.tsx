@@ -105,7 +105,7 @@ export default function WeddingPageClient({
                     />
                 )}
 
-                {wedding.accent_style && wedding.accent_style !== 'none' && (
+                {wedding.accent_style && wedding.accent_style !== 'none' && !getCanvaWeddingDesign(wedding) && !getCinematicInvitation(wedding) && (
                     <>
                         <DecorativeLayer
                             type={wedding.accent_style}

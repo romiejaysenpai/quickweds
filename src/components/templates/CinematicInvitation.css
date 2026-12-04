@@ -22,8 +22,10 @@
 .qw-cinematic .am-hotel { padding: 30px 24px; }
 .qw-cinematic .am-story p { white-space: pre-line; }
 .qw-cinematic .am-music.is-visible { opacity: 1; pointer-events: auto; }
-.qw-cinematic .qw-extra-faq { max-width: 600px; margin: 0 auto 50px; }
-.qw-cinematic .qw-extra-faq h2 { font: italic 40px var(--serif); text-align: center; }
+.qw-cinematic .qw-extra-faq { max-width: 600px; margin: 0 auto 50px; --ink: var(--c-head, #2f3d2c); color: var(--c-text, var(--ink)); }
+.qw-cinematic .qw-extra-faq h2 { font: italic 40px var(--serif); text-align: center; color: var(--c-head, var(--ink)); }
+.qw-cinematic .qw-extra-faq .es-q button { color: var(--c-head, var(--ink)); }
+.qw-cinematic .qw-extra-faq .es-a p { color: var(--c-text, var(--ink)); }
 .qw-cinematic .ti-gal-item { position: relative; }
 .qw-cinematic-reply { width: min(100%,520px); margin: 28px auto 0; font-family: var(--body); text-align: left; color: var(--ink,var(--c-text)); }
 .qw-cinematic[data-cinematic-invitation=wisteria] .qw-cinematic-reply { --qw-field-radius: 6px; --qw-button-radius: 999px; text-align: center; }

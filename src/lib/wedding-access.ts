@@ -12,7 +12,7 @@ type WeddingAccessOptions = {
 
 export async function getWeddingAccess(
     db: any,
-    user: Pick<User, 'id' | 'email'>,
+    user: Pick<User, 'id' | 'email'> & { email_confirmed_at?: string | null },
     weddingId: string,
     options: WeddingAccessOptions = {}
 ) {
@@ -31,7 +31,7 @@ export async function getWeddingAccess(
         return { wedding: null, role: null as WeddingAccessRole, canManage: false };
     }
 
-    if (isKnownAdminEmail(user.email)) {
+    if (user.email_confirmed_at && isKnownAdminEmail(user.email)) {
         return { wedding, role: 'admin' as WeddingAccessRole, canManage: true };
     }
 
@@ -39,7 +39,8 @@ export async function getWeddingAccess(
         return { wedding, role: 'owner' as WeddingAccessRole, canManage: true };
     }
 
-    const userEmail = user.email?.trim().toLowerCase();
+    // Email-based access requires proof of ownership of that email address.
+    const userEmail = user.email_confirmed_at ? user.email?.trim().toLowerCase() : undefined;
     if (!userEmail || collaboratorRoles.length === 0) {
         return { wedding, role: null as WeddingAccessRole, canManage: false };
     }

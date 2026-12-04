@@ -213,7 +213,7 @@ export default function CoordinatorReportPage() {
         const pending = rsvps.filter((g) => !isGuestAttending(g) && g.rsvp_status !== 'declined' && g.attendance !== 'No');
 
         const confirmedHeadcount = confirmed.reduce((sum, g) => sum + guestPartySize(g), 0);
-        const declinedHeadcount = declined.reduce((sum, g) => sum + guestPartySize(g), 0);
+        const declinedHeadcount = declined.reduce((sum, g) => sum + Math.max(1, Number(g.num_guests ?? 1) || 1), 0);
         const pendingHeadcount = pending.reduce((sum, g) => sum + guestPartySize(g), 0);
 
         return {
@@ -306,11 +306,16 @@ export default function CoordinatorReportPage() {
             };
         }).filter((v) => v.balance > 0);
 
-        // Budget items unpaid
-        const outstandingBudgets = budgets.filter((b) => !b.is_paid && (Number(b.actual_cost ?? 0) || 0) > 0);
+        // Budget items unpaid (fall back to estimated_cost when actual_cost is not yet recorded)
+        const budgetOwedAmount = (b: Budget) => {
+            const actual = Number(b.actual_cost ?? 0) || 0;
+            const estimated = Number(b.estimated_cost ?? 0) || 0;
+            return actual > 0 ? actual : estimated;
+        };
+        const outstandingBudgets = budgets.filter((b) => !b.is_paid && budgetOwedAmount(b) > 0);
 
         const totalVendorOwed = outstandingVendors.reduce((sum, v) => sum + v.balance, 0);
-        const totalBudgetOwed = outstandingBudgets.reduce((sum, b) => sum + (Number(b.actual_cost ?? 0) || 0), 0);
+        const totalBudgetOwed = outstandingBudgets.reduce((sum, b) => sum + budgetOwedAmount(b), 0);
 
         return {
             outstandingVendors,

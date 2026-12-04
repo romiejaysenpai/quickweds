@@ -20,6 +20,7 @@ import { DEFAULT_ENTOURAGE_PROPOSAL_TEMPLATE_KEY, ENTOURAGE_PROPOSAL_TEMPLATES, 
 import { EntourageProposalCustomizerSection } from '@/components/EntourageProposalCustomizerSection';
 import { SUPPORTED_CURRENCIES, getCurrencySymbol, normalizeCurrencyCode } from '@/lib/currency';
 import PlannerOverview from '@/components/dashboard/PlannerOverview';
+import RetainedPlannerTab from '@/components/dashboard/RetainedPlannerTab';
 import BudgetStarterModal from '@/components/dashboard/BudgetStarterModal';
 import CustomCategoryModal from '@/components/dashboard/CustomCategoryModal';
 import BudgetDeleteConfirmModal from '@/components/dashboard/BudgetDeleteConfirmModal';
@@ -667,22 +668,22 @@ export default function PlannerPage({ params }: { params: Promise<{ id: string }
                 {/* Main Content Area */}
                 <div className="flex-1 min-w-0 overflow-x-hidden">
                     <PlannerLiteUsageBanner activeTab={activeTab} hasPlannerPro={hasPlannerPro} usage={planUsage} weddingId={weddingId} />
-                    {activeTab === 'overview' && <PlannerOverview weddingId={weddingId} />}
+                    <RetainedPlannerTab key={`overview:${weddingId}:${user?.id}`} active={activeTab === 'overview'}><PlannerOverview weddingId={weddingId} /></RetainedPlannerTab>
                     {activeTab === 'checklist' && <PlannerChecklists weddingId={weddingId} initialTasks={tasks} setTasks={setTasks} vendors={vendors} wedding={wedding} reload={refreshPlannerData} onRequirePro={openProUpgrade} />}
                     {activeTab === 'entourage' && <EntourageProposalPlanner weddingId={weddingId} wedding={wedding} invitations={entourageInvitations} setInvitations={setEntourageInvitations} reload={refreshPlannerData} />}
                     {activeTab === 'calendar' && <PlannerCalendar weddingId={weddingId} events={events} setEvents={setEvents} tasks={tasks} wedding={wedding} googleCalendar={googleCalendar} reload={refreshPlannerData} hasPlannerPro={hasPlannerPro} onRequirePro={openProUpgrade} />}
                     {activeTab === 'budget' && <PlannerBudgets weddingId={weddingId} initialBudgets={budgets} setBudgets={setBudgets} setWedding={setWedding} wedding={wedding} vendors={vendors} foodDrinks={foodDrinks} reload={refreshPlannerData} updateVendorStatus={updateVendorStatus} onRequirePro={openProUpgrade} />}
                     {activeTab === 'food' && <FoodDrinksPlanner weddingId={weddingId} foodDrinks={foodDrinks} setFoodDrinks={setFoodDrinks} vendors={vendors} currency={wedding?.currency || 'USD'} reload={refreshPlannerData} onRequirePro={openProUpgrade} />}
                     {activeTab === 'vendors' && <PlannerVendors weddingId={weddingId} initialVendors={vendors} setVendors={setVendors} currency={wedding?.currency || 'USD'} reload={refreshPlannerData} updateVendorStatus={updateVendorStatus} onRequirePro={openProUpgrade} />}
-                    {activeTab === 'seating' && (
+                    <RetainedPlannerTab key={`seating:${weddingId}:${user?.id}`} active={activeTab === 'seating'}>
                         <SeatingChartBuilder
                             weddingId={weddingId}
                             hasPlannerPro={hasPlannerPro}
                             initialPublicSeatFinderToken={wedding?.public_seat_finder_token || ''}
                             initialSeatFinderEnabled={wedding?.seat_finder_enabled !== false && Boolean(wedding?.public_seat_finder_token)}
                         />
-                    )}
-                    {activeTab === 'photos' && <PhotoSharingManager weddingId={weddingId} hasPlannerPro={hasPlannerPro} />}
+                    </RetainedPlannerTab>
+                    <RetainedPlannerTab key={`photos:${weddingId}:${user?.id}`} active={activeTab === 'photos'}><PhotoSharingManager weddingId={weddingId} hasPlannerPro={hasPlannerPro} /></RetainedPlannerTab>
                     {activeTab === 'honeymoon' && <HoneymoonPlanner weddingId={weddingId} items={honeymoonItems} setHoneymoonItems={setHoneymoonItems} currency={wedding?.currency || 'USD'} reload={refreshPlannerData} onRequirePro={openProUpgrade} />}
                 </div>
             </div>

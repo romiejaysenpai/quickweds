@@ -1,0 +1,929 @@
+{
+  "usageRights": "Commercial reuse requires independent verification.",
+  "assets": [
+    {
+      "source": "https://theenvite.com/_next/static/media/cormorant-garamond-latin-400-normal.1fm7t8dmldrtt.woff2",
+      "local": "/templates/cinematic/worlds/assets/8048ac209bec741e1c29.woff2",
+      "sha256": "8048ac209bec741e1c29cd0cfac5aac1c0c2ba8c3ddbd4a58fa9bd92ef5c63c2",
+      "kind": "font",
+      "bytes": 22876
+    },
+    {
+      "source": "https://theenvite.com/_next/static/media/cormorant-garamond-latin-400-italic.1zhb_kb4w2oq1.woff2",
+      "local": "/templates/cinematic/worlds/assets/e48e58027030df56869b.woff2",
+      "sha256": "e48e58027030df56869b795ca6f19b7012158275f7ad7cde1900b4a0b68d02e2",
+      "kind": "font",
+      "bytes": 23660
+    },
+    {
+      "source": "https://theenvite.com/_next/static/media/cormorant-garamond-latin-500-normal.1ua6lqq3rsqyo.woff2",
+      "local": "/templates/cinematic/worlds/assets/8197bf53615ddc8c423f.woff2",
+      "sha256": "8197bf53615ddc8c423f444c7f0eec63b7fa0ba093fcfbec60dfdd28429b0fc8",
+      "kind": "font",
+      "bytes": 23312
+    },
+    {
+      "source": "https://theenvite.com/_next/static/media/cormorant-garamond-latin-600-normal.2k7r9iymu8ux8.woff2",
+      "local": "/templates/cinematic/worlds/assets/ae062b6d5ae308e7edf6.woff2",
+      "sha256": "ae062b6d5ae308e7edf61b28b07b9984bbb6e961b1f34d9b2c2f4389c33f21ea",
+      "kind": "font",
+      "bytes": 23396
+    },
+    {
+      "source": "https://theenvite.com/_next/static/media/ibm-plex-sans-arabic-arabic-600-normal.2jzf714wbn4iw.woff2",
+      "local": "/templates/cinematic/worlds/assets/16734a5adb27b0f363e5.woff2",
+      "sha256": "16734a5adb27b0f363e566cbbeacec480da0dc0baa19c8f0053251c2e2bc0eac",
+      "kind": "font",
+      "bytes": 45688
+    },
+    {
+      "source": "https://theenvite.com/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+      "local": "/templates/cinematic/worlds/assets/849290ef12a2eeb9af5c.woff2",
+      "sha256": "849290ef12a2eeb9af5c11924120d11aa4ae8b435ed3347d7fc8bc240c293ca3",
+      "kind": "font",
+      "bytes": 14108
+    },
+    {
+      "source": "https://theenvite.com/_next/static/media/manrope-latin-600-normal.2ybi4mo9-3upl.woff2",
+      "local": "/templates/cinematic/worlds/assets/f7ac6258da20ab754193.woff2",
+      "sha256": "f7ac6258da20ab7541939b59851155753d1d24f1b30cbcb949077a3faa3d1593",
+      "kind": "font",
+      "bytes": 14172
+    },
+    {
+      "source": "https://theenvite.com/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+      "local": "/templates/cinematic/worlds/assets/d2a12c85a831e4b5db34.woff2",
+      "sha256": "d2a12c85a831e4b5db341767d0347fa3d1361d22a1fcb3e361a16b6c90080f71",
+      "kind": "font",
+      "bytes": 14212
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/opening.webp",
+      "local": "/templates/cinematic/worlds/assets/effbf4937656468e2a9b.webp",
+      "sha256": "effbf4937656468e2a9b78bb9863a1c920894d121b4694001bbccbcaadc932aa",
+      "kind": "image",
+      "bytes": 1454546
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/hero.webp",
+      "local": "/templates/cinematic/worlds/assets/69b56d055b7979d758b2.webp",
+      "sha256": "69b56d055b7979d758b2a48670b4470cdb5d0e7cb16ecf3d4b1d1a9b8aaa0537",
+      "kind": "image",
+      "bytes": 1416020
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/objects/ribbon.webp",
+      "local": "/templates/cinematic/worlds/assets/3b71919a94efa5cae04f.webp",
+      "sha256": "3b71919a94efa5cae04ff606128a93c4e5cae602e71701f44749a5b8697b11f5",
+      "kind": "image",
+      "bytes": 130856
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/objects/petals.webp",
+      "local": "/templates/cinematic/worlds/assets/a289700b7fbb2fdd309d.webp",
+      "sha256": "a289700b7fbb2fdd309d635bbf7d2d44d85c0c05c83912b8a3e1ffdca7ea8931",
+      "kind": "image",
+      "bytes": 70436
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/objects/balloon.webp",
+      "local": "/templates/cinematic/worlds/assets/329e5a8b090526861c07.webp",
+      "sha256": "329e5a8b090526861c077f7e2e83474ca3bdb86ee1f165088ea4028b325f804e",
+      "kind": "image",
+      "bytes": 60286
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/objects/butterfly.webp",
+      "local": "/templates/cinematic/worlds/assets/01175210743e40cdaf61.webp",
+      "sha256": "01175210743e40cdaf61b6559ffae754b65bee568648228ddb3c3679b8139dd9",
+      "kind": "image",
+      "bytes": 34652
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/scroll.webp",
+      "local": "/templates/cinematic/worlds/assets/855b8d9c230b02fdb6c3.webp",
+      "sha256": "855b8d9c230b02fdb6c37e1679cb1b2e155dd57a2a73906dba71b16aa1a4841f",
+      "kind": "image",
+      "bytes": 364444
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/objects/dove.webp",
+      "local": "/templates/cinematic/worlds/assets/7849e687014b08266b06.webp",
+      "sha256": "7849e687014b08266b06d7681fdc56fc4f73d2518daff3e16c5293ace67172cf",
+      "kind": "image",
+      "bytes": 119816
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/objects/roses.webp",
+      "local": "/templates/cinematic/worlds/assets/e3ff61dc21841acc0f01.webp",
+      "sha256": "e3ff61dc21841acc0f01ff5db7a105a492e3d9f462abfb99e9fe937f431e0bf1",
+      "kind": "image",
+      "bytes": 206156
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/objects/chime.webp",
+      "local": "/templates/cinematic/worlds/assets/6aaddfd86555f4b16980.webp",
+      "sha256": "6aaddfd86555f4b1698013b53e960fdb65ce4441903f50d5aba0868ae51d5679",
+      "kind": "image",
+      "bytes": 15660
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/objects/feather.webp",
+      "local": "/templates/cinematic/worlds/assets/08bd56fba8faecfb7885.webp",
+      "sha256": "08bd56fba8faecfb7885e9370cd95b54514d22d730d4443655d2ec650cf2045d",
+      "kind": "image",
+      "bytes": 28722
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/intro.mp4",
+      "local": "/templates/cinematic/worlds/assets/fd44d46076ae649eac59.mp4",
+      "sha256": "fd44d46076ae649eac595b5c6377580733ce2841852f31a6a6c622c95470ac91",
+      "kind": "video",
+      "bytes": 9796409
+    },
+    {
+      "source": "https://theenvite.com/media/cloud-garden/hero-loop.mp4",
+      "local": "/templates/cinematic/worlds/assets/170504778747eb42f79a.mp4",
+      "sha256": "170504778747eb42f79a7f8737155e528fae92c090128b842fa23464a9a5875b",
+      "kind": "video",
+      "bytes": 6630104
+    },
+    {
+      "source": "https://theenvite.com/media/petal-paper/opening.webp",
+      "local": "/templates/cinematic/worlds/assets/1a978c9d74109bf6e28e.webp",
+      "sha256": "1a978c9d74109bf6e28e467b6b11ac00f4c078490a0841418c30a7efeec8d88f",
+      "kind": "image",
+      "bytes": 1173940
+    },
+    {
+      "source": "https://theenvite.com/media/petal-paper/hero.webp",
+      "local": "/templates/cinematic/worlds/assets/3e0167ac52ff01fc84d7.webp",
+      "sha256": "3e0167ac52ff01fc84d71eacf9df3d151f75ebe7837627b54db085e22b7fb776",
+      "kind": "image",
+      "bytes": 1115080
+    },
+    {
+      "source": "https://theenvite.com/media/petal-paper/objects/dove.webp",
+      "local": "/templates/cinematic/worlds/assets/81faec6bb7d4f55d7fb8.webp",
+      "sha256": "81faec6bb7d4f55d7fb83753c5dd0912f88104173cf0c5901e0f2343830877d5",
+      "kind": "image",
+      "bytes": 354612
+    },
+    {
+      "source": "https://theenvite.com/media/petal-paper/objects/butterfly.webp",
+      "local": "/templates/cinematic/worlds/assets/5261002215310c8333b3.webp",
+      "sha256": "5261002215310c8333b385e99ed070e7a5b0e5a41aa63e1100ee023e1737c14d",
+      "kind": "image",
+      "bytes": 280742
+    },
+    {
+      "source": "https://theenvite.com/media/petal-paper/scroll.webp",
+      "local": "/templates/cinematic/worlds/assets/542fd2e8458fe9f15b84.webp",
+      "sha256": "542fd2e8458fe9f15b8402d01776de623f59270d0ef1072427ede487be7bc272",
+      "kind": "image",
+      "bytes": 299024
+    },
+    {
+      "source": "https://theenvite.com/media/petal-paper/objects/rose.webp",
+      "local": "/templates/cinematic/worlds/assets/5f748f24ae7f2c8762ef.webp",
+      "sha256": "5f748f24ae7f2c8762ef16a4852ca5a06c01182bdf4dae59ed9b8545b0e1c785",
+      "kind": "image",
+      "bytes": 576522
+    },
+    {
+      "source": "https://theenvite.com/media/petal-paper/intro.mp4",
+      "local": "/templates/cinematic/worlds/assets/2f1f645f34e32e3b066f.mp4",
+      "sha256": "2f1f645f34e32e3b066fe8751338307ea28c94737139ca36ae28d4c8b81da0d4",
+      "kind": "video",
+      "bytes": 7652629
+    },
+    {
+      "source": "https://theenvite.com/media/petal-paper/hero-loop.mp4",
+      "local": "/templates/cinematic/worlds/assets/edb8822ff63c88f42626.mp4",
+      "sha256": "edb8822ff63c88f4262666f86a77f5334cb80db4a10de3ced91fe572c56ea324",
+      "kind": "video",
+      "bytes": 6463326
+    },
+    {
+      "source": "https://theenvite.com/_next/static/media/cormorant-garamond-latin-500-italic.0p-d800d619j9.woff2",
+      "local": "/templates/cinematic/worlds/assets/4fb55a7a6d564d428061.woff2",
+      "sha256": "4fb55a7a6d564d428061fe12c82c896264bcc8b7f0b52840bf88e0db5b91256f",
+      "kind": "font",
+      "bytes": 23924
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-sketchbook/posters/hero.webp",
+      "local": "/templates/cinematic/worlds/assets/b56b88c82ecdfbd08cf7.webp",
+      "sha256": "b56b88c82ecdfbd08cf7c7a0ba8dc0a089d225a765a96118c0a42c4fb3468144",
+      "kind": "image",
+      "bytes": 270838
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-sketchbook/overlays/butterfly-poster.webp",
+      "local": "/templates/cinematic/worlds/assets/5c69354cbab768627af3.webp",
+      "sha256": "5c69354cbab768627af3b3440ff2ec83f91f4c3e0981ca26b85cde7aa6f438c8",
+      "kind": "image",
+      "bytes": 61536
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-sketchbook/posters/details.webp",
+      "local": "/templates/cinematic/worlds/assets/fb975562aec596cb9136.webp",
+      "sha256": "fb975562aec596cb9136e180ad8cc63cd2a2a947b18fbb9018027eff8c7767e3",
+      "kind": "image",
+      "bytes": 228458
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-sketchbook/ornaments/date-botanical-frame-v1.webp",
+      "local": "/templates/cinematic/worlds/assets/c5bce6e8a5a63dddf162.webp",
+      "sha256": "c5bce6e8a5a63dddf162fd47271f8c052324cec066c1b39edc406a389bd18e60",
+      "kind": "image",
+      "bytes": 124048
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-sketchbook/overlays/hummingbird-poster.webp",
+      "local": "/templates/cinematic/worlds/assets/4e4c72e9edef3924f24c.webp",
+      "sha256": "4e4c72e9edef3924f24cdea9ef06458111d4d8b47a6b257292b4931a39b77155",
+      "kind": "image",
+      "bytes": 43856
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-sketchbook/posters/countdown.webp",
+      "local": "/templates/cinematic/worlds/assets/e5ea447ab29499853bb7.webp",
+      "sha256": "e5ea447ab29499853bb7d779ebca7fc186d68288de793eb498fdf60e4f506d09",
+      "kind": "image",
+      "bytes": 223698
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-sketchbook/ornaments/venue-rings-ribbon-v1.webp",
+      "local": "/templates/cinematic/worlds/assets/73ed89e15f52b45a3166.webp",
+      "sha256": "73ed89e15f52b45a31668881c78e4d8f0abbab77094e198f5c3cffb36cafbe67",
+      "kind": "image",
+      "bytes": 93918
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-sketchbook/posters/opening.webp",
+      "local": "/templates/cinematic/worlds/assets/690827f15afe0d66b8e3.webp",
+      "sha256": "690827f15afe0d66b8e3b5a41ec20e860d986194e0e9f94c7ef32edcfa978ff1",
+      "kind": "image",
+      "bytes": 414166
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-sketchbook/video/opening.mp4",
+      "local": "/templates/cinematic/worlds/assets/7b11baa3da560a992596.mp4",
+      "sha256": "7b11baa3da560a99259607e94b8edf21e1397e5a615d49c49281e06565bdb19a",
+      "kind": "video",
+      "bytes": 5360059
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-sketchbook/overlays/hummingbird-packed.mp4",
+      "local": "/templates/cinematic/worlds/assets/bf37270bb5ec39c577d3.mp4",
+      "sha256": "bf37270bb5ec39c577d36e84f45c1ad7464211bdd779e3e6dd1c5d418505a3ca",
+      "kind": "video",
+      "bytes": 819240
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-sketchbook/overlays/butterfly-packed.mp4",
+      "local": "/templates/cinematic/worlds/assets/ca6aff0076bca3a1c0fc.mp4",
+      "sha256": "ca6aff0076bca3a1c0fc75e4d7bb43dd2279d312c970ec11f55146c4e300813d",
+      "kind": "video",
+      "bytes": 797568
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-sketchbook/video/hero.mp4",
+      "local": "/templates/cinematic/worlds/assets/0dcbc3846c130686a684.mp4",
+      "sha256": "0dcbc3846c130686a6842e5b31cd35c09530bcd8934935b05d54ddbfe519ec3f",
+      "kind": "video",
+      "bytes": 3990812
+    },
+    {
+      "source": "https://theenvite.com/_next/static/media/pinyon-script-latin-400-normal.1j7xnldt-gnex.woff2",
+      "local": "/templates/cinematic/worlds/assets/3e1f69a201572cad4aab.woff2",
+      "sha256": "3e1f69a201572cad4aabea7ccf720f093a7dbc005380b2a1b89e0b94476d3e42",
+      "kind": "font",
+      "bytes": 39044
+    },
+    {
+      "source": "https://theenvite.com/_next/static/media/great-vibes-latin-400-normal.3sgi49med5vai.woff2",
+      "local": "/templates/cinematic/worlds/assets/c59dc73d29daf142ef24.woff2",
+      "sha256": "c59dc73d29daf142ef2431f455d21464172374aa750d793a79d608735db2d856",
+      "kind": "font",
+      "bytes": 42800
+    },
+    {
+      "source": "https://theenvite.com/_next/static/media/manrope-latin-500-normal.23dhs730snm70.woff2",
+      "local": "/templates/cinematic/worlds/assets/19874318747181a650ed.woff2",
+      "sha256": "19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc",
+      "kind": "font",
+      "bytes": 14044
+    },
+    {
+      "source": "https://theenvite.com/media/dune-and-moon/assets/rose-corner.webp",
+      "local": "/templates/cinematic/worlds/assets/d50fec5d9583d7f46872.webp",
+      "sha256": "d50fec5d9583d7f46872a2f8cee0f5bc3c30fec42675693046aad3500d9728c9",
+      "kind": "image",
+      "bytes": 988066
+    },
+    {
+      "source": "https://theenvite.com/media/dune-and-moon/objects/hanging-roses.webp",
+      "local": "/templates/cinematic/worlds/assets/d739eeb89b8df49ea1d3.webp",
+      "sha256": "d739eeb89b8df49ea1d3caa8b607808e1bd6115031c7bfba34242a2f2971c175",
+      "kind": "image",
+      "bytes": 589090
+    },
+    {
+      "source": "https://theenvite.com/media/dune-and-moon/objects/bronze-lantern.webp",
+      "local": "/templates/cinematic/worlds/assets/cd723966cca38b5fc61d.webp",
+      "sha256": "cd723966cca38b5fc61d2827399c69f167ca0cd5550125234b4af3b7f7626d30",
+      "kind": "image",
+      "bytes": 867018
+    },
+    {
+      "source": "https://theenvite.com/media/dune-and-moon/objects/rose-sprig.webp",
+      "local": "/templates/cinematic/worlds/assets/df63483dc90e00d65402.webp",
+      "sha256": "df63483dc90e00d654029731ddde84c24a8003ad7d20b81ba2f9f3859091cef0",
+      "kind": "image",
+      "bytes": 896676
+    },
+    {
+      "source": "https://theenvite.com/media/dune-and-moon/objects/silk-bow.webp",
+      "local": "/templates/cinematic/worlds/assets/3573271db90fb6c3f7c9.webp",
+      "sha256": "3573271db90fb6c3f7c90a6f83138cf5879ec8fc7ae0937eb3fb85305a9b21c2",
+      "kind": "image",
+      "bytes": 1045022
+    },
+    {
+      "source": "https://theenvite.com/media/dune-and-moon/objects/silk-drape.webp",
+      "local": "/templates/cinematic/worlds/assets/070741d0ee5d4d9e6b07.webp",
+      "sha256": "070741d0ee5d4d9e6b077637c2de88561a7c33daa69fa528fed726fe75964c5c",
+      "kind": "image",
+      "bytes": 601716
+    },
+    {
+      "source": "https://theenvite.com/media/dune-and-moon/assets/opening.webp",
+      "local": "/templates/cinematic/worlds/assets/acf14e1840276d93b88e.webp",
+      "sha256": "acf14e1840276d93b88ea092831c04e441e1832c75e6e941c64a929d54f36009",
+      "kind": "image",
+      "bytes": 347718
+    },
+    {
+      "source": "https://theenvite.com/media/dune-and-moon/assets/silk.webp",
+      "local": "/templates/cinematic/worlds/assets/6e7da5018ed4c79badd6.webp",
+      "sha256": "6e7da5018ed4c79badd6c71237ebbbf462c592982580958447fec5bb480846bc",
+      "kind": "image",
+      "bytes": 543992
+    },
+    {
+      "source": "https://theenvite.com/media/dune-and-moon/assets/hero.webp",
+      "local": "/templates/cinematic/worlds/assets/e8b9d7d2a4213fa26f35.webp",
+      "sha256": "e8b9d7d2a4213fa26f35e992422f7e28942d3d7648c4cce5e6c11c2b73e7c6ec",
+      "kind": "image",
+      "bytes": 374568
+    },
+    {
+      "source": "https://theenvite.com/media/dune-and-moon/assets/paper.webp",
+      "local": "/templates/cinematic/worlds/assets/ea382b37f75c188fc41f.webp",
+      "sha256": "ea382b37f75c188fc41f107eca616bc291bfa6e3c81b29af0db391a761850016",
+      "kind": "image",
+      "bytes": 252276
+    },
+    {
+      "source": "https://theenvite.com/media/dune-and-moon/intro.mp4",
+      "local": "/templates/cinematic/worlds/assets/1ffae4866a13640383be.mp4",
+      "sha256": "1ffae4866a13640383bec84273be60a699ff91a8045abf9c4bb5a9ee5bf7285d",
+      "kind": "video",
+      "bytes": 7264435
+    },
+    {
+      "source": "https://theenvite.com/media/dune-and-moon/hero-loop.mp4",
+      "local": "/templates/cinematic/worlds/assets/c9746b6ae3cbbed59cd0.mp4",
+      "sha256": "c9746b6ae3cbbed59cd0890a56f32e2afb7427bfcc862da9bc6c0ef1d441b67d",
+      "kind": "video",
+      "bytes": 5634191
+    },
+    {
+      "source": "https://theenvite.com/media/moonlit-rose/background-loop-poster.webp",
+      "local": "/templates/cinematic/worlds/assets/220954c891e2d35bf4b6.webp",
+      "sha256": "220954c891e2d35bf4b67634e6c4b934fbe4007c3fce4dcd5fa54150bee91098",
+      "kind": "image",
+      "bytes": 98182
+    },
+    {
+      "source": "https://theenvite.com/media/moonlit-rose/hero-film-end.webp",
+      "local": "/templates/cinematic/worlds/assets/17cf496a2775e135081e.webp",
+      "sha256": "17cf496a2775e135081e5ccdab64340bd84f25683f3fb1f31cf03c55242db39b",
+      "kind": "image",
+      "bytes": 642074
+    },
+    {
+      "source": "https://theenvite.com/media/moonlit-rose/card-top.webp",
+      "local": "/templates/cinematic/worlds/assets/f58357336e7933d529a3.webp",
+      "sha256": "f58357336e7933d529a3fa6164b11b09103fa9aeb9978bd7acb8e599254b45ab",
+      "kind": "image",
+      "bytes": 181158
+    },
+    {
+      "source": "https://theenvite.com/media/moonlit-rose/card-bottom.webp",
+      "local": "/templates/cinematic/worlds/assets/f7559feff24362a21912.webp",
+      "sha256": "f7559feff24362a21912e15a2e55f9c9e2209389db9d86df2e142bff8e2df8fa",
+      "kind": "image",
+      "bytes": 255306
+    },
+    {
+      "source": "https://theenvite.com/media/moonlit-rose/intro-poster.webp",
+      "local": "/templates/cinematic/worlds/assets/2ab6e2fa9d6fb1650d2c.webp",
+      "sha256": "2ab6e2fa9d6fb1650d2c23fc106ea329418ba97c99b26ca2e18d239c53d3287e",
+      "kind": "image",
+      "bytes": 568162
+    },
+    {
+      "source": "https://theenvite.com/media/moonlit-rose/card-middle.webp",
+      "local": "/templates/cinematic/worlds/assets/bcb41d7edcb57f9988b7.webp",
+      "sha256": "bcb41d7edcb57f9988b74af0afb63182691eb390efa0a800dd363ca5fef05f46",
+      "kind": "image",
+      "bytes": 3456
+    },
+    {
+      "source": "https://theenvite.com/media/moonlit-rose/intro.mp4",
+      "local": "/templates/cinematic/worlds/assets/45dc14b67841438af2ee.mp4",
+      "sha256": "45dc14b67841438af2eeeb6ba723eaaa7f3448b6f0bec5baccc5790b46fcc408",
+      "kind": "video",
+      "bytes": 4238425
+    },
+    {
+      "source": "https://theenvite.com/media/moonlit-rose/hero-loop.mp4",
+      "local": "/templates/cinematic/worlds/assets/46ebad4a2946ab1ce136.mp4",
+      "sha256": "46ebad4a2946ab1ce1368d2ec5d53b8bb4679bcc3063d0210165f2499a1bc54a",
+      "kind": "video",
+      "bytes": 2094169
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-forest/opening.webp",
+      "local": "/templates/cinematic/worlds/assets/16caf53198e4b78c4d38.webp",
+      "sha256": "16caf53198e4b78c4d38c03ceee08639c249c6595bc99170476eeb428514ce76",
+      "kind": "image",
+      "bytes": 1957038
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-forest/hero.webp",
+      "local": "/templates/cinematic/worlds/assets/dceb8c673c6d4022a170.webp",
+      "sha256": "dceb8c673c6d4022a1702a7c52ba3a31a5ef5d90d50252e8f927c1620b70b40f",
+      "kind": "image",
+      "bytes": 2082148
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-forest/scroll.webp",
+      "local": "/templates/cinematic/worlds/assets/f6cdc747bd3d26c01ae4.webp",
+      "sha256": "f6cdc747bd3d26c01ae4727789c029ccd0a39889f1b0b2b32cd621d19814ea8f",
+      "kind": "image",
+      "bytes": 466422
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-forest/objects/lantern.webp",
+      "local": "/templates/cinematic/worlds/assets/e9e5e950bb3b777fbbfb.webp",
+      "sha256": "e9e5e950bb3b777fbbfb468a137b39a1ebc6ee97aad2c3f410aa95f33feb041a",
+      "kind": "image",
+      "bytes": 61662
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-forest/objects/blossoms.webp",
+      "local": "/templates/cinematic/worlds/assets/76cf95efbcb8a7a66c2a.webp",
+      "sha256": "76cf95efbcb8a7a66c2a60368c57d77194935b669b9a8a5f57075139587db782",
+      "kind": "image",
+      "bytes": 100648
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-forest/objects/butterfly.webp",
+      "local": "/templates/cinematic/worlds/assets/ea15a97ee02adb4dae67.webp",
+      "sha256": "ea15a97ee02adb4dae67d17f7e32406417bceb3e127b2a1efcaf54b178b6f98f",
+      "kind": "image",
+      "bytes": 83602
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-forest/objects/fern.webp",
+      "local": "/templates/cinematic/worlds/assets/8e0929be53de1b29486a.webp",
+      "sha256": "8e0929be53de1b29486a1a9e8345be260d688f4b0d6b2b74b8b3a60e40c05a9f",
+      "kind": "image",
+      "bytes": 231634
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-forest/intro.mp4",
+      "local": "/templates/cinematic/worlds/assets/85724ea37a8d118835ed.mp4",
+      "sha256": "85724ea37a8d118835ed4824ab2bd37a9ae6013c6d7568289509120dac8ed6c8",
+      "kind": "video",
+      "bytes": 11720454
+    },
+    {
+      "source": "https://theenvite.com/media/enchanted-forest/hero-loop.mp4",
+      "local": "/templates/cinematic/worlds/assets/e5e316231c03c357759d.mp4",
+      "sha256": "e5e316231c03c357759d49f9f0a7255c0a361f583c245f6ab967919efde4f80e",
+      "kind": "video",
+      "bytes": 10164356
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/01e4147cff8141ee-s.p.3huc2loe0ie8a.woff2",
+      "local": "/templates/cinematic/worlds/assets/5d618c462b7a5b74f442.woff2",
+      "sha256": "5d618c462b7a5b74f442e1548880086af71764d9cc7d35c16ab45353da934621",
+      "kind": "font",
+      "bytes": 37776
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/0926c12c4384550f-s.p.1-qpv3jvnkkyl.woff2",
+      "local": "/templates/cinematic/worlds/assets/06bc9a8c179afaf7dd5d.woff2",
+      "sha256": "06bc9a8c179afaf7dd5d3b4987ad2f4a82ca85a542c9e498b18bf32ad0257d8e",
+      "kind": "font",
+      "bytes": 34444
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/1bffadaabf893a1e-s.p.3-6t-g6q0vh0a.woff2",
+      "local": "/templates/cinematic/worlds/assets/a28eb6d3ccb534ae0c94.woff2",
+      "sha256": "a28eb6d3ccb534ae0c94ca999371df024aab60b08c3c8a5720ee9e32fa0faaa2",
+      "kind": "font",
+      "bytes": 85272
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/0474ff9f7224a0da-s.p.0_mk8de7o781e.woff2",
+      "local": "/templates/cinematic/worlds/assets/9db6e80f3c2cda14250c.woff2",
+      "sha256": "9db6e80f3c2cda14250c3ee41e5bf1b68280b95c00a54d994a42e845fb0da7ba",
+      "kind": "font",
+      "bytes": 46188
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/1f9e983605289f29-s.p.3aak_kra40y8r.woff2",
+      "local": "/templates/cinematic/worlds/assets/9dc38267bdee93a65320.woff2",
+      "sha256": "9dc38267bdee93a653200ef3c1e8060e3f1399073432c415c683b419d3b50464",
+      "kind": "font",
+      "bytes": 33740
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/591574edbe85c69b-s.p.2cu8l7zf4s4ec.woff2",
+      "local": "/templates/cinematic/worlds/assets/3170a883f1968a2d1135.woff2",
+      "sha256": "3170a883f1968a2d1135259e40fd88508da70c20337e491f171f9405d0749053",
+      "kind": "font",
+      "bytes": 21264
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/521c263860cc4ed1-s.p.082vh6smfhzu4.woff2",
+      "local": "/templates/cinematic/worlds/assets/193f7fbbc9a177570cbb.woff2",
+      "sha256": "193f7fbbc9a177570cbbba70e60d404f385f1eb54ac32b1113fe66ff4fcb6884",
+      "kind": "font",
+      "bytes": 26580
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/5476f68d60460930-s.p.2uwcyprjm3xu3.woff2",
+      "local": "/templates/cinematic/worlds/assets/46dd4cdca58c26ae87cc.woff2",
+      "sha256": "46dd4cdca58c26ae87cc6927657bf83b2e8abfc39ffd0ab176e301a8d28d22bf",
+      "kind": "font",
+      "bytes": 19044
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/50df388245113a6d-s.p.2atap_4g40fj3.woff2",
+      "local": "/templates/cinematic/worlds/assets/75505cecfbcb401d3c01.woff2",
+      "sha256": "75505cecfbcb401d3c012ccaca95b7ef39d156fc88c4dff23ab0b867d8e5fe64",
+      "kind": "font",
+      "bytes": 8660
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2",
+      "local": "/templates/cinematic/worlds/assets/c940764593d0fe5d596b.woff2",
+      "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4",
+      "kind": "font",
+      "bytes": 48432
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/2c55a0e60120577a-s.p.0-dom-5bn10r2.woff2",
+      "local": "/templates/cinematic/worlds/assets/fccca918fea40089daca.woff2",
+      "sha256": "fccca918fea40089dacadc7045861314d1a6bc91f1f323cc1eeb22ebcdb321b5",
+      "kind": "font",
+      "bytes": 25844
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/8bd76523131fa0fc-s.p.1pvupmngxrt5z.woff2",
+      "local": "/templates/cinematic/worlds/assets/e6d6d1d73858aa9b66f3.woff2",
+      "sha256": "e6d6d1d73858aa9b66f3a3539f9dec22faab2276e61ad1d813bc04dd59c9c122",
+      "kind": "font",
+      "bytes": 39304
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/9cc5c0547f229dea-s.p.00y8kskkn0hyx.woff2",
+      "local": "/templates/cinematic/worlds/assets/d04439363ec805132dc6.woff2",
+      "sha256": "d04439363ec805132dc6c6e6a925f76efe17646f9811af8e10e218ea3dba5335",
+      "kind": "font",
+      "bytes": 23408
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/9c72aa0f40e4eef8-s.p.1y4-pdgsjb-pw.woff2",
+      "local": "/templates/cinematic/worlds/assets/aebf2ab4a4ce6810d73c.woff2",
+      "sha256": "aebf2ab4a4ce6810d73c1ac7be7cafb4e5ec4cee2d6db5fb3e09691747ec4bd6",
+      "kind": "font",
+      "bytes": 18744
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/b0947914c9718a1e-s.p.1xjn85gt7t6qs.woff2",
+      "local": "/templates/cinematic/worlds/assets/d81372bae1f872f1418c.woff2",
+      "sha256": "d81372bae1f872f1418c0b7eb412f8a92a156a950fda8d2383701c75d38969df",
+      "kind": "font",
+      "bytes": 21132
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/cc014fcb166cf364-s.p.2cu9iw-l3ih8o.woff2",
+      "local": "/templates/cinematic/worlds/assets/ef95296c778719c3d658.woff2",
+      "sha256": "ef95296c778719c3d658a8284d65078100450948851b9114485ada01d9d3d3f8",
+      "kind": "font",
+      "bytes": 25888
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/db3f01ae0719bbb0-s.p.2c0pkezzij_il.woff2",
+      "local": "/templates/cinematic/worlds/assets/4bf65668f8b1772d7cec.woff2",
+      "sha256": "4bf65668f8b1772d7cecbef85ea6f8c126913b8a307607a8d44e5f2c8f371150",
+      "kind": "font",
+      "bytes": 28072
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/ec2f4458eb06f74e-s.p.0waiv1vizwwb5.woff2",
+      "local": "/templates/cinematic/worlds/assets/be9d4883e7f45ed729a8.woff2",
+      "sha256": "be9d4883e7f45ed729a83c255d68ea7329fa84fefe84ce44cf1668792a628c3a",
+      "kind": "font",
+      "bytes": 14272
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/f13700f23fbdc6fd-s.p.28qi1ga78_w_1.woff2",
+      "local": "/templates/cinematic/worlds/assets/bd11c74f54739723a686.woff2",
+      "sha256": "bd11c74f54739723a68677a077d6d562f3e5d09b9bb822eb658ee5314d1a9614",
+      "kind": "font",
+      "bytes": 14536
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/d8cddd76dbfeaef0-s.p.1mblz1wog092a.woff2",
+      "local": "/templates/cinematic/worlds/assets/919a7720ae1671f06ebd.woff2",
+      "sha256": "919a7720ae1671f06ebdd4f65bb9c2f0d619f81f805d85aec025c89139536292",
+      "kind": "font",
+      "bytes": 25196
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/f48d461c03e0a8ec-s.p.3rqg0w444aekk.woff2",
+      "local": "/templates/cinematic/worlds/assets/0237c8316409c1e4c267.woff2",
+      "sha256": "0237c8316409c1e4c267156adcc6b17a1d5573320efa45b707fe39989ac3874b",
+      "kind": "font",
+      "bytes": 29596
+    },
+    {
+      "source": "https://onlivita.com/art/wave14/diorama-hero.webp",
+      "local": "/templates/cinematic/worlds/assets/75b87acd597ac63e07b2.webp",
+      "sha256": "75b87acd597ac63e07b20e374a441bb58cc345e32772075c06e5d55b5a9972b3",
+      "kind": "image",
+      "bytes": 206404
+    },
+    {
+      "source": "https://onlivita.com/art/wave14/diorama-corner.webp",
+      "local": "/templates/cinematic/worlds/assets/3aaf186e2e01e91d45bf.webp",
+      "sha256": "3aaf186e2e01e91d45bf1b6cf1bb05df3b09d598837356b538b1b59b0c777b11",
+      "kind": "image",
+      "bytes": 49554
+    },
+    {
+      "source": "https://onlivita.com/art/wave14/diorama-cornerbr.webp",
+      "local": "/templates/cinematic/worlds/assets/ab5a6a04878f1e72df32.webp",
+      "sha256": "ab5a6a04878f1e72df324110e970ed38da08b4da6cf06ba1aa3b88cda8fc0c4b",
+      "kind": "image",
+      "bytes": 49402
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/2a65768255d6b625-s.3u4lli0-axodc.woff2",
+      "local": "/templates/cinematic/worlds/assets/5d91eb5d522a03081946.woff2",
+      "sha256": "5d91eb5d522a03081946c44c8ca17c902230dfed5f0f9b5014262135d47b15b2",
+      "kind": "font",
+      "bytes": 38460
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/68eb6f6c399b0b08-s.2ck89hjutyo8l.woff2",
+      "local": "/templates/cinematic/worlds/assets/80d645be0fa66004712f.woff2",
+      "sha256": "80d645be0fa66004712f0b9d8f6f1341c88f8fe2c1382a3a59e460af1ab48bf0",
+      "kind": "font",
+      "bytes": 10164
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/406d3fc8d5ec9f59-s.0mnr43et3sf34.woff2",
+      "local": "/templates/cinematic/worlds/assets/5e08eb55c88b8658453e.woff2",
+      "sha256": "5e08eb55c88b8658453e2ba916023964e0f67b98cd7abfa436eb8150968ee19e",
+      "kind": "font",
+      "bytes": 42604
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/70e3db2de7f94926-s.39pl-v7c3qrze.woff2",
+      "local": "/templates/cinematic/worlds/assets/c68530044e7c4ce6cd3c.woff2",
+      "sha256": "c68530044e7c4ce6cd3c1c239d0a93be71af53821574714f83e1380d8b393d14",
+      "kind": "font",
+      "bytes": 38888
+    },
+    {
+      "source": "https://onlivita.com/art/wave14/diorama-frame.webp",
+      "local": "/templates/cinematic/worlds/assets/4b8c5fc29f73da6c902f.webp",
+      "sha256": "4b8c5fc29f73da6c902fdc4bfc36668815137668ae30773564816932638e8c5e",
+      "kind": "image",
+      "bytes": 158778
+    },
+    {
+      "source": "https://onlivita.com/art/wave14/diorama-divider.webp",
+      "local": "/templates/cinematic/worlds/assets/aadda9e41ba8622ddf42.webp",
+      "sha256": "aadda9e41ba8622ddf429b099aae87a7a0ba8b7f8873496636fe3da5a02491ef",
+      "kind": "image",
+      "bytes": 34766
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/05c01535fa71f901-s.2sx3y6abg2q3t.woff2",
+      "local": "/templates/cinematic/worlds/assets/ccb57541581cc10695a5.woff2",
+      "sha256": "ccb57541581cc10695a57eac39429769cc1110ab31e62e70fa3c6056b8ac6756",
+      "kind": "font",
+      "bytes": 7820
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/ae7b4f62a68c82ac-s.3n5l2eibg0v7e.woff2",
+      "local": "/templates/cinematic/worlds/assets/91f29167fda1cb9227c5.woff2",
+      "sha256": "91f29167fda1cb9227c5197c473b9f4b7604d2356f096908c31deb8b1cd10159",
+      "kind": "font",
+      "bytes": 17068
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/f8c9e97bf43e5c06-s.18vgu6pxqeqca.woff2",
+      "local": "/templates/cinematic/worlds/assets/90a42567c2bb01f2b5da.woff2",
+      "sha256": "90a42567c2bb01f2b5da344c36bc2fa16279d983dbc271ba8d39e80ec4477c0f",
+      "kind": "font",
+      "bytes": 13340
+    },
+    {
+      "source": "https://onlivita.com/art/wave6/ilk-gosterim-wreath.webp",
+      "local": "/templates/cinematic/worlds/assets/ed35e0be1862a306cb26.webp",
+      "sha256": "ed35e0be1862a306cb266e3dfce35f47555bf0d8c49e5d5ff43b2c857a54d2d0",
+      "kind": "image",
+      "bytes": 120702
+    },
+    {
+      "source": "https://onlivita.com/art/wave6/ilk-gosterim-divider.webp",
+      "local": "/templates/cinematic/worlds/assets/cb268ae38be5b8d91794.webp",
+      "sha256": "cb268ae38be5b8d91794d6e3e79d34c69d1b1f5a3a3e6db49c0f4c7ffc8601ad",
+      "kind": "image",
+      "bytes": 53566
+    },
+    {
+      "source": "https://onlivita.com/art/wave6/ilk-gosterim-hero.webp",
+      "local": "/templates/cinematic/worlds/assets/8cc77cecf9516390f7f2.webp",
+      "sha256": "8cc77cecf9516390f7f2694d97c4313b1e576ee6b9dd095959f920cc30faaf3a",
+      "kind": "image",
+      "bytes": 287892
+    },
+    {
+      "source": "https://onlivita.com/art/wave6/ilk-gosterim-corner.webp",
+      "local": "/templates/cinematic/worlds/assets/1cd3b3bcecc9e59d52e0.webp",
+      "sha256": "1cd3b3bcecc9e59d52e06a6295729d0d0febc964de0bdc4a84156b87e76edc67",
+      "kind": "image",
+      "bytes": 81290
+    },
+    {
+      "source": "https://onlivita.com/art/wave6/ilk-gosterim-cornerbr.webp",
+      "local": "/templates/cinematic/worlds/assets/678f459607aa4c7dc75e.webp",
+      "sha256": "678f459607aa4c7dc75ecff988daac003016342e74f1d024ce3fc1fe5dcaa447",
+      "kind": "image",
+      "bytes": 79624
+    },
+    {
+      "source": "https://onlivita.com/art/wave6/ilk-gosterim-frame.webp",
+      "local": "/templates/cinematic/worlds/assets/647d6469b7a5d524c427.webp",
+      "sha256": "647d6469b7a5d524c427abcb6624cb8b390743ddb2ee962d5b1a62f64d71327e",
+      "kind": "image",
+      "bytes": 185510
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/a85fe84266768609-s.0h6ig86gwutp4.woff2",
+      "local": "/templates/cinematic/worlds/assets/7a0049db01fdd8fc7af7.woff2",
+      "sha256": "7a0049db01fdd8fc7af7ef36675862a72a5c76d0cb45ae63c9f5b6f1b769dac7",
+      "kind": "font",
+      "bytes": 74572
+    },
+    {
+      "source": "https://onlivita.com/art/wave8/friends-divider.webp",
+      "local": "/templates/cinematic/worlds/assets/6efd2cbec3a84556c78a.webp",
+      "sha256": "6efd2cbec3a84556c78aa697d3476f6daa1fb6467695bd43394e33ecdd114763",
+      "kind": "image",
+      "bytes": 98362
+    },
+    {
+      "source": "https://onlivita.com/art/wave8/friends-hero.webp",
+      "local": "/templates/cinematic/worlds/assets/638860a418b0d0772f03.webp",
+      "sha256": "638860a418b0d0772f038212ca0cb86fdc3a7e6be4e0d02e35bd622866c3d009",
+      "kind": "image",
+      "bytes": 220226
+    },
+    {
+      "source": "https://onlivita.com/art/wave8/friends-corner.webp",
+      "local": "/templates/cinematic/worlds/assets/8ffcf70ab9288ab67790.webp",
+      "sha256": "8ffcf70ab9288ab6779001f2e60d4ad17110da857e5760509210ef8bee41d51c",
+      "kind": "image",
+      "bytes": 115918
+    },
+    {
+      "source": "https://onlivita.com/art/wave8/friends-cornerbr.webp",
+      "local": "/templates/cinematic/worlds/assets/1ed309629ca2770286b9.webp",
+      "sha256": "1ed309629ca2770286b9c19b14cfbb4a39498ac5a5c9f671ac4ca44fd5a437b7",
+      "kind": "image",
+      "bytes": 116452
+    },
+    {
+      "source": "https://onlivita.com/art/wave8/friends-frame.webp",
+      "local": "/templates/cinematic/worlds/assets/8292bc0b632bb28230e1.webp",
+      "sha256": "8292bc0b632bb28230e1abd9679c9b59e7201db4d9baad09701234cdc12716fe",
+      "kind": "image",
+      "bytes": 205046
+    },
+    {
+      "source": "https://onlivita.com/art/wave7/hasat-divider.webp",
+      "local": "/templates/cinematic/worlds/assets/7e700271d68e0c276704.webp",
+      "sha256": "7e700271d68e0c276704678295febac9f074403d0d3d71ba381ef5ccdd0c4175",
+      "kind": "image",
+      "bytes": 93602
+    },
+    {
+      "source": "https://onlivita.com/art/wave7/hasat-hero.webp",
+      "local": "/templates/cinematic/worlds/assets/dc2e20b0c2fcbb456153.webp",
+      "sha256": "dc2e20b0c2fcbb456153d6208f496ac2640291e5f24daae0e1aa0f715ad70108",
+      "kind": "image",
+      "bytes": 115686
+    },
+    {
+      "source": "https://onlivita.com/art/wave7/hasat-corner.webp",
+      "local": "/templates/cinematic/worlds/assets/fbd91506cd5ffafe772f.webp",
+      "sha256": "fbd91506cd5ffafe772fe58491e578841492b664d53a76f849f78174bb177aba",
+      "kind": "image",
+      "bytes": 136828
+    },
+    {
+      "source": "https://onlivita.com/art/wave7/hasat-cornerbr.webp",
+      "local": "/templates/cinematic/worlds/assets/ef601c778cf11a871878.webp",
+      "sha256": "ef601c778cf11a87187834f1f4d834568dadc6e253b046814beaae2679677b6e",
+      "kind": "image",
+      "bytes": 137104
+    },
+    {
+      "source": "https://onlivita.com/art/wave7/hasat-frame.webp",
+      "local": "/templates/cinematic/worlds/assets/82b12bc03bab55de9ca9.webp",
+      "sha256": "82b12bc03bab55de9ca9ade1e2bf3ae1506a5bf50af4d7817d16e9c0763861a9",
+      "kind": "image",
+      "bytes": 262336
+    },
+    {
+      "source": "https://onlivita.com/_next/static/media/308823598d090913-s.1o-9h6wxnmd7v.woff2",
+      "local": "/templates/cinematic/worlds/assets/ff7c6d91efb6866f41cc.woff2",
+      "sha256": "ff7c6d91efb6866f41cc131d8e84e47876e73a9f2cc3ba9ac48ab950daaabb74",
+      "kind": "font",
+      "bytes": 22332
+    },
+    {
+      "source": "https://onlivita.com/art/seasonal/christmas-corner.webp",
+      "local": "/templates/cinematic/worlds/assets/dceb0342a37ca220a060.webp",
+      "sha256": "dceb0342a37ca220a0606b5a754b8f1ecae051bb48a88af017ab99d3838bb927",
+      "kind": "image",
+      "bytes": 166266
+    },
+    {
+      "source": "https://onlivita.com/art/seasonal/winter-hero.webp",
+      "local": "/templates/cinematic/worlds/assets/3dd6791281906eab3f30.webp",
+      "sha256": "3dd6791281906eab3f30dfeb988716d2836f31201304861242afa16e538ed080",
+      "kind": "image",
+      "bytes": 412278
+    },
+    {
+      "source": "https://storage.pinvite.io/_next/static/media/raleway-10f1a0ef3f34.630c17af.woff2",
+      "local": "/templates/cinematic/worlds/assets/10f1a0ef3f3497901c1c.woff2",
+      "sha256": "10f1a0ef3f3497901c1c3e9987d0cb97d092a6ce1ff45669a1aed503cf67e6ef",
+      "kind": "font",
+      "bytes": 43120
+    },
+    {
+      "source": "https://storage.pinvite.io/_next/static/media/montserrat-6438d7b8ea9c.904be59b.woff2",
+      "local": "/templates/cinematic/worlds/assets/6438d7b8ea9c7c3992d5.woff2",
+      "sha256": "6438d7b8ea9c7c3992d5e2fd2afdb1ff948570a3ef0bedae76247b51632960ba",
+      "kind": "font",
+      "bytes": 35508
+    },
+    {
+      "source": "inline-svg:21dcdc4862228344",
+      "local": "/templates/cinematic/worlds/assets/0df396dd335426ec80d3.svg",
+      "kind": "image",
+      "sha256": "0df396dd335426ec80d3def3ed69783c827326abb8adeac5056a9d0f0a0997a5",
+      "bytes": 965
+    },
+    {
+      "source": "inline-svg:30eb7084054f8bc8",
+      "local": "/templates/cinematic/worlds/assets/c08999025f5f4b8d32a3.svg",
+      "kind": "image",
+      "sha256": "c08999025f5f4b8d32a3da294e615b7cee2e5e098b8166c9ae6da1b7a8bf5f11",
+      "bytes": 4070
+    },
+    {
+      "source": "inline-svg:e64485931f310b1e",
+      "local": "/templates/cinematic/worlds/assets/c08999025f5f4b8d32a3.svg",
+      "kind": "image",
+      "sha256": "c08999025f5f4b8d32a3da294e615b7cee2e5e098b8166c9ae6da1b7a8bf5f11",
+      "bytes": 4070
+    }
+  ]
+}

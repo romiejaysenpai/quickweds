@@ -212,9 +212,9 @@ export async function PATCH(req: NextRequest) {
         const db = getAccountAdminClientOrNull() || getAccountUserClient(req);
         const existing = await getExistingProfile(db, user.id);
 
-        if (hasAccountType && existing?.account_type && existing.account_type !== accountType) {
+        if (hasAccountType && ((existing?.account_type && existing.account_type !== accountType) || (!existing?.account_type && accountType === 'supplier'))) {
             let hasWeddings = false;
-            if (!existing.onboarding_completed) {
+            if (!existing?.onboarding_completed) {
                 const { count } = await db
                     .from('weddings')
                     .select('id', { count: 'exact', head: true })
@@ -223,7 +223,7 @@ export async function PATCH(req: NextRequest) {
                 hasWeddings = (count ?? 0) > 0;
             }
 
-            if (existing.onboarding_completed || hasWeddings) {
+            if (existing?.onboarding_completed || hasWeddings) {
                 return NextResponse.json(
                     { error: 'This account already has an account type.' },
                     { status: 409 }

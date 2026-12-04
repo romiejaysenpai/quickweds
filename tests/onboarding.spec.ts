@@ -122,10 +122,12 @@ test.describe('Couple onboarding', () => {
     await mockCommonAuthenticatedRoutes(page);
 
     let onboardingCompletedPatches = 0;
+    let savedAccountType: string | null = null;
 
     await page.route('**/api/account/profile*', async (route) => {
       if (route.request().method() === 'PATCH') {
         const body = route.request().postDataJSON() as { account_type?: string; onboarding_completed?: boolean };
+        savedAccountType = body.account_type || savedAccountType;
         if (typeof body.onboarding_completed === 'boolean') {
           onboardingCompletedPatches += 1;
         }
@@ -141,7 +143,7 @@ test.describe('Couple onboarding', () => {
         return;
       }
 
-      await route.fulfill({ json: { profile: { user_id: fakeUser.id, account_type: null, onboarding_completed: false } } });
+      await route.fulfill({ json: { profile: { user_id: fakeUser.id, account_type: savedAccountType, onboarding_completed: false } } });
     });
 
     await page.goto('/onboarding/account-type');

@@ -33,7 +33,7 @@ export function parseWeddingStartDateTime(weddingDate?: string, weddingTime?: st
     let hours = 10;
     let minutes = 0;
     if (weddingTime && typeof weddingTime === 'string') {
-        const timeMatch = weddingTime.trim().match(/^(\d{1,2})(?::(\d{1,2}))?\s*(am|pm)?$/i);
+        const timeMatch = weddingTime.trim().match(/^(\d{1,2})(?::(\d{1,2}))?\s*(am|pm)?(?:\s*(?:[-–—]|to)\s*.*)?$/i);
         if (timeMatch) {
             const parsedHours = Number(timeMatch[1]);
             const parsedMinutes = Number(timeMatch[2] || '0');

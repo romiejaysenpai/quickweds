@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import WeddingFontProvider from '@/components/WeddingFontProvider';
 import { CINEMATIC_INVITATIONS } from '@/lib/cinematic-invitations';
 import { makeTemplateReviewWedding } from '@/lib/template-review';
 import type { Wedding } from '@/types/wedding';
@@ -49,5 +50,7 @@ export function cinematicDemoWedding(slug: string): Wedding {
 
 export default function CinematicInvitationDemo({ slug }: { slug: string }) {
   const wedding = cinematicDemoWedding(slug);
-  return <div className="wedding-page"><aside data-cinematic-preview className="fixed bottom-3 right-3 z-[90] rounded-full border border-black/10 bg-white/95 px-4 py-2 text-xs text-neutral-800 shadow-md">Sample · <Link href="/templates/cinematic" className="underline">All designs</Link> · <Link href="/builder" className="underline">Your builder</Link></aside>{renderWeddingTemplate({ wedding, gallery: wedding.gallery_images as string[], isExpired: false })}</div>;
+  const design = CINEMATIC_INVITATIONS.find(item => item.slug === slug);
+  const builderHref = design ? `/builder?template=${encodeURIComponent(design.templateId)}&style=${encodeURIComponent(design.id)}` : '/builder';
+  return <WeddingFontProvider fontStyle={wedding.font_style}><div className="wedding-page"><aside data-cinematic-preview className="fixed bottom-3 right-3 z-[90] rounded-full border border-black/10 bg-white/95 px-4 py-2 text-xs text-neutral-800 shadow-md">Sample · <Link href="/templates/cinematic" className="underline">All designs</Link> · <Link href={builderHref} className="underline">Your builder</Link></aside>{renderWeddingTemplate({ wedding, gallery: wedding.gallery_images as string[], isExpired: false })}</div></WeddingFontProvider>;
 }

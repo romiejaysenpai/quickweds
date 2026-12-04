@@ -16,7 +16,7 @@ export const cinematicBindings: Record<string, Record<number, string>> = {
   'emerald-lace': {
     57: 'bride', 59: 'groom', 60: 'dateNumeric', 61: 'destination', 78: 'brideInitial', 80: 'groomInitial',
     83: 'welcome', 84: 'invitation', 85: 'names', 93: 'month', 94: 'year', 170: 'venue', 171: 'time', 172: 'address',
-    178: 'receptionVenue', 179: 'receptionTime', 180: 'receptionAddress', 275: 'attireNotes',
+    178: 'receptionVenue', 179: 'receptionTime', 180: 'receptionAddress', 274: 'dressCode', 275: 'attireNotes',
     283: 'dressLook', 290: 'suitLook', 369: 'giftNote', 373: 'accountName', 376: 'bank', 378: 'bankLabel',
     379: 'account', 383: 'bankCode', 391: 'deadline', 443: 'names', 445: 'dateDestination',
   },

@@ -151,15 +151,7 @@ export default function AuthCallbackPage() {
                 }
 
                 if (code) {
-                    // Check whether Supabase auto-exchanged the PKCE code on client initialization first
-                    const { session: preExistingSession } = await getSafeSupabaseSession();
-                    if (!active) return;
-
-                    if (preExistingSession?.user && preExistingSession.access_token) {
-                        await finishSignIn(preExistingSession.user, preExistingSession.access_token, nextPath);
-                        return;
-                    }
-
+                    // Always exchange a fresh authorization code first so an older browser session cannot hijack a new sign-in.
                     // Deduplicate single-use PKCE exchange across React Strict Mode remounts.
                     const { error: exchangeError } = await exchangeAuthCodeOnce(code);
                     if (!active) return;

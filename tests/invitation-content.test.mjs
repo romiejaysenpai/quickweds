@@ -9,11 +9,11 @@ vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/invitation-conten
 const content = mod.exports;
 const walk = (n, visit) => { if (!n || typeof n !== 'object') return; visit(n); n.children?.forEach(child => walk(child, visit)); };
 
-test('all 108 styles have a unique typed content contract and declared presentation format', () => {
-  assert.equal(content.INVITATION_CONTENT_CONTRACTS.length,108);
+test('all 120 styles have a unique typed content contract and declared presentation format', () => {
+  assert.equal(content.INVITATION_CONTENT_CONTRACTS.length,120);
   assert.equal(content.getInvitationContentContract('cinematic-bordeaux-jewel','classic'),undefined);
   assert.equal(content.getInvitationContentContract('cinematic-emerald-lace').format,'invitation');
-  assert.equal(contracts.length, 108); assert.equal(new Set(contracts.map(row => row.id)).size, 108);
+  assert.equal(contracts.length, 120); assert.equal(new Set(contracts.map(row => row.id)).size, 120);
   assert.equal(contracts.filter(row => row.format === 'save-the-date').length, 30);
   for (const row of contracts) { assert.ok(['invitation','save-the-date'].includes(row.format)); assert.ok(row.bindings.every(value => typeof value === 'string')); }
 });

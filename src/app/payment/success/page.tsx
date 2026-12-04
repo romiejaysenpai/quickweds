@@ -12,15 +12,29 @@ function SuccessContent() {
     const searchParams = useSearchParams();
     const rawWeddingId = searchParams?.get('wedding_id') || '';
     const weddingId = sanitizeWeddingId(rawWeddingId) || null;
+    const sessionId = searchParams?.get('session_id')?.trim() || '';
     const scope = searchParams?.get('scope');
     const [verified, setVerified] = useState(false);
     const [checking, setChecking] = useState(true);
     const [pollAttempt, setPollAttempt] = useState(0);
+    const [builderReturnPath] = useState<string | null>(() => {
+        if (typeof window === 'undefined') return null;
+        try {
+            const stored = window.sessionStorage.getItem('quickweds_builder_return') || '';
+            if (stored === '/builder' || stored.startsWith('/builder?')) {
+                return stored;
+            }
+        } catch {
+            // Ignore storage errors
+        }
+        return null;
+    });
 
     useEffect(() => {
         let active = true;
         let interval: ReturnType<typeof setInterval> | null = null;
         let timeout: ReturnType<typeof setTimeout> | null = null;
+        let serverVerifyAttempted = false;
 
         const stopPolling = () => {
             if (interval) {
@@ -35,6 +49,28 @@ function SuccessContent() {
 
         const verifyPayment = async () => {
             try {
+                if (sessionId && !serverVerifyAttempted) {
+                    serverVerifyAttempted = true;
+                    const { data: sessionData } = await supabase.auth.getSession();
+                    const token = sessionData.session?.access_token;
+                    if (token && active) {
+                        const res = await fetch('/api/stripe/verify-session', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                Authorization: `Bearer ${token}`,
+                            },
+                            body: JSON.stringify({ sessionId }),
+                        });
+                        const payload = await res.json().catch(() => ({}));
+                        if (active && res.ok && payload?.verified) {
+                            setVerified(true);
+                            setChecking(false);
+                            stopPolling();
+                            return;
+                        }
+                    }
+                }
                 if (scope === 'account') {
                     const { data: userData } = await supabase.auth.getUser();
                     if (!active) return;
@@ -96,7 +132,7 @@ function SuccessContent() {
             active = false;
             stopPolling();
         };
-    }, [weddingId, scope, pollAttempt]);
+    }, [weddingId, sessionId, scope, pollAttempt]);
 
     const planLabel = scope === 'account' ? 'Account Pro' : 'Planner Pro';
 
@@ -174,6 +210,17 @@ function SuccessContent() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    {builderReturnPath && (
+                        <Link
+                            href={builderReturnPath}
+                            onClick={() => {
+                                try { window.sessionStorage.removeItem('quickweds_builder_return'); } catch {}
+                            }}
+                            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-primary text-white font-bold shadow-lg shadow-primary/25 hover:bg-primary-hover transition-colors"
+                        >
+                            Return to Builder &amp; Publish <ArrowRight className="w-4 h-4" />
+                        </Link>
+                    )}
                     {weddingId ? (
                         <Link
                             href={`/dashboard/${encodeURIComponent(weddingId)}/planner`}

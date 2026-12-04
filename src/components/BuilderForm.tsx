@@ -20,9 +20,10 @@ import LivePreview from './LivePreview';
 import { REFERENCE_INVITATIONS } from '@/lib/reference-invitations';
 import { CANVA_WEDDING_DESIGNS, getCanvaWeddingDesign } from '@/lib/canva-wedding-designs';
 import { CINEMATIC_INVITATIONS, getCinematicInvitation } from '@/lib/cinematic-invitations';
+import { canPublishWeddingTemplate, getProPublishTemplateLabel, isProPublishTemplate } from '@/lib/pro-templates';
 import { getInvitationContentContract, isInvitationContentNote } from '@/lib/invitation-content';
 import CinematicInvitationFields from '@/components/CinematicInvitationFields';
-import { CEREMONY_PHOTOS_NOTE, getWeddingVenues, isVenueStorageNote, parseVenuePhotos, setVenueNote, venueNote } from '@/lib/wedding-venues';
+import { CEREMONY_PHOTOS_NOTE, getWeddingVenues, isVenueStorageNote, parseVenuePhotos, setVenueNote, venueNote, venueNoteRaw } from '@/lib/wedding-venues';
 import VenuePhotoUpload from '@/components/builder/VenuePhotoUpload';
 import { UNCUSTOMIZED_DESIGN, PRESERVED_DESIGN, selectBuilderReference, getBuilderRecapSettings, readBuilderDesignCustomization } from '@/lib/builder-design-selection';
 import { BUILDER_DRAFT_STORAGE_KEY } from '@/lib/builder-storage';
@@ -84,6 +85,7 @@ const Collapsible = memo(function Collapsible({ title, children, isOpen, onToggl
         <button
             type="button"
             onClick={onToggle}
+            aria-expanded={isOpen}
             className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-primary/5 transition-colors"
         >
             <div className="flex items-center gap-3">
@@ -566,6 +568,7 @@ export default function BuilderForm() {
     const searchParams = useSearchParams();
     const editId = searchParams?.get('edit');
     const requestedTemplate = searchParams?.get('template');
+    const requestedStyle = searchParams?.get('style');
     const userId = user?.id || null;
     const [currentStep, setCurrentStep] = useState(0);
     const [loadedEditId, setLoadedEditId] = useState<string | null>(null);
@@ -642,17 +645,27 @@ export default function BuilderForm() {
 
     useEffect(() => {
         if (editId || !requestedTemplate || !TEMPLATES.some((template) => template.id === requestedTemplate)) return;
-        if (appliedTemplateRef.current === requestedTemplate) return;
-        appliedTemplateRef.current = requestedTemplate;
+        const selectionKey = `${requestedTemplate}:${requestedStyle || ''}`;
+        if (appliedTemplateRef.current === selectionKey) return;
+        appliedTemplateRef.current = selectionKey;
 
-        setFormData((previous: any) => ({
-            ...previous,
-            template: requestedTemplate,
-            templateStyle: isTemplateStyleAvailable(requestedTemplate, previous.templateStyle)
-                ? previous.templateStyle
-                : DEFAULT_TEMPLATE_STYLE,
-        }));
-    }, [editId, requestedTemplate, setFormData]);
+        setFormData((previous: any) => {
+            const nextStyle = requestedStyle && isTemplateStyleAvailable(requestedTemplate, requestedStyle)
+                ? requestedStyle
+                : isTemplateStyleAvailable(requestedTemplate, previous.templateStyle)
+                    ? previous.templateStyle
+                    : DEFAULT_TEMPLATE_STYLE;
+            const styleVariant = nextStyle !== DEFAULT_TEMPLATE_STYLE
+                ? getTemplateStyleVariants(requestedTemplate).find((variant) => variant.id === nextStyle)
+                : undefined;
+            return {
+                ...previous,
+                template: requestedTemplate,
+                templateStyle: nextStyle,
+                ...(styleVariant?.accent ? { motifColor: styleVariant.accent } : {}),
+            };
+        });
+    }, [editId, requestedTemplate, requestedStyle, setFormData]);
 
     // Keyboard shortcuts for undo/redo
     useEffect(() => {
@@ -746,7 +759,7 @@ export default function BuilderForm() {
     const baselineRef = useRef('');
     const dirtyRef = useRef(false);
     const scopeKey = userId ? builderDraftKey(userId, editId) : '';
-    const isHiddenFaq = (question: string) => isVenueStorageNote(question) || Boolean(getInvitationContentContract(formData.templateStyle, formData.template) && isInvitationContentNote(question));
+    const isHiddenFaq = (question: string) => isVenueStorageNote(question) || isInvitationContentNote(question);
     const draftFingerprint = JSON.stringify({ formData, previews, files: Object.entries(mediaFiles).sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => [key, (Array.isArray(value) ? value : value ? [value] : []).map(file => [file.name, file.size, file.lastModified])]) });
     const restoreDraft = useCallback((draft: BuilderDraftSnapshot) => {
         importedLegacyRef.current = Boolean(draft.legacyImport);
@@ -823,6 +836,7 @@ export default function BuilderForm() {
     const [savedPresets, setSavedPresets] = useState<WeddingTemplatePreset[]>([]);
     const [accountIsPro, setAccountIsPro] = useState(false);
     const [weddingIsPro, setWeddingIsPro] = useState(false);
+    const [isGrandfatheredProTemplate, setIsGrandfatheredProTemplate] = useState(false);
     const monogramExportRef = useRef<SVGSVGElement>(null);
     const [monogramExporting, setMonogramExporting] = useState<'png' | 'jpg' | 'mp4' | null>(null);
     const [monogramPreviewNonce, setMonogramPreviewNonce] = useState(0);
@@ -830,6 +844,15 @@ export default function BuilderForm() {
     const [entourageImportStatus, setEntourageImportStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
     const [customizingMemberIndex, setCustomizingMemberIndex] = useState<number | null>(null);
     const hasMonogramPro = isAdmin || accountIsPro || weddingIsPro;
+    const selectedProTemplateLabel = getProPublishTemplateLabel({ template: formData.template, template_style: formData.templateStyle });
+    const requiresProToPublish = !canPublishWeddingTemplate({
+        template: formData.template,
+        template_style: formData.templateStyle,
+        isAdmin,
+        accountIsPro,
+        weddingIsPro,
+        grandfathered: isGrandfatheredProTemplate,
+    });
     const freeWebsiteLimitReached = !editId && !isAdmin && !accountIsPro && activeWeddingCount >= 3;
     const [upgradeModal, setUpgradeModal] = useState<{
         isOpen: boolean;
@@ -837,17 +860,34 @@ export default function BuilderForm() {
         description?: string;
         scope?: 'wedding' | 'account';
         featureHighlight?: string;
+        secondaryAction?: { label: string; onClick: () => void };
     }>({ isOpen: false });
 
-    const openProUpgrade = (options?: { title?: string; description?: string; scope?: 'wedding' | 'account'; featureHighlight?: string }) => {
+    const openProUpgrade = (options?: {
+        title?: string;
+        description?: string;
+        scope?: 'wedding' | 'account';
+        featureHighlight?: string;
+        secondaryAction?: { label: string; onClick: () => void };
+    }) => {
         setUpgradeModal({
             isOpen: true,
             title: options?.title,
             description: options?.description,
             scope: options?.scope || 'wedding',
             featureHighlight: options?.featureHighlight,
+            secondaryAction: options?.secondaryAction,
         });
     };
+
+    const switchToFreeTemplate = useCallback(() => {
+        setFormData((previous: typeof formData) => ({
+            ...previous,
+            template: 'classic',
+            templateStyle: DEFAULT_TEMPLATE_STYLE,
+        }));
+        setUpgradeModal((prev) => ({ ...prev, isOpen: false }));
+    }, []);
     const publishHealth = useMemo(() => evaluateWeddingPublishHealth(formData, {
         heroImage: Boolean(mediaFiles.heroImage || previews.heroImage),
         couplePhoto: Boolean(mediaFiles.couplePhoto || previews.couplePhoto),
@@ -976,6 +1016,9 @@ export default function BuilderForm() {
                     if (data.is_premium || data.payment_status === 'paid') {
                         setWeddingIsPro(true);
                     }
+                    setIsGrandfatheredProTemplate(
+                        isProPublishTemplate({ template: data.template, template_style: data.template_style })
+                    );
                     setWeddingOwnerId(data.user_id || userId);
                     setExistingPublicSlug(typeof data.public_slug === 'string' ? data.public_slug : '');
                     const dressCodeSettings = parseDressCodeValue(data.dress_code, data.motif_color);
@@ -1537,6 +1580,62 @@ export default function BuilderForm() {
             }
         }
 
+        if (selectedProTemplateLabel && !isAdmin) {
+            try {
+                const { data: sessionData } = await getCachedSession();
+                const token = sessionData.session?.access_token;
+                if (!token) {
+                    alert('Your session expired. Please sign in again to publish.');
+                    return;
+                }
+                const publishCheckRes = await fetch('/api/builder/can-publish', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`,
+                    },
+                    body: JSON.stringify({
+                        template: formData.template,
+                        templateStyle: formData.templateStyle,
+                        editId: editId || undefined,
+                    }),
+                });
+                const publishCheck = await publishCheckRes.json().catch(() => ({}));
+                if (!publishCheckRes.ok) {
+                    throw new Error(publishCheck?.error || 'Unable to verify Pro publishing eligibility.');
+                }
+                if (!publishCheck.allowed) {
+                    if (typeof window !== 'undefined') {
+                        try {
+                            window.sessionStorage.setItem(
+                                'quickweds_builder_return',
+                                editId ? `/builder?edit=${encodeURIComponent(editId)}` : '/builder'
+                            );
+                        } catch {
+                            // Ignore storage errors
+                        }
+                    }
+                    const collectionName = publishCheck.collectionLabel || selectedProTemplateLabel;
+                    openProUpgrade({
+                        scope: publishCheck.scope === 'wedding' && editId ? 'wedding' : 'account',
+                        title: `Upgrade to Pro to Publish`,
+                        description: `You can build and preview ${collectionName} templates for free. Upgrade to Pro to publish your wedding website live — your draft is saved automatically.`,
+                        featureHighlight: `Publish any ${collectionName} or Canva-style wedding website + unlock full Planner Pro`,
+                        secondaryAction: {
+                            label: 'Switch to a Free Template (Keep My Details)',
+                            onClick: switchToFreeTemplate,
+                        },
+                    });
+                    return;
+                }
+            } catch (publishCheckError) {
+                const message = getErrorMessage(publishCheckError);
+                console.error('Pro template publish check failed:', publishCheckError);
+                alert('Unable to verify Pro publishing eligibility right now: ' + message);
+                return;
+            }
+        }
+
         setIsSubmitting(true);
         setIsGenerating(!stayOnPage);
 
@@ -2030,7 +2129,7 @@ export default function BuilderForm() {
                                 </div>
                                 <div className="space-y-2">
                                     <label htmlFor="receptionTime" className="text-xs uppercase tracking-widest font-bold text-text-secondary">Reception time (Optional)</label>
-                                    <input id="receptionTime" value={venueNote(formData.faqItems, 'Reception time')} onChange={event => setFormData((previous: typeof formData) => ({ ...previous, faqItems: setVenueNote(previous.faqItems, 'Reception time', event.target.value) }))} placeholder="6:00 PM" className="min-h-11 w-full rounded-xl border border-border bg-neutral px-4 py-3 text-base" />
+                                    <input id="receptionTime" value={venueNoteRaw(formData.faqItems, 'Reception time')} onChange={event => setFormData((previous: typeof formData) => ({ ...previous, faqItems: setVenueNote(previous.faqItems, 'Reception time', event.target.value) }))} onBlur={event => setFormData((previous: typeof formData) => ({ ...previous, faqItems: setVenueNote(previous.faqItems, 'Reception time', event.target.value.trim()) }))} placeholder="6:00 PM" className="min-h-11 w-full rounded-xl border border-border bg-neutral px-4 py-3 text-base" />
                                 </div>
                                 <div className="space-y-2">
                                     <label className="text-xs uppercase tracking-widest font-bold text-text-secondary ml-1">Reception Venue Address</label>
@@ -2180,7 +2279,14 @@ export default function BuilderForm() {
                             </select>
                         </div>
                         <div className="rounded-2xl border border-border bg-white p-4">
-                            <label htmlFor="canva-wedding-design" className="block text-sm font-bold text-foreground">Canva-style Wedding Pages</label>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <label htmlFor="canva-wedding-design" className="block text-sm font-bold text-foreground">Canva-style Wedding Pages</label>
+                                {!hasMonogramPro && !isGrandfatheredProTemplate && (
+                                    <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                                        Pro to publish · Free preview
+                                    </span>
+                                )}
+                            </div>
                             <p className="mt-1 text-xs leading-5 text-text-secondary">Artwork-led envelopes, invitations and wedding pages. Your saved content and custom design settings are preserved.</p>
                             <select id="canva-wedding-design" value={selectedCanvaDesign?.id || ''} onChange={event => {
                                 const design = CANVA_WEDDING_DESIGNS.find(item => item.id === event.target.value);
@@ -2193,7 +2299,14 @@ export default function BuilderForm() {
                             <a href="/templates/canva-style" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Preview all Canva-style Wedding Pages</a>
                         </div>
                         <div className="rounded-2xl border border-border bg-white p-4">
-                            <label htmlFor="cinematic-invitation" className="block text-sm font-bold text-foreground">Cinematic Invitations</label>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <label htmlFor="cinematic-invitation" className="block text-sm font-bold text-foreground">Cinematic Invitations</label>
+                                {!hasMonogramPro && !isGrandfatheredProTemplate && (
+                                    <span className="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                                        Pro to publish · Free preview
+                                    </span>
+                                )}
+                            </div>
                             <p className="mt-1 text-xs leading-5 text-text-secondary">Illustrated stationery with opening doors, a coastal bow reveal or a chandelier you can light.</p>
                             <select id="cinematic-invitation" value={selectedCinematicDesign?.id || ''} onChange={event => {
                                 const design = CINEMATIC_INVITATIONS.find(item => item.id === event.target.value);
@@ -2523,7 +2636,7 @@ export default function BuilderForm() {
                                      value={formData.motifColor}
                                      onChange={(e) => applyMotifColor(e.target.value)}
                                      placeholder="#HEX"
-                                     className="flex-1 px-3 py-2 rounded-xl border border-border bg-neutral/30 text-sm font-mono outline-none focus:bg-white transition-all"
+                                     className="min-w-0 flex-1 px-3 py-2 rounded-xl border border-border bg-neutral/30 text-sm font-mono outline-none focus:bg-white transition-all"
                                      pattern="^#[0-9A-Fa-f]{6}$"
                                  />
                              </div>
@@ -3287,13 +3400,13 @@ export default function BuilderForm() {
                                     <p className="text-[10px] font-black uppercase tracking-[0.22em] text-primary">{group.label}</p>
                                     <p className="mt-1 text-sm leading-6 text-text-secondary">{group.description}</p>
                                 </div>
-                                <div className="flex items-center gap-1.5">
+                                <div className="flex shrink-0 items-center gap-1.5">
                                     <span className="h-9 w-9 shrink-0 rounded-xl border-2 border-white shadow-md" style={{ backgroundColor: colorValue }} title="Dress color" />
                                     <span className="h-9 w-9 shrink-0 rounded-xl border-2 border-white shadow-md" style={{ backgroundColor: suitColorValue }} title="Suit color" />
                                 </div>
                             </div>
 
-                            <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
+                            <div className="grid gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:items-stretch">
                                 <div className="space-y-5 rounded-xl bg-neutral/45 p-3 sm:rounded-2xl sm:p-5">
                                     <div className="space-y-2">
                                         <label htmlFor={`${group.id}-attire`} className="ml-1 text-xs font-bold uppercase tracking-widest text-text-secondary">Attire Type</label>
@@ -4224,61 +4337,45 @@ return (
             {isGenerating && <GenerationLoading />}
         </AnimatePresence>
 
-        <div className="w-full max-w-6xl mx-auto p-4 sm:p-6 flex flex-col lg:flex-row gap-6 sm:gap-8 items-start">
-            <div className="qw-builder w-full lg:w-3/5 bg-white/80 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-8 soft-shadow border border-primary/10 flex-shrink-0">
-                {/* Mobile Stepper Header */}
-                <div className="lg:hidden mb-6">
-                    <div className="flex justify-between items-end mb-2">
-                        <div>
-                            <p className="text-[10px] uppercase tracking-[0.2em] font-black text-primary/60">Step {currentStep + 1} of {STEPS.length}</p>
-                            <h2 className="text-xl font-serif font-bold text-foreground">{STEPS[currentStep].title}</h2>
-                        </div>
-                        <div className="flex gap-1 items-center">
-                            {STEPS.map((step, idx) => (
+        <div className="qw-builder-layout w-full max-w-7xl mx-auto grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start">
+            <div className="qw-builder min-w-0 w-full bg-white/80 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-8 soft-shadow border border-primary/10">
+                <nav aria-label="Builder steps" className="qw-builder-steps mb-4 lg:mb-6">
+                    <div className="lg:mb-3 flex items-baseline justify-between gap-2">
+                        <h2 className="sr-only lg:not-sr-only lg:text-xl lg:font-serif lg:font-bold lg:text-foreground">{STEPS[currentStep].title}</h2>
+                        <p className="hidden text-xs font-bold text-text-secondary lg:block">Step {currentStep + 1} of {STEPS.length}</p>
+                    </div>
+                    <select
+                        aria-label="Jump to builder step"
+                        value={currentStep}
+                        onChange={(event) => setCurrentStep(Number(event.target.value))}
+                        className="min-h-11 w-full rounded-xl border border-primary/20 bg-neutral px-3 py-2 text-base font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+                    >
+                        {STEPS.map((step, idx) => (
+                            <option key={step.id} value={idx}>Step {idx + 1} of {STEPS.length} · {step.title}</option>
+                        ))}
+                    </select>
+                    <ol className="hidden grid-cols-5 gap-2 lg:grid">
+                        {STEPS.map((step, idx) => (
+                            <li key={step.id} className="min-w-0">
                                 <button
-                                    key={idx}
                                     type="button"
                                     onClick={() => setCurrentStep(idx)}
-                                    aria-label={`Jump to step ${idx + 1}: ${step.title}`}
-                                    className={`h-2 rounded-full transition-all duration-300 ${idx === currentStep ? 'bg-primary w-4' : idx < currentStep ? 'bg-secondary w-2 hover:opacity-80' : 'bg-neutral border border-border w-2 hover:opacity-80'}`}
-                                />
-                            ))}
-                        </div>
+                                    aria-label={step.title}
+                                    aria-current={idx === currentStep ? 'step' : undefined}
+                                    className={`qw-builder-step flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${idx === currentStep ? 'bg-primary/10 text-primary' : 'text-text-secondary hover:bg-neutral hover:text-primary'}`}
+                                >
+                                    <span aria-hidden="true" className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${idx === currentStep ? 'bg-primary text-white' : idx < currentStep ? 'bg-secondary text-foreground' : 'border border-border bg-neutral'}`}>
+                                        {idx < currentStep ? <CheckCircle2 className="h-4 w-4" /> : idx + 1}
+                                    </span>
+                                    <span className="hidden max-w-full text-[10px] font-bold leading-tight sm:block">{step.title}</span>
+                                </button>
+                            </li>
+                        ))}
+                    </ol>
+                    <div role="progressbar" aria-label="Builder progress" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={currentStep + 1} className="mt-3 h-1 overflow-hidden rounded-full bg-neutral">
+                        <motion.div className="h-full bg-primary" animate={{ width: `${((currentStep + 1) / STEPS.length) * 100}%` }} transition={{ duration: 0.3 }} />
                     </div>
-                    <div className="w-full h-1 bg-neutral rounded-full overflow-hidden">
-                        <motion.div 
-                            className="h-full bg-primary" 
-                            initial={{ width: 0 }}
-                            animate={{ width: `${((currentStep + 1) / STEPS.length) * 100}%` }}
-                            transition={{ duration: 0.5, ease: "circOut" }}
-                        />
-                    </div>
-                </div>
-
-                {/* Desktop Stepper */}
-                <div className="hidden lg:flex justify-between items-start mb-12 gap-2">
-                    {STEPS.map((step, idx) => (
-                        <div key={step.id} className="flex flex-col items-center relative flex-1 min-w-0">
-                            <button
-                                type="button"
-                                onClick={() => setCurrentStep(idx)}
-                                aria-label={`Jump to step ${idx + 1}: ${step.title}`}
-                                className={`w-10 h-10 rounded-full flex items-center justify-center z-10 flex-shrink-0 transition-all duration-500 cursor-pointer hover:opacity-90 ${idx === currentStep ? 'bg-primary text-white scale-110 shadow-[0_0_20px_rgba(192,128,129,0.3)]' : idx < currentStep ? 'bg-secondary text-foreground' : 'bg-neutral text-text-secondary border border-border hover:border-primary/40'}`}
-                            >
-                                {idx < currentStep ? <CheckCircle2 className="w-5 h-5" /> : <step.icon className="w-5 h-5" />}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setCurrentStep(idx)}
-                                className={`text-[9px] uppercase tracking-widest mt-3 font-bold text-center leading-tight transition-colors duration-500 whitespace-nowrap cursor-pointer hover:text-primary ${idx === currentStep ? 'text-primary' : 'text-text-secondary'}`}
-                            >
-                                {step.title}
-                            </button>
-                            {idx < STEPS.length - 1 && <div className={`absolute top-5 left-[60%] w-[80%] h-[2px] -z-0 ${idx < currentStep ? 'bg-secondary' : 'bg-border'}`} />}
-                        </div>
-                    ))}
-                </div>
-
+                </nav>
 
                 {/* Undo/Redo Controls */}
                 <div className="flex items-center justify-between mb-4 px-1">
@@ -4371,13 +4468,34 @@ return (
                     )}
 
                     <AnimatePresence mode="wait">
-                        <motion.div key={currentStep} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }} className="min-h-[300px]">
+                        <motion.div key={currentStep} data-builder-step={currentStep} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} className="min-h-[300px] min-w-0">
                             {renderStep()}
                         </motion.div>
                     </AnimatePresence>
 
                     {currentStep === STEPS.length - 1 && (
-                        <PublishHealthPanel health={publishHealth} onGoToStep={setCurrentStep} />
+                        <>
+                            {requiresProToPublish && selectedProTemplateLabel && (
+                                <div className="mt-6 rounded-2xl border border-primary/25 bg-gradient-to-r from-primary/5 via-amber-50/60 to-white p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                                    <div className="text-left">
+                                        <p className="text-[11px] font-black uppercase tracking-wider text-primary">
+                                            Pro Template · Free to Build &amp; Preview
+                                        </p>
+                                        <p className="mt-1 text-xs sm:text-sm text-foreground/85">
+                                            You&apos;re using a <strong>{selectedProTemplateLabel}</strong> template. Upgrade to Pro when you click publish, or switch to a free template anytime without losing your details.
+                                        </p>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={switchToFreeTemplate}
+                                        className="shrink-0 rounded-xl border border-border bg-white px-3.5 py-2 text-xs font-bold text-foreground hover:bg-neutral transition-colors"
+                                    >
+                                        Switch to Free Template
+                                    </button>
+                                </div>
+                            )}
+                            <PublishHealthPanel health={publishHealth} onGoToStep={setCurrentStep} />
+                        </>
                     )}
 
                     {currentStep === 1 && (
@@ -4390,8 +4508,8 @@ return (
                         />
                     )}
 
-                    <div className="sticky bottom-0 sm:relative bg-white/90 backdrop-blur-md sm:bg-transparent -mx-4 sm:mx-0 px-4 py-4 sm:p-0 border-t sm:border-t-0 border-border z-20 flex justify-between items-center pt-6 sm:pt-8 gap-2 sm:gap-4">
-                        <button type="button" onClick={prevStep} className={`flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-2 rounded-lg sm:rounded-xl text-primary font-bold text-sm sm:text-base min-h-[44px] min-w-[44px] ${currentStep === 0 ? 'opacity-0 pointer-events-none' : 'hover:bg-neutral transition-colors'}`}>
+                    <div className="qw-builder-actions sticky bottom-0 sm:relative bg-white/95 backdrop-blur-md sm:bg-transparent mt-6 py-3 sm:pb-0 border-t border-border z-20 flex flex-wrap justify-between items-center sm:pt-6 gap-2 sm:gap-4">
+                        <button type="button" onClick={prevStep} aria-label="Previous step" className={`flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-2 rounded-lg sm:rounded-xl text-primary font-bold text-sm sm:text-base min-h-[44px] min-w-[44px] ${currentStep === 0 ? 'opacity-0 pointer-events-none' : 'hover:bg-neutral transition-colors'}`}>
                             <ArrowLeft className="w-4 h-4 flex-shrink-0" /> <span className="hidden sm:inline">Back</span>
                         </button>
                         {editId && (
@@ -4415,7 +4533,7 @@ return (
 
             {/* Desktop Preview */}
             {isDesktopPreview && (
-                <div className="hidden lg:block w-full lg:w-2/5 sticky top-8">
+                <div className="hidden lg:block min-w-0 w-full sticky top-8">
                     <LivePreview formData={formData} previews={previews} hasMonogramPro={hasMonogramPro} />
                 </div>
             )}
@@ -4470,6 +4588,7 @@ return (
                 title={upgradeModal.title}
                 description={upgradeModal.description}
                 featureHighlight={upgradeModal.featureHighlight}
+                secondaryAction={upgradeModal.secondaryAction}
             />
         </div>
     </>

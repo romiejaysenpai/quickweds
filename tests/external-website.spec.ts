@@ -63,9 +63,9 @@ test('external website gateway creates a private workspace and opens connection 
     return route.fulfill({ json: { id: layoutWeddingId } });
   });
   await page.goto('/planner?goal=external');
-  await page.getByLabel('First partner’s name').fill('Alexandra');
-  await page.getByLabel('Second partner’s name').fill('Christopher');
-  await page.getByLabel('Existing wedding website').fill(website);
+  await page.getByRole('textbox', { name: 'First partner’s name', exact: true }).fill('Alexandra');
+  await page.getByRole('textbox', { name: 'Second partner’s name', exact: true }).fill('Christopher');
+  await page.getByRole('textbox', { name: /Existing wedding website/ }).fill(website);
   await page.getByRole('button', { name: 'Continue to RSVP setup' }).click();
   await expect(page).toHaveURL(new RegExp(`/dashboard/${layoutWeddingId}/connection$`));
   await expect(page.getByRole('heading', { name: 'Keep the wedding website you love' })).toBeVisible();

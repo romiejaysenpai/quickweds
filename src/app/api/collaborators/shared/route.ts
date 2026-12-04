@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({ error: 'Server configuration error', sharedWeddings: [] }, { status: 500 });
     }
 
-    const email = user.email?.trim().toLowerCase();
+    const email = user.email_confirmed_at ? user.email?.trim().toLowerCase() : undefined;
     if (!email) {
         return NextResponse.json({ sharedWeddings: [] });
     }

@@ -1,6 +1,6 @@
 'use client';
 
-import { getInvitationContentContract, isInvitationContentNote } from '@/lib/invitation-content';
+import { isInvitationContentNote } from '@/lib/invitation-content';
 
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
@@ -36,7 +36,7 @@ export function parseFAQItems(value: unknown): FAQItem[] {
 
 export default function FAQSection({ faqItems, wedding, id = 'faq' }: { faqItems?: unknown; wedding?: any; id?: string }) {
     const { registerSection, unregisterSection } = useSectionActions();
-    const items = parseFAQItems(faqItems ?? wedding?.faq_items).filter(item => !isVenueStorageNote(item.question) && !(getInvitationContentContract(wedding?.template_style || '', wedding?.template) && isInvitationContentNote(item.question)));
+    const items = parseFAQItems(faqItems ?? wedding?.faq_items).filter(item => !isVenueStorageNote(item.question) && !isInvitationContentNote(item.question));
 
     useEffect(() => {
         if (items.length === 0) return;

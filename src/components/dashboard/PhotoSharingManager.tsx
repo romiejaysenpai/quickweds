@@ -1,7 +1,7 @@
 'use client';
 import PhotoRecoveryPanel from './PhotoRecoveryPanel';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -106,6 +106,8 @@ async function getAuthHeaders() {
 export default function PhotoSharingManager({ weddingId, hasPlannerPro = true }: { weddingId: string; hasPlannerPro?: boolean }) {
     const [loading, setLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
+    const hasLoadedPhotosRef = useRef(false);
+    const loadGenerationRef = useRef(0);
     const [saving, setSaving] = useState(false);
     const [actingId, setActingId] = useState<string | null>(null);
     const [photos, setPhotos] = useState<Photo[]>([]);
@@ -124,10 +126,12 @@ export default function PhotoSharingManager({ weddingId, hasPlannerPro = true }:
     const uploadUrlWithCode = activeCode ? `${uploadUrl}?code=${encodeURIComponent(activeCode.code)}` : uploadUrl;
 
     useEffect(() => {
-        void loadData();
+        void loadData(!hasLoadedPhotosRef.current);
+        return () => { loadGenerationRef.current += 1; };
     }, [weddingId]);
 
     async function loadData(showSpinner = true) {
+        const generation = ++loadGenerationRef.current;
         if (showSpinner) {
             setLoading(true);
         } else {
@@ -141,18 +145,19 @@ export default function PhotoSharingManager({ weddingId, hasPlannerPro = true }:
                 cache: 'no-store',
             });
             const data = await response.json().catch(() => ({}));
+            if (generation !== loadGenerationRef.current) return;
             if (!response.ok) throw new Error(data.error || 'Unable to load photo portal.');
 
             setPhotos(data.photos || []);
             setCodes(data.codes || []);
             setSettings({ ...DEFAULT_SETTINGS, ...(data.settings || {}) });
             setHasPro(Boolean(data.hasPro));
+            hasLoadedPhotosRef.current = true;
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Unable to load photo portal.');
+            if (generation === loadGenerationRef.current) setError(err instanceof Error ? err.message : 'Unable to load photo portal.');
         } finally {
-            if (showSpinner) {
+            if (generation === loadGenerationRef.current) {
                 setLoading(false);
-            } else {
                 setRefreshing(false);
             }
         }

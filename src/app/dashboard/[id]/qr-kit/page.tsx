@@ -36,7 +36,7 @@ const QR_TYPES: QrType[] = [
     { id: 'seat_finder', label: 'Seat Finder', description: 'Guest table lookup.', path: '/seat-finder' },
     { id: 'photo_upload', label: 'Photo Upload', description: 'Guest photo portal.', path: '/photos' },
     { id: 'timeline', label: 'Timeline', description: 'Wedding program section.', path: '#timeline' },
-    { id: 'thank_you', label: 'Thank You', description: 'Post-wedding note section.', path: '#thank-you' },
+    { id: 'thank_you', label: 'Thank You', description: 'Post-wedding note section.', path: '#memories' },
 ];
 
 async function getToken() {

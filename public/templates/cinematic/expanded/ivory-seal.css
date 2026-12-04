@@ -124,7 +124,7 @@
 .px-ivory-seal--is-music { position: fixed; left: 16px; bottom: 16px; z-index: 60; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(248, 245, 240, 0.95); border: 1px solid rgba(70, 58, 46, 0.25); color: rgb(31, 28, 26); box-shadow: rgba(0, 0, 0, 0.4) 0px 6px 18px -8px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.6s 1.6s, background 0.3s; }
 .px-ivory-seal--is-music.px-ivory-seal--on { opacity: 1; pointer-events: auto; }
 .px-ivory-seal--is-music:hover { background: rgb(233, 226, 216); }
-.px-ivory-seal--iss { position: relative; background-position-x: ; background-position-y: ; background-repeat: ; background-attachment: ; background-origin: ; background-clip: ; background-color: ; background-image: radial-gradient(rgba(120, 100, 80, 0.05) 1px, transparent 1.2px); background-size: 5px 5px; padding: 20px 20px 0px; overflow: hidden; }
+.px-ivory-seal--iss { position: relative; background-color: var(--paper, #f8f5f0); background-repeat: repeat; background-image: radial-gradient(rgba(120, 100, 80, 0.05) 1px, transparent 1.2px); background-size: 5px 5px; padding: 20px 20px 0px; overflow: hidden; }
 .px-ivory-seal--is-sec { position: relative; max-width: 620px; margin: 0px auto; padding: 54px 0px; text-align: center; }
 .px-ivory-seal--is-sec + .px-ivory-seal--is-sec::before { content: ""; position: absolute; top: 0px; left: 50%; width: 60px; height: 1px; margin-left: -30px; background: rgba(70, 58, 46, 0.25); }
 .px-ivory-seal--is-rv { opacity: 0; transform: translateY(30px); transition: opacity 1.1s, transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1); }

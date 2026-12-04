@@ -45,7 +45,7 @@ async function verifyWeddingAccess(req: NextRequest, weddingId: string): Promise
         .maybeSingle();
 
     const isPremium = hasPlannerProAccess({
-        isAdmin: isKnownAdminEmail(user.email),
+        isAdmin: Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email)),
         wedding: access.wedding,
         accountProfile: ownerProfile,
     });

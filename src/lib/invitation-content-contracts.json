@@ -2874,6 +2874,11 @@
           "venue"
         ]
       ],
+      "dressCode": [
+        [
+          "attire"
+        ]
+      ],
       "attireNotes": [
         [
           "attire"
@@ -2956,6 +2961,7 @@
       "dateNumeric",
       "deadline",
       "destination",
+      "dressCode",
       "dressLook",
       "giftNote",
       "groom",
@@ -3299,14 +3305,24 @@
           "attire"
         ]
       ],
-      "menNotes": [
+      "attireNotes": [
         [
           "attire"
         ]
       ],
-      "attireNotes": [
+      "brideInitial": [
         [
-          "attire"
+          "rsvp"
+        ]
+      ],
+      "groomInitial": [
+        [
+          "rsvp"
+        ]
+      ],
+      "monogram": [
+        [
+          "rsvp"
         ]
       ]
     },
@@ -3326,6 +3342,7 @@
       "attireNotes",
       "bank",
       "bankCode",
+      "brideInitial",
       "count.days",
       "count.hours",
       "count.minutes",
@@ -3334,7 +3351,8 @@
       "destination",
       "dressCode",
       "giftNote",
-      "menNotes",
+      "groomInitial",
+      "monogram",
       "names",
       "repeat.timeline",
       "row.detail",
@@ -3373,6 +3391,9 @@
     "format": "invitation",
     "renderer": "expanded",
     "bindingScopes": {
+      "invitation": [
+        []
+      ],
       "day": [
         [
           "calendar"
@@ -3482,8 +3503,15 @@
           "gift"
         ]
       ],
+      "transport": [
+        [
+          "travel"
+        ]
+      ],
       "quote": [
-        []
+        [
+          "photo"
+        ]
       ],
       "deadline": [
         [
@@ -3503,8 +3531,10 @@
       "countdown",
       "gift",
       "menu",
+      "photo",
       "rsvp",
       "timeline",
+      "travel",
       "venue"
     ],
     "bindings": [
@@ -3521,6 +3551,7 @@
       "deadline",
       "dressCode",
       "giftNote",
+      "invitation",
       "month",
       "names",
       "quote",
@@ -3536,6 +3567,7 @@
       "slot.rsvp",
       "slot.scratch",
       "time",
+      "transport",
       "venue",
       "weekday",
       "year"
@@ -3572,6 +3604,12 @@
           "closing"
         ]
       ],
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
+        []
+      ],
       "welcome": [
         [
           "welcome"
@@ -3647,7 +3685,7 @@
           "attire"
         ]
       ],
-      "menNotes": [
+      "attireNotes": [
         [
           "attire"
         ]
@@ -3704,8 +3742,10 @@
       "account",
       "accountName",
       "address",
+      "attireNotes",
       "bank",
       "bankCode",
+      "brideInitial",
       "count.days",
       "count.hours",
       "count.minutes",
@@ -3714,7 +3754,7 @@
       "deadline",
       "dressCode",
       "giftNote",
-      "menNotes",
+      "groomInitial",
       "names",
       "receptionAddress",
       "receptionTime",
@@ -3742,11 +3782,19 @@
     "bindingScopes": {
       "date": [
         []
+      ],
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
+        []
       ]
     },
     "sections": [],
     "bindings": [
+      "brideInitial",
       "date",
+      "groomInitial",
       "slot.language",
       "slot.music"
     ],
@@ -3765,6 +3813,18 @@
         ],
         [
           "closing"
+        ]
+      ],
+      "brideInitial": [
+        [],
+        [
+          "welcome"
+        ]
+      ],
+      "groomInitial": [
+        [],
+        [
+          "welcome"
         ]
       ],
       "welcome": [
@@ -3842,7 +3902,7 @@
           "attire"
         ]
       ],
-      "menNotes": [
+      "attireNotes": [
         [
           "attire"
         ]
@@ -3899,8 +3959,10 @@
       "account",
       "accountName",
       "address",
+      "attireNotes",
       "bank",
       "bankCode",
+      "brideInitial",
       "count.days",
       "count.hours",
       "count.minutes",
@@ -3909,7 +3971,7 @@
       "deadline",
       "dressCode",
       "giftNote",
-      "menNotes",
+      "groomInitial",
       "names",
       "receptionAddress",
       "receptionTime",
@@ -3927,7 +3989,7 @@
       "venue",
       "welcome"
     ],
-    "photoSlots": 20
+    "photoSlots": 16
   },
   {
     "id": "cinematic-ivory-chateau-save-the-date",
@@ -3937,11 +3999,19 @@
     "bindingScopes": {
       "date": [
         []
+      ],
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
+        []
       ]
     },
     "sections": [],
     "bindings": [
+      "brideInitial",
       "date",
+      "groomInitial",
       "slot.language",
       "slot.music"
     ],
@@ -3963,6 +4033,11 @@
         [],
         [
           "closing"
+        ]
+      ],
+      "welcome": [
+        [
+          "calendar"
         ]
       ],
       "monthYear": [
@@ -4018,6 +4093,9 @@
       "row.time": [
         [
           "timeline"
+        ],
+        [
+          "menu"
         ]
       ],
       "row.title": [
@@ -4138,9 +4216,10 @@
       "time",
       "transport",
       "venue",
-      "weekday"
+      "weekday",
+      "welcome"
     ],
-    "photoSlots": 20
+    "photoSlots": 16
   },
   {
     "id": "cinematic-oliveto-save-the-date",
@@ -4180,6 +4259,9 @@
           "closing"
         ]
       ],
+      "invitation": [
+        []
+      ],
       "destination": [
         []
       ],
@@ -4188,6 +4270,11 @@
       ],
       "groomInitial": [
         []
+      ],
+      "welcome": [
+        [
+          "calendar"
+        ]
       ],
       "monthYear": [
         [
@@ -4310,11 +4397,11 @@
       "closing",
       "contact",
       "countdown",
+      "gallery",
       "gift",
       "menu",
       "photo",
       "rsvp",
-      "story",
       "timeline",
       "travel",
       "venue"
@@ -4336,6 +4423,7 @@
       "dressCode",
       "giftNote",
       "groomInitial",
+      "invitation",
       "monthYear",
       "names",
       "quote",
@@ -4353,7 +4441,8 @@
       "slot.rsvp",
       "time",
       "transport",
-      "venue"
+      "venue",
+      "welcome"
     ],
     "photoSlots": 20
   },
@@ -4401,6 +4490,16 @@
         ],
         [
           "closing"
+        ]
+      ],
+      "brideInitial": [
+        [
+          "welcome"
+        ]
+      ],
+      "groomInitial": [
+        [
+          "welcome"
         ]
       ],
       "welcome": [
@@ -4543,6 +4642,7 @@
       "attireNotes",
       "bank",
       "bankCode",
+      "brideInitial",
       "count.days",
       "count.hours",
       "count.minutes",
@@ -4551,6 +4651,7 @@
       "deadline",
       "dressCode",
       "giftNote",
+      "groomInitial",
       "names",
       "receptionAddress",
       "receptionTime",
@@ -4617,7 +4718,45 @@
           "calendar"
         ]
       ],
+      "count.days": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.hours": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "calendar"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "calendar"
+        ]
+      ],
       "story": [
+        [
+          "story"
+        ]
+      ],
+      "row.year": [
+        [
+          "story"
+        ]
+      ],
+      "row.title": [
+        [
+          "story"
+        ],
+        [
+          "timeline"
+        ]
+      ],
+      "row.detail": [
         [
           "story"
         ]
@@ -4657,17 +4796,12 @@
           "timeline"
         ]
       ],
-      "row.title": [
-        [
-          "timeline"
-        ]
-      ],
       "dressCode": [
         [
           "attire"
         ]
       ],
-      "menNotes": [
+      "attireNotes": [
         [
           "attire"
         ]
@@ -4723,22 +4857,29 @@
       "account",
       "accountName",
       "address",
+      "attireNotes",
       "bank",
       "bankCode",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
       "date",
       "dateNumeric",
       "deadline",
       "dressCode",
       "giftNote",
-      "menNotes",
       "monogram",
       "names",
       "receptionAddress",
       "receptionTime",
       "receptionVenue",
+      "repeat.story",
       "repeat.timeline",
+      "row.detail",
       "row.time",
       "row.title",
+      "row.year",
       "slot.attire-portrait",
       "slot.language",
       "slot.music",
@@ -4865,7 +5006,12 @@
           "attire"
         ]
       ],
-      "menNotes": [
+      "attireNotes": [
+        [
+          "attire"
+        ]
+      ],
+      "chosenColor": [
         [
           "attire"
         ]
@@ -4922,8 +5068,10 @@
       "account",
       "accountName",
       "address",
+      "attireNotes",
       "bank",
       "bankCode",
+      "chosenColor",
       "count.days",
       "count.hours",
       "count.minutes",
@@ -4933,7 +5081,6 @@
       "deadline",
       "dressCode",
       "giftNote",
-      "menNotes",
       "names",
       "receptionAddress",
       "receptionTime",
@@ -4981,6 +5128,12 @@
         []
       ],
       "destination": [
+        []
+      ],
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
         []
       ],
       "month": [
@@ -5126,6 +5279,7 @@
       "attireNotes",
       "bank",
       "bankCode",
+      "brideInitial",
       "chosenColor",
       "count.days",
       "count.hours",
@@ -5137,6 +5291,7 @@
       "destination",
       "dressCode",
       "giftNote",
+      "groomInitial",
       "menNotes",
       "month",
       "receptionAddress",
@@ -5188,14 +5343,52 @@
       "dateNumeric": [
         []
       ],
-      "weekday": [
+      "welcome": [
         [
-          "timeline"
+          "welcome"
         ]
       ],
-      "date": [
+      "weekday": [
         [
-          "timeline"
+          "countdown"
+        ]
+      ],
+      "day": [
+        [
+          "countdown"
+        ]
+      ],
+      "monthYear": [
+        [
+          "countdown"
+        ]
+      ],
+      "time": [
+        [
+          "countdown"
+        ],
+        [
+          "venue"
+        ]
+      ],
+      "count.days": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.hours": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.minutes": [
+        [
+          "countdown"
+        ]
+      ],
+      "count.seconds": [
+        [
+          "countdown"
         ]
       ],
       "row.time": [
@@ -5211,11 +5404,6 @@
       "row.detail": [
         [
           "timeline"
-        ]
-      ],
-      "time": [
-        [
-          "venue"
         ]
       ],
       "address": [
@@ -5265,11 +5453,17 @@
         [
           "rsvp"
         ]
+      ],
+      "dateDestination": [
+        [
+          "closing"
+        ]
       ]
     },
     "sections": [
       "attire",
       "closing",
+      "countdown",
       "faq",
       "gift",
       "rsvp",
@@ -5285,11 +5479,17 @@
       "attireNotes",
       "bank",
       "bankCode",
-      "date",
+      "count.days",
+      "count.hours",
+      "count.minutes",
+      "count.seconds",
+      "dateDestination",
       "dateNumeric",
+      "day",
       "deadline",
       "dressCode",
       "giftNote",
+      "monthYear",
       "repeat.timeline",
       "row.detail",
       "row.time",
@@ -5301,7 +5501,8 @@
       "slot.rsvp",
       "slot.wishes",
       "time",
-      "weekday"
+      "weekday",
+      "welcome"
     ],
     "photoSlots": 0
   },
@@ -5340,6 +5541,12 @@
         [
           "closing"
         ]
+      ],
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
+        []
       ],
       "welcome": [
         [
@@ -5421,6 +5628,11 @@
           "welcome-event"
         ]
       ],
+      "welcomeTime": [
+        [
+          "welcome-event"
+        ]
+      ],
       "welcomeAddress": [
         [
           "welcome-event"
@@ -5486,6 +5698,7 @@
       "attireNotes",
       "bank",
       "bankCode",
+      "brideInitial",
       "count.days",
       "count.hours",
       "count.minutes",
@@ -5495,6 +5708,7 @@
       "destination",
       "dressCode",
       "giftNote",
+      "groomInitial",
       "names",
       "receptionTime",
       "recovery",
@@ -5511,6 +5725,7 @@
       "welcome",
       "welcomeAddress",
       "welcomeDate",
+      "welcomeTime",
       "welcomeVenue"
     ],
     "photoSlots": 4
@@ -5523,11 +5738,19 @@
     "bindingScopes": {
       "date": [
         []
+      ],
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
+        []
       ]
     },
     "sections": [],
     "bindings": [
+      "brideInitial",
       "date",
+      "groomInitial",
       "slot.language",
       "slot.music"
     ],
@@ -5539,6 +5762,9 @@
     "format": "invitation",
     "renderer": "expanded",
     "bindingScopes": {
+      "invitation": [
+        []
+      ],
       "day": [
         [
           "calendar"
@@ -5643,8 +5869,15 @@
           "gift"
         ]
       ],
+      "transport": [
+        [
+          "travel"
+        ]
+      ],
       "quote": [
-        []
+        [
+          "photo"
+        ]
       ],
       "deadline": [
         [
@@ -5664,8 +5897,10 @@
       "countdown",
       "gift",
       "menu",
+      "photo",
       "rsvp",
       "timeline",
+      "travel",
       "venue"
     ],
     "bindings": [
@@ -5682,6 +5917,7 @@
       "deadline",
       "dressCode",
       "giftNote",
+      "invitation",
       "month",
       "names",
       "quote",
@@ -5697,6 +5933,7 @@
       "slot.rsvp",
       "slot.scratch",
       "time",
+      "transport",
       "venue",
       "year"
     ],
@@ -5842,6 +6079,11 @@
         [
           "rsvp"
         ]
+      ],
+      "dateDestination": [
+        [
+          "closing"
+        ]
       ]
     },
     "sections": [
@@ -5849,9 +6091,9 @@
       "calendar",
       "closing",
       "contact",
+      "gallery",
       "gift",
       "rsvp",
-      "story",
       "timeline",
       "venue",
       "welcome"
@@ -5871,6 +6113,7 @@
       "count.minutes",
       "count.seconds",
       "date",
+      "dateDestination",
       "dateNumeric",
       "deadline",
       "destination",
@@ -5890,7 +6133,7 @@
       "welcome",
       "womenNotes"
     ],
-    "photoSlots": 12
+    "photoSlots": 16
   },
   {
     "id": "cinematic-ivory-seal-save-the-date",
@@ -5920,7 +6163,7 @@
       "slot.language",
       "slot.music"
     ],
-    "photoSlots": 0
+    "photoSlots": 4
   },
   {
     "id": "cinematic-wisteria-save-the-date",
@@ -5933,12 +6176,20 @@
       ],
       "destination": [
         []
+      ],
+      "brideInitial": [
+        []
+      ],
+      "groomInitial": [
+        []
       ]
     },
     "sections": [],
     "bindings": [
+      "brideInitial",
       "dateNumeric",
       "destination",
+      "groomInitial",
       "slot.decoration",
       "slot.language",
       "slot.music"
@@ -5954,6 +6205,9 @@
       "weekday": [
         []
       ],
+      "day": [
+        []
+      ],
       "month": [
         []
       ],
@@ -5966,6 +6220,7 @@
     },
     "sections": [],
     "bindings": [
+      "day",
       "destination",
       "month",
       "slot.language",
@@ -6266,6 +6521,498 @@
       "initialOne",
       "initialTwo",
       "time"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-cloud-garden",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "world",
+    "bindingScopes": {
+      "quote": [
+        [
+          "story"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "countdown",
+      "date",
+      "gallery",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "names",
+      "date",
+      "invitation",
+      "welcome",
+      "venueNote",
+      "repeat.timeline",
+      "repeat.story",
+      "quote",
+      "hashtag"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-petal-paper",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "world",
+    "bindingScopes": {
+      "quote": [
+        [
+          "story"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "countdown",
+      "date",
+      "gallery",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "names",
+      "date",
+      "invitation",
+      "welcome",
+      "venueNote",
+      "repeat.timeline",
+      "repeat.story",
+      "quote",
+      "hashtag"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-enchanted-sketchbook",
+    "templateId": "garden",
+    "format": "invitation",
+    "renderer": "world",
+    "bindingScopes": {
+      "quote": [
+        [
+          "story"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "countdown",
+      "date",
+      "gallery",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "names",
+      "date",
+      "invitation",
+      "welcome",
+      "venueNote",
+      "repeat.timeline",
+      "repeat.story",
+      "quote",
+      "hashtag"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-dune-and-moon",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "world",
+    "bindingScopes": {
+      "quote": [
+        [
+          "story"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "countdown",
+      "date",
+      "gallery",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "names",
+      "date",
+      "invitation",
+      "welcome",
+      "venueNote",
+      "repeat.timeline",
+      "repeat.story",
+      "quote",
+      "hashtag"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-moonlit-rose",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "world",
+    "bindingScopes": {
+      "quote": [
+        [
+          "story"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "countdown",
+      "date",
+      "gallery",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "names",
+      "date",
+      "invitation",
+      "welcome",
+      "venueNote",
+      "repeat.timeline",
+      "repeat.story",
+      "quote",
+      "hashtag"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-enchanted-forest",
+    "templateId": "garden",
+    "format": "invitation",
+    "renderer": "world",
+    "bindingScopes": {
+      "quote": [
+        [
+          "story"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "countdown",
+      "date",
+      "gallery",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "names",
+      "date",
+      "invitation",
+      "welcome",
+      "venueNote",
+      "repeat.timeline",
+      "repeat.story",
+      "quote",
+      "hashtag"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-shadowbox-diorama",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "world",
+    "bindingScopes": {
+      "quote": [
+        [
+          "story"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "countdown",
+      "date",
+      "gallery",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "names",
+      "date",
+      "invitation",
+      "welcome",
+      "venueNote",
+      "repeat.timeline",
+      "repeat.story",
+      "quote",
+      "hashtag"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-premiere-night",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "world",
+    "bindingScopes": {
+      "quote": [
+        [
+          "story"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "countdown",
+      "date",
+      "gallery",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "names",
+      "date",
+      "invitation",
+      "welcome",
+      "venueNote",
+      "repeat.timeline",
+      "repeat.story",
+      "quote",
+      "hashtag"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-friendsgiving-table",
+    "templateId": "rustic",
+    "format": "invitation",
+    "renderer": "world",
+    "bindingScopes": {
+      "quote": [
+        [
+          "story"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "countdown",
+      "date",
+      "gallery",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "names",
+      "date",
+      "invitation",
+      "welcome",
+      "venueNote",
+      "repeat.timeline",
+      "repeat.story",
+      "quote",
+      "hashtag"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-wildflower-harvest",
+    "templateId": "rustic",
+    "format": "invitation",
+    "renderer": "world",
+    "bindingScopes": {
+      "quote": [
+        [
+          "story"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "countdown",
+      "date",
+      "gallery",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "names",
+      "date",
+      "invitation",
+      "welcome",
+      "venueNote",
+      "repeat.timeline",
+      "repeat.story",
+      "quote",
+      "hashtag"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-vineyard",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "world",
+    "bindingScopes": {
+      "quote": [
+        [
+          "story"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "countdown",
+      "date",
+      "gallery",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "names",
+      "date",
+      "invitation",
+      "welcome",
+      "venueNote",
+      "repeat.timeline",
+      "repeat.story",
+      "quote",
+      "hashtag"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-winter-tale",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "world",
+    "bindingScopes": {
+      "quote": [
+        [
+          "story"
+        ]
+      ],
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "attire",
+      "countdown",
+      "date",
+      "gallery",
+      "rsvp",
+      "story",
+      "timeline",
+      "venue",
+      "wishes"
+    ],
+    "bindings": [
+      "names",
+      "date",
+      "invitation",
+      "welcome",
+      "venueNote",
+      "repeat.timeline",
+      "repeat.story",
+      "quote",
+      "hashtag"
     ],
     "photoSlots": 1
   }

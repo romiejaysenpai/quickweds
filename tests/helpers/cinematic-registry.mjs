@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 
 // Exercise the real registry in the existing VM-based TypeScript unit harnesses.
-const dependencies = Object.fromEntries(['pixaro-framer-designs', 'pixaro-canva-designs'].map(name => [
+const dependencies = Object.fromEntries(['pixaro-framer-designs', 'pixaro-canva-designs', 'cinematic-world-designs'].map(name => [
   `./${name}.json`, { default: JSON.parse(fs.readFileSync(new URL(`../../src/lib/${name}.json`, import.meta.url), 'utf8')) },
 ]));
 const loaded = { exports: {} };

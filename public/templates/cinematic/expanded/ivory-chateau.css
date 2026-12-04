@@ -54,7 +54,7 @@
 .px-ivory-chateau--ic-opened .px-ivory-chateau--ic-a6 { transition-delay: 2.9s !important; }
 .px-ivory-chateau--ic-opened .px-ivory-chateau--ic-a7 { transition-delay: 3.15s !important; }
 .px-ivory-chateau--ic-opened .px-ivory-chateau--ic-a8 { transition-delay: 3.6s !important; }
-.px-ivory-chateau--ic-root .px-ivory-chateau--ic-names span.px-ivory-chateau--ic-a3, .px-ivory-chateau--ic-root .px-ivory-chateau--ic-names span.px-ivory-chateau--ic-a5 { background-image: ; background-position-x: ; background-position-y: ; background-size: ; background-repeat: ; background-attachment: ; background-origin: ; background-color: ; background-clip: text; -webkit-text-fill-color: transparent; }
+.px-ivory-chateau--ic-root .px-ivory-chateau--ic-names span.px-ivory-chateau--ic-a3, .px-ivory-chateau--ic-root .px-ivory-chateau--ic-names span.px-ivory-chateau--ic-a5 { background-image: linear-gradient(100deg, var(--ink) 40%, var(--gold) 50%, var(--ink) 60%); background-size: 250% 100%; background-position: 0px 0px; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .px-ivory-chateau--ic-opened .px-ivory-chateau--ic-names span.px-ivory-chateau--ic-a3, .px-ivory-chateau--ic-opened .px-ivory-chateau--ic-names span.px-ivory-chateau--ic-a5 { animation: 2.6s ease 3.5s 1 normal both running px-ivory-chateau--icShine; }
 @keyframes px-ivory-chateau--icShine { 
   0% { background-position: 100% 0px; }

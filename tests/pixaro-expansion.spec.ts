@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import framer from '../src/lib/pixaro-framer-designs.json';
 import canva from '../src/lib/pixaro-canva-designs.json';
+import { CINEMATIC_INVITATIONS } from '../src/lib/cinematic-invitations';
 import { mockWeddingPage } from './fixtures/wedding-preview';
 
 for (const width of [390, 1440]) for (const design of [...framer, ...canva]) {
@@ -121,8 +122,15 @@ test('Rose Gate venue tabs display the saved reception', async ({ page }) => {
 
 test('catalog separates invitations and both announcement formats', async ({ page }) => {
   await page.goto('/templates/cinematic');
-  await expect(page.locator('article')).toHaveCount(48);
-  for(const [label,count] of [['Wedding invitations',18],['Cinematic save the dates',18],['Stationery save the dates',12]] as const){await page.getByRole('button',{name:label,exact:true}).click();await expect(page.locator('article')).toHaveCount(count);}
+  await expect(page.locator('article')).toHaveCount(CINEMATIC_INVITATIONS.length);
+  const invitations = CINEMATIC_INVITATIONS.filter(design => !design.format || design.format === 'invitation');
+  const announcements = CINEMATIC_INVITATIONS.filter(design => design.format === 'save-the-date' && design.renderer !== 'canva');
+  const stationery = CINEMATIC_INVITATIONS.filter(design => design.renderer === 'canva');
+  for(const [label,designs] of [['Wedding invitations',invitations],['Cinematic save the dates',announcements],['Stationery save the dates',stationery]] as const){
+    await page.getByRole('button',{name:label,exact:true}).click();
+    await expect(page.locator('article')).toHaveCount(designs.length);
+    for (const design of designs) await expect(page.getByRole('link', { name: `Preview ${design.name} cinematic invitation`, exact: true })).toHaveAttribute('href', `/preview/cinematic/${design.slug}`);
+  }
 });
 
 test('a failed wish stays editable and celebrates only after persistence', async ({ page }) => {

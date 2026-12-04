@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import type { Wedding } from '@/types/wedding';
 import { CINEMATIC_INVITATIONS } from './cinematic-invitations';
 
-export const CANVA_LAYOUT_REVISION = '2026-12-03-content-2';
+export const CANVA_LAYOUT_REVISION = '2026-12-04-visible-content-2';
 
 /** Asset-based invitation collection; saved through existing template/style fields. */
 export const CANVA_WEDDING_DESIGNS = [
@@ -679,5 +679,21 @@ export function getCanvaWeddingPageStyle(wedding: Wedding): CSSProperties & Reco
     const backgrounds: Record<string, string> = { white: '#ffffff', cream: '#fff8f4', satin: '#fdf5e6', paper: '#f4f1ea', minimal: '#f9f9f9', rose: '#fff5f5', linen: '#faf9f6' };
     const paper = backgrounds[wedding.background_style || ''] || design.paper;
     const isDarkPaper = ['#141826', '#610d22'].includes(paper.toLowerCase());
-    return { '--builder-paper': paper, '--builder-ink': isDarkPaper ? '#f5f1e8' : '#3b342e', '--builder-border': 'color-mix(in srgb, currentColor 20%, transparent)', backgroundColor: paper };
+    const ink = isDarkPaper ? '#f5f1e8' : '#3b342e';
+    const secondary = isDarkPaper ? 'rgba(245, 241, 232, 0.76)' : '#6e655e';
+    return {
+        '--builder-paper': paper,
+        '--builder-ink': ink,
+        '--builder-border': 'color-mix(in srgb, currentColor 20%, transparent)',
+        '--background': paper,
+        '--color-background': paper,
+        '--foreground': ink,
+        '--color-foreground': ink,
+        '--text-secondary': secondary,
+        '--wedding-heading': ink,
+        '--wedding-ink': ink,
+        backgroundColor: paper,
+        color: ink,
+        colorScheme: isDarkPaper ? 'dark' : 'light',
+    };
 }

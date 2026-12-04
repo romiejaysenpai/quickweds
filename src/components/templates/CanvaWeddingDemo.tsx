@@ -14,7 +14,7 @@ export default function CanvaWeddingDemo({ designId }: { designId: string }) {
     };
     const { className, ...attributes } = getWeddingThemeAttributes(wedding);
     return <WeddingFontProvider fontStyle={wedding.font_style}><div className={`wedding-page ${className}`} {...attributes} style={getWeddingPageStyle(wedding)} onSubmitCapture={event => { event.preventDefault(); event.stopPropagation(); }}>
-        <aside className="border-b border-border bg-white px-4 py-2 text-center text-xs text-foreground" aria-label="Sample preview">{design.name} sample · Forms are for preview only · <Link href="/templates/canva-style" className="underline underline-offset-2">Explore the collection</Link> · <a href="/builder" className="underline underline-offset-2">Open your wedding builder</a></aside>
+        <aside className="border-b border-border bg-white px-4 py-2 text-center text-xs text-foreground" aria-label="Sample preview">{design.name} sample · Forms are for preview only · <Link href="/templates/canva-style" className="underline underline-offset-2">Explore the collection</Link> · <Link href={`/builder?template=${encodeURIComponent(design.templateId)}&style=${encodeURIComponent(design.id)}`} className="underline underline-offset-2">Open your wedding builder</Link></aside>
         {renderWeddingTemplate({ wedding, gallery: wedding.gallery_images as string[], isExpired: false })}
     </div></WeddingFontProvider>;
 }

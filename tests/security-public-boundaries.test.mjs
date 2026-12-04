@@ -165,6 +165,67 @@ test('A06 owner/admin/collaborator authorization rejects a deleted wedding first
   assert.ok(db.queries[0].filters.some(([key, value]) => key === 'deleted_at' && value === null));
 });
 
+test('email-based wedding access requires a verified address while ownership uses the user ID', async () => {
+  const { getWeddingAccess } = loadModule('src/lib/wedding-access.ts', {
+    '@/lib/admin': { isKnownAdminEmail: email => email === 'admin@example.test' },
+  });
+  for (const [id, email, confirmed, collaborator, expectedRole] of [
+    ['outsider', 'admin@example.test', null, false, null],
+    ['outsider', 'admin@example.test', '2026-01-01', false, 'admin'],
+    ['owner', 'owner@example.test', null, false, 'owner'],
+    ['outsider', 'partner@example.test', null, true, null],
+    ['outsider', 'partner@example.test', '2026-01-01', true, 'partner'],
+    ['outsider', 'stranger@example.test', '2026-01-01', false, null],
+  ]) {
+    const queries = [];
+    const db = { from(table) {
+      queries.push(table);
+      const query = {
+        select: () => query, eq: () => query, is: () => query, in: () => query,
+        maybeSingle: async () => ({ data: table === 'weddings'
+          ? { id: 'wedding', user_id: 'owner' }
+          : collaborator ? { id: 'collaborator', role: 'partner', status: 'accepted' } : null,
+        error: null }),
+      };
+      return query;
+    } };
+    const result = await getWeddingAccess(db, { id, email, email_confirmed_at: confirmed }, 'wedding');
+    assert.equal(result.role, expectedRole, `${id}/${email}/${confirmed}`);
+    assert.equal(result.canManage, expectedRole !== null);
+    if (!confirmed) assert.deepEqual(queries, ['weddings']);
+  }
+});
+
+test('planner reads deny unverified collaborator emails before reading private planner data', async () => {
+  const tables = [];
+  const user = { id: 'outsider', email: 'partner@example.test', email_confirmed_at: null };
+  const db = { from(table) {
+    tables.push(table);
+    const query = {
+      select: () => query, eq: () => query, is: () => query,
+      maybeSingle: async () => ({ data: { id: 'wedding', user_id: 'owner' }, error: null }),
+    };
+    return query;
+  } };
+  const mocks = {
+    'next/server': next,
+    '@/lib/api-rate-limit': { getAuthenticatedRequest: async () => ({ user }) },
+    '@/lib/admin': { isKnownAdminEmail: () => false },
+    '@/lib/supabase-admin': { getSupabaseAdminClient: () => db },
+    '@/lib/planner-limits': { EMPTY_PLANNER_USAGE: {}, getPlannerUsage: () => { throw new Error('private read'); } },
+  };
+  const planner = loadModule('src/app/api/planner/load/route.ts', mocks);
+  const response = await planner.GET({ url: 'https://example.test/?weddingId=wedding' });
+  assert.equal(response.status, 403);
+  assert.deepEqual(tables, ['weddings']);
+  tables.length = 0;
+  const shared = loadModule('src/app/api/collaborators/shared/route.ts', mocks);
+  const result = await shared.GET({});
+  assert.equal(result.status, 200);
+  assert.deepEqual((await result.json()).sharedWeddings, []);
+  assert.deepEqual(tables, []);
+});
+
 test('legacy wedding schema loads by ID and slug while preserving deletion and modern privacy guards', async () => {
   const {resolvePublicWeddingByIdentifier}=loadModule('src/lib/public-wedding-lookup.ts');
   function dbFor(row,error={code:'42703',message:'column weddings.planner_only does not exist'}){

@@ -248,15 +248,22 @@ const REFERENCE_STYLE_VARIANTS: TemplateStyleVariant[] = REFERENCE_INVITATIONS.m
     previewGradient: `linear-gradient(145deg, ${reference.paper} 25%, ${reference.accent})`,
 }));
 
-const SPECIAL_STYLE_VARIANTS: TemplateStyleVariant[] = [...CANVA_WEDDING_DESIGNS, ...CINEMATIC_INVITATIONS].map(design => ({
-    id: design.id, templateId: design.templateId, variationKey: 'v1', name: design.name,
-    desc: 'Artwork-led wedding pages with editable names, photographs, dates, venues and guest information.',
-    source: design.source, accent: design.accent, heroLayout: 'Original layered invitation artwork', typography: 'Local reference fonts with editable font settings',
-    sectionArrangement: 'Envelope, invitation, story and finer details', galleryStyle: 'Editable photo keepsakes',
-    buttonStyle: 'Invitation stationery links', backgroundDesign: 'Local paper, illustration and frame artwork',
-    rsvpStyle: 'QuickWeds guest reply form', mobileLayout: 'Separate phone and desktop compositions',
-    previewGradient: `linear-gradient(145deg, ${design.paper}, ${design.accent})`,
-}));
+const SPECIAL_STYLE_VARIANTS: TemplateStyleVariant[] = [...CANVA_WEDDING_DESIGNS, ...CINEMATIC_INVITATIONS].map(design => {
+    const isSaveTheDate = ('format' in design && design.format === 'save-the-date') || /-save-the-date$/.test(design.id);
+    return {
+        id: design.id, templateId: design.templateId, variationKey: 'v1', name: design.name,
+        desc: isSaveTheDate
+            ? 'Artwork-led Save-the-Date announcement with editable names, date, location, calendar link and keepsake photos.'
+            : 'Artwork-led wedding pages with editable names, photographs, dates, venues and guest information.',
+        source: design.source, accent: design.accent, heroLayout: 'Original layered invitation artwork', typography: 'Local reference fonts with editable font settings',
+        sectionArrangement: isSaveTheDate ? 'Animated opening cover, Save-the-Date card, calendar and contact details' : 'Envelope, invitation, story and finer details',
+        galleryStyle: 'Editable photo keepsakes',
+        buttonStyle: 'Invitation stationery links', backgroundDesign: 'Local paper, illustration and frame artwork',
+        rsvpStyle: isSaveTheDate ? 'Compact Save-the-Date announcement with calendar link' : 'QuickWeds guest reply form',
+        mobileLayout: 'Separate phone and desktop compositions',
+        previewGradient: `linear-gradient(145deg, ${design.paper}, ${design.accent})`,
+    };
+});
 
 export function getTemplateStyleVariants(templateId?: string): TemplateStyleVariant[] {
     const targetId = (templateId || 'classic').toLowerCase();

@@ -1,7 +1,7 @@
 import type { Wedding } from '@/types/wedding';
 import contracts from './invitation-content-contracts.json';
 
-export const INVITATION_CONTENT_REVISION = '2026-12-03-content-2';
+export const INVITATION_CONTENT_REVISION = '2026-12-04-visible-content-2';
 export type InvitationContentContract = { id: string; templateId: string; format: 'invitation' | 'save-the-date'; renderer: string; sections: string[]; bindings: string[]; bindingScopes?: Record<string, string[][]>; photoSlots: number };
 export const INVITATION_CONTENT_CONTRACTS = contracts as InvitationContentContract[];
 export const getInvitationContentContract = (id: string, template?: string) => INVITATION_CONTENT_CONTRACTS.find(item => item.id === id && (!template || item.templateId === template));
