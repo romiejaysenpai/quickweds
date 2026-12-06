@@ -325,10 +325,16 @@ test('stripe webhook releases claimed event ID on transient processing failure s
       'next/server': nextMock,
       stripe: {},
       '@/lib/stripe': {
-        getStripe: () => ({ webhooks: { constructEvent: () => stripeEvent } }),
+        getStripe: () => ({ webhooks: { constructEvent: () => stripeEvent }, paymentIntents: { retrieve: async () => ({ status: 'succeeded', currency: 'php', amount_received: 85000, latest_charge: { paid: true, refunded: false, disputed: false } }) } }),
         PRICING: { PLANNER_PRO_PRICE: 850, CURRENCY: 'php' },
       },
       '@/lib/supabase-admin': { getSupabaseAdminClient: () => db },
+      '@/lib/stripe-payment': load('src/lib/stripe-payment.ts', {
+        'server-only': {},
+        '@/lib/currency': { getSupportedCurrencyCode: value => value === 'php' ? 'PHP' : null },
+        '@/lib/pro-pricing': { currencyDivisor: () => 100 },
+        '@/lib/stripe': { PRICING: { PLANNER_PRO_PRICE: 850, CURRENCY: 'php' } },
+      }),
     });
 
     const req = {

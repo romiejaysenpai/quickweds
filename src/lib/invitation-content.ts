@@ -2,6 +2,12 @@ import type { Wedding } from '@/types/wedding';
 import contracts from './invitation-content-contracts.json';
 
 export const INVITATION_CONTENT_REVISION = '2026-12-04-visible-content-2';
+
+/** Personal photo slots never fall back to reference portraits or template artwork. */
+export function getInvitationCouplePhoto(wedding: Pick<Wedding, 'couple_photo' | 'hero_image' | 'is_thank_you_mode' | 'show_photos_in_thank_you_mode'>, gallery: readonly string[] = []): string | undefined {
+  if (wedding.is_thank_you_mode && wedding.show_photos_in_thank_you_mode === false) return undefined;
+  return [wedding.couple_photo, wedding.hero_image, ...gallery].find(source => typeof source === 'string' && source.trim())?.trim();
+}
 export type InvitationContentContract = { id: string; templateId: string; format: 'invitation' | 'save-the-date'; renderer: string; sections: string[]; bindings: string[]; bindingScopes?: Record<string, string[][]>; photoSlots: number };
 export const INVITATION_CONTENT_CONTRACTS = contracts as InvitationContentContract[];
 export const getInvitationContentContract = (id: string, template?: string) => INVITATION_CONTENT_CONTRACTS.find(item => item.id === id && (!template || item.templateId === template));

@@ -8,6 +8,9 @@ test('the catalog exposes all twelve designs with working preview images', async
   await page.goto('/templates/cinematic');
   const catalog = page.locator('section[aria-labelledby="cinematic-catalog-title"]');
   await expect(catalog.locator('article')).toHaveCount(60);
+  await expect(catalog.locator('article').first().getByRole('heading')).toHaveText('Wisteria');
+  const names = await catalog.locator('article h3').allTextContents();
+  expect(names.slice(-designs.length)).toEqual(designs.map(design => design.name));
   for (const design of designs) {
     const link = catalog.locator(`a[href="/preview/cinematic/${design.slug}"]`);
     await link.scrollIntoViewIfNeeded();

@@ -15,6 +15,7 @@ export type AccountProfile = {
     plan_type?: string | null;
     payment_status?: string | null;
     payment_amount?: number | null;
+    payment_currency?: string | null;
     stripe_payment_intent_id?: string | null;
     stripe_checkout_session_id?: string | null;
     pro_unlocked_at?: string | null;

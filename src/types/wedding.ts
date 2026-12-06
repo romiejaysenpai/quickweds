@@ -62,6 +62,7 @@ export interface Wedding {
     is_premium: boolean;
     payment_status?: string;
     payment_amount?: number;
+    payment_currency?: string;
     stripe_payment_intent_id?: string;
     plan_type?: string;
     // Wedding party

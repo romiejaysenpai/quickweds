@@ -1,20 +1,8 @@
 import Stripe from 'stripe';
 import { NextRequest, NextResponse } from 'next/server';
-import { getStripe, PRICING } from '@/lib/stripe';
+import { getStripe } from '@/lib/stripe';
+import { paidSessionDetails, currentPaymentStatus } from '@/lib/stripe-payment';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
-
-function isPaidCheckoutSession(session: Stripe.Checkout.Session, expectedAmount?: number) {
-    const minAmountCents = expectedAmount && expectedAmount > 0
-        ? expectedAmount
-        : Math.round(PRICING.PLANNER_PRO_PRICE * 100);
-    return (
-        session.mode === 'payment' &&
-        session.payment_status === 'paid' &&
-        session.currency === PRICING.CURRENCY &&
-        typeof session.amount_total === 'number' &&
-        session.amount_total >= minAmountCents
-    );
-}
 
 async function claimWebhookEvent(supabase: any, eventId: string, eventType: string): Promise<'claimed' | 'duplicate' | 'unavailable'> {
     try {
@@ -158,31 +146,20 @@ export async function POST(req: NextRequest) {
             // Default safely to 'wedding' when weddingId is present so wedding checkouts never escalate to account_pro.
             const scope = session.metadata?.scope || (weddingId ? 'wedding' : 'account');
             const plan = scope === 'account' ? 'account_pro' : 'planner_pro';
-            const expectedAmount = Number(session.metadata?.expectedAmount || 0);
-            const expectedCurrency = session.metadata?.expectedCurrency || PRICING.CURRENCY;
-
-            if (!isPaidCheckoutSession(session, expectedAmount)) {
-                console.warn('Ignoring unpaid or underpaid Stripe checkout session:', session.id);
-                return NextResponse.json({ received: true });
-            }
-
-            if (expectedCurrency !== PRICING.CURRENCY) {
-                console.warn('Ignoring Stripe checkout session with unexpected currency:', session.id);
-                return NextResponse.json({ received: true });
-            }
-
-            if (expectedAmount > 0 && session.amount_total !== expectedAmount) {
-                console.warn('Ignoring Stripe checkout session with unexpected amount:', session.id);
+            const payment = paidSessionDetails(session);
+            if (!payment || await currentPaymentStatus(getStripe(), session) !== 'paid') {
+                console.warn('Ignoring unpaid, invalid, refunded or disputed Stripe checkout session:', session.id);
                 return NextResponse.json({ received: true });
             }
 
             if (scope === 'account' && userId) {
-                const { data: existing } = await supabase
+                const { data: existing, error: profileError } = await supabase
                     .from('user_app_profiles')
                     .select('stripe_checkout_session_id, payment_status')
                     .eq('user_id', userId)
                     .maybeSingle();
 
+                if (profileError) throw profileError;
                 if (existing?.stripe_checkout_session_id === session.id && existing?.payment_status === 'paid') {
                     return NextResponse.json({ received: true });
                 }
@@ -194,7 +171,8 @@ export async function POST(req: NextRequest) {
                         is_pro: true,
                         plan_type: 'account_pro',
                         payment_status: 'paid',
-                        payment_amount: (session.amount_total || 0) / 100,
+                        payment_amount: payment.amount,
+                        payment_currency: payment.currency,
                         stripe_payment_intent_id: typeof session.payment_intent === 'string' ? session.payment_intent : null,
                         stripe_checkout_session_id: session.id,
                         pro_unlocked_at: new Date().toISOString(),
@@ -222,7 +200,8 @@ export async function POST(req: NextRequest) {
                     .from('weddings')
                     .update({
                         payment_status: 'paid',
-                        payment_amount: (session.amount_total || 0) / 100,
+                        payment_amount: payment.amount,
+                        payment_currency: payment.currency,
                         stripe_payment_intent_id: typeof session.payment_intent === 'string' ? session.payment_intent : null,
                         stripe_checkout_session_id: session.id,
                         is_premium: true,
@@ -244,13 +223,24 @@ export async function POST(req: NextRequest) {
             const dispute = event.data.object as Stripe.Dispute;
             const paymentIntentId = typeof dispute.payment_intent === 'string' ? dispute.payment_intent : null;
             if (paymentIntentId) {
-                await revokeByPaymentIntent(supabase, paymentIntentId, 'disputed');
+                const stripe = getStripe();
+                const intent = await stripe.paymentIntents.retrieve(paymentIntentId);
+                const status = await currentPaymentStatus(stripe, { payment_intent: paymentIntentId, currency: intent.currency, amount_total: intent.amount });
+                // Stripe may deliver "created" after "closed". The current charge
+                // wins over the older event, so a won dispute cannot revoke Pro again.
+                if (status === 'disputed' || status === 'refunded') {
+                    await revokeByPaymentIntent(supabase, paymentIntentId, status);
+                }
             }
         } else if (event.type === 'charge.dispute.closed') {
             const dispute = event.data.object as Stripe.Dispute;
             const paymentIntentId = typeof dispute.payment_intent === 'string' ? dispute.payment_intent : null;
             if (paymentIntentId && dispute.status === 'won') {
-                await restoreByPaymentIntent(supabase, paymentIntentId);
+                const stripe = getStripe();
+                const intent = await stripe.paymentIntents.retrieve(paymentIntentId);
+                if (await currentPaymentStatus(stripe, { payment_intent: paymentIntentId, currency: intent.currency, amount_total: intent.amount }) === 'paid') {
+                    await restoreByPaymentIntent(supabase, paymentIntentId);
+                }
             }
         } else if (event.type === 'checkout.session.async_payment_failed' || event.type === 'checkout.session.expired') {
             return NextResponse.json({ received: true });

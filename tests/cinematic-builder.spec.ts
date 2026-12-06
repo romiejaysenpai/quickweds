@@ -11,6 +11,7 @@ test('builder selects cinematic designs, edits guest content, saves it and resto
   const writes: Record<string, unknown>[] = [];
   await page.route('**/api/**', route => route.fulfill({ json: {} }));
   await page.route('**/api/auth/check-admin', route => route.fulfill({ json: { isAdmin: false } }));
+  await page.route('**/api/builder/can-publish', route => route.fulfill({ json: { allowed: true } }));
   await page.route('**/api/planner/load?**', route => route.fulfill({ json: { wedding, accessRole: 'owner', accountProfile: { is_pro: true } } }));
   // All database/auth calls are fulfilled locally. This test never writes a real wedding.
   await page.route('https://*.supabase.co/**', route => {
@@ -29,6 +30,13 @@ test('builder selects cinematic designs, edits guest content, saves it and resto
   await page.goto(`/builder?edit=${id}`);
   await page.getByRole('button', { name: 'Layout', exact: true }).click();
   const selector = page.getByLabel('Cinematic Invitations', { exact: true });
+  await expect(selector.locator('option').nth(1)).toHaveAttribute('value', 'cinematic-wisteria');
+  const illustratedGroup = selector.locator('optgroup').last();
+  await expect(illustratedGroup).toHaveAttribute('label', 'Illustrated & seasonal invitations');
+  await expect(illustratedGroup.locator('option')).toHaveCount(12);
+  expect(await illustratedGroup.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))).toEqual(
+    CINEMATIC_INVITATIONS.filter(design => design.renderer === 'world').map(design => design.id),
+  );
   const openContentEditor = async () => {
     const editor = page.locator('details').filter({ has: page.locator('summary', { hasText: 'Invitation wording and guest details' }) });
     if (!await editor.evaluate(node => (node as HTMLDetailsElement).open)) await editor.locator('summary').click();

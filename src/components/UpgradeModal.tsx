@@ -1,5 +1,8 @@
 'use client';
 
+import { useProPricing } from '@/context/ProPricingContext';
+import ProCurrencySelector from '@/components/ProCurrencySelector';
+
 import { useEffect, useSyncExternalStore } from 'react';
 import { X, Sparkles, CheckCircle2, Crown } from 'lucide-react';
 import UpgradeButton from '@/components/UpgradeButton';
@@ -48,6 +51,7 @@ export default function UpgradeModal({
     features,
     secondaryAction,
 }: UpgradeModalProps) {
+    const { price } = useProPricing();
     const iosAppShell = useSyncExternalStore(subscribeNoop, isIosAppShell, () => false);
 
     useEffect(() => {
@@ -113,7 +117,7 @@ export default function UpgradeModal({
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.18em] mb-2">
                         <span>{isAccount ? 'Account Pro' : 'Planner Pro'}</span>
                         <span>•</span>
-                        <span>₱850 Pay Once</span>
+                        <span>{price} Pay Once</span>
                     </div>
                 )}
 
@@ -150,7 +154,8 @@ export default function UpgradeModal({
 
                 {!iosAppShell && (
                     <div className="rounded-xl bg-amber-500/10 border border-amber-500/20 px-3 py-2 text-[11px] font-bold text-amber-800 mb-5 text-center">
-                        ✨ One-time purchase of ₱850. No recurring subscriptions or hidden fees.
+                        ✨ One-time purchase of {price}. No recurring subscriptions.
+                        <ProCurrencySelector />
                     </div>
                 )}
 
@@ -161,7 +166,8 @@ export default function UpgradeModal({
                             scope={scope}
                             plan={isAccount ? 'account_pro' : 'planner_pro'}
                             className="w-full justify-center py-3.5 text-sm sm:text-base shadow-xl"
-                            label={isAccount ? 'Unlock Account Pro for ₱850' : 'Unlock Planner Pro for ₱850'}
+                            label={isAccount ? `Unlock Account Pro for ${price}` : `Unlock Planner Pro for ${price}`}
+                            showPricingError={false}
                         />
                     )}
                     {secondaryAction && (

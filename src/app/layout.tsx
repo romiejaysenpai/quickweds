@@ -101,6 +101,7 @@ export const viewport: Viewport = {
   themeColor: "#FFF8F4",
 };
 
+import { ProPricingProvider } from "@/context/ProPricingContext";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { Analytics } from "@vercel/analytics/react";
@@ -123,9 +124,11 @@ export default function RootLayout({
       `}>
         <ThemeProvider>
           <AuthProvider>
-            <SectionProvider>
-              {children}
-            </SectionProvider>
+            <ProPricingProvider>
+              <SectionProvider>
+                {children}
+              </SectionProvider>
+            </ProPricingProvider>
             <NativeAppChrome />
             <PWAInstaller />
             <Analytics />

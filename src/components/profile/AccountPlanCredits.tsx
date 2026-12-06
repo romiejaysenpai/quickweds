@@ -1,5 +1,8 @@
 'use client';
 
+import { useProPricing } from '@/context/ProPricingContext';
+import ProCurrencySelector from '@/components/ProCurrencySelector';
+
 import { useState } from 'react';
 import Link from 'next/link';
 import { 
@@ -36,6 +39,7 @@ export default function AccountPlanCredits({
     usageSummary,
     isAdmin = false,
 }: AccountPlanCreditsProps) {
+    const { price, quote } = useProPricing();
     const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
     const [selectedWeddingForUpgrade, setSelectedWeddingForUpgrade] = useState<string | undefined>();
 
@@ -96,7 +100,7 @@ export default function AccountPlanCredits({
                         <p className="text-xs sm:text-sm text-text-secondary max-w-xl leading-relaxed">
                             {isAccountPro || primaryHasPro
                                 ? '✨ Lifetime access to all premium tools, unlimited guest emails, seating chart, reminders, and CSV exports. No recurring subscriptions or monthly fees.'
-                                : 'You are currently on the Free Plan. Upgrade once for ₱850 to unlock unlimited guest emails, complete planner tools, Google Calendar sync, and exports.'}
+                                : `You are currently on the Free Plan. Upgrade once for ${price} to unlock unlimited guest emails, complete planner tools, Google Calendar sync, and exports.`}
                         </p>
                     </div>
 
@@ -108,7 +112,7 @@ export default function AccountPlanCredits({
                                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-primary to-primary-hover text-white text-sm font-bold shadow-xl shadow-primary/25 hover:shadow-2xl hover:scale-[1.02] active:scale-[0.99] transition-all"
                             >
                                 <Sparkles className="w-4 h-4" />
-                                Upgrade Account to Pro for ₱850
+                                Upgrade Account to Pro for {price}
                             </button>
                             <p className="text-[11px] font-bold text-text-secondary/70 text-center">
                                 Pay once • Covers all owned weddings
@@ -199,18 +203,19 @@ export default function AccountPlanCredits({
                             Pricing & Currency
                         </span>
                         <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                            PHP (₱)
+                            {quote?.currency || 'PHP'}
                         </span>
                     </div>
 
                     <div className="flex items-baseline gap-1">
-                        <span className="font-serif text-3xl font-bold text-primary">₱850</span>
+                        <span className="font-serif text-3xl font-bold text-primary">{price}</span>
                         <span className="text-xs font-bold text-text-secondary uppercase tracking-wider">/ one-time</span>
                     </div>
 
                     <p className="text-xs text-text-secondary leading-relaxed">
-                        Pricing in Philippine Pesos. Single checkout with Stripe, no recurring subscription charges.
+                        Single checkout with Stripe in the displayed currency. No recurring subscription charges.
                     </p>
+                    <ProCurrencySelector />
                 </div>
             </div>
 
@@ -274,7 +279,7 @@ export default function AccountPlanCredits({
                                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-white text-xs font-bold shadow-sm hover:bg-primary-hover transition-colors"
                                             >
                                                 <Sparkles className="w-3.5 h-3.5" />
-                                                Upgrade ₱850
+                                                Upgrade {price}
                                             </button>
                                         )}
                                         <Link
@@ -338,7 +343,7 @@ export default function AccountPlanCredits({
                             className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary-hover transition-colors"
                         >
                             <Sparkles className="w-4 h-4" />
-                            Unlock Planner Pro for ₱850
+                            Unlock Planner Pro for {price}
                         </button>
                     </div>
                 )}

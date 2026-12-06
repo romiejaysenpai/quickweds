@@ -5,6 +5,7 @@ import { getRequestUser } from '@/lib/api-auth';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { createRateLimitMiddleware, getClientIP, sanitizeWeddingId } from '@/lib/rate-limit';
 import { getWeddingAccess } from '@/lib/wedding-access';
+import { verifyPriceQuote } from '@/lib/pro-pricing-server';
 
 export async function POST(req: NextRequest) {
     const userAgent = req.headers.get('user-agent') || '';
@@ -111,7 +112,13 @@ export async function POST(req: NextRequest) {
 
         const configuredAppUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, '');
         const appUrl = configuredAppUrl || (process.env.NODE_ENV === 'production' ? 'https://www.quickweds.site' : req.nextUrl.origin);
-        const price = PRICING.PLANNER_PRO_PRICE;
+        const quote = validation.data.priceQuote ? verifyPriceQuote(validation.data.priceQuote) : null;
+        if (validation.data.priceQuote && !quote) {
+            return NextResponse.json({ error: 'Your price quote expired or changed. Refresh the price and try again.' }, { status: 409 });
+        }
+        // Older clients retain the original PHP checkout behavior.
+        const currency = quote?.currency.toLowerCase() || PRICING.CURRENCY;
+        const amountMinor = quote?.amountMinor ?? Math.round(PRICING.PLANNER_PRO_PRICE * 100);
         const productName = scope === 'account' ? 'QuickWeds Account Pro' : 'QuickWeds Planner Pro';
         const productDescription = scope === 'account'
             ? 'Account-level unlock for more than 3 wedding websites and planner access across owned weddings.'
@@ -124,19 +131,20 @@ export async function POST(req: NextRequest) {
             : `${appUrl}/payment/cancel?wedding_id=${encodeURIComponent(weddingId)}`;
 
         const stripe = getStripe();
-        const amountCents = Math.round(price * 100);
+        const amountCents = amountMinor;
         const idempotencyBucket = Math.floor(Date.now() / 30000);
-        const idempotencyKey = `qw-checkout:${userId}:${scope}:${weddingId || 'account'}:${amountCents}:${idempotencyBucket}`;
+        const idempotencyKey = `qw-checkout:${userId}:${scope}:${weddingId || 'account'}:${currency}:${amountCents}:${idempotencyBucket}`;
 
         // Create Stripe checkout session with short-window idempotency key to prevent double-click duplicates
         const session = await stripe.checkout.sessions.create({
             payment_method_types: ['card'],
+            adaptive_pricing: { enabled: false },
             customer_email: user.email ?? undefined,
             client_reference_id: user.id,
             line_items: [
                 {
                     price_data: {
-                        currency: PRICING.CURRENCY,
+                        currency,
                         product_data: {
                             name: productName,
                             description: productDescription,
@@ -158,7 +166,7 @@ export async function POST(req: NextRequest) {
                 scope,
                 plan,
                 expectedAmount: String(amountCents),
-                expectedCurrency: PRICING.CURRENCY,
+                expectedCurrency: currency,
             },
         }, { idempotencyKey });
 
