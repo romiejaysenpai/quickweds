@@ -9,6 +9,13 @@ import { cinematicRegistry } from './helpers/cinematic-registry.mjs';
 const designs = JSON.parse(fs.readFileSync('src/lib/cinematic-world-designs.json'));
 const media = JSON.parse(fs.readFileSync('src/lib/cinematic-world-media.json'));
 const contracts = JSON.parse(fs.readFileSync('src/lib/invitation-content-contracts.json'));
+
+test('cinematic browsing starts with Wisteria and ends with the twelve illustrated designs', () => {
+  const registry = cinematicRegistry.CINEMATIC_INVITATIONS;
+  assert.equal(registry[0].id, 'cinematic-wisteria');
+  assert.deepEqual(Array.from(registry.slice(-designs.length), design => design.id), designs.map(design => design.id));
+  assert.equal(new Set(registry.map(design => design.id)).size, registry.length);
+});
 const loadedModule = { exports: {} };
 vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/cinematic-worlds.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { module: loadedModule, exports: loadedModule.exports, require: () => ({ default: media }) });
 

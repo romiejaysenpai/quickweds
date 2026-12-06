@@ -37,3 +37,19 @@
   .qw-pixaro *, .qw-pixaro *::before,.qw-pixaro *::after { animation-duration:.01ms!important; animation-delay:0s!important; transition-duration:.01ms!important; transition-delay:0s!important; scroll-behavior:auto!important; }
   .qw-pixaro [data-pixaro-reveal] { opacity:1!important; transform:none!important; filter:none!important; }
 }
+
+/* A missing personal portrait leaves a readable, ornamented closing instead of a demo couple. */
+.qw-pixaro [data-closing-photo-state="empty"] {
+  min-height: 0 !important;
+  background: var(--qw-paper);
+}
+.qw-pixaro [data-closing-photo-state="empty"]::before { display: none !important; }
+.qw-pixaro [data-closing-photo-state="empty"] [data-closing-copy] {
+  padding: 4rem 1.25rem !important;
+  color: #342c26 !important;
+  text-shadow: none !important;
+}
+.qw-pixaro [data-closing-photo-state="empty"] [data-closing-copy] * { text-shadow: none !important; }
+.qw-pixaro [data-closing-photo-state="empty"][data-closing-family="rose-gate"] [data-closing-copy] {
+  padding-block: clamp(7rem, 15vw, 11rem) !important;
+}

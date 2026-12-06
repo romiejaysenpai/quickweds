@@ -21,7 +21,7 @@ import { getWeddingFontVariables } from './TemplateRenderer';
 import './CinematicInvitation.css';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import InvitationContentSections from './InvitationContentSections';
-import { INVITATION_CONTENT_REVISION, invitationInitials, isInvitationContentNote } from '@/lib/invitation-content';
+import { INVITATION_CONTENT_REVISION, getInvitationCouplePhoto, invitationInitials, isInvitationContentNote } from '@/lib/invitation-content';
 import './PixaroInvitation.css';
 
 function formatSwatchLabel(hex?: string) {
@@ -231,6 +231,8 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
       contextNext.tradition = rows.traditions[index];
     }
     const section = contextNext.section;
+    const closingPortrait = section === 'closing' && /\b(?:is-close-img|rg-close-img)\b/.test(node.className);
+    const photoSlot = node.photo || (closingPortrait ? 'couple' : undefined);
     if (node.section && (wedding.is_thank_you_mode && !['welcome', 'story', 'photo', 'closing'].includes(node.section)
       || wedding.is_save_the_date && ['timeline', 'menu', 'gift', 'travel', 'welcome-event', 'stay', 'story', 'traditions'].includes(node.section)
       || node.section === 'countdown' && (!validDate || isPast)
@@ -246,6 +248,14 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
       attrs[attributes[name] || name] = ['muted', 'loop', 'disabled', 'required', 'hidden'].includes(name) ? true : name === 'id' ? prefix + value : value.replace(/url\(#([^)]*)\)/g, (_, id: string) => `url(#${prefix}${id})`);
     }
     const style = attrs.style as CSSProperties & Record<string, string | number>;
+    if (node.section === 'closing') {
+      attrs['data-wedding-footer'] = true;
+      if (design.family === 'ivory-seal' || design.family === 'rose-gate') {
+        attrs['data-closing-photo-state'] = getInvitationCouplePhoto(wedding, gallery) ? 'present' : 'empty';
+        attrs['data-closing-family'] = design.family;
+      }
+    }
+    if (section === 'closing' && /\b(?:is-close-txt|rg-close-txt)\b/.test(node.className)) attrs['data-closing-copy'] = true;
     if (node.tag === 'h2') {
       const font = wedding.section_title_font_style !== design.titleFontStyle ? ({ 'editorial-serif': 'var(--font-bodoni)', 'romantic-script': 'var(--font-script)', 'modern-sans': 'var(--font-modern)' } as Record<string, string>)[wedding.section_title_font_style || ''] : '';
       if (font) style.fontFamily = font;
@@ -501,11 +511,11 @@ export default function PixaroInvitationTemplate({ wedding, gallery, isExpired }
     if (node.section === 'gift' && hasExtraGifts) children.push(<GiftSection key="other-gifts" id="gift-options" wedding={{ ...wedding, template: 'classic', background_style: 'paper', gift_account_number: '', gift_bank: '', gift_account_name: '' }} />);
     if (node.tag === 'video') return <video {...attrs} key={key} ref={video} src={node.attrs.src} poster={node.attrs.poster} muted playsInline preload="metadata" onEnded={() => setPhase('open')} onError={() => { if (phase === 'opening') setPhase('open'); }} />;
     if (node.tag === 'img') {
-      if (node.photo && wedding.is_thank_you_mode && wedding.show_photos_in_thank_you_mode === false) return null;
+      if (photoSlot && wedding.is_thank_you_mode && wedding.show_photos_in_thank_you_mode === false) return null;
       const venuePhoto = section === 'venue' && isVenuePhoto(node, contextNext);
-      const source = venuePhoto || node.photo === 'venue' ? venue?.photos[0] : node.photo ? node.photo === 'gallery' ? gallery[(context.index ?? (memory + (node.index || 0))) % Math.max(1, gallery.length)] || wedding.couple_photo || wedding.hero_image : wedding.couple_photo || wedding.hero_image || gallery[0] : node.attrs.src;
+      const source = venuePhoto || photoSlot === 'venue' ? venue?.photos[0] : photoSlot ? photoSlot === 'gallery' ? gallery[(context.index ?? (memory + (node.index || 0))) % Math.max(1, gallery.length)] || getInvitationCouplePhoto(wedding, gallery) : getInvitationCouplePhoto(wedding, gallery) : node.attrs.src;
       if (!source) return null;
-      return <SafeWeddingImage {...attrs} key={key} src={source} alt={venuePhoto ? `${venue?.label} venue` : node.photo ? 'Our wedding memory' : ''} loading={section ? 'lazy' : 'eager'} />;
+      return <SafeWeddingImage {...attrs} key={key} data-wedding-closing-photo={closingPortrait || undefined} src={source} alt={venuePhoto ? `${venue?.label} venue` : photoSlot ? 'Our wedding memory' : ''} loading={section ? 'lazy' : 'eager'} />;
     }
     const element = createElement(svgTags[node.tag] || node.tag, { ...attrs, key }, ...children);
     return node.section === 'closing' && design.format !== 'save-the-date' ? <Fragment key={key}><InvitationContentSections wedding={wedding} gallery={gallery} designId={design.id} />{element}</Fragment> : element;

@@ -124,7 +124,8 @@ try {
             if ((node.tag === 'button' || element.getAttribute('role') === 'button') && !section && /tap.*open|pull.*cord|swipe.*cloud/i.test(text || element.getAttribute('aria-label') || '')) node.action = 'open';
             if (/palette|chips|swatches/.test(cls) || /\b(?:ti|am|sg)-colors\b/.test(cls)) node.slot = 'palette';
             if (node.tag === 'img') {
-              if (section === 'attire' && !/\bfr\b|frame|lace|ribbon|corner|orn|shade|sprig/.test(cls) && /look|outfit|guests|dress-illus|dress-art|looks|ph\b|(?:mn|ic)-ill\b|ti-art|dress-pair|dr-gown|dr-suit/.test(ancestry)) { node.slot = /(?:look|figure|dress-pair|dr-gown|dr-suit)/.test(ancestry) ? 'attire-portrait' : 'attire-lineup'; }
+              if (section === 'closing' && /\b(?:is-close-img|rg-close-img)\b/.test(cls)) node.photo = 'couple';
+              else if (section === 'attire' && !/\bfr\b|frame|lace|ribbon|corner|orn|shade|sprig/.test(cls) && /look|outfit|guests|dress-illus|dress-art|looks|ph\b|(?:mn|ic)-ill\b|ti-art|dress-pair|dr-gown|dr-suit/.test(ancestry)) { node.slot = /(?:look|figure|dress-pair|dr-gown|dr-suit)/.test(ancestry) ? 'attire-portrait' : 'attire-lineup'; }
               else if (/photo|portrait|shot|pol\b|moments|gal\b/.test(ancestry) && !/floral|frame|lace|ribbon|corner|orn/.test(cls)) { node.photo = section === 'venue' ? 'venue' : section === 'story' ? 'gallery' : 'couple'; node.index = gallery++; }
             }
             if (/\b(?:bs|ps|is|rg)-look-ph\b/.test(cls)) node.portraitFrame = true;

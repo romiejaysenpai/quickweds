@@ -76,7 +76,10 @@ test('coordinator-report uses check_in_enabled, vercel.json schedules event-remi
     );
 
     const verifySession = fs.readFileSync(path.join(root, 'src/app/api/stripe/verify-session/route.ts'), 'utf8');
-    assert.equal(verifySession.includes("session.payment_status === 'paid'"), true);
+    assert.equal(verifySession.includes('paidSessionDetails(session)'), true);
+    const paymentChecks = fs.readFileSync(path.join(root, 'src/lib/stripe-payment.ts'), 'utf8');
+    assert.equal(paymentChecks.includes("session.payment_status !== 'paid'"), true);
+    assert.equal(verifySession.includes('currentPaymentStatus(stripe, session)'), true);
     assert.equal(verifySession.includes('wedding.user_id !== user.id'), true);
 
     const apiDir = path.join(root, 'src/app/api');

@@ -2332,7 +2332,12 @@ export default function BuilderForm() {
                                 setFormData((previous: typeof formData) => selectBuilderReference(previous, design));
                             }} className="mt-3 min-h-12 w-full rounded-xl border border-border bg-neutral px-3 text-sm">
                                 <option value="">Browse cinematic invitations</option>
-                                {['Wedding invitations', 'Cinematic save the dates', 'Stationery save the dates'].map((label, index) => <optgroup key={label} label={label}>{CINEMATIC_INVITATIONS.filter(design => index === 0 ? !design.format || design.format === 'invitation' : index === 1 ? design.format === 'save-the-date' && design.renderer !== 'canva' : design.renderer === 'canva').map(design => { const locked = !isPremium && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} disabled={locked}>{design.name}{locked ? ' · Premium' : ''}</option>; })}</optgroup>)}
+                                {[
+                                    { label: 'Wedding invitations', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer !== 'world' && (!design.format || design.format === 'invitation')) },
+                                    { label: 'Cinematic save the dates', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer !== 'world' && design.renderer !== 'canva' && design.format === 'save-the-date') },
+                                    { label: 'Stationery save the dates', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'canva') },
+                                    { label: 'Illustrated & seasonal invitations', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'world') },
+                                ].map(group => <optgroup key={group.label} label={group.label}>{group.designs.map(design => { const locked = !isPremium && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} disabled={locked}>{design.name}{locked ? ' · Premium' : ''}</option>; })}</optgroup>)}
                             </select>
                             <a href="/templates/cinematic" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Preview Cinematic Invitations</a>
                             {(selectedCinematicDesign || selectedCanvaDesign) && <CinematicInvitationFields slug={selectedCinematicDesign?.slug || selectedCanvaDesign!.id} notes={formData.faqItems || []} onChange={(question, answer) => setFormData((previous: typeof formData) => {

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
 import { getCachedSession } from '@/lib/session-cache';
+import { useProPricing } from '@/context/ProPricingContext';
 import { isIosAppShell } from '@/lib/capacitor';
 
 interface UpgradeButtonProps {
@@ -15,9 +16,11 @@ interface UpgradeButtonProps {
     variant?: 'primary' | 'outlined';
     className?: string;
     label?: string;
+    showPricingError?: boolean;
 }
 
-export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planner_pro', scope = 'wedding', variant = 'primary', className = '', label }: UpgradeButtonProps) {
+export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planner_pro', scope = 'wedding', variant = 'primary', className = '', label, showPricingError = true }: UpgradeButtonProps) {
+    const pricing = useProPricing();
     const { user, isAdmin } = useAuth();
     const [loading, setLoading] = useState(false);
     const [hideForIosApp, setHideForIosApp] = useState(false);
@@ -92,6 +95,7 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
                 window.location.href = next ? `/login?next=${next}` : '/login';
                 return;
             }
+            const priceQuote = await pricing.checkoutQuote();
             const response = await fetch('/api/stripe/checkout', {
                 method: 'POST',
                 headers: {
@@ -99,7 +103,7 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
                     ...(isIosAppShell() ? { 'X-QuickWeds-Client': 'ios-capacitor' } : {}),
                     Authorization: `Bearer ${sessionData.session.access_token}`,
                 },
-                body: JSON.stringify({ weddingId: scope === 'wedding' ? weddingId : undefined, plan, scope }),
+                body: JSON.stringify({ weddingId: scope === 'wedding' ? weddingId : undefined, plan, scope, priceQuote }),
             });
             const data = await response.json().catch(() => ({}));
 
@@ -141,10 +145,11 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
     }
 
     return (
+        <span className="flex min-w-0 flex-col gap-2">
         <button
             type="button"
             onClick={handleUpgrade}
-            disabled={loading}
+            disabled={loading || pricing.loading || !pricing.quote || Boolean(pricing.error)}
             className={`px-6 py-3 rounded-xl font-bold transition-all flex items-center gap-2 ${baseStyles} ${className} ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
         >
             {loading ? (
@@ -159,5 +164,10 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
             </>
         )}
         </button>
+        {showPricingError && pricing.error && <span role="alert" className="text-xs leading-5 text-red-700">
+            {pricing.error}{' '}
+            <button type="button" className="min-h-11 underline" disabled={pricing.loading} onClick={() => void pricing.load(pricing.quote?.currency)}>Retry price</button>
+        </span>}
+        </span>
     );
 }

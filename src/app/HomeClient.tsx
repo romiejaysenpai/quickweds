@@ -1,5 +1,8 @@
 'use client';
 
+import { useProPricing } from '@/context/ProPricingContext';
+import ProCurrencySelector from '@/components/ProCurrencySelector';
+
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -51,7 +54,7 @@ const landingSectionTitleClass = '[font-family:var(--font-montserrat)] text-[cla
 const landingHeroTitleClass = '[font-family:var(--font-montserrat)] text-[clamp(3rem,7vw,5.5rem)] font-black leading-[0.94] tracking-[-0.055em]';
 const landingLightTitleClass = '[font-family:var(--font-montserrat)] text-[clamp(2.25rem,5vw,4.25rem)] font-black leading-[0.98] tracking-[-0.045em] text-white';
 const landingTitleStyle = { fontFamily: 'var(--font-montserrat), Arial, sans-serif' };
-const plannerProDisplayPrice = '₱850';
+
 const defaultCoreFeatureImageUrl = 'https://jioouyzzitvtlpzqqbkz.supabase.co/storage/v1/object/public/quickweds/landing_page_images/scrool%20images/IMG_4415.JPG';
 const newFeaturesImageUrl = 'https://jioouyzzitvtlpzqqbkz.supabase.co/storage/v1/object/public/quickweds/landing_page_images/079f3b98-6106-45fe-8d55-407f65fe4d9f.png';
 
@@ -1244,6 +1247,7 @@ function LandingHero() {
 }
 
 export default function Home({ initialReviews, templateShowcase }: { initialReviews?: AppReview[]; templateShowcase: ReactNode }) {
+  const { price: plannerProDisplayPrice } = useProPricing();
   const [isDemoOpen, setIsDemoOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hasWeddingSite, setHasWeddingSite] = useState(false);
@@ -1816,6 +1820,7 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
                     <p className="mt-1 text-[9px] font-black uppercase tracking-[0.16em] text-text-secondary">Pay once</p>
                   </div>
                 </div>
+                <ProCurrencySelector />
                 <p className="mt-3 text-text-secondary">Built for finalizing the real wedding plan when guests, suppliers, seating, and reminders matter.</p>
                 <div className="mt-8 grid gap-2.5">
                   {[
