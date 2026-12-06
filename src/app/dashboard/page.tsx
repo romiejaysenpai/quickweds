@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
-import { Heart, Plus, Calendar, MapPin, ArrowRight, Loader2, Copy, CheckCheck, ExternalLink, Pencil, Trash2, Settings, LogOut, Users, BookOpen, Menu, X, Sparkles, LifeBuoy, PlayCircle, MessageCircle, ImagePlus, Send, ClipboardList, CheckCircle2 } from 'lucide-react';
+import { Heart, Plus, Calendar, MapPin, ArrowRight, Loader2, Copy, CheckCheck, ExternalLink, Pencil, Trash2, Settings, LogOut, Users, BookOpen, Menu, X, Sparkles, LifeBuoy, PlayCircle, MessageCircle, ImagePlus, ClipboardList, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import UpgradeButton from '@/components/UpgradeButton';
@@ -14,6 +14,8 @@ import { copyToClipboard } from '@/lib/client-clipboard';
 import NotificationBell from '@/components/dashboard/NotificationBell';
 import { getWeddingPublicPath } from '@/lib/wedding-slugs';
 import { getCachedSession } from '@/lib/session-cache';
+import { getOnboardingChecklist, type SetupStepId } from '@/lib/onboarding-checklist';
+import type { OnboardingGoal } from '@/lib/onboarding';
 import { openExternalUrl } from '@/lib/native-actions';
 
 import { builderDraftKey, loadBuilderDraft } from '@/lib/builder-drafts';
@@ -250,55 +252,22 @@ function DashboardWelcomeHero({
 
 function CoupleOnboardingSection({
     weddings,
+    goal,
     onCompleted,
 }: {
     weddings: any[];
+    goal?: OnboardingGoal | null;
     onCompleted: (profile: AccountProfile) => void;
 }) {
-    const [selectedItem, setSelectedItem] = useState('site');
+    const [selectedItem, setSelectedItem] = useState<SetupStepId | null>(null);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
 
-    const primaryWedding = weddings[0];
-    const primaryWebsite = weddings.find((w) => !w.planner_only) || primaryWedding;
-
-    const onboardingItems = [
-        {
-            id: 'site',
-            title: primaryWebsite?.planner_only ? 'Connect your wedding website' : 'Create your wedding site',
-            body: primaryWebsite?.planner_only ? 'Keep your existing website and add a QuickWeds RSVP page.' : 'Choose a template and start shaping the guest experience.',
-            href: primaryWebsite ? (primaryWebsite.planner_only ? `/dashboard/${primaryWebsite.id}/connection` : `/builder?edit=${primaryWebsite.id}`) : '/builder',
-            icon: Heart,
-            done: weddings.some((w) => !w.planner_only || w.rsvp_page_enabled),
-        },
-        {
-            id: 'details',
-            title: primaryWebsite?.planner_only ? 'Add RSVP page details' : 'Add details and photos',
-            body: primaryWebsite?.planner_only ? 'Set your names, event date, venue, RSVP deadline, and accent color.' : 'Bring in the date, venue, story, gallery, and dress code.',
-            href: primaryWebsite ? (primaryWebsite.planner_only ? `/dashboard/${primaryWebsite.id}/connection` : `/builder?edit=${primaryWebsite.id}`) : '/builder',
-            icon: ImagePlus,
-            done: weddings.some((w) => Boolean(w.venue_name || w.wedding_date || (Array.isArray(w.gallery_images) && w.gallery_images.length > 0))),
-        },
-        {
-            id: 'share',
-            title: 'Share your RSVP link',
-            body: 'Once your RSVP page is ready, send guests one simple place to reply.',
-            href: primaryWebsite ? `/dashboard/${primaryWebsite.id}${primaryWebsite.planner_only ? '/connection' : ''}` : '/builder',
-            icon: Send,
-            done: weddings.some((w) => (!w.planner_only || w.rsvp_page_enabled) && Array.isArray(w.rsvps) && w.rsvps.length > 0),
-        },
-        {
-            id: 'planner',
-            title: 'Open the planner',
-            body: 'Track tasks, guests, vendors, and budget from the dashboard.',
-            href: primaryWedding ? `/dashboard/${primaryWedding.id}/planner` : '/planner',
-            icon: ClipboardList,
-            done: weddings.length > 0,
-        },
-    ];
+    const stepIcons = { site: Heart, details: ImagePlus, share: Users, planner: ClipboardList };
+    const onboardingItems = getOnboardingChecklist(weddings, goal || 'site').map((item) => ({ ...item, icon: stepIcons[item.id] }));
 
     const doneCount = onboardingItems.filter((item) => item.done).length;
-    const selected = onboardingItems.find((item) => item.id === selectedItem) || onboardingItems[0];
+    const selected = onboardingItems.find((item) => item.id === selectedItem) || onboardingItems.find((item) => !item.done) || onboardingItems[0];
     const SelectedIcon = selected.icon;
 
     const markComplete = async () => {
@@ -379,7 +348,7 @@ function CoupleOnboardingSection({
                             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-primary/20 bg-primary/10 px-4 py-2 text-xs font-black uppercase tracking-[0.14em] text-primary transition hover:bg-primary hover:text-white disabled:opacity-60"
                         >
                             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
-                            Complete
+                            Hide setup guide
                         </button>
                     </div>
 
@@ -984,7 +953,7 @@ export default function DashboardRedirect() {
                 />
 
                 {accountProfile?.account_type === 'couple' && !accountProfile.onboarding_completed && (
-                    <CoupleOnboardingSection weddings={weddings} onCompleted={setAccountProfile} />
+                    <CoupleOnboardingSection weddings={weddings} goal={accountProfile.onboarding_goal} onCompleted={setAccountProfile} />
                 )}
 
                 {sharedWeddings.length > 0 && (

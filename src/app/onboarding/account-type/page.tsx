@@ -13,7 +13,6 @@ import {
     ImagePlus,
     Link2,
     Loader2,
-    PartyPopper,
     Send,
     Sparkles,
     Users,
@@ -21,15 +20,18 @@ import {
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
 import { getCachedSession } from '@/lib/session-cache';
+import { COUNTRY_OPTIONS } from '@/lib/countries';
+import { getInitialOnboardingGoal, getOnboardingDestination, type OnboardingGoal } from '@/lib/onboarding';
 import {
     getClientAccountProfileForIntent,
     getRoleAwareRedirect,
     getSafeAppPath,
     setClientAccountType,
+    updateClientAccountProfile,
     type AccountType,
 } from '@/lib/account';
 
-type OnboardingStep = 'account' | 'goal' | 'ready';
+type OnboardingStep = 'account' | 'goal';
 
 const coupleGoals = [
     {
@@ -62,6 +64,23 @@ const coupleGoals = [
     },
 ];
 
+function ResidenceCountryQuestion({ value, disabled, onChange }: { value: string; disabled: boolean; onChange: (value: string) => void }) {
+    return (
+        <div className="mt-6 rounded-2xl border border-border bg-neutral p-4">
+            <label htmlFor="residence-country" className="block text-sm font-bold text-foreground">
+                Which country do you live in? <span className="font-normal text-text-secondary">(optional)</span>
+            </label>
+            <select id="residence-country" value={value} disabled={disabled} onChange={(event) => onChange(event.target.value)} aria-describedby="residence-country-help" className="mt-2 min-h-12 w-full rounded-xl border border-border bg-white px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60">
+                <option value="">Prefer not to say</option>
+                {COUNTRY_OPTIONS.map((country) => <option key={country.code} value={country.code}>{country.name}</option>)}
+            </select>
+            <p id="residence-country-help" className="mt-2 text-xs leading-6 text-text-secondary">
+                This is where you live, not your wedding location. We use it in private, aggregate signup reports. You can leave it blank.
+            </p>
+        </div>
+    );
+}
+
 function AccountTypeLoading() {
     return (
         <div className="mobile-safe-screen flex items-center justify-center bg-neutral">
@@ -74,7 +93,6 @@ function StepBadge({ step }: { step: OnboardingStep }) {
     const steps = [
         { id: 'account', label: 'Role' },
         { id: 'goal', label: 'Goal' },
-        { id: 'ready', label: 'Ready' },
     ] as const;
     const activeIndex = steps.findIndex((item) => item.id === step);
 
@@ -107,15 +125,12 @@ function AccountTypeOnboardingContent() {
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState<AccountType | 'complete' | null>(null);
     const [error, setError] = useState('');
+    const [residenceCountryCode, setResidenceCountryCode] = useState('');
+    const [countryChanged, setCountryChanged] = useState(false);
     const [step, setStep] = useState<OnboardingStep>('account');
     const nextPath = useMemo(() => getSafeAppPath(searchParams?.get('next'), ''), [searchParams]);
-    const initialGoal = useMemo(() => {
-        if (nextPath.includes('goal=external')) return 'external';
-        if (nextPath.includes('goal=guests')) return 'guests';
-        if (nextPath.startsWith('/planner')) return 'planner';
-        return 'site';
-    }, [nextPath]);
-    const [selectedGoal, setSelectedGoal] = useState(initialGoal);
+    const initialGoal = useMemo(() => getInitialOnboardingGoal(nextPath), [nextPath]);
+    const [selectedGoal, setSelectedGoal] = useState<OnboardingGoal>(initialGoal);
     const selectedGoalDetail = coupleGoals.find((goal) => goal.id === selectedGoal) || coupleGoals[0];
 
     useEffect(() => {
@@ -153,6 +168,8 @@ function AccountTypeOnboardingContent() {
 
             try {
                 const profile = await getClientAccountProfileForIntent(token, nextPath);
+                setResidenceCountryCode(profile?.residence_country_code || '');
+                setSelectedGoal(getInitialOnboardingGoal(nextPath, profile?.onboarding_goal));
                 if (profile?.account_type === 'supplier') {
                     router.replace(getRoleAwareRedirect(profile.account_type, nextPath));
                     return;
@@ -194,7 +211,8 @@ function AccountTypeOnboardingContent() {
         }
 
         try {
-            await setClientAccountType(token, accountType);
+            await setClientAccountType(token, accountType, countryChanged ? residenceCountryCode || null : undefined);
+            setCountryChanged(false);
 
             if (accountType === 'supplier') {
                 router.replace(getRoleAwareRedirect(accountType, nextPath));
@@ -209,18 +227,22 @@ function AccountTypeOnboardingContent() {
         }
     };
 
-    const getGoalDestination = () => {
-        if (selectedGoal === 'site') return '/builder';
-        if (selectedGoal === 'external') return '/planner?goal=external';
-        if (selectedGoal === 'guests') return '/planner?goal=guests';
-        if (selectedGoal === 'planner') return '/planner';
-        return '/builder';
-    };
-
-    const finishOnboarding = (destination: string) => {
+    const finishOnboarding = async () => {
         setSaving('complete');
         setError('');
-        router.replace(destination);
+        try {
+            const token = await getAccessToken();
+            if (!token) throw new Error('Please sign in again to save your setup.');
+            await updateClientAccountProfile(token, {
+                onboarding_goal: selectedGoal,
+                ...(countryChanged ? { residence_country_code: residenceCountryCode || null } : {}),
+            });
+            setCountryChanged(false);
+            router.replace(getOnboardingDestination(selectedGoal, nextPath));
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Unable to save your setup. Please try again.');
+            setSaving(null);
+        }
     };
 
     if (authLoading || loading) {
@@ -243,16 +265,16 @@ function AccountTypeOnboardingContent() {
                 <section className="relative overflow-hidden rounded-[1.5rem] border border-border bg-white shadow-2xl shadow-primary/10 sm:rounded-[2rem]">
                     <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-br from-primary/12 via-white to-accent/20" />
                     <div className="relative grid gap-0 lg:grid-cols-[0.95fr_1.05fr]">
-                        <aside className="border-b border-border bg-primary p-6 text-white sm:p-8 lg:border-b-0 lg:border-r">
+                        <aside className="hidden border-r border-border bg-primary p-8 text-white lg:block">
                             <div className="flex min-h-full flex-col justify-between gap-8">
                                 <div>
                                     <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-[10px] font-black uppercase tracking-[0.24em] text-white/80">
                                         <Sparkles className="h-3.5 w-3.5" />
                                         Quick start
                                     </span>
-                                    <h1 className="mt-5 font-serif text-4xl font-black leading-tight sm:text-5xl">
+                                    <h2 className="mt-5 font-serif text-4xl font-black leading-tight sm:text-5xl">
                                         Your wedding workspace, gently set up.
-                                    </h1>
+                                    </h2>
                                     <p className="mt-4 max-w-md text-sm font-semibold leading-7 text-white/78 sm:text-base">
                                         We will point you toward the right first move, then you can build, plan, and share at your pace.
                                     </p>
@@ -280,7 +302,7 @@ function AccountTypeOnboardingContent() {
                             <StepBadge step={step} />
 
                             {error && (
-                                <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">
+                                <div role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">
                                     {error}
                                 </div>
                             )}
@@ -292,12 +314,12 @@ function AccountTypeOnboardingContent() {
                                         initial={{ opacity: 0, y: 16 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, y: -12 }}
-                                        className="pt-8"
+                                        className="pt-5"
                                     >
                                         <p className="text-[10px] font-black uppercase tracking-[0.24em] text-primary">First step</p>
-                                        <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-foreground sm:text-5xl">
+                                        <h1 className="mt-3 font-serif text-3xl font-bold leading-tight text-foreground sm:text-5xl">
                                             How will you use QuickWeds?
-                                        </h2>
+                                        </h1>
                                         <p className="mt-4 max-w-2xl text-sm leading-7 text-text-secondary sm:text-base">
                                             Choose one account type. Couples get the guided wedding setup. Suppliers go straight to their profile workspace.
                                         </p>
@@ -339,6 +361,11 @@ function AccountTypeOnboardingContent() {
                                                 </span>
                                             </button>
                                         </div>
+                                        <ResidenceCountryQuestion
+                                            value={residenceCountryCode}
+                                            disabled={Boolean(saving)}
+                                            onChange={(value) => { setResidenceCountryCode(value); setCountryChanged(true); }}
+                                        />
                                     </motion.div>
                                 )}
 
@@ -348,12 +375,12 @@ function AccountTypeOnboardingContent() {
                                         initial={{ opacity: 0, y: 16 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, y: -12 }}
-                                        className="pt-8"
+                                        className="pt-5"
                                     >
                                         <p className="text-[10px] font-black uppercase tracking-[0.24em] text-primary">Your first move</p>
-                                        <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-foreground sm:text-5xl">
+                                        <h1 className="mt-3 font-serif text-3xl font-bold leading-tight text-foreground sm:text-5xl">
                                             What would feel best to set up first?
-                                        </h2>
+                                        </h1>
                                         <p className="mt-4 max-w-2xl text-sm leading-7 text-text-secondary sm:text-base">
                                             Pick the goal that matches where your head is today. You can use every QuickWeds tool later.
                                         </p>
@@ -366,7 +393,9 @@ function AccountTypeOnboardingContent() {
                                                     <button
                                                         key={goal.id}
                                                         type="button"
-                                                        onClick={() => setSelectedGoal(goal.id)}
+                                                        onClick={() => setSelectedGoal(goal.id as OnboardingGoal)}
+                                                        disabled={Boolean(saving)}
+                                                        aria-pressed={isSelected}
                                                         className={`group flex items-start gap-4 rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/10 ${
                                                             isSelected ? 'border-primary/40 bg-primary/5' : 'border-border bg-white hover:border-primary/25'
                                                         }`}
@@ -386,17 +415,26 @@ function AccountTypeOnboardingContent() {
                                             })}
                                         </div>
 
+                                        <ResidenceCountryQuestion
+                                            value={residenceCountryCode}
+                                            disabled={Boolean(saving)}
+                                            onChange={(value) => { setResidenceCountryCode(value); setCountryChanged(true); }}
+                                        />
+
                                         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                                             <button
                                                 type="button"
-                                                onClick={() => setStep('ready')}
+                                                onClick={() => void finishOnboarding()}
+                                                disabled={Boolean(saving)}
                                                 className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-xl shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover"
                                             >
-                                                Continue <ArrowRight className="h-4 w-4" />
+                                                {saving === 'complete' ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
+                                                {selectedGoal === 'site' ? 'Start my wedding website' : selectedGoalDetail.title}
                                             </button>
                                             <button
                                                 type="button"
                                                 onClick={() => setStep('account')}
+                                                disabled={Boolean(saving)}
                                                 className="inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-border bg-white px-6 py-3 text-sm font-bold text-text-secondary transition hover:border-primary/30 hover:text-primary"
                                             >
                                                 Back
@@ -405,58 +443,6 @@ function AccountTypeOnboardingContent() {
                                     </motion.div>
                                 )}
 
-                                {step === 'ready' && (
-                                    <motion.div
-                                        key="ready"
-                                        initial={{ opacity: 0, y: 16 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: -12 }}
-                                        className="pt-8"
-                                    >
-                                        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-                                            <PartyPopper className="h-7 w-7" />
-                                        </span>
-                                        <p className="mt-6 text-[10px] font-black uppercase tracking-[0.24em] text-primary">Ready when you are</p>
-                                        <h2 className="mt-3 font-serif text-3xl font-bold leading-tight text-foreground sm:text-5xl">
-                                            Start with: {selectedGoalDetail.title.toLowerCase()}.
-                                        </h2>
-                                        <p className="mt-4 max-w-2xl text-sm leading-7 text-text-secondary sm:text-base">
-                                            We will keep a small dashboard checklist available until you mark onboarding complete.
-                                        </p>
-
-                                        <div className="mt-7 rounded-2xl border border-primary/15 bg-neutral p-4">
-                                            <div className="flex items-start gap-3">
-                                                <Sparkles className="mt-1 h-5 w-5 flex-shrink-0 text-primary" />
-                                                <div>
-                                                    <p className="font-serif text-xl font-bold text-foreground">Your dashboard will stay flexible.</p>
-                                                    <p className="mt-1 text-sm leading-6 text-text-secondary">
-                                                        Build the site first, or open the dashboard to explore planner tools, guests, and sharing.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                                            <button
-                                                type="button"
-                                                onClick={() => void finishOnboarding(getGoalDestination())}
-                                                disabled={saving === 'complete'}
-                                                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-xl shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-primary-hover disabled:opacity-70"
-                                            >
-                                                {saving === 'complete' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Heart className="h-4 w-4" />}
-                                                {selectedGoal === 'site' ? 'Create Your Free Site' : selectedGoalDetail.title}
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => void finishOnboarding(selectedGoal === 'site' ? '/dashboard' : '/builder')}
-                                                disabled={saving === 'complete'}
-                                                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-primary/20 bg-primary/10 px-6 py-3 text-sm font-bold text-primary transition hover:-translate-y-0.5 hover:bg-primary hover:text-white disabled:opacity-70"
-                                            >
-                                                {selectedGoal === 'site' ? 'Open Dashboard' : 'Create Your Free Site'} <ArrowRight className="h-4 w-4" />
-                                            </button>
-                                        </div>
-                                    </motion.div>
-                                )}
                             </AnimatePresence>
                         </div>
                     </div>

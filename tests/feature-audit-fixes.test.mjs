@@ -48,7 +48,7 @@ const nextMock = {
 };
 
 test('getSafeAppPath blocks protocol-relative, backslash, control-char, and auth-loop paths; suppliers can open settings/profile/legal', () => {
-  const { getSafeAppPath, isPathAllowedForAccountType } = load('src/lib/account.ts');
+  const { getSafeAppPath, isPathAllowedForAccountType } = load('src/lib/account.ts', { '@/lib/template-use': { getTemplateUseIntent: () => null, hasTemplateUseIntent: () => false } });
 
   assert.equal(getSafeAppPath('/\\evil.com'), '/dashboard');
   assert.equal(getSafeAppPath('//evil.com/path'), '/dashboard');

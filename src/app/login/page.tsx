@@ -7,7 +7,11 @@ import Link from 'next/link';
 import { Mail, Lock, ArrowRight, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getPublicRedirectUrl } from '@/lib/site-url';
+import TemplateAuthNotice from '@/components/TemplateAuthNotice';
+import { getTemplateUseIntent, hasTemplateUseIntent } from '@/lib/template-use';
 import { getClientAccountProfileForIntent, getClientAdminStatus, getPostLoginRedirect, getSafeAppPath } from '@/lib/account';
+import { useAuth } from '@/context/AuthContext';
+import { getSafeSupabaseSession } from '@/lib/supabase-auth';
 
 const AUTH_ERROR_MESSAGES: Record<string, string> = {
     'exchange-failed': 'Google sign in could not be completed. Please try again from this page.',
@@ -24,13 +28,36 @@ export default function LoginPage() {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const router = useRouter();
+    const [authNextPath, setAuthNextPath] = useState('/dashboard');
+    const { user, loading: authLoading } = useAuth();
+    const userId = user?.id;
 
     useEffect(() => {
+        setAuthNextPath(getSafeNextPath());
         const errorCode = new URLSearchParams(window.location.search).get('error');
         if (errorCode) {
             setError(AUTH_ERROR_MESSAGES[errorCode] || 'Google sign in failed. Please try again.');
         }
     }, []);
+
+    useEffect(() => {
+        if (authLoading || loading || !userId || !getTemplateUseIntent(authNextPath)) return;
+        let active = true;
+
+        const resumeSelectedTemplate = async () => {
+            const { session, error: sessionError } = await getSafeSupabaseSession();
+            if (sessionError || !session?.access_token || session.user.id !== userId) return;
+            // The profile endpoint verifies the existing token before any role-aware redirect.
+            const profile = await getClientAccountProfileForIntent(session.access_token, authNextPath);
+            if (active) router.replace(getPostLoginRedirect(profile, authNextPath));
+        };
+
+        void resumeSelectedTemplate().catch(() => {
+            if (active) setError('We could not resume your selected design. Please sign in to continue.');
+        });
+
+        return () => { active = false; };
+    }, [authLoading, authNextPath, loading, router, userId]);
 
     const getSafeNextPath = () => {
         if (typeof window === 'undefined') return '/dashboard';
@@ -44,7 +71,7 @@ export default function LoginPage() {
         try {
             const isAdmin = await getClientAdminStatus(token);
             const profile = await getClientAccountProfileForIntent(token, safeNext);
-            if (isAdmin && !profile?.has_weddings) {
+            if (isAdmin && !profile?.has_weddings && profile?.account_type !== 'supplier' && !hasTemplateUseIntent(safeNext)) {
                 return safeNext.startsWith('/onboarding/account-type') ? '/dashboard' : safeNext;
             }
             return getPostLoginRedirect(profile, safeNext);
@@ -57,15 +84,14 @@ export default function LoginPage() {
     const rememberNextPath = () => {
         const nextPath = getSafeNextPath();
         if (typeof window !== 'undefined') {
-            window.localStorage.setItem('quickweds_auth_next', nextPath);
+            try { window.localStorage.setItem('quickweds_auth_next', nextPath); } catch { /* The callback query also carries the selected design. */ }
         }
         return nextPath;
     };
 
-    const getSignupHref = () => {
-        const nextPath = getSafeNextPath();
-        return nextPath === '/dashboard' ? '/signup' : `/signup?next=${encodeURIComponent(nextPath)}`;
-    };
+    const getSignupHref = () => authNextPath === '/dashboard'
+        ? '/signup'
+        : `/signup?next=${encodeURIComponent(authNextPath)}`;
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -107,11 +133,12 @@ export default function LoginPage() {
         setLoading(true);
         setError('');
         try {
-            rememberNextPath();
+            const nextPath = rememberNextPath();
+            const callbackPath = nextPath === '/dashboard' ? '/auth/callback' : `/auth/callback?next=${encodeURIComponent(nextPath)}`;
             const { error } = await supabase.auth.signInWithOAuth({
                 provider,
                 options: {
-                    redirectTo: getPublicRedirectUrl('/auth/callback'),
+                    redirectTo: getPublicRedirectUrl(callbackPath),
                     ...(provider === 'google'
                         ? {
                               queryParams: {
@@ -152,6 +179,8 @@ export default function LoginPage() {
                         {error}
                     </div>
                 )}
+
+                <TemplateAuthNotice nextPath={authNextPath} />
 
                 <form onSubmit={handleLogin} className="space-y-6">
                     <div className="space-y-2">
@@ -239,7 +268,7 @@ export default function LoginPage() {
                 <p className="mt-8 text-center text-text-secondary">
                     Don&apos;t have an account?{' '}
                     <Link
-                        href="/signup"
+                        href={getSignupHref()}
                         onClick={(event) => {
                             event.preventDefault();
                             router.push(getSignupHref());

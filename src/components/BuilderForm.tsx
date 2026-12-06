@@ -34,6 +34,7 @@ import { MonogramExporter } from './MonogramExporter';
 import DecorativeLayer from './DecorativeLayer';
 import { useLocalUndoRedo } from '@/components/UndoRedoProvider';
 import { hasAccountPro } from '@/lib/account';
+import { getTemplateUseIntent, hasTemplateUseIntent } from '@/lib/template-use';
 import {
     DEFAULT_TEMPLATE_STYLE,
     FREE_TEMPLATE_IDS,
@@ -569,6 +570,10 @@ export default function BuilderForm() {
     const editId = searchParams?.get('edit');
     const requestedTemplate = searchParams?.get('template');
     const requestedStyle = searchParams?.get('style');
+    const templateUsePath = `/builder${searchParams?.toString() ? `?${searchParams.toString()}` : ''}`;
+    const templateUseIntent = getTemplateUseIntent(templateUsePath);
+    const isTemplateUseSelection = Boolean(templateUseIntent);
+    const invalidTemplateUseIntent = hasTemplateUseIntent(templateUsePath) && !templateUseIntent;
     const userId = user?.id || null;
     const [currentStep, setCurrentStep] = useState(0);
     const [loadedEditId, setLoadedEditId] = useState<string | null>(null);
@@ -758,7 +763,10 @@ export default function BuilderForm() {
     const [draftStatus, setDraftStatus] = useState('');
     const baselineRef = useRef('');
     const dirtyRef = useRef(false);
-    const scopeKey = userId ? builderDraftKey(userId, editId) : '';
+    const selectionDraftScope = templateUseIntent
+        ? `selection:${templateUseIntent.templateId}:${templateUseIntent.style || 'default'}`
+        : undefined;
+    const scopeKey = userId ? builderDraftKey(userId, editId || selectionDraftScope) : '';
     const isHiddenFaq = (question: string) => isVenueStorageNote(question) || isInvitationContentNote(question);
     const draftFingerprint = JSON.stringify({ formData, previews, files: Object.entries(mediaFiles).sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => [key, (Array.isArray(value) ? value : value ? [value] : []).map(file => [file.name, file.size, file.lastModified])]) });
     const restoreDraft = useCallback((draft: BuilderDraftSnapshot) => {
@@ -791,7 +799,7 @@ export default function BuilderForm() {
             if (draft) {
                 setDetectedDraft(draft);
                 if (!editId && searchParams?.get('resume') === 'draft') restoreDraft(draft);
-            } else if (!editId) {
+            } else if (!editId && !isTemplateUseSelection) {
                 const legacy = readLegacyBuilderDraft(window.localStorage.getItem(BUILDER_DRAFT_STORAGE_KEY), mediaFiles, previews);
                 if (legacy) {
                     setDetectedDraft(legacy);
@@ -805,7 +813,7 @@ export default function BuilderForm() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [scopeKey, editId, loadedEditId, restoreDraft]);
     useEffect(() => {
-        if (!scopeKey || draftReadyKey !== scopeKey || isSubmitting || (detectedDraft && !draftDismissed)) return;
+        if (invalidTemplateUseIntent || !scopeKey || draftReadyKey !== scopeKey || isSubmitting || (detectedDraft && !draftDismissed)) return;
         dirtyRef.current = draftFingerprint !== baselineRef.current;
         if (!dirtyRef.current) return;
         setDraftStatus('Saving local draft…');
@@ -815,7 +823,7 @@ export default function BuilderForm() {
                 .catch(() => setDraftStatus('Could not save a local draft. Save your invitation before leaving.'));
         }, 750);
         return () => clearTimeout(timer);
-    }, [scopeKey, draftReadyKey, draftFingerprint, formData, currentStep, mediaFiles, previews, isSubmitting, detectedDraft, draftDismissed]);
+    }, [scopeKey, draftReadyKey, draftFingerprint, formData, currentStep, mediaFiles, previews, isSubmitting, detectedDraft, draftDismissed, invalidTemplateUseIntent]);
     useEffect(() => {
         const warn = (event: BeforeUnloadEvent) => { if (dirtyRef.current) { event.preventDefault(); event.returnValue = ''; } };
         window.addEventListener('beforeunload', warn);
@@ -906,12 +914,16 @@ export default function BuilderForm() {
     }, [setFormData]);
 
     useEffect(() => {
+        if (invalidTemplateUseIntent) {
+            router.replace('/templates?unavailable=1');
+            return;
+        }
         if (authLoading || user || hasStoredSupabaseSession()) return;
         const currentTarget = typeof window !== 'undefined'
             ? `${window.location.pathname}${window.location.search}`
             : '/builder';
         window.location.replace(`/login?next=${encodeURIComponent(currentTarget)}`);
-    }, [authLoading, user]);
+    }, [authLoading, user, invalidTemplateUseIntent, router]);
 
     const loadAccountLimitState = useCallback(async () => {
         if (!user) {
@@ -923,7 +935,7 @@ export default function BuilderForm() {
         const [profileResult, countResult] = await Promise.all([
             supabase
                 .from('user_app_profiles')
-                .select('is_pro, payment_status')
+                .select('is_pro, payment_status, account_type')
                 .eq('user_id', user.id)
                 .maybeSingle(),
             supabase
@@ -934,7 +946,12 @@ export default function BuilderForm() {
         ]);
 
         if (profileResult.error) {
+            if (isTemplateUseSelection) throw new Error('Unable to verify your account. Please try again.');
             console.warn('Account Pro profile check skipped:', profileResult.error);
+        }
+        if (isTemplateUseSelection && profileResult.data?.account_type === 'supplier') {
+            router.replace('/supplier/dashboard');
+            throw new Error('Use a couple account to customize a wedding template.');
         }
 
         if (countResult.error) {
@@ -946,9 +963,10 @@ export default function BuilderForm() {
         setAccountIsPro(isPro);
         setActiveWeddingCount(activeCount);
         return { isPro, activeCount };
-    }, [user]);
+    }, [user, router, isTemplateUseSelection]);
 
     useEffect(() => {
+        if (invalidTemplateUseIntent) return;
         if (!authLoading && !user) {
             const currentTarget = typeof window !== 'undefined'
                 ? `${window.location.pathname}${window.location.search}`
@@ -959,7 +977,7 @@ export default function BuilderForm() {
         setIsPremium(true);
 
         // BUG #12 FIX: Restore pending wedding data from sessionStorage after login redirect
-        if (userId && !editId && typeof window !== 'undefined') {
+        if (userId && !editId && !isTemplateUseSelection && typeof window !== 'undefined') {
             const pendingData = window.sessionStorage.getItem('pending_wedding_data');
             if (pendingData) {
                 try {
@@ -1141,7 +1159,7 @@ export default function BuilderForm() {
             };
             void fetchWedding();
         }
-    }, [userId, authLoading, router, editId, loadedEditId, editLoadAttempt, initializeFormData]);
+    }, [userId, authLoading, router, editId, loadedEditId, editLoadAttempt, initializeFormData, invalidTemplateUseIntent, isTemplateUseSelection]);
 
     useEffect(() => {
         if (!user) {
@@ -1552,10 +1570,10 @@ export default function BuilderForm() {
             const wantToLogin = window.confirm("You need to be signed in to save and generate your wedding page. Would you like to log in now? Your progress will be saved.");
             if (wantToLogin) {
                 // Save current form data to session storage so we can restore it after login
-                if (typeof window !== 'undefined') {
+                if (typeof window !== 'undefined' && !templateUseIntent) {
                     window.sessionStorage.setItem('pending_wedding_data', JSON.stringify(formData));
                 }
-                router.push('/login?returnTo=builder');
+                router.push(`/login?next=${encodeURIComponent(templateUsePath)}`);
             }
             return;
         }
@@ -4286,6 +4304,10 @@ export default function BuilderForm() {
         }
     };
 
+if (invalidTemplateUseIntent) {
+    return <p role="status" className="p-8 text-center text-text-secondary">Returning to the template gallery…</p>;
+}
+
 if (editId && editLoadError) {
     return (
         <div className="mx-auto flex min-h-[520px] w-full max-w-2xl items-center justify-center px-6">
@@ -4406,6 +4428,11 @@ return (
                     </div>
                 </div>
 
+                {templateUseIntent && (
+                    <p className="mb-3 rounded-xl border border-primary/20 bg-primary/5 p-3 text-sm text-foreground">
+                        Starting a new wedding with <strong>{templateUseIntent.name}</strong>. Your other websites and drafts are kept separately.
+                    </p>
+                )}
                 <p role="status" className="mb-3 text-xs text-text-secondary">{draftStatus}</p>
                 <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8">
                     {detectedDraft && !draftDismissed && (

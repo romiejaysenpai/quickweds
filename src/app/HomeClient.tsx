@@ -1159,7 +1159,7 @@ function FooterCloudLayers() {
   );
 }
 
-function LandingHero({ onDemoClick }: { onDemoClick: () => void }) {
+function LandingHero() {
   const heroRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -1193,13 +1193,12 @@ function LandingHero({ onDemoClick }: { onDemoClick: () => void }) {
               Create Your Free Wedding Site
               <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
             </Link>
-            <button
-              type="button"
-              onClick={onDemoClick}
+            <Link
+              href="/templates"
               className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-white/75 bg-white/30 px-5 py-1.5 text-xs font-black text-white shadow-lg shadow-primary/10 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-white hover:bg-white/45 hover:shadow-xl hover:shadow-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
             >
-              View Demo
-            </button>
+              Templates
+            </Link>
           </div>
         </div>
 
@@ -1214,13 +1213,12 @@ function LandingHero({ onDemoClick }: { onDemoClick: () => void }) {
               Create Your Free Wedding Site
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </Link>
-            <button
-              type="button"
-              onClick={onDemoClick}
+            <Link
+              href="/templates"
               className="inline-flex min-h-[40px] w-full items-center justify-center rounded-full border border-white/75 bg-white/30 px-5 py-2 text-xs font-black text-white shadow-lg shadow-primary/10 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-white hover:bg-white/45 hover:shadow-xl hover:shadow-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:w-auto sm:px-6 sm:text-sm"
             >
-              View Demo
-            </button>
+              Templates
+            </Link>
           </div>
           <motion.div
             className="group will-change-transform"
@@ -1517,7 +1515,7 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
 
       <main className="qw-landing-page bg-[#f7a9ba] pt-16 sm:pt-20">
         <div className="relative overflow-visible">
-          <LandingHero onDemoClick={openDemo} />
+          <LandingHero />
           <FeaturePillBridge />
           <HomepageDemoSection />
         </div>

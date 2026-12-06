@@ -1,13 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Heart, Mail, Lock, User, ArrowRight, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getPublicRedirectUrl } from '@/lib/site-url';
-import { getClientAccountProfileForIntent, getClientAdminStatus, getRoleAwareRedirect, getSafeAppPath } from '@/lib/account';
+import TemplateAuthNotice from '@/components/TemplateAuthNotice';
+import { hasTemplateUseIntent } from '@/lib/template-use';
+import { getClientAccountProfileForIntent, getClientAdminStatus, getPostLoginRedirect, getSafeAppPath } from '@/lib/account';
 
 export default function SignUpPage() {
     const [email, setEmail] = useState('');
@@ -17,39 +19,42 @@ export default function SignUpPage() {
     const [notice, setNotice] = useState('');
     const [loading, setLoading] = useState(false);
     const router = useRouter();
+    const [authNextPath, setAuthNextPath] = useState('/dashboard');
 
     const getSafeNextPath = () => {
         if (typeof window === 'undefined') return '/dashboard';
         return getSafeAppPath(new URLSearchParams(window.location.search).get('next'), '/dashboard');
     };
 
-    const resolvePostAuthPath = async (token: string, nextPath: string, userEmail?: string | null) => {
-        if (await getClientAdminStatus(token)) {
-            const safeNext = getSafeAppPath(nextPath, '/dashboard');
-            return safeNext.startsWith('/onboarding/account-type') ? '/dashboard' : safeNext;
-        }
+    useEffect(() => {
+        setAuthNextPath(getSafeNextPath());
+    }, []);
 
+    const resolvePostAuthPath = async (token: string, nextPath: string) => {
+        const safeNext = getSafeAppPath(nextPath, '/dashboard');
         try {
-            const profile = await getClientAccountProfileForIntent(token, nextPath);
-            return getRoleAwareRedirect(profile?.account_type, nextPath);
+            const isAdmin = await getClientAdminStatus(token);
+            const profile = await getClientAccountProfileForIntent(token, safeNext);
+            if (isAdmin && !profile?.has_weddings && profile?.account_type !== 'supplier' && !hasTemplateUseIntent(safeNext)) {
+                return safeNext.startsWith('/onboarding/account-type') ? '/dashboard' : safeNext;
+            }
+            return getPostLoginRedirect(profile, safeNext);
         } catch {
-            // Gracefully degrade — if account profile table is missing, go to default path
-            return getSafeAppPath(nextPath, '/dashboard');
+            return '/dashboard';
         }
     };
 
     const rememberNextPath = () => {
         const nextPath = getSafeNextPath();
         if (typeof window !== 'undefined') {
-            window.localStorage.setItem('quickweds_auth_next', nextPath);
+            try { window.localStorage.setItem('quickweds_auth_next', nextPath); } catch { /* The callback query also carries the selected design. */ }
         }
         return nextPath;
     };
 
-    const getLoginHref = () => {
-        const nextPath = getSafeNextPath();
-        return nextPath === '/dashboard' ? '/login' : `/login?next=${encodeURIComponent(nextPath)}`;
-    };
+    const getLoginHref = () => authNextPath === '/dashboard'
+        ? '/login'
+        : `/login?next=${encodeURIComponent(authNextPath)}`;
 
     const handleSignUp = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -116,7 +121,7 @@ export default function SignUpPage() {
                 return;
             }
 
-            const redirectPath = await resolvePostAuthPath(token, nextPath, data.user?.email);
+            const redirectPath = await resolvePostAuthPath(token, nextPath);
             router.replace(redirectPath);
         } catch (err: any) {
             setError(err.message || 'Failed to create account');
@@ -129,11 +134,12 @@ export default function SignUpPage() {
         setLoading(true);
         setError('');
         try {
-            rememberNextPath();
+            const nextPath = rememberNextPath();
+            const callbackPath = nextPath === '/dashboard' ? '/auth/callback' : `/auth/callback?next=${encodeURIComponent(nextPath)}`;
             const { error } = await supabase.auth.signInWithOAuth({
                 provider,
                 options: {
-                    redirectTo: getPublicRedirectUrl('/auth/callback'),
+                    redirectTo: getPublicRedirectUrl(callbackPath),
                     ...(provider === 'google'
                         ? {
                               queryParams: {
@@ -180,6 +186,8 @@ export default function SignUpPage() {
                         {error}
                     </div>
                 )}
+
+                <TemplateAuthNotice nextPath={authNextPath} />
 
                 <form onSubmit={handleSignUp} className="space-y-6">
                     <div className="space-y-2">
@@ -282,7 +290,7 @@ export default function SignUpPage() {
                 <p className="mt-8 text-center text-text-secondary">
                     Already have an account?{' '}
                     <Link
-                        href="/login"
+                        href={getLoginHref()}
                         onClick={(event) => {
                             event.preventDefault();
                             router.push(getLoginHref());

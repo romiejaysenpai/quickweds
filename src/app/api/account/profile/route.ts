@@ -5,6 +5,8 @@ import { getRequestUser } from '@/lib/api-auth';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { isAccountType, hasAccountPro, type AccountProfile } from '@/lib/account';
 import { getPlannerUsage, hasPlannerProAccess, FREE_PLAN_LIMITS } from '@/lib/planner-limits';
+import { normalizeResidenceCountry } from '@/lib/countries';
+import { isOnboardingGoal } from '@/lib/onboarding';
 
 function getAccountAdminClientOrNull() {
     try {
@@ -192,13 +194,27 @@ export async function PATCH(req: NextRequest) {
     if (!user) return NextResponse.json({ error }, { status: 401 });
 
     try {
-        const body = await req.json();
+        const body = await req.json().catch(() => null);
+        if (!body || typeof body !== 'object' || Array.isArray(body)) {
+            return NextResponse.json({ error: 'Provide a profile update object.' }, { status: 400 });
+        }
         const accountType = body.account_type;
         const hasAccountType = Object.prototype.hasOwnProperty.call(body, 'account_type');
         const hasOnboardingCompleted = Object.prototype.hasOwnProperty.call(body, 'onboarding_completed');
+        const hasResidenceCountry = Object.prototype.hasOwnProperty.call(body, 'residence_country_code');
+        const hasOnboardingGoal = Object.prototype.hasOwnProperty.call(body, 'onboarding_goal');
+        const residenceCountry = hasResidenceCountry ? normalizeResidenceCountry(body.residence_country_code) : undefined;
 
-        if (!hasAccountType && !hasOnboardingCompleted) {
+        if (!hasAccountType && !hasOnboardingCompleted && !hasResidenceCountry && !hasOnboardingGoal) {
             return NextResponse.json({ error: 'No profile updates were provided.' }, { status: 400 });
+        }
+
+        if (hasOnboardingGoal && body.onboarding_goal !== null && !isOnboardingGoal(body.onboarding_goal)) {
+            return NextResponse.json({ error: 'Choose a valid wedding planning goal.' }, { status: 400 });
+        }
+
+        if (hasResidenceCountry && residenceCountry === undefined) {
+            return NextResponse.json({ error: 'Choose a valid country or leave it blank.' }, { status: 400 });
         }
 
         if (hasAccountType && !isAccountType(accountType)) {
@@ -243,6 +259,11 @@ export async function PATCH(req: NextRequest) {
             updated_at: new Date().toISOString(),
             ...(hasAccountType ? { account_type: accountType } : {}),
             ...(hasOnboardingCompleted ? { onboarding_completed: body.onboarding_completed } : {}),
+            ...(hasOnboardingGoal ? { onboarding_goal: body.onboarding_goal } : {}),
+            ...(hasResidenceCountry ? { residence_country_code: residenceCountry } : {}),
+            ...(hasResidenceCountry && (existing?.residence_country_code ?? null) !== residenceCountry
+                ? { residence_country_updated_at: new Date().toISOString() }
+                : {}),
         } as Partial<AccountProfile> & { user_id: string; updated_at: string };
 
         const { data, error: upsertError } = await db

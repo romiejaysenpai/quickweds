@@ -8,6 +8,9 @@ const user = {
 };
 const storageKey = `sb-${new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://jioouyzzitvtlpzqqbkz.supabase.co').hostname.split('.')[0]}-auth-token`;
 
+const explicitTemplateNext = '/builder?template=classic&style=cinematic-wisteria&intent=use-template';
+const invalidTemplateNext = '/builder?template=missing-template&intent=use-template';
+
 const scenarios = [
     { name: 'admin with an existing wedding also lands on dashboard', query: 'next=%2Fbuilder', next: '/builder', role: null, weddings: true, admin: true, expected: '/dashboard' },
     { name: 'admin without weddings retains the requested destination', query: 'next=%2Fbuilder', next: '/builder', role: null, weddings: false, admin: true, expected: '/builder' },
@@ -17,6 +20,11 @@ const scenarios = [
     { name: 'legacy wedding owner skips account selection', query: 'next=%2Fbuilder', next: '/builder', role: null, weddings: true, expected: '/dashboard' },
     { name: 'first-time user still enters onboarding', query: 'next=%2Fbuilder', next: '/builder', role: null, weddings: false, expected: '/onboarding/account-type' },
     { name: 'couple without weddings can continue building', query: 'next=%2Fbuilder', next: '/builder', role: 'couple', weddings: false, expected: '/builder' },
+    { name: 'explicit template selection opens a new builder for returning couples', query: `next=${encodeURIComponent(explicitTemplateNext)}`, next: explicitTemplateNext, role: 'couple', weddings: true, expected: '/builder' },
+    { name: 'explicit template selection preserves legacy wedding owner behavior', query: `next=${encodeURIComponent(explicitTemplateNext)}`, next: explicitTemplateNext, role: null, weddings: true, expected: '/builder' },
+    { name: 'explicit template selection stays with new users through onboarding', query: `next=${encodeURIComponent(explicitTemplateNext)}`, next: explicitTemplateNext, role: null, weddings: false, expected: '/onboarding/account-type' },
+    { name: 'explicit template selection respects supplier role', query: `next=${encodeURIComponent(explicitTemplateNext)}`, next: explicitTemplateNext, role: 'supplier', weddings: false, expected: '/supplier/dashboard' },
+    { name: 'invalid explicit selection returns to the gallery', query: `next=${encodeURIComponent(invalidTemplateNext)}`, next: invalidTemplateNext, role: 'couple', weddings: true, expected: '/templates' },
     { name: 'profile failure falls back to dashboard', query: 'next=%2Fbuilder', next: '/builder', role: 'couple', weddings: true, profileError: true, expected: '/dashboard' },
 ] as const;
 
@@ -64,11 +72,66 @@ for (const flow of ['password', 'oauth callback'] as const) {
                 }
 
                 await expect.poll(() => new URL(page.url()).pathname).toBe(scenario.expected);
+                if (scenario.next === explicitTemplateNext && scenario.expected === '/builder') {
+                    expect(new URL(page.url()).search).toBe(new URL(explicitTemplateNext, 'https://test.invalid').search);
+                }
+                if (scenario.next === explicitTemplateNext && scenario.expected === '/onboarding/account-type') {
+                    expect(new URL(page.url()).searchParams.get('next')).toBe(explicitTemplateNext);
+                }
+                if (scenario.next === invalidTemplateNext) {
+                    expect(new URL(page.url()).searchParams.get('unavailable')).toBe('1');
+                }
                 if (scenario.expected === '/dashboard') {
                     await expect(page.getByRole('heading', { name: 'Taylor & Alex', exact: true })).toBeVisible();
                     await expect(page).toHaveURL(/\/dashboard$/);
                 }
             });
+        }
+    });
+}
+
+test('auth pages show the selected design and preserve it in real sign-up/sign-in links', async ({ page }) => {
+    await page.goto(`/login?next=${encodeURIComponent(explicitTemplateNext)}`);
+    await expect(page.getByLabel('Selected wedding design')).toContainText('Wisteria');
+    await expect(page.getByLabel('Selected wedding design')).toContainText('Pro required to publish');
+    const signupLink = page.getByRole('link', { name: 'Sign Up', exact: true });
+    await expect(signupLink).toHaveAttribute('href', `/signup?next=${encodeURIComponent(explicitTemplateNext)}`);
+    await signupLink.click();
+    await expect(page.getByLabel('Selected wedding design')).toContainText('Wisteria');
+    await expect(page.getByRole('link', { name: 'Log In', exact: true })).toHaveAttribute('href', `/login?next=${encodeURIComponent(explicitTemplateNext)}`);
+});
+
+for (const scenario of [
+    { name: 'returning couple', role: 'couple', weddings: true, expected: '/builder' },
+    { name: 'legacy wedding owner', role: null, weddings: true, expected: '/builder' },
+    { name: 'supplier', role: 'supplier', weddings: false, expected: '/supplier/dashboard' },
+    { name: 'new account', role: null, weddings: false, expected: '/onboarding/account-type' },
+] as const) {
+    test(`signed-in ${scenario.name} resumes an explicit selection from a native login link`, async ({ page }) => {
+        const session = {
+            access_token: 'fake-access-token', refresh_token: 'fake-refresh-token',
+            token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, user,
+        };
+        await page.addInitScript(({ key, value }) => {
+            localStorage.setItem(key, JSON.stringify(value));
+        }, { key: storageKey, value: session });
+        await page.route('**/auth/v1/**', route => route.fulfill({ json: user }));
+        await page.route('**/api/**', route => {
+            const endpoint = new URL(route.request().url()).pathname;
+            if (endpoint === '/api/auth/check-admin') return route.fulfill({ json: { isAdmin: false } });
+            if (endpoint === '/api/account/profile') return route.fulfill({ json: { profile: {
+                user_id: user.id, account_type: scenario.role, onboarding_completed: Boolean(scenario.role), has_weddings: scenario.weddings,
+            } } });
+            return route.fulfill({ json: {} });
+        });
+        await page.route('**/rest/v1/**', route => route.fulfill({ json: [] }));
+        await page.goto(`/login?next=${encodeURIComponent(explicitTemplateNext)}`);
+        await expect.poll(() => new URL(page.url()).pathname).toBe(scenario.expected);
+        if (scenario.expected === '/builder') {
+            expect(new URL(page.url()).search).toBe(new URL(explicitTemplateNext, 'https://test.invalid').search);
+        }
+        if (scenario.expected === '/onboarding/account-type') {
+            expect(new URL(page.url()).searchParams.get('next')).toBe(explicitTemplateNext);
         }
     });
 }

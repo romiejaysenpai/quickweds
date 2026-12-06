@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import UseTemplateButton from '@/components/UseTemplateButton';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, Palette, Sparkles } from 'lucide-react';
@@ -149,13 +150,7 @@ export default async function TemplateDetailPage({ params }: PageProps) {
               <ArrowLeft className="h-4 w-4" />
               All Templates
             </Link>
-            <Link
-              href={`/builder?template=${preview.id}`}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-primary-hover"
-            >
-              Use Template
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <UseTemplateButton templateId={preview.id} />
           </div>
         </div>
       </header>
@@ -223,18 +218,12 @@ export default async function TemplateDetailPage({ params }: PageProps) {
             )}
 
             <div className="flex flex-col gap-3 sm:flex-row">
+              <UseTemplateButton templateId={preview.id} />
               <Link
-                href={`/builder?template=${preview.id}`}
-                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-xl shadow-primary/25 transition hover:bg-primary-hover sm:text-base"
-              >
-                Customize {preview.name} Free
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/demo"
+                href={`/preview/template/${preview.id}`}
                 className="inline-flex min-h-[52px] items-center justify-center rounded-xl border border-border bg-white px-6 py-3 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary sm:text-base"
               >
-                Watch Product Demo
+                Preview Template
               </Link>
             </div>
 

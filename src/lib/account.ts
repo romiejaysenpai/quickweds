@@ -1,4 +1,6 @@
 import type { PlannerUsage } from '@/lib/planner-limits';
+import type { OnboardingGoal } from '@/lib/onboarding';
+import { getTemplateUseIntent, hasTemplateUseIntent } from '@/lib/template-use';
 
 export type AccountType = 'couple' | 'supplier';
 
@@ -6,6 +8,9 @@ export type AccountProfile = {
     user_id: string;
     account_type: AccountType | null;
     onboarding_completed: boolean;
+    onboarding_goal?: OnboardingGoal | null;
+    residence_country_code?: string | null;
+    residence_country_updated_at?: string | null;
     is_pro?: boolean | null;
     plan_type?: string | null;
     payment_status?: string | null;
@@ -111,6 +116,13 @@ export function getRoleAwareRedirect(accountType?: AccountType | null, requested
 }
 
 export function getPostLoginRedirect(profile?: AccountProfile | null, requestedPath?: string | null) {
+    // Only an explicit, validated catalog selection can start another site for a returning couple.
+    if (hasTemplateUseIntent(requestedPath)) {
+        if (profile?.account_type === 'supplier') return '/supplier/dashboard';
+        if (!getTemplateUseIntent(requestedPath)) return '/templates?unavailable=1';
+        return getRoleAwareRedirect(profile?.account_type || (profile?.has_weddings ? 'couple' : undefined), requestedPath);
+    }
+
     // Returning users with weddings always land on the welcome dashboard so
     // they can see all their weddings and choose which one to open — regardless
     // of where the login flow started (builder, direct login, OAuth, etc.).
@@ -144,7 +156,7 @@ export async function getClientAccountProfile(token: string) {
 
 export async function updateClientAccountProfile(
     token: string,
-    payload: { account_type?: AccountType; onboarding_completed?: boolean },
+    payload: { account_type?: AccountType; onboarding_completed?: boolean; residence_country_code?: string | null; onboarding_goal?: OnboardingGoal | null },
 ) {
     const response = await fetch('/api/account/profile', {
         method: 'PATCH',
@@ -163,8 +175,11 @@ export async function updateClientAccountProfile(
     return data.profile as AccountProfile;
 }
 
-export async function setClientAccountType(token: string, accountType: AccountType) {
-    return updateClientAccountProfile(token, { account_type: accountType });
+export async function setClientAccountType(token: string, accountType: AccountType, residenceCountryCode?: string | null) {
+    return updateClientAccountProfile(token, {
+        account_type: accountType,
+        ...(residenceCountryCode !== undefined ? { residence_country_code: residenceCountryCode } : {}),
+    });
 }
 
 export async function completeClientOnboarding(token: string) {

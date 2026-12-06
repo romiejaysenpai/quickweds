@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import UseTemplateButton from '@/components/UseTemplateButton';
 import { useState } from 'react';
 import { CANVA_WEDDING_DESIGNS, type CanvaWeddingDesign } from '@/lib/canva-wedding-designs';
 import { catalogWeddingDesigns } from '@/lib/featured-wedding-designs';
@@ -88,6 +89,7 @@ export default function CanvaWeddingCatalog() {
                         <Link href={invitationHref} className="font-medium hover:text-text-primary">Preview invitation →</Link>
                         {hasEnvelope && <Link href={`/preview/canva/${design.id}#envelope`} className="underline underline-offset-4 hover:text-text-primary">Envelope</Link>}
                     </div>
+                    <div className="mt-3"><UseTemplateButton templateId={design.templateId} style={design.id} /></div>
                 </div>
             </article>;
         })}</div>

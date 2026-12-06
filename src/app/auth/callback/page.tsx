@@ -8,6 +8,7 @@ import type { User } from '@supabase/supabase-js';
 import { getClientAccountProfileForIntent, getClientAdminStatus, getPostLoginRedirect, getSafeAppPath } from '@/lib/account';
 import { clearLocalSupabaseSession, getSafeSupabaseSession, isInvalidRefreshTokenError } from '@/lib/supabase-auth';
 import { invalidateSessionCache } from '@/lib/session-cache';
+import { hasTemplateUseIntent } from '@/lib/template-use';
 
 const inFlightCodeExchanges = new Map<string, ReturnType<typeof supabase.auth.exchangeCodeForSession>>();
 
@@ -36,6 +37,15 @@ export default function AuthCallbackPage() {
         let active = true;
         let cleanupListener: (() => void) | null = null;
         const redirectTimers: number[] = [];
+        let nextForRetry = '/dashboard';
+        const clearAuthNext = () => {
+            try { window.localStorage.removeItem('quickweds_auth_next'); } catch { /* Callback query remains available when storage is blocked. */ }
+        };
+        const loginErrorPath = (code: string) => {
+            const params = new URLSearchParams({ error: code });
+            if (nextForRetry !== '/dashboard') params.set('next', nextForRetry);
+            return `/login?${params.toString()}`;
+        };
 
         const scheduleRedirect = (target: string, delayMs = 2000) => {
             const timerId = window.setTimeout(() => {
@@ -48,8 +58,11 @@ export default function AuthCallbackPage() {
             const queryNext = getSafeNextPath(url.searchParams.get('next'));
             if (url.searchParams.get('next')) return queryNext;
 
-            const storedNext = window.localStorage.getItem('quickweds_auth_next');
-            return getSafeNextPath(storedNext);
+            try {
+                return getSafeNextPath(window.localStorage.getItem('quickweds_auth_next'));
+            } catch {
+                return '/dashboard';
+            }
         };
 
         const notifyNewOAuthUser = (user: User, accessToken?: string) => {
@@ -79,7 +92,7 @@ export default function AuthCallbackPage() {
             try {
                 const isAdmin = await getClientAdminStatus(token);
                 const profile = await getClientAccountProfileForIntent(token, safeNext);
-                if (isAdmin && !profile?.has_weddings) {
+                if (isAdmin && !profile?.has_weddings && profile?.account_type !== 'supplier' && !hasTemplateUseIntent(safeNext)) {
                     return safeNext.startsWith('/onboarding/account-type') ? '/dashboard' : safeNext;
                 }
                 return getPostLoginRedirect(profile, safeNext);
@@ -90,7 +103,7 @@ export default function AuthCallbackPage() {
 
         const finishSignIn = async (user: User, token: string, nextPath: string) => {
             notifyNewOAuthUser(user, token);
-            window.localStorage.removeItem('quickweds_auth_next');
+            clearAuthNext();
             const destination = await resolvePostAuthPath(token, nextPath);
             if (!active) return;
             router.replace(destination);
@@ -105,10 +118,10 @@ export default function AuthCallbackPage() {
                 if (!active || settled) return;
                 settled = true;
                 subscription?.unsubscribe();
-                window.localStorage.removeItem('quickweds_auth_next');
+                clearAuthNext();
                 setError('Could not complete sign in. Please try again.');
                 setDebug('No code or active session was found after waiting for auth state.');
-                scheduleRedirect('/login?error=oauth-session-missing', 2000);
+                scheduleRedirect(loginErrorPath('oauth-session-missing'), 2000);
             }, 6000);
 
             const authListener = supabase.auth.onAuthStateChange((_event, session) => {
@@ -137,15 +150,16 @@ export default function AuthCallbackPage() {
                 const errorParam = url.searchParams.get('error') || hashParams.get('error');
                 const errorDescription = url.searchParams.get('error_description') || hashParams.get('error_description');
                 const nextPath = getNextPath(url);
+                nextForRetry = nextPath;
 
                 if (active) setDebug('Completing sign in.');
 
                 if (errorParam) {
                     console.error('OAuth provider returned an error.');
-                    try { window.localStorage.removeItem('quickweds_auth_next'); } catch {}
+                    clearAuthNext();
                     if (active) {
                         setError(`${errorParam}: ${errorDescription || 'No description'}`);
-                        scheduleRedirect('/login?error=oauth-failed', 2000);
+                        scheduleRedirect(loginErrorPath('oauth-failed'), 2000);
                     }
                     return;
                 }
@@ -169,12 +183,12 @@ export default function AuthCallbackPage() {
                         setError(`Code exchange failed: ${exchangeError.message}`);
                         setDebug('Authorization code exchange failed. Please sign in again.');
                         await clearLocalSupabaseSession();
-                        try { window.localStorage.removeItem('quickweds_auth_next'); } catch {}
+                        clearAuthNext();
 
                         const errorCode = /code verifier|pkce|auth code/i.test(exchangeError.message)
                             ? 'oauth-session-missing'
                             : 'exchange-failed';
-                        scheduleRedirect(`/login?error=${errorCode}`, 2000);
+                        scheduleRedirect(loginErrorPath(errorCode), 2000);
                         return;
                     }
                 }
@@ -186,13 +200,13 @@ export default function AuthCallbackPage() {
                 if (sessionError) {
                     if (isInvalidRefreshTokenError(sessionError)) {
                         await clearLocalSupabaseSession();
-                        window.localStorage.removeItem('quickweds_auth_next');
-                        if (active) router.replace('/login?error=session-expired');
+                        clearAuthNext();
+                        if (active) router.replace(loginErrorPath('session-expired'));
                         return;
                     }
                     console.error('OAuth session lookup failed.');
                     setError(`Session error: ${sessionError.message}`);
-                    scheduleRedirect('/login?error=session-failed', 2000);
+                    scheduleRedirect(loginErrorPath('session-failed'), 2000);
                     return;
                 }
 
@@ -206,14 +220,14 @@ export default function AuthCallbackPage() {
                 if (!active) return;
                 if (isInvalidRefreshTokenError(err)) {
                     await clearLocalSupabaseSession();
-                    window.localStorage.removeItem('quickweds_auth_next');
-                    if (active) router.replace('/login?error=session-expired');
+                    clearAuthNext();
+                    if (active) router.replace(loginErrorPath('session-expired'));
                     return;
                 }
                 console.error('OAuth callback failed unexpectedly.');
                 setError(`Unexpected error: ${err?.message || 'Unknown error'}`);
                 setDebug('Please try signing in again.');
-                scheduleRedirect('/login?error=unexpected', 2000);
+                scheduleRedirect(loginErrorPath('unexpected'), 2000);
             }
         };
 

@@ -36,6 +36,8 @@ test('robots and sitemap point crawlers to canonical, indexable public pages', a
     '/',
     '/templates',
     '/templates/classic',
+    '/templates/cinematic',
+    '/templates/canva-style',
     '/reviews',
     '/demo',
     '/wedding-website-builder',
@@ -51,6 +53,8 @@ test('robots and sitemap point crawlers to canonical, indexable public pages', a
     const html = await response.text();
     const canonicals = Array.from(html.matchAll(/<link rel="canonical" href="([^"]+)"/g), ([, url]) => new URL(url).href);
     expect(canonicals, path).toEqual([new URL(path, origin).href]);
+    const openGraphUrl = html.match(/<meta property="og:url" content="([^"]+)"/)?.[1];
+    expect(openGraphUrl && new URL(openGraphUrl).href, path).toBe(new URL(path, origin).href);
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
     expect(title, `${path} should not duplicate QuickWeds suffix`).not.toContain('| QuickWeds | QuickWeds');
     const robotsMeta = html.match(/<meta name="robots" content="([^"]+)"/)?.[1] ?? '';

@@ -23,7 +23,7 @@ export default function PrivacyPage() {
         </div>
 
         <div className="text-text-secondary space-y-6">
-          <p className="text-sm italic">Last updated: April 23, 2026</p>
+          <p className="text-sm italic">Last updated: December 6, 2026</p>
 
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-foreground">1. Introduction</h2>
@@ -36,6 +36,7 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-5 space-y-1">
               <li><strong>Identity Data</strong> - includes first name, last name, username or similar identifier</li>
               <li><strong>Contact Data</strong> - includes email address and telephone numbers</li>
+              <li><strong>Optional Residence Country</strong> - the country you choose to share during onboarding, kept separate from your wedding location</li>
               <li><strong>Technical Data</strong> - includes internet protocol (IP) address, browser type and version, time zone setting and location</li>
               <li><strong>Usage Data</strong> - includes information about how you use our website and services</li>
               <li><strong>Wedding Event Data</strong> - includes wedding details, guest information, RSVP responses, and photos you upload</li>
@@ -50,6 +51,7 @@ export default function PrivacyPage() {
               <li>To notify you about changes to our service</li>
               <li>To provide customer support</li>
               <li>To gather analysis or valuable information so that we can improve our service</li>
+              <li>To understand our audience through admin-only aggregate signup reports using your optional, self-reported country of residence</li>
               <li>To monitor the usage of our service</li>
               <li>To detect, prevent and address technical issues</li>
             </ul>

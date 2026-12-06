@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { FREE_PLAN_LIMITS } from '@/lib/planner-limits';
 import { ArrowRight, CheckCircle2, Heart, MapPin, QrCode, Sparkles, Wallet } from 'lucide-react';
 import {
   buildBreadcrumbJsonLd,
@@ -12,7 +13,7 @@ import {
 const path = '/wedding-planner-philippines';
 const title = 'Free Wedding Website & Wedding Planner in the Philippines';
 const description =
-  'Plan your Philippine wedding in one calm workspace. Build a free wedding website with online RSVP, PHP budget tracker, QR Seat Finder, entourage proposals, and Philippines supplier directory.';
+  'Create a free wedding website and organize your Philippine wedding with online RSVP, a PHP budget tracker, planning checklists, and a local supplier directory.';
 
 export const metadata = publicPageMetadata(path, title, description, 'website', {
   keywords: [
@@ -28,7 +29,12 @@ const philippinesFaqs = [
   {
     question: 'How much does QuickWeds cost in Philippine Pesos (PHP)?',
     answer:
-      'QuickWeds is free to start—including all 60 wedding website templates, online RSVP tracking, QR sharing, 50 guest emails, and Planner Lite. When you need unlimited planning tools, QR Seat Finder, Wedding Day Mode, photo moderation, and custom domains, Planner Pro is a one-time ₱850 upgrade with no monthly subscription.',
+      `QuickWeds is free to start with a free-to-publish wedding website template, online RSVP, QR sharing, ${FREE_PLAN_LIMITS.userTriggeredEmails} user-triggered guest emails per wedding, and Planner Lite. Cinematic and Canva-style designs are free to build and preview; publishing them requires Pro. Planner Pro is a one-time upgrade. See the pricing section for current options.`,
+  },
+  {
+    question: 'What are the free wedding planning limits?',
+    answer:
+      `Planner Lite includes ${FREE_PLAN_LIMITS.checklistTasks} checklist tasks, ${FREE_PLAN_LIMITS.budgetItems} budget items, ${FREE_PLAN_LIMITS.vendors} saved suppliers, ${FREE_PLAN_LIMITS.seatingTables} seating tables, and ${FREE_PLAN_LIMITS.collaborators} partner collaborator. Planner Pro unlocks unlimited planning items and additional tools such as QR Seat Finder and custom domains.`,
   },
   {
     question: 'Does QuickWeds work for Filipino weddings with Ninong, Ninang, and large families?',
@@ -96,10 +102,10 @@ export default function WeddingPlannerPhilippinesPage() {
               Built for Filipino Couples
             </span>
             <h1 className="mt-6 font-serif text-4xl font-bold leading-tight text-foreground sm:text-6xl">
-              Plan your Philippine wedding in one <span className="text-primary">calm workspace</span>.
+              Free wedding website and planner <span className="text-primary">for Filipino couples</span>.
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-text-secondary sm:text-lg">
-              Create a free mobile-ready wedding website you can share via Messenger and Viber, collect online RSVPs, track expenses in PHP, organize seating with QR Seat Finder, and discover local wedding suppliers—with a one-time ₱850 Planner Pro upgrade when you want it all.
+              Share a mobile-ready wedding website via Messenger and Viber, collect online RSVPs, track expenses in PHP, and discover local wedding suppliers. Start with a free-to-publish template and Planner Lite, then upgrade when you need more.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href="/builder" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3 text-sm font-bold text-white shadow-xl shadow-primary/25 transition hover:bg-primary-hover sm:text-base">
@@ -107,9 +113,13 @@ export default function WeddingPlannerPhilippinesPage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/templates" className="inline-flex min-h-[52px] items-center justify-center rounded-xl border border-border bg-white px-7 py-3 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary sm:text-base">
-                Browse 60 Wedding Templates
+                Browse Wedding Templates
               </Link>
             </div>
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-text-secondary">
+              Cinematic and Canva-style designs are free to build and preview; publishing them requires Pro.{' '}
+              <Link href="/#pricing" className="font-bold text-primary underline underline-offset-4">Compare free and Planner Pro options</Link>.
+            </p>
           </div>
         </section>
 
@@ -162,6 +172,24 @@ export default function WeddingPlannerPhilippinesPage() {
               );
             })}
           </div>
+        </section>
+
+        <section id="getting-started" aria-labelledby="getting-started-title" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+          <h2 id="getting-started-title" className="font-serif text-3xl font-bold text-foreground sm:text-4xl">Plan your Philippine wedding: where to start</h2>
+          <p className="mt-4 max-w-3xl text-base leading-7 text-text-secondary">Agree on the essentials together, then turn them into a budget, a schedule, and an invitation your guests can use.</p>
+          <ol className="mt-8 grid gap-5 md:grid-cols-3">
+            {[
+              { title: 'Set a guest count and PHP budget', body: 'List your households and reserved seats before requesting quotes. Separate estimates, deposits, and remaining balances so you know what you can commit to.', href: '/tips/philippines-wedding-budget-breakdown', linkLabel: 'Read the Philippine wedding budget guide' },
+              { title: 'Confirm your ceremony and venue schedule', body: 'Check requirements with your church or civil ceremony office. Record venue arrival times and travel between the ceremony and reception.', href: '/tips/12-month-wedding-checklist-philippines', linkLabel: 'Use the Philippine wedding checklist' },
+              { title: 'Prepare invitations and a reply deadline', body: 'Leave time before your caterer’s final count to follow up. State the seats reserved, dress code, and RSVP deadline clearly when sharing your invitation.', href: '/tips/wedding-rsvp-wording', linkLabel: 'Copy English and Tagalog RSVP wording' },
+            ].map((item) => (
+              <li key={item.title} className="rounded-2xl border border-border bg-white p-6 shadow-sm">
+                <h3 className="text-lg font-bold text-foreground">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-text-secondary">{item.body}</p>
+                <Link href={item.href} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary underline underline-offset-4">{item.linkLabel}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" /></Link>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">

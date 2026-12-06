@@ -1,3 +1,5 @@
+import { FREE_PLAN_LIMITS } from '@/lib/planner-limits';
+
 export type FeatureKey = 'budget' | 'checklist' | 'rsvp' | 'seating' | 'website';
 
 export type FeatureContent = {
@@ -18,6 +20,11 @@ export type FeatureContent = {
   features: Array<{ title: string; body: string; icon: string }>;
   benefits: string[];
   steps: Array<{ title: string; body: string }>;
+  preparation?: {
+    title: string;
+    description: string;
+    items: Array<{ title: string; body: string; href: string; linkLabel: string }>;
+  };
   faq: Array<{ question: string; answer: string }>;
 };
 
@@ -95,8 +102,8 @@ export const featureContent: Record<FeatureKey, FeatureContent> = {
     keyword: 'wedding RSVP',
     keywords: ['wedding RSVP', 'online RSVP', 'wedding RSVP website', 'RSVP tracker', 'guest management'],
     eyebrow: 'Free online wedding RSVP',
-    headline: 'Collect wedding RSVPs',
-    highlight: 'in minutes.',
+    headline: 'Collect online wedding RSVPs',
+    highlight: 'in one place.',
     subheadline: 'Share your RSVP link or QR code. Guests can accept or decline in their browser, and you can track replies and see who still needs a reminder.',
     demoLabel: 'Try the RSVP dashboard',
     demoTitle: 'Every response, beautifully organized.',
@@ -112,10 +119,19 @@ export const featureContent: Record<FeatureKey, FeatureContent> = {
       { title: 'Share your link', body: 'Send a beautiful, mobile-ready RSVP experience anywhere your guests are.' },
       { title: 'Watch responses arrive', body: 'Use your live dashboard to plan meals, seating, and reminders.' },
     ],
+    preparation: {
+      title: 'Prepare your wedding RSVP before sending invitations',
+      description: 'Decide what each invitation includes so guest replies give you a useful headcount.',
+      items: [
+        { title: 'Set a reply deadline', body: 'Check when your caterer needs final numbers, then leave time to contact guests who have not replied.', href: '/tips/wedding-rsvp-wording', linkLabel: 'Copy English and Tagalog RSVP wording' },
+        { title: 'Confirm each invitation’s seats', body: 'Decide who is invited, whether children are included, and whether a plus-one is allowed before sharing the link.', href: '/user-guide/rsvp-guest-list', linkLabel: 'Read the RSVP and guest-list guide' },
+        { title: 'Check the guest experience', body: 'Preview your invitation on a phone and check that the date, venue, deadline, and meal information are clear.', href: '/demo', linkLabel: 'Explore the QuickWeds product demo' },
+      ],
+    },
     faq: [
-      { question: 'Can I create a free wedding RSVP website?', answer: 'Yes. QuickWeds lets couples create a wedding website and collect RSVPs online without asking guests to download an app.' },
-      { question: 'Can guests select meals and add a plus-one?', answer: 'QuickWeds is built to organize guest details such as RSVP status, meal selections, and plus-one information.' },
-      { question: 'Can I send RSVP reminders?', answer: 'QuickWeds helps you identify pending guests so you can follow up with the people who have not responded yet.' },
+      { question: 'Can I create a free wedding RSVP website?', answer: 'Yes. Choose a free-to-publish wedding website template and collect RSVPs online. Guests reply in their browser without downloading an app or creating a QuickWeds account.' },
+      { question: 'Can guests select meals and add a plus-one?', answer: 'Guests can share meal preferences and dietary notes. Plus-one and household responses depend on your RSVP settings and the seats reserved for their invitation.' },
+      { question: 'Can I send RSVP reminders?', answer: `Yes. Review pending guests and follow up personally, or send a reminder email from QuickWeds. Free weddings include ${FREE_PLAN_LIMITS.userTriggeredEmails} user-triggered guest emails shared across reminders, seat emails, and thank-you emails. Planner Pro removes that allowance limit. Automatic RSVP confirmations and host notifications do not use this allowance.` },
     ],
   },
   seating: {
@@ -159,9 +175,9 @@ export const featureContent: Record<FeatureKey, FeatureContent> = {
     keyword: 'wedding website builder',
     keywords: ['wedding website builder', 'free wedding website', 'wedding website', 'create wedding website'],
     eyebrow: 'Free wedding website builder',
-    headline: 'Create a beautiful wedding',
-    highlight: 'website in minutes.',
-    subheadline: 'Choose a design, add your venue and schedule, then publish a free wedding website with built-in RSVP. Guests can open your link on their phones and reply in their browser.',
+    headline: 'Create a free wedding website',
+    highlight: 'with online RSVP.',
+    subheadline: 'Choose a free-to-publish template, add your venue and schedule, then share your wedding website with built-in RSVP. Cinematic and Canva-style designs are free to build and preview; publishing them requires Pro.',
     demoLabel: 'Try the live preview',
     demoTitle: 'Your celebration, in one beautiful link.',
     demoDescription: 'Choose a style and watch a responsive wedding website preview update instantly.',
@@ -176,8 +192,17 @@ export const featureContent: Record<FeatureKey, FeatureContent> = {
       { title: 'Add your details', body: 'Fill in your story, event information, photos, and guest essentials.' },
       { title: 'Share with joy', body: 'Send your personal link and let QuickWeds keep the details organized.' },
     ],
+    preparation: {
+      title: 'What to include on your wedding website',
+      description: 'Gather these details before sharing your invitation so guests can plan their visit and reply confidently.',
+      items: [
+        { title: 'Ceremony and reception details', body: 'List each venue, its address, and arrival time. Explain any travel between the ceremony and reception.', href: '/user-guide/wedding-website-builder', linkLabel: 'Follow the wedding website setup guide' },
+        { title: 'Guest questions and RSVP deadline', body: 'Include the dress code, a contact person, and a clear reply deadline. State who each invitation covers.', href: '/tips/wedding-rsvp-wording', linkLabel: 'Find wedding RSVP wording examples' },
+        { title: 'A design that fits your celebration', body: 'Preview the layout on a phone, check your photos and names, and review the template’s publishing requirements.', href: '/templates', linkLabel: 'Browse wedding website templates' },
+      ],
+    },
     faq: [
-      { question: 'Is the QuickWeds wedding website builder free?', answer: 'Yes. You can create and share a free wedding website with the essential details guests need.' },
+      { question: 'Is the QuickWeds wedding website builder free?', answer: 'Yes. Choose a free-to-publish template to create and share your wedding website with online RSVP. Cinematic and Canva-style designs are free to build and preview; publishing them requires Pro.' },
       { question: 'What can I include on my wedding website?', answer: 'QuickWeds gives you room for your story, event details, venue, schedule, gallery, RSVP, registry, and frequently asked questions.' },
       { question: 'Can I use my wedding website on mobile?', answer: 'Yes. QuickWeds wedding websites are designed to be easy to view and use from phones, tablets, and desktop browsers.' },
     ],

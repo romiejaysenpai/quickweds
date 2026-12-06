@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Sparkles } from 'lucide-react';
@@ -15,6 +16,7 @@ import {
   siteOrigin,
 } from '@/lib/seo';
 import { useAuth } from '@/context/AuthContext';
+import UseTemplateButton from '@/components/UseTemplateButton';
 import CinematicInvitationCatalog from '@/components/CinematicInvitationCatalog';
 
 const CATALOG_FILTERS: { id: TemplateFilter; label: string }[] = [
@@ -32,6 +34,13 @@ const WITHOUT_ENVELOPE = new Set([
   'pearls-and-pears', 'tropical-aloha', 'italian-burgundy', 'garden-green-botanical',
   'beige-editorial-neutral', 'colorful-bloom-summer', 'western-desert-romance', 'lavender-sage-floral',
 ]);
+
+function UnavailableTemplateNotice() {
+  const searchParams = useSearchParams();
+  return searchParams?.get('unavailable') === '1'
+    ? <p role="alert" className="mb-6 rounded-2xl border border-primary/20 bg-white p-4 text-sm text-foreground">That template selection is unavailable. Please choose another design below.</p>
+    : null;
+}
 
 export default function TemplatesPage() {
   const { user } = useAuth();
@@ -94,6 +103,7 @@ export default function TemplatesPage() {
           </p>
         </div>
 
+        <Suspense fallback={null}><UnavailableTemplateNotice /></Suspense>
         <CinematicInvitationCatalog />
         {/* Featured Highlight: Canva-style Interactive Wedding Pages (Top of /templates) */}
         <section aria-labelledby="canva-featured-heading" className="mb-14 rounded-3xl border border-primary/20 bg-white p-5 shadow-[0_20px_54px_rgba(87,55,62,0.08)] sm:mb-16 sm:p-8">
@@ -152,6 +162,7 @@ export default function TemplatesPage() {
                         <Link href={`/preview/canva/${design.id}#envelope`} className="underline underline-offset-4 hover:text-foreground">Envelope</Link>
                       )}
                     </div>
+                    <div className="mt-3"><UseTemplateButton templateId={design.templateId} style={design.id} /></div>
                   </div>
                 </article>
               );
@@ -219,7 +230,7 @@ export default function TemplatesPage() {
               className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl sm:rounded-[1.75rem]"
             >
               <Link
-                href={`/templates/${template.id}`}
+                href={`/preview/template/${template.id}`}
                 className="flex flex-col h-full"
                 aria-label={`Preview the ${template.name} wedding website template`}
               >
@@ -245,6 +256,10 @@ export default function TemplatesPage() {
                   <ArrowRight className="mt-1 hidden h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1 sm:block sm:h-5 sm:w-5" />
                 </div>
               </Link>
+              <div className="flex flex-col gap-2 px-3 pb-3 sm:px-5 sm:pb-5">
+                <Link href={`/templates/${template.id}`} className="inline-flex min-h-11 items-center text-xs font-bold text-primary underline underline-offset-4">Template details</Link>
+                <UseTemplateButton templateId={template.id} />
+              </div>
             </article>
           ))}
         </div>

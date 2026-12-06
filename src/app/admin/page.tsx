@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
-import { Bot, Megaphone, Settings, ShieldCheck, Users, Star } from 'lucide-react';
+import { Bot, Globe2, Megaphone, Settings, ShieldCheck, Users, Star } from 'lucide-react';
 
 export default function AdminHubPage() {
     useEffect(() => {
@@ -29,6 +29,13 @@ export default function AdminHubPage() {
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+                    <Link href="/admin/signup-locations" className="group flex flex-col justify-between rounded-2xl border border-border bg-neutral/20 p-6 transition-all hover:border-primary/50 hover:bg-primary/5 hover:shadow-md">
+                        <div>
+                            <Globe2 aria-hidden="true" className="mb-4 h-6 w-6 text-primary" />
+                            <h2 className="font-bold text-foreground">Signup Locations</h2>
+                            <p className="mt-2 text-xs leading-5 text-text-secondary">See aggregate signups by self-reported residence country and month.</p>
+                        </div>
+                    </Link>
                     <Link href="/admin/broadcast" className="group flex flex-col justify-between rounded-2xl border border-border bg-neutral/20 p-6 transition-all hover:border-primary/50 hover:bg-primary/5 hover:shadow-md">
                         <div>
                             <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
