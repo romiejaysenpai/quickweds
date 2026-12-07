@@ -1,3 +1,4 @@
+import { normalizeGuestGroup, planGuestImport, type ImportedGuestRow } from '@/lib/guest-list';
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { isKnownAdminEmail } from '@/lib/admin';
@@ -74,7 +75,7 @@ function normalizeGuestPayload(weddingId: string, input: Record<string, any>) {
     const rsvpStatus = normalizeStatus(input.rsvp_status);
     const invitationSent = Boolean(input.invitation_sent);
     const plusOneAllowed = Boolean(input.plus_one_allowed);
-    const numGuests = normalizeBoundedCount(input.num_guests ?? 1, 1, 50, 1);
+    const numGuests = normalizeBoundedCount(input.num_guests ?? 1, rsvpStatus === 'declined' ? 0 : 1, 50, 1);
     const invitedGuestCount = Math.max(
         normalizeBoundedCount(input.invited_guest_count ?? numGuests, 1, 50, numGuests),
         plusOneAllowed ? 2 : 1,
@@ -88,7 +89,7 @@ function normalizeGuestPayload(weddingId: string, input: Record<string, any>) {
         attendance: input.attendance === 'Yes' || input.attendance === 'No' ? input.attendance : statusToAttendance(rsvpStatus),
         num_guests: numGuests,
         invited_guest_count: Math.min(50, invitedGuestCount),
-        guest_group: nullableText(input.guest_group, 80),
+        guest_group: normalizeGuestGroup(nullableText(input.guest_group, 80)),
         table_assignment: nullableText(input.table_assignment, 160),
         invitation_sent: invitationSent,
         invitation_sent_at: invitationSent ? normalizeIsoTimestamp(input.invitation_sent_at) : null,
@@ -106,7 +107,8 @@ function normalizeUpdatePayload(input: Record<string, any>) {
     for (const [key, value] of Object.entries(input)) {
         if (!ALLOWED_UPDATE_FIELDS.has(key)) continue;
 
-        if (key === 'guest_email' || key === 'plus_one_email') payload[key] = nullableEmail(value);
+        if (key === 'guest_group') payload[key] = normalizeGuestGroup(nullableText(value, 80));
+        else if (key === 'guest_email' || key === 'plus_one_email') payload[key] = nullableEmail(value);
         else if (key === 'guest_name' || key === 'table_assignment' || key === 'plus_one_name') payload[key] = nullableText(value, 200);
         else if (key === 'rsvp_status') {
             const status = normalizeStatus(value);
@@ -118,7 +120,7 @@ function normalizeUpdatePayload(input: Record<string, any>) {
             const count = Number(value);
             if (Number.isFinite(count)) payload[key] = Math.min(50, Math.max(1, Math.floor(count)));
         } else if (key === 'num_guests') {
-            payload[key] = normalizeBoundedCount(value, 1, 50, 1);
+            payload[key] = normalizeBoundedCount(value, 0, 50, 1);
         } else if (key === 'children_count') {
             payload[key] = normalizeBoundedCount(value, 0, 50, 0);
         } else if (key === 'invitation_sent') {
@@ -214,10 +216,15 @@ export async function POST(req: NextRequest) {
 
     if (!weddingId) return NextResponse.json({ error: 'Wedding ID is required.' }, { status: 400 });
 
+    let importedCount = 0;
     try {
         const context = await getContext(req, weddingId);
         if ('response' in context) return context.response;
         const { db, hasPro } = context;
+        const inputs = action === 'import' && Array.isArray(body.guests) ? body.guests : [action === 'update' ? body.patch : body.guest || body];
+        if (inputs.some((input: any) => typeof input?.guest_group === 'string' && input.guest_group.trim().length > 80)) {
+            return NextResponse.json({ error: 'Guest group names must be 80 characters or fewer.' }, { status: 400 });
+        }
 
         if (action === 'delete') {
             const id = String(body.id || '');
@@ -254,20 +261,48 @@ export async function POST(req: NextRequest) {
             if (rows.length === 0) return NextResponse.json({ error: 'No guests were provided.' }, { status: 400 });
             if (rows.length > 500) return NextResponse.json({ error: 'Import is limited to 500 guests per request.' }, { status: 400 });
 
-            const payload: Array<ReturnType<typeof normalizeGuestPayload>> = rows
-                .map((row: Record<string, any>) => normalizeGuestPayload(weddingId, row))
-                .filter((row: ReturnType<typeof normalizeGuestPayload>) => Boolean(row.guest_name));
-            if (payload.length === 0) {
-                return NextResponse.json({ error: 'At least one guest with a name is required to import.' }, { status: 400 });
+            if (rows.some((row: unknown) => !row || typeof row !== 'object' || Array.isArray(row) || !String((row as Record<string, unknown>).guest_name || '').trim())) {
+                return NextResponse.json({ error: 'Every imported guest needs a name.' }, { status: 400 });
             }
-            const incomingEmailCount = payload.filter((row: ReturnType<typeof normalizeGuestPayload>) => Boolean(row.guest_email)).length;
+            const existingGuests: Array<{ id: string; guest_name: string; guest_email?: string | null; invited_guest_count?: number; num_guests?: number }> = [];
+            const pageSize = 500;
+            for (let offset = 0; ; offset += pageSize) {
+                const page = await db.from('rsvps').select('*').eq('wedding_id', weddingId).order('id', { ascending: true }).range(offset, offset + pageSize - 1);
+                if (page.error) throw page.error;
+                existingGuests.push(...(page.data || []));
+                if ((page.data || []).length < pageSize) break;
+            }
+            let plan;
+            try {
+                plan = planGuestImport(rows as ImportedGuestRow[], existingGuests);
+            } catch (error) {
+                return NextResponse.json({ error: error instanceof Error ? error.message : 'Unable to match imported guests.' }, { status: 400 });
+            }
+            const prepared = plan.map(({ row, existing }) => {
+                const payload = existing ? normalizeUpdatePayload(row) : normalizeGuestPayload(weddingId, row);
+                if (existing && 'invited_guest_count' in payload) {
+                    payload.invited_guest_count = Math.max(Number(payload.invited_guest_count), Number(existing.invited_guest_count || existing.num_guests || 1));
+                }
+                if (existing && row.invitation_sent === true && !Object.prototype.hasOwnProperty.call(row, 'invitation_sent_at') && (existing as any).invitation_sent) delete payload.invitation_sent_at;
+                return { existing, payload };
+            });
+            const incomingEmailCount = prepared.filter(({ existing, payload }) => !existing?.guest_email && Boolean(payload.guest_email)).length;
             const limitResponse = await enforceGuestEmailLimit(db, weddingId, hasPro, incomingEmailCount);
             if (limitResponse) return limitResponse;
 
-            const { data, error } = await persistWithCapacityFallback(payload, (value) => db.from('rsvps').insert(value).select(RSVP_SELECT));
-            if (error) throw error;
+            const guests = [];
+            for (const { existing, payload } of prepared) {
+                // Sparse updates preserve check-in state, notes, invitation tokens,
+                // and any columns the couple omitted from their spreadsheet.
+                const { data, error } = await persistWithCapacityFallback(payload, (value) => existing
+                    ? db.from('rsvps').update(value).eq('id', existing.id).eq('wedding_id', weddingId).select(RSVP_SELECT).single()
+                    : db.from('rsvps').insert(value).select(RSVP_SELECT).single());
+                if (error) throw error;
+                guests.push(data);
+                importedCount += 1;
+            }
             await invalidateDashboardCounters(weddingId);
-            return NextResponse.json({ guests: data || [] });
+            return NextResponse.json({ guests, updated: plan.filter((item) => item.existing).length, added: plan.filter((item) => !item.existing).length });
         }
 
         const payload = normalizeGuestPayload(weddingId, body.guest || body);
@@ -281,6 +316,13 @@ export async function POST(req: NextRequest) {
         await invalidateDashboardCounters(weddingId);
         return NextResponse.json({ guest: data });
     } catch (err) {
+        if (importedCount > 0) {
+            await invalidateDashboardCounters(weddingId);
+            return NextResponse.json({ error: `Import stopped after saving ${importedCount} guests. Refresh your guest list before retrying.`, appliedCount: importedCount }, { status: 500 });
+        }
+        if (String((err as any)?.message || '').includes('rsvps_guest_group_check')) {
+            return NextResponse.json({ error: 'Custom guest groups are not available yet. Please contact QuickWeds support to enable them.' }, { status: 400 });
+        }
         console.error('Planner guests API error:', err);
         return NextResponse.json({ error: 'Unable to update guest list.' }, { status: 500 });
     }

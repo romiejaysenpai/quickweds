@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
         if (parsed.data.rsvpId && !existingRsvp) return NextResponse.json({ error: 'Invitation not found.' }, { status: 404 });
         const canUpdateExisting = Boolean(existingRsvp && parsed.data.accessToken && verifyRsvpAccessToken(parsed.data.accessToken, weddingId, existingRsvp.id, existingRsvp.guest_email || ''));
         if (existingRsvp && !canUpdateExisting) {
-            return NextResponse.json({ error: 'Please request a secure link from the guest list to update this invitation. If no email is on file, contact the couple.', code: 'verification_required' }, { status: 403 });
+            return NextResponse.json({ error: 'Your name is already on the guest list. Select it from the search to request a secure RSVP link. If no email is on file, ask the couple to share your private RSVP link.', code: 'verification_required' }, { status: 403 });
         }
         const resolvedGuestEmail = existingRsvp ? existingRsvp.guest_email || '' : guestEmail;
         const resolvedGuestName = existingRsvp ? existingRsvp.guest_name : guestName;

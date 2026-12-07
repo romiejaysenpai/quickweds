@@ -335,7 +335,7 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
             const result = await response.json().catch(() => ({}));
 
             if (!response.ok) {
-                if (result.code === 'duplicate_rsvp' || result.code === 'verification_required') {
+                if (result.code === 'duplicate_rsvp') {
                     setDuplicateError(true);
                 }
                 setSubmitError(result.error || 'Submission failed. Please try again.');
@@ -423,7 +423,7 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
         <div data-wedding-card="true" className={`space-y-4 p-6 ${visual.cardClass}`} role="status">
             <h3 className="text-xl font-bold">Verify your invitation</h3>
             <p>{isRequestingAccess ? 'Requesting your secure link…' : accessMessage}</p>
-            <p>If you cannot access the email on your invitation, contact the couple to update it.</p>
+            <p>If no email is on your invitation or you cannot access it, ask the couple to share your private RSVP link.</p>
             <button data-wedding-control="quiet" type="button" onClick={handleClearSelectedGuest} className="underline">Back to guest search</button>
         </div>
     );

@@ -95,15 +95,7 @@ export interface RSVP {
     attendance: 'Yes' | 'No';
     num_guests: number;
     rsvp_status?: 'pending' | 'confirmed' | 'confirmed_manual' | 'declined';
-    guest_group?:
-        | 'bride_family'
-        | 'groom_family'
-        | 'bride_friends'
-        | 'groom_friends'
-        | 'mutual'
-        | 'coworkers'
-        | 'vip'
-        | 'vendors';
+    guest_group?: string;
     table_assignment?: string;
     invitation_sent?: boolean;
     invitation_sent_at?: string;
