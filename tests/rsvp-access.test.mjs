@@ -30,6 +30,18 @@ function route(db, overrides = {}) { return load('src/app/api/public/rsvp/route.
 const request = body => ({ json: async () => body });
 const token = () => access.createRsvpAccessToken(wedding.id, guest.id, guest.guest_email);
 
+test('manager-shared private link lets a pre-entered guest without email RSVP without claiming another address', async () => {
+ const noEmailGuest = { ...guest, guest_email: null };
+ const db = database(wedding, noEmailGuest);
+ const token = access.createRsvpAccessToken(wedding.id, guest.id, '');
+ const res = await route(db).POST(request({ ...base, guestEmail: 'new-unverified@example.test', accessToken: token }));
+ assert.equal(res.status, 200);
+ assert.equal(db.writes.length, 1);
+ assert.equal(db.writes[0].mode, 'update');
+ assert.ok(!('guest_email' in db.writes[0].payload));
+ assert.ok(db.writes[0].filters.some(([key, value]) => key === 'guest_email' && value === null));
+});
+
 test('A02 capability binds purpose, wedding, invitation, email and expiry; rejects tampering and bounded malformed values', () => {
  const now = 1700000000000; const t = access.createRsvpAccessToken('wedding1','guest1','Guest@example.test',now);
  assert.equal(access.verifyRsvpAccessToken(t,'wedding1','guest1','guest@example.test',now), true);

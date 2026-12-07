@@ -42,3 +42,25 @@ test('expired RSVP link shows recovery guidance without exposing private form', 
   await expect(page.getByRole('button', { name: 'Submit RSVP' })).toHaveCount(0);
   expect(new URL(page.url()).hash).toBe('');
 });
+
+test('private link supports a pre-entered guest without email on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let submitted: Record<string, unknown> | undefined;
+  await page.route('**/api/public/rsvp/access', route => route.fulfill({ json: {
+    ...verification, guest: { ...verification.guest, guestEmail: null, attendance: 'No', numGuests: 0 },
+  } }));
+  await page.route('**/api/public/rsvp', async route => {
+    submitted = route.request().postDataJSON();
+    await route.fulfill({ json: { success: true, rsvpId: 'synthetic-guest', accessToken: 'renewed-token', manageRsvpUrl: '/rsvp/manage#renewed-token' } });
+  });
+  await page.route(/^https:\/\//, route => route.abort());
+  await page.goto('/rsvp/manage#weddingId=wedding1&rsvpId=synthetic-guest&token=private-owner-shared-token');
+  await expect(page.getByText('Synthetic Guest', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Joyfully Accepts' }).click();
+  await page.getByRole('button', { name: 'Submit RSVP' }).click();
+  await expect(page.getByText('Thank You!', { exact: true })).toBeVisible();
+  expect(submitted?.rsvpId).toBe('synthetic-guest');
+  expect(submitted?.guestEmail).toBe('');
+  expect(submitted?.attendance).toBe('Yes');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

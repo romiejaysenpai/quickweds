@@ -16,6 +16,7 @@ type GuestImportModalProps = {
 };
 
 const fieldOptions = [
+    { value: 'id', label: 'Guest ID (keep for updates)' },
     { value: 'guest_name', label: 'Guest Name' },
     { value: 'guest_email', label: 'Guest Email' },
     { value: 'rsvp_status', label: 'RSVP Status' },
@@ -108,7 +109,7 @@ export default function GuestImportModal({ open, onClose, onImport }: GuestImpor
                     <div>
                         <h2 className="text-xl sm:text-3xl font-serif font-bold text-foreground">Import Guest List</h2>
                         <p className="text-sm text-text-secondary mt-1">
-                            Upload a CSV exported from Excel or Google Sheets, map the columns once, and import your guests in bulk.
+                            Upload a CSV from Excel or Google Sheets. Matching guests are updated; new guests are added. Keep Guest IDs from your export and skip columns you want to leave unchanged.
                         </p>
                     </div>
                         <button
@@ -130,6 +131,7 @@ export default function GuestImportModal({ open, onClose, onImport }: GuestImpor
 
                         {headers.length > 0 && (
                             <div className="border border-border rounded-[2rem] p-5 bg-neutral/20">
+                                <p className="mb-4 text-sm text-text-secondary">Table labels imported here do not move seats in the seating chart.</p>
                                 <div className="flex items-center justify-between gap-4 mb-4">
                                     <h3 className="font-serif font-bold text-lg text-foreground">Column Mapping</h3>
                                     <span className="text-xs font-bold uppercase tracking-widest text-text-secondary">

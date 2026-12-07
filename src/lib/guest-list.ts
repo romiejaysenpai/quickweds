@@ -11,7 +11,7 @@ export const GUEST_GROUP_OPTIONS = [
     { value: 'vendors', label: 'Vendors' },
 ] as const;
 
-export type GuestGroup = (typeof GUEST_GROUP_OPTIONS)[number]['value'];
+export type GuestGroup = string;
 
 export const PLUS_ONE_STATUS_OPTIONS = [
     { value: 'not_invited', label: 'Not Invited' },
@@ -36,7 +36,9 @@ export type EnhancedRSVP = RSVP & {
 };
 
 export type ImportedGuestRow = {
+    id?: string;
     guest_name: string;
+} & Partial<{
     guest_email: string | null;
     rsvp_status: 'pending' | 'confirmed' | 'declined';
     attendance: 'Yes' | 'No' | null;
@@ -50,9 +52,10 @@ export type ImportedGuestRow = {
     plus_one_email: string | null;
     plus_one_rsvp_status: PlusOneRsvpStatus;
     manual_entry: boolean;
-};
+}>;
 
 const headerAliases: Record<string, string[]> = {
+    id: ['guest id', 'id', 'rsvp id'],
     guest_name: ['guest name', 'name', 'full name', 'guest'],
     guest_email: ['guest email', 'email', 'email address'],
     rsvp_status: ['status', 'rsvp status', 'attendance status', 'response'],
@@ -80,11 +83,14 @@ export function getPlusOneStatusLabel(status?: string | null) {
 
 export function normalizeGuestGroup(value: string | null | undefined): GuestGroup | null {
     if (!value) return null;
+    const option = GUEST_GROUP_OPTIONS.find((entry) => entry.label.toLowerCase() === value.trim().toLowerCase());
+    if (option) return option.value;
     const normalized = value.trim().toLowerCase().replace(/[\s'-]+/g, '_');
     if (GUEST_GROUP_OPTIONS.some((option) => option.value === normalized)) {
         return normalized as GuestGroup;
     }
-    return null;
+    const label = value.trim();
+    return label.length <= 80 ? label : null;
 }
 
 export function normalizePlusOneStatus(value: string | null | undefined): PlusOneRsvpStatus {
@@ -98,7 +104,7 @@ export function normalizePlusOneStatus(value: string | null | undefined): PlusOn
 
 export function normalizeRsvpStatus(value: string | null | undefined): 'pending' | 'confirmed' | 'declined' {
     const normalized = value?.trim().toLowerCase() || '';
-    if (['yes', 'confirmed', 'attending', 'going'].includes(normalized)) return 'confirmed';
+    if (['yes', 'confirmed', 'confirmed_manual', 'attending', 'going'].includes(normalized)) return 'confirmed';
     if (['no', 'declined', 'not attending', 'cannot attend'].includes(normalized)) return 'declined';
     return 'pending';
 }
@@ -179,7 +185,7 @@ export function parseCsv(rawText: string) {
 }
 
 export function inferGuestImportMapping(headers: string[]) {
-    const normalizedHeaders = headers.map((header) => header.trim().toLowerCase());
+    const normalizedHeaders = headers.map((header) => header.trim().toLowerCase().replace(/-/g, ' '));
     const mapping: Record<string, string> = {};
 
     Object.entries(headerAliases).forEach(([field, aliases]) => {
@@ -211,12 +217,14 @@ export function buildImportedGuestRows(headers: string[], rows: string[][], mapp
             const status = normalizeRsvpStatus(read('rsvp_status') || explicitAttendance);
             const invitationSent = parseBoolean(read('invitation_sent'));
             const invitationSentAtRaw = read('invitation_sent_at').trim();
-            const numGuests = parseInteger(read('num_guests'), 1);
+            const parsedGuests = Number(read('num_guests'));
+            const numGuests = read('num_guests').trim() && Number.isInteger(parsedGuests) && parsedGuests >= 0 ? parsedGuests : 1;
             const plusOneName = read('plus_one_name').trim();
             const plusOneEmail = read('plus_one_email').trim();
-            const plusOneAllowed = parseBoolean(read('plus_one_allowed')) || Boolean(plusOneName || plusOneEmail || numGuests > 1);
+            const plusOneAllowed = mapping.plus_one_allowed ? parseBoolean(read('plus_one_allowed')) : Boolean(plusOneName || plusOneEmail || numGuests > 1);
 
-            return {
+            const imported: Record<string, unknown> = {
+                id: read('id').trim() || undefined,
                 guest_name,
                 guest_email: read('guest_email').trim() || null,
                 rsvp_status: status,
@@ -239,7 +247,40 @@ export function buildImportedGuestRows(headers: string[], rows: string[][], mapp
                 plus_one_email: plusOneEmail || null,
                 plus_one_rsvp_status: normalizePlusOneStatus(read('plus_one_rsvp_status')),
                 manual_entry: true,
-            } satisfies ImportedGuestRow;
+            };
+            // Skipped columns must not clear existing RSVP or planner data.
+            for (const field of Object.keys(imported)) {
+                if (field !== 'guest_name' && !mapping[field]) delete imported[field];
+            }
+            if (mapping.rsvp_status && !mapping.attendance) imported.attendance = statusToAttendance(status);
+            if (mapping.attendance && !mapping.rsvp_status) imported.rsvp_status = status;
+            return imported as ImportedGuestRow;
         })
         .filter((row): row is NonNullable<typeof row> => row !== null) as ImportedGuestRow[];
+}
+
+// Resolve every row before any writes. IDs are accepted only from this wedding's
+// loaded records; legacy spreadsheets can match an unambiguous name/email pair.
+export function planGuestImport<T extends { id: string; guest_name: string; guest_email?: string | null }>(rows: ImportedGuestRow[], existing: T[]) {
+    const normalize = (value?: string | null) => (value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const seen = new Set<string>();
+    return rows.map((row, index) => {
+        let matches;
+        if (row.id) {
+            matches = existing.filter((guest) => guest.id === row.id);
+            if (!matches.length) throw new Error(`Row ${index + 1}: Guest ID was not found in this wedding. Use a fresh export.`);
+        } else {
+            matches = existing.filter((guest) => normalize(guest.guest_name) === normalize(row.guest_name)
+                && (!row.guest_email || normalize(guest.guest_email) === normalize(row.guest_email)));
+        }
+        if (!row.id && !matches.length && existing.some((guest) => normalize(guest.guest_name) === normalize(row.guest_name))) {
+            throw new Error(`Row ${index + 1}: A guest with this name already exists with different details. Use Guest IDs from a fresh export.`);
+        }
+        if (matches.length > 1) throw new Error(`Row ${index + 1}: Multiple guests match. Use a fresh export with Guest IDs.`);
+        const match = matches[0];
+        const key = match ? match.id : `new:${normalize(row.guest_name)}:${normalize(row.guest_email)}`;
+        if (seen.has(key)) throw new Error(`Row ${index + 1}: The same guest appears more than once in this file.`);
+        seen.add(key);
+        return { row, existing: match };
+    });
 }

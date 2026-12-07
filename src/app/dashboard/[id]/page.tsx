@@ -135,6 +135,9 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
     const [searchQuery, setSearchQuery] = useState('');
     const deferredSearchQuery = useDeferredValue(searchQuery);
     const [filterStatus, setFilterStatus] = useState<'all' | 'confirmed' | 'declined' | 'pending'>('all');
+    const guestGroupOptions = [...GUEST_GROUP_OPTIONS, ...Array.from(new Set(rsvps.map((guest) => guest.guest_group).filter((group): group is string => Boolean(group))))
+        .filter((group) => !GUEST_GROUP_OPTIONS.some((option) => option.value === group))
+        .map((group) => ({ value: group, label: group }))];
     const [groupFilter, setGroupFilter] = useState<'all' | GuestGroup>('all');
     const [invitationFilter, setInvitationFilter] = useState<'all' | 'sent' | 'not_sent'>('all');
     const [isAddGuestModalOpen, setIsAddGuestModalOpen] = useState(false);
@@ -143,6 +146,8 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
     const [planUsage, setPlanUsage] = useState<PlannerUsage>(EMPTY_PLANNER_USAGE);
     const [cachedCounters, setCachedCounters] = useState<CachedDashboardCounters | null>(null);
     const [newGuest, setNewGuest] = useState<GuestFormState>(emptyGuestForm);
+    const [guestLinkBusy, setGuestLinkBusy] = useState<string | null>(null);
+    const [guestLinkMessage, setGuestLinkMessage] = useState('');
     const [copyToast, setCopyToast] = useState(false);
     const [isLoggingOut, setIsLoggingOut] = useState(false);
     const [checkingRole, setCheckingRole] = useState(true);
@@ -427,6 +432,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
         }
 
         const headers = [
+            'Guest ID',
             'Guest Name',
             'Email',
             'Attendance',
@@ -449,6 +455,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
             'Date',
         ];
         const rows = rsvps.map(r => [
+            r.id,
             r.guest_name,
             r.guest_email || '',
             r.attendance || '',
@@ -456,7 +463,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
             r.num_guests,
             getGuestGroupLabel(r.guest_group),
             r.invitation_sent ? 'Yes' : 'No',
-            r.invitation_sent_at ? new Date(r.invitation_sent_at).toLocaleString() : '',
+            r.invitation_sent_at || '',
             r.table_assignment || '',
             r.plus_one_allowed ? 'Yes' : 'No',
             r.plus_one_name || '',
@@ -541,6 +548,30 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
         return result;
     };
 
+    const copyGuestRsvpLink = async (guest: EnhancedRSVP) => {
+        setGuestLinkBusy(guest.id);
+        setGuestLinkMessage('');
+        try {
+            const { data: sessionData } = await getCachedSession();
+            const token = sessionData.session?.access_token;
+            if (!token) throw new Error('Please sign in again to create a guest RSVP link.');
+            const response = await fetch('/api/planner/guests/access', {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ weddingId: id, id: guest.id }),
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || !result.manageRsvpUrl) throw new Error(result.error || 'Unable to create RSVP link.');
+            const copied = await copyToClipboard(result.manageRsvpUrl);
+            if (!copied) throw new Error('Your browser could not copy the RSVP link. Please try again.');
+            setGuestLinkMessage(`RSVP link copied for ${guest.guest_name}. It expires in 30 minutes. Share it only with this guest.`);
+        } catch (error) {
+            setGuestLinkMessage(error instanceof Error ? error.message : 'Unable to copy RSVP link. Please try again.');
+        } finally {
+            setGuestLinkBusy(null);
+        }
+    };
+
     const deleteRsvp = async (rsvpId: string) => {
         if (!confirm('Remove this guest from the list?')) return;
         try {
@@ -616,30 +647,23 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
     };
 
     const handleImportGuests = async (rows: ImportedGuestRow[]) => {
-        const currentGuestEmailCount = rsvps.filter((guest) => Boolean(guest.guest_email)).length;
-        const incomingGuestEmails = rows.filter((row) => Boolean(row.guest_email)).length;
-
-        if (!hasPlannerPro && currentGuestEmailCount + incomingGuestEmails > FREE_PLAN_LIMITS.guestEmails) {
-            throw new Error(`Free CSV import is limited to ${FREE_PLAN_LIMITS.guestEmails} guests with email addresses. Remove email addresses from extra rows or upgrade to Planner Pro for unlimited imports.`);
-        }
-
         setImportingGuests(true);
         let data: EnhancedRSVP[] = [];
         try {
             const result = await plannerGuestRequest({ action: 'import', guests: rows });
             data = result.guests || [];
         } catch (error) {
-            throw new Error(`${error instanceof Error ? error.message : 'Unable to import guests.'}. Apply supabase-guest-list-enhancements.sql before using the new guest management fields.`);
+            throw new Error(error instanceof Error ? error.message : 'Unable to import guests.');
         } finally {
             setImportingGuests(false);
         }
 
         setCachedCounters(null);
-        setRsvps((prev) => [...(data || []), ...prev]);
-        if (data?.length) {
-            const importedGuestEmails = data.filter((row: EnhancedRSVP) => Boolean(row.guest_email)).length;
-            setPlanUsage((current) => ({ ...current, guestEmailCount: current.guestEmailCount + importedGuestEmails }));
-        }
+        const returnedIds = new Set(data.map((guest) => guest.id));
+        const previousEmailCount = rsvps.filter((guest) => returnedIds.has(guest.id) && guest.guest_email).length;
+        setRsvps((prev) => [...data, ...prev.filter((guest) => !returnedIds.has(guest.id))]);
+        const importedGuestEmails = data.filter((row) => Boolean(row.guest_email)).length;
+        setPlanUsage((current) => ({ ...current, guestEmailCount: current.guestEmailCount + importedGuestEmails - previousEmailCount }));
     };
 
     // Copy & Share
@@ -1348,12 +1372,13 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                                 className="px-3 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl border border-border text-xs sm:text-sm bg-neutral focus:border-primary outline-none min-h-[44px]"
                                             >
                                                 <option value="all">All Groups</option>
-                                                {GUEST_GROUP_OPTIONS.map((option) => (
+                                                {guestGroupOptions.map((option) => (
                                                     <option key={option.value} value={option.value}>{option.label}</option>
                                                 ))}
                                             </select>
                                         </div>
                                     </div>
+                                    <p className="px-3 sm:px-6 py-3 text-xs text-text-secondary" role="status">{guestLinkMessage || "Guest RSVP links expire in 30 minutes. Share each link only with that guest."}</p>
                                     <div className="overflow-x-auto">
                                         <table className="w-full text-left text-xs sm:text-sm">
                                             <thead className="bg-neutral text-text-secondary/60 text-[8px] sm:text-[10px] uppercase tracking-widest font-black sticky top-0">
@@ -1397,9 +1422,14 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                                         </td>
                                                         <td className="px-3 sm:px-6 py-3 sm:py-5 text-right">
                                                             {canManageWorkspace && (
+                                                                <>
+                                                                <button type="button" onClick={() => copyGuestRsvpLink(rsvp)} disabled={guestLinkBusy !== null} aria-label={`Copy RSVP link for ${rsvp.guest_name}`} className="inline-flex min-h-[44px] items-center gap-1 text-primary text-xs disabled:opacity-50">
+                                                                    <Copy className="h-4 w-4" /> {guestLinkBusy === rsvp.id ? 'Creating...' : 'RSVP link'}
+                                                                </button>
                                                                 <button onClick={() => deleteRsvp(rsvp.id)} aria-label={`Delete ${rsvp.guest_name}`} className="text-text-secondary/20 hover:text-red-500 transition-colors">
                                                                     <Trash2 className="w-4 h-4" />
                                                                 </button>
+                                                                </>
                                                             )}
                                                         </td>
                                                     </tr>
@@ -1671,16 +1701,19 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
                                 <div>
                                     <label className="block text-[8px] sm:text-[10px] uppercase font-black tracking-widest text-text-secondary mb-2">Guest Group</label>
-                                    <select
+                                    <input
+                                        list="guest-group-options"
                                         value={newGuest.guest_group}
-                                        onChange={e => setNewGuest({ ...newGuest, guest_group: e.target.value as GuestGroup | '' })}
+                                        maxLength={80}
+                                        placeholder="Choose or enter a group"
+                                        onChange={e => setNewGuest({ ...newGuest, guest_group: e.target.value })}
                                         className="w-full bg-neutral border border-border rounded-lg sm:rounded-2xl px-3 sm:px-6 py-2 sm:py-4 outline-none focus:ring-primary/20 text-xs sm:text-base min-h-[44px]"
-                                    >
-                                        <option value="">Ungrouped</option>
-                                        {GUEST_GROUP_OPTIONS.map((option) => (
+                                    />
+                                    <datalist id="guest-group-options">
+                                        {guestGroupOptions.map((option) => (
                                             <option key={option.value} value={option.value}>{option.label}</option>
                                         ))}
-                                    </select>
+                                    </datalist>
                                 </div>
                                 <div>
                                     <label className="block text-[8px] sm:text-[10px] uppercase font-black tracking-widest text-text-secondary mb-2">Table Assignment</label>

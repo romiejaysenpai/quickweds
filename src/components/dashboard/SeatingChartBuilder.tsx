@@ -1809,7 +1809,10 @@ export default function SeatingChartBuilder({
                                 </div>
                                 <select value={groupFilter} onChange={(event) => setGroupFilter(event.target.value as 'all' | GuestGroup)} className="w-full bg-white border border-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-primary transition-colors">
                                     <option value="all">All Groups</option>
-                                    {GUEST_GROUP_OPTIONS.map((group) => (
+                                    {[...GUEST_GROUP_OPTIONS, ...Array.from(new Set(guests.map((guest) => guest.guest_group).filter((group): group is string => Boolean(group))))
+                                        .filter((value) => !GUEST_GROUP_OPTIONS.some((group) => group.value === value))
+                                        .sort((a, b) => a.localeCompare(b))
+                                        .map((value) => ({ value, label: getGuestGroupLabel(value) }))].map((group) => (
                                         <option key={group.value} value={group.value}>{group.label}</option>
                                     ))}
                                 </select>
