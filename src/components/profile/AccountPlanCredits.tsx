@@ -23,7 +23,7 @@ import {
     ExternalLink
 } from 'lucide-react';
 import type { AccountProfile, AccountUsageSummary, WeddingUsageSummary } from '@/lib/account';
-import { FREE_PLAN_LIMITS } from '@/lib/planner-limits';
+import { usePlanConfig } from '@/hooks/usePlanConfig';
 import UpgradeModal from '@/components/UpgradeModal';
 
 interface AccountPlanCreditsProps {
@@ -40,6 +40,7 @@ export default function AccountPlanCredits({
     isAdmin = false,
 }: AccountPlanCreditsProps) {
     const { price, quote } = useProPricing();
+    const FREE_PLAN_LIMITS = usePlanConfig().free;
     const [upgradeModalOpen, setUpgradeModalOpen] = useState(false);
     const [selectedWeddingForUpgrade, setSelectedWeddingForUpgrade] = useState<string | undefined>();
 
@@ -257,7 +258,7 @@ export default function AccountPlanCredits({
                                         <div className="flex flex-wrap items-center gap-3 text-xs text-text-secondary">
                                             <span className="flex items-center gap-1">
                                                 <Mail className="w-3.5 h-3.5 text-primary/70" />
-                                                <strong>{w.user_triggered_emails_used}</strong> / {weddingHasPro ? 'Unlimited' : '50'} emails
+                                                <strong>{w.user_triggered_emails_used}</strong> / {weddingHasPro ? 'Unlimited' : FREE_PLAN_LIMITS.userTriggeredEmails} emails
                                             </span>
                                             <span>•</span>
                                             <span className="flex items-center gap-1">
@@ -307,15 +308,15 @@ export default function AccountPlanCredits({
 
                 <div className="grid gap-2 text-xs sm:text-sm">
                     {[
-                        { label: 'Guest Emails & Automated Reminders', free: '50 sends', pro: 'Unlimited', icon: Mail },
+                        { label: 'Guest Emails & Automated Reminders', free: `${FREE_PLAN_LIMITS.userTriggeredEmails} sends`, pro: 'Unlimited', icon: Mail },
                         { label: 'Wedding Website Builder & Themes', free: 'Full access (up to 3 sites)', pro: 'Unlimited websites', icon: Globe },
-                        { label: 'Checklist & Task Planner', free: 'Up to 25 tasks', pro: 'Unlimited tasks', icon: CheckSquare },
-                        { label: 'Wedding Budget Tracker', free: 'Up to 10 budget items', pro: 'Unlimited budget items', icon: Wallet },
-                        { label: 'Saved Suppliers & Vendors', free: 'Up to 5 vendors', pro: 'Unlimited vendors', icon: Store },
-                        { label: 'Seating Chart Builder & Tables', free: 'Up to 3 tables', pro: 'Unlimited tables & floorplans', icon: Users },
-                        { label: 'Google Calendar Two-Way Sync', free: 'Locked', pro: 'Full synchronization', icon: Calendar },
+                        { label: 'Checklist & Task Planner', free: `Up to ${FREE_PLAN_LIMITS.checklistTasks} tasks`, pro: 'Unlimited tasks', icon: CheckSquare },
+                        { label: 'Wedding Budget Tracker', free: `Up to ${FREE_PLAN_LIMITS.budgetItems} budget items`, pro: 'Unlimited budget items', icon: Wallet },
+                        { label: 'Saved Suppliers & Vendors', free: `Up to ${FREE_PLAN_LIMITS.vendors} vendors`, pro: 'Unlimited vendors', icon: Store },
+                        { label: 'Seating Chart Builder & Tables', free: `Up to ${FREE_PLAN_LIMITS.seatingTables} tables`, pro: 'Unlimited tables & floorplans', icon: Users },
+                        { label: 'Google Calendar Sync', free: 'Locked', pro: 'Automatic event sync', icon: Calendar },
                         { label: 'CSV Guest List Export', free: 'Locked', pro: 'One-click spreadsheet download', icon: FileSpreadsheet },
-                        { label: 'Guest Disposable Camera Photo Portal', free: '12 uploads', pro: 'Unlimited photo sharing & moderation', icon: Camera },
+                        { label: 'Guest Disposable Camera Photo Portal', free: `${FREE_PLAN_LIMITS.guestPhotos} uploads`, pro: 'Unlimited photo sharing & moderation', icon: Camera },
                     ].map((row) => (
                         <div 
                             key={row.label}

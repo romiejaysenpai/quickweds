@@ -7,6 +7,11 @@ export type ProPriceQuote = {
     expiresAt: number;
     token: string;
     fallback: boolean;
+    campaignId?: string | null;
+    configVersion?: number;
+    regularAmountMinor?: number;
+    campaignLabel?: string | null;
+    endsAt?: string | null;
 };
 
 export function currencyDivisor(currency: string) { return currency.toUpperCase() === 'JPY' ? 1 : 100; }

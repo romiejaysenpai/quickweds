@@ -13,6 +13,8 @@ import dynamic from 'next/dynamic';
 import { useAuth } from '@/context/AuthContext';
 import UpgradeButton from '@/components/UpgradeButton';
 import UpgradeModal from '@/components/UpgradeModal';
+import PlanUsagePrompt from '@/components/PlanUsagePrompt';
+import { usePlanConfig } from '@/hooks/usePlanConfig';
 import { getClientAccountProfile, getRoleAwareRedirect, hasAccountPro } from '@/lib/account';
 import { EMPTY_PLANNER_USAGE, FREE_PLAN_LIMITS, type PlannerUsage } from '@/lib/planner-limits';
 import { getCachedSession } from '@/lib/session-cache';
@@ -667,7 +669,7 @@ export default function PlannerPage({ params }: { params: Promise<{ id: string }
 
                 {/* Main Content Area */}
                 <div className="flex-1 min-w-0 overflow-x-hidden">
-                    <PlannerLiteUsageBanner activeTab={activeTab} hasPlannerPro={hasPlannerPro} usage={planUsage} weddingId={weddingId} />
+                    <PlanUsagePrompt weddingId={weddingId} /><PlannerLiteUsageBanner activeTab={activeTab} hasPlannerPro={hasPlannerPro} usage={planUsage} weddingId={weddingId} />
                     <RetainedPlannerTab key={`overview:${weddingId}:${user?.id}`} active={activeTab === 'overview'}><PlannerOverview weddingId={weddingId} /></RetainedPlannerTab>
                     {activeTab === 'checklist' && <PlannerChecklists weddingId={weddingId} initialTasks={tasks} setTasks={setTasks} vendors={vendors} wedding={wedding} reload={refreshPlannerData} onRequirePro={openProUpgrade} />}
                     {activeTab === 'entourage' && <EntourageProposalPlanner weddingId={weddingId} wedding={wedding} invitations={entourageInvitations} setInvitations={setEntourageInvitations} reload={refreshPlannerData} />}
@@ -1013,6 +1015,7 @@ function PlannerLiteUsageBanner({
     usage: PlannerUsage;
     weddingId: string;
 }) {
+    const FREE_PLAN_LIMITS = usePlanConfig().free;
     if (hasPlannerPro) return null;
 
     const usageByTab: Partial<Record<PlannerTab, { label: string; used: number; limit: number }>> = {
@@ -1327,7 +1330,7 @@ function PlannerChecklists({ weddingId, initialTasks, setTasks, vendors = [], we
             </form>
 
             <div className="space-y-5">
-                {CHECKLIST_SECTIONS.map((section) => {
+                {[...CHECKLIST_SECTIONS, ...Array.from(new Set<string>(initialTasks.map((t: any) => String(t.section || 'General')))).filter((s) => !CHECKLIST_SECTIONS.includes(s as any))].map((section) => {
                     const sectionTasks = initialTasks.filter((task: any) => (task.section || 'General') === section);
                     if (sectionTasks.length === 0) return null;
                     return (
@@ -1493,7 +1496,9 @@ function PlannerCalendar({ weddingId, events = [], setEvents, tasks = [], weddin
             void reload();
         } catch (err) {
             console.error('Google Calendar sync failed:', err);
-            alert(err instanceof Error ? err.message : 'Unable to sync Google Calendar.');
+            if (!silent) {
+                alert(err instanceof Error ? err.message : 'Unable to sync Google Calendar.');
+            }
             void reload();
         } finally {
             setSyncingGoogle(false);
@@ -1573,7 +1578,14 @@ function PlannerCalendar({ weddingId, events = [], setEvents, tasks = [], weddin
     async function deleteEvent(id: string) {
         if (!confirm('Delete this schedule?')) return;
         try {
-            await deleteGoogleCalendarEvent(id);
+            try {
+                await deleteGoogleCalendarEvent(id);
+            } catch (googleErr) {
+                const googleMsg = getPlannerErrorMessage(googleErr, 'Could not remove this event from Google Calendar.');
+                if (!confirm(`${googleMsg}\n\nDelete it from your QuickWeds planner anyway?`)) {
+                    return;
+                }
+            }
             await deletePlannerItem(weddingId, 'event', id);
             if (setEvents) setEvents((current: any[]) => current.filter((event: any) => event.id !== id));
             void reload();

@@ -49,6 +49,7 @@ function profileHarness({ user = { id: 'owner' }, existing = {} } = {}) {
     } },
     '@/lib/account': account,
     '@/lib/planner-limits': {},
+    '@/lib/monetization-server': { getFreePlanLimits: async () => ({userTriggeredEmails:50}) },
     '@/lib/countries': countries,
     '@/lib/onboarding': onboarding,
   });

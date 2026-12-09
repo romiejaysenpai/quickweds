@@ -104,6 +104,30 @@ export default function AdminReviewsPage() {
     }
   };
 
+  const handleToggleVerified = async (id: string, currentVerified: boolean) => {
+    setUpdatingId(id);
+    setErrorMsg(null);
+    try {
+      const headers = await getAdminAuthHeaders();
+      const response = await fetch('/api/admin/reviews', {
+        method: 'PATCH',
+        headers,
+        body: JSON.stringify({ id, verified_couple: !currentVerified }),
+      });
+      const res = await response.json().catch(() => ({}));
+      if (!response.ok || !res.success) {
+        throw new Error(res.error || 'Failed to update verified status.');
+      }
+      setReviews((prev) =>
+        prev.map((r) => (r.id === id ? { ...r, verified_couple: !currentVerified } : r))
+      );
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Failed to update review.');
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
   const handleDelete = async (id: string) => {
     if (!confirm('Are you sure you want to permanently delete this review?')) return;
     setUpdatingId(id);
@@ -271,6 +295,19 @@ export default function AdminReviewsPage() {
 
                   {/* Actions */}
                   <div className="flex flex-wrap items-center gap-2 border-t border-border/80 pt-3 sm:border-t-0 sm:pt-0">
+                    <button
+                      type="button"
+                      disabled={isUpdating}
+                      onClick={() => handleToggleVerified(review.id, Boolean(review.verified_couple))}
+                      className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all ${
+                        review.verified_couple
+                          ? 'border border-emerald-600 bg-emerald-50 text-emerald-800'
+                          : 'border border-border bg-white text-text-secondary hover:border-emerald-400'
+                      }`}
+                    >
+                      {review.verified_couple ? '✓ Verified' : 'Verify Couple'}
+                    </button>
+
                     <button
                       type="button"
                       disabled={isUpdating}

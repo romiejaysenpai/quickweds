@@ -1,3 +1,4 @@
+import { requireProFeature } from '@/lib/monetization-server';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getRequestUser } from '@/lib/api-auth';
@@ -126,6 +127,8 @@ export async function PATCH(req: NextRequest) {
     try {
         const context = await getContext(req, weddingId);
         if ('response' in context) return context.response;
+
+        if (body.is_enabled === true && !(await requireProFeature(context.db, weddingId))) return NextResponse.json({ error: 'Bring your wedding-day details together with Pro. Preview the tools before activating them.', code: 'planner_pro_required' }, { status: 402 });
 
         const update: Record<string, unknown> = {
             wedding_id: weddingId,

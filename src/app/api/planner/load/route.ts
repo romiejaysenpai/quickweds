@@ -16,6 +16,7 @@ const WEDDING_REQUIRED_COLUMNS = [
 ] as const;
 
 const WEDDING_OPTIONAL_COLUMNS = [
+    'hide_quickweds_branding',
     'bride_name',
     'groom_name',
     'wedding_date',

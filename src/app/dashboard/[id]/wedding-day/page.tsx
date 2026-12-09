@@ -1,4 +1,5 @@
 'use client';
+import UpgradeModal from '@/components/UpgradeModal';
 
 import type { FormEvent } from 'react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -97,6 +98,7 @@ export default function WeddingDayModePage() {
     const searchParams = useSearchParams();
     const { user, loading: authLoading } = useAuth();
     const weddingId = params?.id || '';
+    const [upgradeOpen, setUpgradeOpen] = useState(false);
     const [wedding, setWedding] = useState<WeddingSummary | null>(null);
     const [settings, setSettings] = useState<WeddingDaySettings>(DEFAULT_SETTINGS);
     const [counters, setCounters] = useState<Counters>(EMPTY_COUNTERS);
@@ -189,6 +191,7 @@ export default function WeddingDayModePage() {
                 body: JSON.stringify({ weddingId, ...nextSettings }),
             });
             const data = await response.json().catch(() => ({}));
+            if (response.status === 402) { setUpgradeOpen(true); return; }
             if (!response.ok) throw new Error(data.error || 'Unable to save settings.');
             setSettings({ ...DEFAULT_SETTINGS, ...(data.settings || {}) });
             setMessage('Wedding day settings saved.');
@@ -278,6 +281,7 @@ export default function WeddingDayModePage() {
 
     return (
         <main className="min-h-screen bg-[#FFF8F9] px-4 py-6 text-foreground">
+            <UpgradeModal weddingId={weddingId} isOpen={upgradeOpen} onClose={() => setUpgradeOpen(false)} feature="wedding-day" title="Bring your wedding-day details together" description="Preview the Pro workspace for guest arrivals, seat finding and your wedding-day timeline." />
             <div className="mx-auto max-w-5xl">
                 <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <Link href={backHref} className="inline-flex min-h-[40px] w-fit items-center gap-2 rounded-xl border border-border bg-white px-4 text-sm font-bold text-text-secondary">

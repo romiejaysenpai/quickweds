@@ -45,6 +45,7 @@ function fixture(existing, { failAfter = Infinity } = {}) {
  } };
  const route = load('src/app/api/planner/guests/route.ts', {
   '@/lib/guest-list': helpers,
+  '@/lib/monetization-server': { getWeddingPlanStatus: async () => ({hasPro:false,limits:{plannedGuests:50},usage:{plannedGuests:0}}) },
   'next/server': { NextResponse: { json: (body, options) => ({ body, status:options?.status || 200 }) } },
   '@/lib/api-rate-limit': { getAuthenticatedRequest: async () => ({ user:{id:'owner'},response:null }) },
   '@/lib/admin': { isKnownAdminEmail: () => false },

@@ -16,11 +16,13 @@ import GenerationLoading from './GenerationLoading';
 import { useAuth } from '@/context/AuthContext';
 import UpgradeButton from './UpgradeButton';
 import UpgradeModal from './UpgradeModal';
+import BrandingControl from '@/components/BrandingControl';
+import { usePlanConfig, usePlanStatus } from '@/hooks/usePlanConfig';
 import LivePreview from './LivePreview';
 import { REFERENCE_INVITATIONS } from '@/lib/reference-invitations';
 import { CANVA_WEDDING_DESIGNS, getCanvaWeddingDesign } from '@/lib/canva-wedding-designs';
 import { CINEMATIC_INVITATIONS, getCinematicInvitation } from '@/lib/cinematic-invitations';
-import { canPublishWeddingTemplate, getProPublishTemplateLabel, isProPublishTemplate } from '@/lib/pro-templates';
+import { canPublishWeddingTemplate, getProPublishTemplateLabel } from '@/lib/pro-templates';
 import { getInvitationContentContract, isInvitationContentNote } from '@/lib/invitation-content';
 import CinematicInvitationFields from '@/components/CinematicInvitationFields';
 import { CEREMONY_PHOTOS_NOTE, getWeddingVenues, isVenueStorageNote, parseVenuePhotos, setVenueNote, venueNote, venueNoteRaw } from '@/lib/wedding-venues';
@@ -37,7 +39,6 @@ import { hasAccountPro } from '@/lib/account';
 import { getTemplateUseIntent, hasTemplateUseIntent } from '@/lib/template-use';
 import {
     DEFAULT_TEMPLATE_STYLE,
-    FREE_TEMPLATE_IDS,
     TEMPLATES,
     getTemplateStyleVariants,
     isTemplateStyleAvailable,
@@ -564,6 +565,7 @@ export { BUILDER_DRAFT_STORAGE_KEY } from '@/lib/builder-storage';
 export { isMissingOptionalWeddingColumnError, getMissingWeddingColumnName };
 
 export default function BuilderForm() {
+    const FREE_TEMPLATE_IDS = usePlanConfig().freeTemplateIds;
     const router = useRouter();
     const { user, isAdmin, loading: authLoading } = useAuth();
     const searchParams = useSearchParams();
@@ -844,7 +846,9 @@ export default function BuilderForm() {
     const [savedPresets, setSavedPresets] = useState<WeddingTemplatePreset[]>([]);
     const [accountIsPro, setAccountIsPro] = useState(false);
     const [weddingIsPro, setWeddingIsPro] = useState(false);
-    const [isGrandfatheredProTemplate, setIsGrandfatheredProTemplate] = useState(false);
+    const persistedPlan = usePlanStatus(editId || '');
+    const legacyTemplate = persistedPlan?.legacyTemplate;
+    const isGrandfatheredProTemplate = Boolean(legacyTemplate?.published && legacyTemplate.template === formData.template && (legacyTemplate.template_style || 'default') === (formData.templateStyle || 'default'));
     const monogramExportRef = useRef<SVGSVGElement>(null);
     const [monogramExporting, setMonogramExporting] = useState<'png' | 'jpg' | 'mp4' | null>(null);
     const [monogramPreviewNonce, setMonogramPreviewNonce] = useState(0);
@@ -852,8 +856,8 @@ export default function BuilderForm() {
     const [entourageImportStatus, setEntourageImportStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
     const [customizingMemberIndex, setCustomizingMemberIndex] = useState<number | null>(null);
     const hasMonogramPro = isAdmin || accountIsPro || weddingIsPro;
-    const selectedProTemplateLabel = getProPublishTemplateLabel({ template: formData.template, template_style: formData.templateStyle });
-    const requiresProToPublish = !canPublishWeddingTemplate({
+    const selectedProTemplateLabel = getProPublishTemplateLabel({ template: formData.template, template_style: formData.templateStyle }) || (!FREE_TEMPLATE_IDS.includes(formData.template) ? 'Premium' : null);
+    const requiresProToPublish = (!hasMonogramPro && !isGrandfatheredProTemplate && Boolean(selectedProTemplateLabel)) || !canPublishWeddingTemplate({
         template: formData.template,
         template_style: formData.templateStyle,
         isAdmin,
@@ -1034,9 +1038,6 @@ export default function BuilderForm() {
                     if (data.is_premium || data.payment_status === 'paid') {
                         setWeddingIsPro(true);
                     }
-                    setIsGrandfatheredProTemplate(
-                        isProPublishTemplate({ template: data.template, template_style: data.template_style })
-                    );
                     setWeddingOwnerId(data.user_id || userId);
                     setExistingPublicSlug(typeof data.public_slug === 'string' ? data.public_slug : '');
                     const dressCodeSettings = parseDressCodeValue(data.dress_code, data.motif_color);
@@ -1598,7 +1599,7 @@ export default function BuilderForm() {
             }
         }
 
-        if (selectedProTemplateLabel && !isAdmin) {
+        if (!isAdmin) {
             try {
                 const { data: sessionData } = await getCachedSession();
                 const token = sessionData.session?.access_token;
@@ -2285,14 +2286,14 @@ export default function BuilderForm() {
                             <select id="reference-invitation" value={formData.templateStyle?.startsWith('reference-') ? formData.templateStyle : ''}
                                 onChange={(event) => {
                                     const reference = REFERENCE_INVITATIONS.find(item => item.id === event.target.value);
-                                    if (!reference || (!isPremium && !FREE_TEMPLATE_IDS.includes(reference.templateId as typeof FREE_TEMPLATE_IDS[number]))) return;
+                                    if (!reference) return;
                                     setFormData((previous: typeof formData) => selectBuilderReference(previous, reference));
                                 }}
                                 className="mt-3 min-h-[48px] w-full rounded-xl border border-border bg-neutral px-3 text-sm">
                                 <option value="">Browse {REFERENCE_INVITATIONS.length} invitation designs</option>
                                 {REFERENCE_INVITATIONS.map(reference => {
-                                    const locked = !isPremium && !FREE_TEMPLATE_IDS.includes(reference.templateId as typeof FREE_TEMPLATE_IDS[number]);
-                                    return <option key={reference.id} value={reference.id} disabled={locked}>{String(reference.reference).padStart(2, '0')} · {reference.name}{locked ? ' · Premium' : ''}</option>;
+                                    const locked = !(accountIsPro || weddingIsPro || isAdmin) && !FREE_TEMPLATE_IDS.includes(reference.templateId as typeof FREE_TEMPLATE_IDS[number]);
+                                    return <option key={reference.id} value={reference.id} >{String(reference.reference).padStart(2, '0')} · {reference.name}{locked ? ' · Premium' : ''}</option>;
                                 })}
                             </select>
                         </div>
@@ -2308,11 +2309,11 @@ export default function BuilderForm() {
                             <p className="mt-1 text-xs leading-5 text-text-secondary">Artwork-led envelopes, invitations and wedding pages. Your saved content and custom design settings are preserved.</p>
                             <select id="canva-wedding-design" value={selectedCanvaDesign?.id || ''} onChange={event => {
                                 const design = CANVA_WEDDING_DESIGNS.find(item => item.id === event.target.value);
-                                if (!design || (!isPremium && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]))) return;
+                                if (!design) return;
                                 setFormData((previous: typeof formData) => selectBuilderReference(previous, design));
                             }} className="mt-3 min-h-12 w-full rounded-xl border border-border bg-neutral px-3 text-sm">
                                 <option value="">Browse {CANVA_WEDDING_DESIGNS.length} wedding page designs</option>
-                                {CANVA_WEDDING_DESIGNS.map(design => { const locked = !isPremium && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} disabled={locked}>{design.name}{locked ? ' · Premium' : ''}</option>; })}
+                                {CANVA_WEDDING_DESIGNS.map(design => { const locked = !(accountIsPro || weddingIsPro || isAdmin) && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} >{design.name}{locked ? ' · Premium' : ''}</option>; })}
                             </select>
                             <a href="/templates/canva-style" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Preview all Canva-style Wedding Pages</a>
                         </div>
@@ -2328,7 +2329,7 @@ export default function BuilderForm() {
                             <p className="mt-1 text-xs leading-5 text-text-secondary">Illustrated stationery with opening doors, a coastal bow reveal or a chandelier you can light.</p>
                             <select id="cinematic-invitation" value={selectedCinematicDesign?.id || ''} onChange={event => {
                                 const design = CINEMATIC_INVITATIONS.find(item => item.id === event.target.value);
-                                if (!design || (!isPremium && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]))) return;
+                                if (!design) return;
                                 setFormData((previous: typeof formData) => selectBuilderReference(previous, design));
                             }} className="mt-3 min-h-12 w-full rounded-xl border border-border bg-neutral px-3 text-sm">
                                 <option value="">Browse cinematic invitations</option>
@@ -2337,7 +2338,7 @@ export default function BuilderForm() {
                                     { label: 'Cinematic save the dates', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer !== 'world' && design.renderer !== 'canva' && design.format === 'save-the-date') },
                                     { label: 'Stationery save the dates', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'canva') },
                                     { label: 'Illustrated & seasonal invitations', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'world') },
-                                ].map(group => <optgroup key={group.label} label={group.label}>{group.designs.map(design => { const locked = !isPremium && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} disabled={locked}>{design.name}{locked ? ' · Premium' : ''}</option>; })}</optgroup>)}
+                                ].map(group => <optgroup key={group.label} label={group.label}>{group.designs.map(design => { const locked = !(accountIsPro || weddingIsPro || isAdmin) && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} >{design.name}{locked ? ' · Premium' : ''}</option>; })}</optgroup>)}
                             </select>
                             <a href="/templates/cinematic" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Preview Cinematic Invitations</a>
                             {(selectedCinematicDesign || selectedCanvaDesign) && <CinematicInvitationFields slug={selectedCinematicDesign?.slug || selectedCanvaDesign!.id} notes={formData.faqItems || []} onChange={(question, answer) => setFormData((previous: typeof formData) => {
@@ -2348,7 +2349,7 @@ export default function BuilderForm() {
                         {/* ── Mobile: Collapsible Template List ── */}
                         <div className="sm:hidden space-y-1">
                             {TEMPLATES.map((tmpl) => {
-                                const isLocked = !isPremium && !FREE_TEMPLATE_IDS.includes(tmpl.id as typeof FREE_TEMPLATE_IDS[number]);
+                                const isLocked = !(accountIsPro || weddingIsPro || isAdmin) && !FREE_TEMPLATE_IDS.includes(tmpl.id as typeof FREE_TEMPLATE_IDS[number]);
                                 const isSelected = formData.template === tmpl.id;
                                 const isExpanded = expandedTemplateId === tmpl.id;
                                 return (
@@ -2447,9 +2448,9 @@ export default function BuilderForm() {
                                                                     <div className="pt-2">
                                                                         <button
                                                                             type="button"
-                                                                            disabled={isLocked}
+
                                                                             onClick={() => {
-                                                                                if (!isLocked) {
+                                                                                {
                                                                                     setFormData((prev: any) => ({
                                                                                         ...prev,
                                                                                         template: tmpl.id,
@@ -2479,16 +2480,17 @@ export default function BuilderForm() {
                                 );
                             })}
                         </div>
+                        {(!hasMonogramPro && !isGrandfatheredProTemplate && Boolean(selectedProTemplateLabel)) && <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm"><strong>Previewing a Pro template</strong><p className="mt-1">Make this design yours before upgrading. Your details stay with you if you switch to a Free template.</p><button type="button" onClick={() => openProUpgrade({ title: 'Publish the design you love', description: 'Pro includes every wedding template, branding removal, and more room for guests and photos.' })} className="mt-2 min-h-11 font-bold text-primary">Explore Pro</button></div>}
                         {/* ── Desktop: Original Card Grid ── */}
                         <div className="hidden sm:grid sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
                             {TEMPLATES.map((tmpl) => {
-                                const isLocked = !isPremium && !FREE_TEMPLATE_IDS.includes(tmpl.id as typeof FREE_TEMPLATE_IDS[number]);
+                                const isLocked = !(accountIsPro || weddingIsPro || isAdmin) && !FREE_TEMPLATE_IDS.includes(tmpl.id as typeof FREE_TEMPLATE_IDS[number]);
                                 const isSelected = formData.template === tmpl.id;
                                 return (
                                     <button
                                         key={tmpl.id}
                                         type="button"
-                                        onClick={() => !isLocked && setFormData((prev: any) => ({
+                                        onClick={() => setFormData((prev: any) => ({
                                             ...prev,
                                             template: tmpl.id,
                                             templateStyle: isTemplateStyleAvailable(tmpl.id, prev.templateStyle) ? prev.templateStyle : DEFAULT_TEMPLATE_STYLE,
@@ -2768,7 +2770,7 @@ export default function BuilderForm() {
                                         <button
                                             key={font.id}
                                             type="button"
-                                            onClick={() => !isLocked && setFormData((prev: any) => ({ ...prev, fontStyle: font.id, designCustomization: { ...(prev.designCustomization || PRESERVED_DESIGN), fontStyle: true } }))}
+                                            onClick={() => setFormData((prev: any) => ({ ...prev, fontStyle: font.id, designCustomization: { ...(prev.designCustomization || PRESERVED_DESIGN), fontStyle: true } }))}
                                             className={`p-3 sm:p-4 rounded-lg sm:rounded-2xl border-2 transition-all text-left flex flex-col gap-1 relative min-h-[100px] ${isLocked ? 'border-border bg-neutral/50 opacity-60 cursor-not-allowed' :
                                                 formData.fontStyle === font.id ? 'border-primary bg-primary/5' :
                                                     'border-border bg-white hover:border-primary/30'
@@ -2852,7 +2854,7 @@ export default function BuilderForm() {
                 return (
                     <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
                         <div className="text-center mb-4">
-                            <h2 className="text-3xl font-serif font-bold text-foreground mb-2">Monogram & Branding</h2>
+                            <h2 className="text-3xl font-serif font-bold text-foreground mb-2">Monogram & Branding</h2><BrandingControl weddingId={editId || undefined} />
                             <p className="text-text-secondary">Customize your wedding initials, choose luxury monogram styles & motion animations.</p>
                         </div>
                         <div className="space-y-6">
@@ -4613,6 +4615,7 @@ return (
             </div>
 
             <UpgradeModal
+                feature="templates"
                 isOpen={upgradeModal.isOpen}
                 onClose={() => setUpgradeModal((prev) => ({ ...prev, isOpen: false }))}
                 weddingId={editId || undefined}

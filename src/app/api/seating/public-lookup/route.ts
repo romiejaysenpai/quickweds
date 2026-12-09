@@ -82,8 +82,22 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'Seat finder is not available.' }, { status: 404 });
         }
 
+        // Respect Wedding Day Mode seat_finder_enabled override if active
+        try {
+            const { data: daySettings } = await db
+                .from('wedding_day_settings')
+                .select('is_enabled, seat_finder_enabled')
+                .eq('wedding_id', wedding.id)
+                .maybeSingle();
+            if (daySettings?.is_enabled && daySettings?.seat_finder_enabled === false) {
+                return NextResponse.json({ error: 'Seat finder is currently paused for this wedding.' }, { status: 404 });
+            }
+        } catch {
+            // Ignore if wedding_day_settings table is absent
+        }
+
         const weddingId = wedding.id;
-        const selectColumns = 'id, wedding_id, guest_name, guest_email, phone, num_guests, table_assignment, plus_one_allowed, plus_one_name, plus_one_rsvp_status, guest_code, checked_in_at';
+        const selectColumns = 'id, wedding_id, guest_name, guest_email, phone, num_guests, rsvp_status, attendance, table_assignment, plus_one_allowed, plus_one_name, plus_one_rsvp_status, guest_code, checked_in_at';
         // Escape % and _ so lookups are exact (case-insensitive) and can't be used to enumerate guests.
         const literalQuery = escapeLikePattern(query);
         const exactCode = await db.from('rsvps').select(selectColumns).eq('wedding_id', weddingId).ilike('guest_code', literalQuery.toUpperCase()).limit(2);
@@ -120,7 +134,15 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        const seatData = await buildSeatResponse(db, matches[0]);
+        const matchedGuest = matches[0];
+        if (matchedGuest.rsvp_status === 'declined' || matchedGuest.attendance === 'No') {
+            return NextResponse.json(
+                { error: 'This guest is marked as unable to attend and does not have an assigned seat.' },
+                { status: 404, headers: { ...limited.headers, 'Cache-Control': 'no-store' } }
+            );
+        }
+
+        const seatData = await buildSeatResponse(db, matchedGuest);
         return NextResponse.json({
             success: true,
             wedding: {

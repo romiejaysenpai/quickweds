@@ -9,6 +9,7 @@ import { useAuth } from '@/context/AuthContext';
 import { getCachedSession } from '@/lib/session-cache';
 import GuestQrScanner from '@/components/dashboard/GuestQrScanner';
 import type { GuestQrScanResult } from '@/components/dashboard/GuestQrScanner';
+import UpgradeModal from '@/components/UpgradeModal';
 
 type CheckInGuest = {
     id: string;
@@ -32,28 +33,32 @@ export default function CheckInDashboardPage() {
     const weddingId = params?.id || '';
     const [guests, setGuests] = useState<CheckInGuest[]>([]);
     const [lookup, setLookup] = useState('');
+    const [statusFilter, setStatusFilter] = useState<'all' | 'remaining' | 'checked_in'>('all');
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
     const [status, setStatus] = useState('');
     const [scannerOpen, setScannerOpen] = useState(false);
+    const [upgradeOpen, setUpgradeOpen] = useState(false);
     const lastScanRef = useRef('');
 
     const checkedInCount = guests.filter((guest) => guest.checked_in_at).length;
     const remainingCount = Math.max(guests.length - checkedInCount, 0);
-    const filteredGuests = useMemo(() => {
+    const matchingGuests = useMemo(() => {
         const query = lookup.trim().toLowerCase();
-        const source = query
-            ? guests.filter((guest) => [
+        return guests.filter((guest) => {
+            if (statusFilter === 'checked_in' && !guest.checked_in_at) return false;
+            if (statusFilter === 'remaining' && guest.checked_in_at) return false;
+            if (!query) return true;
+            return [
                 guest.guest_name,
                 guest.guest_email,
                 guest.guest_code,
                 guest.table_assignment,
-            ].some((value) => String(value || '').toLowerCase().includes(query)))
-            : guests;
-
-        return source.slice(0, 120);
-    }, [guests, lookup]);
+            ].some((value) => String(value || '').toLowerCase().includes(query));
+        });
+    }, [guests, lookup, statusFilter]);
+    const filteredGuests = useMemo(() => matchingGuests.slice(0, 120), [matchingGuests]);
 
     const loadGuests = useCallback(async () => {
         const token = await getToken();
@@ -89,7 +94,7 @@ export default function CheckInDashboardPage() {
         lastScanRef.current = '';
     }, []);
 
-    const updateCheckIn = useCallback(async (payload: { rsvpId?: string; lookup?: string; undo?: boolean }): Promise<GuestQrScanResult> => {
+    const updateCheckIn = useCallback(async (payload: { rsvpId?: string; lookup?: string; undo?: boolean; source?: 'personal_qr' | 'staff_search' }): Promise<GuestQrScanResult> => {
         const token = await getToken();
         if (!token) {
             router.push('/login');
@@ -106,10 +111,13 @@ export default function CheckInDashboardPage() {
                     Authorization: `Bearer ${token}`,
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ weddingId, source: payload.lookup ? 'qr_or_search' : 'staff_list', ...payload }),
+                body: JSON.stringify({ weddingId, source: payload.source || 'staff_search', ...payload }),
             });
             const data = await response.json().catch(() => ({}));
             if (!response.ok) {
+                if (response.status === 402) {
+                    setUpgradeOpen(true);
+                }
                 const message = data.error || 'Unable to update check-in.';
                 throw Object.assign(new Error(message), { state: data.state });
             }
@@ -142,15 +150,23 @@ export default function CheckInDashboardPage() {
         }
         lastScanRef.current = value;
         setLookup(value);
-        const result = await updateCheckIn({ lookup: value });
-        if (!result.ok) lastScanRef.current = '';
+        const result = await updateCheckIn({ lookup: value, source: 'personal_qr' });
+        window.setTimeout(() => {
+            if (lastScanRef.current === value) lastScanRef.current = '';
+        }, 2000);
         return result;
     }, [updateCheckIn]);
 
     async function submitLookup(event: FormEvent) {
         event.preventDefault();
-        if (!lookup.trim() || saving) return;
-        await updateCheckIn({ lookup: lookup.trim() });
+        const trimmed = lookup.trim();
+        if (!trimmed || saving) return;
+        if (matchingGuests.length === 1 && !trimmed.includes('/seat/')) {
+            await updateCheckIn({ rsvpId: matchingGuests[0].id, source: 'staff_search' });
+            setLookup('');
+            return;
+        }
+        await updateCheckIn({ lookup: trimmed, source: 'staff_search' });
     }
 
     return (
@@ -217,10 +233,31 @@ export default function CheckInDashboardPage() {
                 </section>
 
                 <section className="mt-5 overflow-hidden rounded-3xl border border-border bg-white shadow-lg shadow-primary/5">
-                    <div className="border-b border-border bg-neutral/30 p-4">
+                    <div className="flex flex-col gap-3 border-b border-border bg-neutral/30 p-4 sm:flex-row sm:items-center sm:justify-between">
                         <h2 className="flex items-center gap-2 font-serif text-2xl font-bold">
                             <Users className="h-5 w-5 text-primary" /> Guest List
+                            {matchingGuests.length > filteredGuests.length && (
+                                <span className="text-xs font-sans font-semibold text-text-secondary">
+                                    (Showing {filteredGuests.length} of {matchingGuests.length} — narrow by search)
+                                </span>
+                            )}
                         </h2>
+                        <div className="flex flex-wrap gap-2">
+                            {([
+                                { id: 'all', label: `All (${guests.length})` },
+                                { id: 'remaining', label: `Remaining (${remainingCount})` },
+                                { id: 'checked_in', label: `Checked In (${checkedInCount})` },
+                            ] as const).map((tab) => (
+                                <button
+                                    key={tab.id}
+                                    type="button"
+                                    onClick={() => setStatusFilter(tab.id)}
+                                    className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${statusFilter === tab.id ? 'border-primary bg-primary text-white' : 'border-border bg-white text-text-secondary hover:border-primary/40'}`}
+                                >
+                                    {tab.label}
+                                </button>
+                            ))}
+                        </div>
                     </div>
                     {loading ? (
                         <div className="flex min-h-[260px] items-center justify-center">
@@ -241,7 +278,12 @@ export default function CheckInDashboardPage() {
                                             {guest.checked_in_at && <span className="rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-black uppercase text-emerald-700">Checked In</span>}
                                         </div>
                                         <p className="mt-1 text-xs text-text-secondary">
-                                            {[guest.table_assignment || 'No table', guest.guest_code, `Party of ${guest.partySize || 1}`].filter(Boolean).join(' - ')}
+                                            {[
+                                                guest.table_assignment || 'No table',
+                                                guest.guest_code,
+                                                `Party of ${guest.partySize || 1}`,
+                                                guest.checked_in_at ? `Arrived ${new Date(guest.checked_in_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : null,
+                                            ].filter(Boolean).join(' · ')}
                                         </p>
                                     </div>
                                     <button
@@ -258,6 +300,12 @@ export default function CheckInDashboardPage() {
                         </div>
                     )}
                 </section>
+                <UpgradeModal
+                    isOpen={upgradeOpen}
+                    onClose={() => setUpgradeOpen(false)}
+                    weddingId={weddingId}
+                    feature="checkin"
+                />
             </div>
         </main>
     );

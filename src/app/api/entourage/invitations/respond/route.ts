@@ -158,6 +158,25 @@ export async function POST(req: NextRequest) {
         }
         if (existingInvitation.status === 'accepted' || existingInvitation.status === 'declined') {
             if (existingInvitation.status === parsed.data.response) {
+                if (existingInvitation.status === 'accepted' && parsed.data.details) {
+                    const dbUpdate = getSupabaseAdminClient() as any;
+                    const updatedDetails = {
+                        ...(existingInvitation.response_details || {}),
+                        ...(parsed.data.details.attireSize !== undefined ? { attireSize: sanitizeInput(parsed.data.details.attireSize, { maxLength: 100 }) } : {}),
+                        ...(parsed.data.details.dietaryNotes !== undefined ? { dietaryNotes: sanitizeInput(parsed.data.details.dietaryNotes, { maxLength: 500 }) } : {}),
+                        ...(parsed.data.details.phoneNumber !== undefined ? { phoneNumber: sanitizeInput(parsed.data.details.phoneNumber, { maxLength: 50 }) } : {}),
+                    };
+                    const { data: refreshed } = await dbUpdate
+                        .from('entourage_invitations')
+                        .update({ response_details: updatedDetails })
+                        .eq('token_hash', hashToken(parsed.data.token))
+                        .select()
+                        .maybeSingle();
+                    return NextResponse.json(
+                        { invitation: refreshed || { ...existingInvitation, response_details: updatedDetails } },
+                        { status: 200, headers: { 'Cache-Control': 'no-store' } }
+                    );
+                }
                 return NextResponse.json(
                     { invitation: existingInvitation },
                     { status: 200, headers: { 'Cache-Control': 'no-store' } }

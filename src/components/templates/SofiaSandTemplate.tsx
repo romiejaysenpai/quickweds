@@ -173,7 +173,7 @@ export default function SofiaSandTemplate({ wedding, gallery, isExpired }: Templ
             <p className={styles.footerNames}>{wedding.bride_name} &amp; {wedding.groom_name}</p><p>{date}{date && destination.label ? ' · ' : ''}{destination.label}</p>
             {hashtag && <button type="button" className={styles.hashtag} onClick={() => void copy(`#${hashtag}`)}>#{hashtag}</button>}
             <nav id="sofia-navigation" aria-label="Wedding pages"><a href="#home" aria-current={view === 'home' ? 'page' : undefined}>Invitation</a><a href="#page-story" aria-current={view === 'story' ? 'page' : undefined}>Our story</a><a href="#page-details" aria-current={view === 'details' ? 'page' : undefined}>Finer details</a>{!wedding.is_thank_you_mode && <a href="#rsvp">RSVP</a>}</nav>
-            <a className={styles.brand} href="https://www.quickweds.site" target="_blank" rel="noopener noreferrer">Made with QuickWeds</a>
+            {!wedding.hide_quickweds_branding && <a className={styles.brand} href="https://www.quickweds.site" target="_blank" rel="noopener noreferrer">Made with QuickWeds</a>}
         </footer>
         <p role="status" className={styles.copyStatus}>{copyStatus}</p>
     </div>;

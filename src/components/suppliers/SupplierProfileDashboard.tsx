@@ -262,8 +262,28 @@ export default function SupplierProfileDashboard() {
         }
     };
 
+    const extractQuickwedsStoragePath = (publicUrl: string): string | null => {
+        const marker = '/storage/v1/object/public/quickweds/';
+        const idx = publicUrl.indexOf(marker);
+        if (idx === -1) return null;
+        return decodeURIComponent(publicUrl.slice(idx + marker.length).split('?')[0] || '');
+    };
+
+    const removeStorageObjectByUrl = async (publicUrl: string) => {
+        const storagePath = extractQuickwedsStoragePath(publicUrl);
+        if (!storagePath || !user?.id || !storagePath.startsWith(`${user.id}/`)) return;
+        await supabase.storage.from('quickweds').remove([storagePath]).catch(() => {});
+    };
+
+    const removeBusinessLogo = () => {
+        const previous = form.cover_image_url;
+        setForm((current) => ({ ...current, cover_image_url: '' }));
+        if (previous) void removeStorageObjectByUrl(previous);
+    };
+
     const removeGalleryImage = (imageUrl: string) => {
         setGalleryImages(getGalleryImages().filter((url) => url !== imageUrl));
+        void removeStorageObjectByUrl(imageUrl);
     };
 
     const saveProfile = async (intent: 'draft' | 'submit') => {
@@ -318,7 +338,7 @@ export default function SupplierProfileDashboard() {
         if (response.ok && data.profile) {
             setReviewQueue((current) => current.map((item) => item.id === supplierId ? data.profile : item));
         } else {
-            alert(data.error || 'Unable to update supplier.');
+            setError(data.error || 'Unable to update supplier.');
         }
     };
 
@@ -456,12 +476,23 @@ export default function SupplierProfileDashboard() {
                                             </p>
                                         </div>
                                     </div>
-                                    <input
-                                        value={form.cover_image_url ? 'Business logo uploaded' : ''}
-                                        readOnly
-                                        className="supplier-input mt-4 text-text-secondary"
-                                        placeholder="No logo uploaded yet"
-                                    />
+                                    <div className="mt-4 flex items-center gap-2">
+                                        <input
+                                            value={form.cover_image_url ? 'Business logo uploaded' : ''}
+                                            readOnly
+                                            className="supplier-input text-text-secondary"
+                                            placeholder="No logo uploaded yet"
+                                        />
+                                        {form.cover_image_url && (
+                                            <button
+                                                type="button"
+                                                onClick={removeBusinessLogo}
+                                                className="shrink-0 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-xs font-bold text-red-700 transition hover:bg-red-100"
+                                            >
+                                                Remove
+                                            </button>
+                                        )}
+                                    </div>
                                 </div>
                             </Field>
                             <Field label="Gallery Photos">

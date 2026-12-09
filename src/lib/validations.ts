@@ -6,6 +6,8 @@ export const checkoutSchema = z.object({
     weddingId: z.string().min(1, 'Wedding ID is required').optional(),
     scope: z.enum(['account', 'wedding']).optional(),
     priceQuote: z.string().min(1).max(2048).optional(),
+    feature: z.string().max(100).optional(),
+    source: z.string().max(100).optional(),
     plan: z.enum(['account_pro', 'planner_pro', 'premium', 'elite']).default('planner_pro'),
 });
 

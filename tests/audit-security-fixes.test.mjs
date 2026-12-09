@@ -150,6 +150,7 @@ test('email-templates fixes modern-minimal header contrast, applies safeFont, an
   const { getThankYouNoteHtml, getCollaboratorInviteHtml } = load('src/lib/email-templates.ts', {
     '@/lib/thank-you-email': thankYouMock,
     './thank-you-email': thankYouMock,
+    './nurture-strategy': { NURTURE_COPY: {} },
   });
 
   const thankYouHtml = getThankYouNoteHtml({

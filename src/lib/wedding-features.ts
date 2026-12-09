@@ -602,14 +602,22 @@ export async function deleteTemplatePreset(presetId: string) {
     if (error) throw error;
 }
 
-export function buildPresetPayload(formData: BuilderPresetSource) {
+export function buildPresetPayload(formData: BuilderPresetSource & Record<string, any>) {
     return {
         template: formData.template,
+        templateStyle: formData.templateStyle,
         motifColor: formData.motifColor,
         fontStyle: formData.fontStyle,
         backgroundStyle: formData.backgroundStyle,
+        sectionTitleFontStyle: formData.sectionTitleFontStyle,
+        sectionTitleColorStyle: formData.sectionTitleColorStyle,
+        cardStyle: formData.cardStyle,
+        galleryLayout: formData.galleryLayout,
+        accentStyle: formData.accentStyle,
+        decorationSettings: formData.decorationSettings,
         dressCode: formData.dressCode,
         dressCodeColor: formData.dressCodeColor,
+        attireArtwork: formData.attireArtwork,
         quote: formData.quote,
         story: formData.story,
         programTimeline: formData.programTimeline,
@@ -620,6 +628,8 @@ export function buildPresetPayload(formData: BuilderPresetSource) {
         logoAnimation: formData.logoAnimation,
         registryLinks: formData.registryLinks,
         paymentLinks: formData.paymentLinks,
+        cashFunds: formData.cashFunds,
+        faqItems: formData.faqItems,
         isThankYouMode: formData.isThankYouMode,
         thankYouMessage: formData.thankYouMessage,
         photoAlbumLink: formData.photoAlbumLink,

@@ -27,7 +27,11 @@ export function verifyRsvpAccessToken(token: string, weddingId: string, rsvpId: 
     } catch { return false; }
 }
 export function getRsvpManageUrl(weddingId: string, rsvpId: string, token: string) {
-    const origin = process.env.NEXT_PUBLIC_APP_URL || `https://${process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'quickweds.site'}`;
+    const rawOrigin = process.env.NEXT_PUBLIC_APP_URL
+        || process.env.APP_URL
+        || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL.replace(/^https?:\/\//, '')}` : '')
+        || `https://${process.env.NEXT_PUBLIC_ROOT_DOMAIN || 'quickweds.site'}`;
+    const origin = /^https?:\/\//i.test(rawOrigin) ? rawOrigin : `https://${rawOrigin}`;
     const url = new URL('/rsvp/manage', origin);
     url.hash = new URLSearchParams({ weddingId, rsvpId, token }).toString();
     return url.toString();

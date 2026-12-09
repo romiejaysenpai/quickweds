@@ -322,6 +322,7 @@ test('stripe webhook releases claimed event ID on transient processing failure s
     };
 
     const webhookRoute = load('src/app/api/stripe/webhook/route.ts', {
+      '@/lib/monetization-server': { recordMonetizationEvent: async () => {} },
       'next/server': nextMock,
       stripe: {},
       '@/lib/stripe': {

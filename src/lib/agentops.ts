@@ -69,16 +69,27 @@ export async function getEligibleLifecycleTasks(
     const tasks: LifecycleTask[] = [];
     const adminDb = db as any;
 
-    // Fetch all auth users
-    const userResult = onlyUserId ? await adminDb.auth.admin.getUserById(onlyUserId) : await adminDb.auth.admin.listUsers({ page: 1, perPage: 1000 });
-    if (userResult.error) throw userResult.error;
-    const usersData = onlyUserId ? { users: userResult.data?.user ? [userResult.data.user] : [] } : userResult.data;
+    // Fetch all auth users (paginated so we never silently truncate beyond 1,000 users)
     const users: Array<{
         id: string;
         email?: string;
         created_at?: string;
         user_metadata?: Record<string, unknown>;
-    }> = usersData?.users || [];
+    }> = [];
+    if (onlyUserId) {
+        const userResult = await adminDb.auth.admin.getUserById(onlyUserId);
+        if (userResult.error) throw userResult.error;
+        if (userResult.data?.user) users.push(userResult.data.user);
+    } else {
+        const perPage = 1000;
+        for (let page = 1; page <= 50; page += 1) {
+            const pageResult = await adminDb.auth.admin.listUsers({ page, perPage });
+            if (pageResult.error) throw pageResult.error;
+            const batch = pageResult.data?.users || [];
+            users.push(...batch);
+            if (batch.length < perPage) break;
+        }
+    }
 
     if (users.length === 0) return [];
 

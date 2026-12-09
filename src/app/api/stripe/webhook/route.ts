@@ -1,3 +1,4 @@
+import { recordMonetizationEvent } from '@/lib/monetization-server';
 import Stripe from 'stripe';
 import { NextRequest, NextResponse } from 'next/server';
 import { getStripe } from '@/lib/stripe';
@@ -152,6 +153,7 @@ export async function POST(req: NextRequest) {
                 return NextResponse.json({ received: true });
             }
 
+            const recordPurchase = async () => { if (userId) await recordMonetizationEvent(supabase, { eventType: 'purchase_succeeded', userId, weddingId, scope, eventKey: `purchase:${session.id}`, campaignId: session.metadata?.campaignId, source: session.metadata?.source, feature: session.metadata?.feature, configVersion: Number(session.metadata?.configVersion || 0) }); };
             if (scope === 'account' && userId) {
                 const { data: existing, error: profileError } = await supabase
                     .from('user_app_profiles')
@@ -161,6 +163,7 @@ export async function POST(req: NextRequest) {
 
                 if (profileError) throw profileError;
                 if (existing?.stripe_checkout_session_id === session.id && existing?.payment_status === 'paid') {
+                    await recordPurchase();
                     return NextResponse.json({ received: true });
                 }
 
@@ -180,6 +183,7 @@ export async function POST(req: NextRequest) {
                     }, { onConflict: 'user_id' });
 
                 if (error) throw error;
+                await recordMonetizationEvent(supabase, { eventType: 'purchase_succeeded', userId, scope, eventKey: `purchase:${session.id}`, campaignId: session.metadata?.campaignId, source: session.metadata?.source, feature: session.metadata?.feature, configVersion: Number(session.metadata?.configVersion || 0) });
             } else if (weddingId) {
                 const { data: wedding, error: lookupError } = await supabase
                     .from('weddings')
@@ -193,6 +197,7 @@ export async function POST(req: NextRequest) {
                     return NextResponse.json({ received: true });
                 }
                 if (wedding.stripe_checkout_session_id === session.id && wedding.payment_status === 'paid') {
+                    await recordPurchase();
                     return NextResponse.json({ received: true });
                 }
 
@@ -210,6 +215,7 @@ export async function POST(req: NextRequest) {
                     .eq('id', weddingId);
 
                 if (error) throw error;
+                if (userId) await recordMonetizationEvent(supabase, { eventType: 'purchase_succeeded', userId, weddingId, scope, eventKey: `purchase:${session.id}`, campaignId: session.metadata?.campaignId, source: session.metadata?.source, feature: session.metadata?.feature, configVersion: Number(session.metadata?.configVersion || 0) });
             } else {
                 console.error('Paid Stripe checkout session missing both userId and weddingId metadata:', session.id);
             }

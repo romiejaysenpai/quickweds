@@ -12,7 +12,7 @@ import {
     type WeddingCollaborator,
 } from '@/lib/wedding-features';
 import UpgradeButton from '@/components/UpgradeButton';
-import { FREE_PLAN_LIMITS } from '@/lib/planner-limits';
+import { usePlanConfig } from '@/hooks/usePlanConfig';
 import { getCachedSession } from '@/lib/session-cache';
 
 interface CollaboratorsPanelProps {
@@ -40,6 +40,7 @@ export default function CollaboratorsPanel({
     canManage,
     hasPlannerPro = false,
 }: CollaboratorsPanelProps) {
+    const FREE_PLAN_LIMITS = usePlanConfig().free;
     const [loading, setLoading] = useState(true);
     const [collaborators, setCollaborators] = useState<WeddingCollaborator[]>([]);
     const [inviteEmail, setInviteEmail] = useState('');
@@ -65,11 +66,11 @@ export default function CollaboratorsPanel({
         setSubmitting(true);
         setNotice(null);
         try {
-            if (!hasPlannerPro && (inviteRole !== 'partner' || collaborators.length >= FREE_PLAN_LIMITS.collaborators)) {
+            const invitedAddress = inviteEmail.trim().toLowerCase();
+            const isExistingCollaborator = collaborators.some((c) => (c.email || '').toLowerCase() === invitedAddress);
+            if (!hasPlannerPro && (inviteRole !== 'partner' || (!isExistingCollaborator && collaborators.length >= FREE_PLAN_LIMITS.collaborators))) {
                 throw new Error('Free workspaces include 1 partner collaborator. Upgrade to Planner Pro for coordinators and more helpers.');
             }
-
-            const invitedAddress = inviteEmail.trim().toLowerCase();
             const { data } = await getCachedSession();
             const token = data.session?.access_token;
             if (!token) throw new Error('Please login again and retry.');

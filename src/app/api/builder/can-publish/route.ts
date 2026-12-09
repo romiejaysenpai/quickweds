@@ -1,3 +1,4 @@
+import { getMonetization, getWeddingPlanStatus } from '@/lib/monetization-server';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
@@ -6,7 +7,7 @@ import { hasAccountPro } from '@/lib/account';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { sanitizeWeddingId } from '@/lib/rate-limit';
 import { getWeddingAccess } from '@/lib/wedding-access';
-import { getProPublishTemplateLabel, isProPublishTemplate } from '@/lib/pro-templates';
+import { getProPublishTemplateLabel } from '@/lib/pro-templates';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,7 +22,8 @@ export async function POST(req: NextRequest) {
         const templateStyle = typeof body?.templateStyle === 'string' ? body.templateStyle.trim() : undefined;
         const editId = sanitizeWeddingId(typeof body?.editId === 'string' ? body.editId : '');
 
-        const collectionLabel = getProPublishTemplateLabel({ template, template_style: templateStyle });
+        const config = (await getMonetization()).config;
+        const collectionLabel = getProPublishTemplateLabel({ template, template_style: templateStyle }) || (!config.freeTemplateIds.includes(template) ? 'Premium' : null);
         if (!collectionLabel) {
             return NextResponse.json({ allowed: true, requiresPro: false });
         }
@@ -44,7 +46,7 @@ export async function POST(req: NextRequest) {
             throw profileError;
         }
 
-        if (hasAccountPro(profile)) {
+        if (!editId && hasAccountPro(profile)) {
             return NextResponse.json({ allowed: true, requiresPro: false, reason: 'account_pro' });
         }
 
@@ -62,11 +64,10 @@ export async function POST(req: NextRequest) {
                 return NextResponse.json({ allowed: true, requiresPro: false, reason: 'wedding_pro' });
             }
 
-            // Grandfather existing published weddings that already use a Canva-style or Cinematic template.
-            if (isProPublishTemplate({
-                template: access.wedding.template,
-                template_style: access.wedding.template_style,
-            })) {
+            const status = await getWeddingPlanStatus(db, editId);
+            if (status.hasPro) return NextResponse.json({ allowed: true, requiresPro: false, reason: 'owner_pro' });
+            const legacy = status.legacyTemplate;
+            if (legacy?.published && legacy.template === template && (legacy.template_style || 'default') === (templateStyle || 'default')) {
                 return NextResponse.json({ allowed: true, requiresPro: false, grandfathered: true, reason: 'grandfathered' });
             }
         }

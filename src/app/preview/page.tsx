@@ -202,7 +202,7 @@ export default function PreviewPage() {
                 )}
                 {wedding.background_music_enabled && wedding.background_music_url && !hasInlineMusicPlayer(wedding) && <BackgroundMusicPlayer template={template} audioUrl={wedding.background_music_url} title={wedding.background_music_title} motifColor={wedding.motif_color} />}
 
-                {wedding.accent_style && wedding.accent_style !== 'none' && (
+                {!getCanvaWeddingDesign(wedding) && !getCinematicInvitation(wedding) && wedding.accent_style && wedding.accent_style !== 'none' && (
                     <>
                         <DecorativeLayer type={wedding.accent_style} color={wedding.motif_color} position="top-right" className="fixed -right-10 top-8 h-32 w-32 opacity-15 sm:right-0 sm:top-12 sm:h-52 sm:w-52 sm:opacity-20 lg:h-64 lg:w-64" />
                         <DecorativeLayer type={wedding.accent_style} color={wedding.motif_color} position="bottom-left" className="fixed -bottom-8 -left-10 h-32 w-32 rotate-180 opacity-[0.12] sm:bottom-0 sm:left-0 sm:h-52 sm:w-52 sm:opacity-20 lg:h-64 lg:w-64" />

@@ -35,30 +35,37 @@ async function detachCustomDomainsFromVercel(domains: string[]) {
     );
 }
 
+async function removeStoragePrefixRecursive(db: any, bucket: string, rootPrefix: string, maxDepth = 4) {
+    const queue: Array<{ prefix: string; depth: number }> = [{ prefix: rootPrefix, depth: 0 }];
+    while (queue.length > 0) {
+        const current = queue.shift()!;
+        const { data: entries } = await db.storage.from(bucket).list(current.prefix, { limit: 1000 });
+        if (!Array.isArray(entries) || entries.length === 0) continue;
+
+        const filePaths: string[] = [];
+        for (const entry of entries) {
+            if (!entry?.name) continue;
+            const fullPath = `${current.prefix}/${entry.name}`;
+            if (entry.id) {
+                filePaths.push(fullPath);
+            } else if (current.depth < maxDepth) {
+                queue.push({ prefix: fullPath, depth: current.depth + 1 });
+            }
+        }
+        if (filePaths.length > 0) {
+            await db.storage.from(bucket).remove(filePaths).catch(() => {});
+        }
+    }
+}
+
 async function removeOwnedStorageObjects(db: any, userId: string, weddingIds: string[]) {
     try {
         const prefixes = [userId, ...weddingIds.map((id) => `weddings/${id}`)];
         for (const prefix of prefixes) {
-            const { data: entries } = await db.storage.from('quickweds').list(prefix, { limit: 1000 });
-            if (Array.isArray(entries) && entries.length > 0) {
-                const filePaths = entries
-                    .filter((entry: any) => entry?.name && entry?.id)
-                    .map((entry: any) => `${prefix}/${entry.name}`);
-                if (filePaths.length > 0) {
-                    await db.storage.from('quickweds').remove(filePaths).catch(() => {});
-                }
-            }
+            await removeStoragePrefixRecursive(db, 'quickweds', prefix);
         }
         for (const weddingId of weddingIds) {
-            const { data: guestEntries } = await db.storage.from('quickweds-guest-photos').list(`guest-uploads/${weddingId}`, { limit: 1000 });
-            if (Array.isArray(guestEntries) && guestEntries.length > 0) {
-                const filePaths = guestEntries
-                    .filter((entry: any) => entry?.name && entry?.id)
-                    .map((entry: any) => `guest-uploads/${weddingId}/${entry.name}`);
-                if (filePaths.length > 0) {
-                    await db.storage.from('quickweds-guest-photos').remove(filePaths).catch(() => {});
-                }
-            }
+            await removeStoragePrefixRecursive(db, 'quickweds-guest-photos', `guest-uploads/${weddingId}`);
         }
     } catch (storageErr) {
         console.warn('Account deletion skipped storage cleanup:', storageErr);

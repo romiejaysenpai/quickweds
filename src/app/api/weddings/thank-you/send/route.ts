@@ -1,3 +1,4 @@
+import { getFreePlanLimits } from '@/lib/monetization-server';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
@@ -5,7 +6,6 @@ export const maxDuration = 60;
 import { sendEmail } from '@/lib/email';
 import { getThankYouNoteHtml } from '@/lib/email-templates';
 import {
-    FREE_PLAN_LIMITS,
     getEmailLimitMessage,
     getUserTriggeredEmailUsage,
     logPlannerEmailEvent,
@@ -46,6 +46,7 @@ export async function POST(req: NextRequest) {
         const context = await getThankYouAccessContext(req, weddingId);
         if ('response' in context) return context.response;
         const { db, wedding, user, hasPlannerPro } = context;
+        const FREE_PLAN_LIMITS = await getFreePlanLimits();
 
         const [recipients, sentLogs, emailsUsed] = await Promise.all([
             getConfirmedThankYouRecipients(db, weddingId),
@@ -66,7 +67,7 @@ export async function POST(req: NextRequest) {
 
         if (!hasPlannerPro && emailsUsed + targets.length > FREE_PLAN_LIMITS.userTriggeredEmails) {
             return NextResponse.json({
-                error: getEmailLimitMessage(targets.length, emailsUsed),
+                error: getEmailLimitMessage(targets.length, emailsUsed, FREE_PLAN_LIMITS.userTriggeredEmails),
                 code: 'email_limit_reached',
                 used: emailsUsed,
                 limit: FREE_PLAN_LIMITS.userTriggeredEmails,

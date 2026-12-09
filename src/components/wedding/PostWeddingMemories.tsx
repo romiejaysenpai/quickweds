@@ -418,15 +418,17 @@ export default function PostWeddingMemories({ wedding }: PostWeddingMemoriesProp
                             <div data-wedding-card="true" className={`text-center py-12 px-6 rounded-3xl border border-dashed border-current/20 ${visual.cardClass}`}>
                                 <Camera className="w-10 h-10 text-primary mx-auto mb-3 opacity-60" aria-hidden="true" />
                                 <p className={`font-serif text-lg ${visual.bodyClass}`}>
-                                    Guest disposable photos are currently being developed!
+                                    {(wedding as unknown as { disposable_camera_enabled?: boolean }).disposable_camera_enabled
+                                        ? 'Guest disposable photos are currently being developed!'
+                                        : 'Guest wedding photos are coming soon!'}
                                 </p>
                                 <p className={`mt-1 text-xs ${visual.bodyClass} opacity-75 max-w-md mx-auto`}>
-                                    Guests who took pictures can submit their rolls directly to the celebration gallery.
+                                    Guests who took pictures can upload their favorite moments directly to the celebration gallery.
                                 </p>
                                 <div className="mt-5">
                                     <Link
                                         data-wedding-control="primary"
-                                        href={`/w/${wedding.id}/photos`}
+                                        href={`/w/${encodeURIComponent(wedding.public_slug || wedding.id)}/photos`}
                                         className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-primary/90"
                                     >
                                         <Camera className="w-4 h-4" aria-hidden="true" />

@@ -70,7 +70,9 @@ async function uploadToCloudinary(file: File): Promise<{ url: string | null; err
         }
 
         const cloudinaryUrl = process.env.CLOUDINARY_URL;
-        if (!cloudinaryUrl) return { url: null };
+        if (!cloudinaryUrl) {
+            return { url: null, error: 'Screenshot uploads are temporarily unavailable. Please submit without a screenshot or try again later.' };
+        }
 
         const arrayBuffer = await file.arrayBuffer();
         const buffer = Buffer.from(arrayBuffer);
@@ -93,7 +95,7 @@ async function uploadToCloudinary(file: File): Promise<{ url: string | null; err
                 (error, result) => {
                     if (error) {
                         console.error('Cloudinary upload error:', error);
-                        resolve({ url: null });
+                        resolve({ url: null, error: 'Unable to upload screenshot right now. Please try again or submit without an image.' });
                     } else {
                         resolve({ url: result?.secure_url || null });
                     }

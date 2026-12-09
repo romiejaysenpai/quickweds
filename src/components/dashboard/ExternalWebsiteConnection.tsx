@@ -793,7 +793,7 @@ export default function ExternalWebsiteConnection({ weddingId }: { weddingId: st
                             {/* Share & Setup Guide Card */}
                             <div className="min-w-0 rounded-[2rem] border border-border bg-white p-5 shadow-lg shadow-primary/5 sm:p-7">
                                 <h2 className="font-serif text-2xl font-bold text-foreground">
-                                    Connect your Canva RSVP button
+                                    Connect your {platformTab === 'ghl' ? 'GoHighLevel' : platformTab === 'other' ? 'website' : 'Canva'} RSVP button
                                 </h2>
 
                                 {rsvpUrl ? (

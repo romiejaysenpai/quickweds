@@ -27,6 +27,8 @@ type WeddingSummary = {
     public_slug?: string | null;
     custom_domain?: string | null;
     public_seat_finder_token?: string | null;
+    seat_finder_enabled?: boolean | null;
+    photo_upload_enabled?: boolean | null;
 };
 
 const QR_TYPES: QrType[] = [
@@ -108,6 +110,18 @@ export default function QrKitPage() {
         if (!wedding || typeof window === 'undefined') return [];
         if (wedding.planner_only) {
             const cards = [{ ...QR_TYPES[2], url: `${window.location.origin}/dashboard/${weddingId}/check-in` }];
+            if (wedding.public_seat_finder_token && wedding.seat_finder_enabled !== false) {
+                cards.unshift({
+                    ...QR_TYPES[3],
+                    url: `${window.location.origin}/w/${encodeURIComponent(weddingId)}/seat-finder?token=${encodeURIComponent(wedding.public_seat_finder_token)}`,
+                });
+            }
+            if (wedding.photo_upload_enabled) {
+                cards.unshift({
+                    ...QR_TYPES[4],
+                    url: `${window.location.origin}/w/${encodeURIComponent(weddingId)}/photos`,
+                });
+            }
             const rsvp = getWeddingGuestUrl(window.location.origin, wedding);
             if (rsvp) cards.unshift({ ...QR_TYPES[1], url: rsvp });
             const external = wedding.external_website_url ? normalizeExternalWebsiteUrl(wedding.external_website_url) : null;

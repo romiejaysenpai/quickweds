@@ -7,7 +7,7 @@ import { Activity, BarChart3, Mail, Loader2, QrCode, Share2, TrendingUp, Users }
 import { BarChart, Bar, XAxis, Tooltip, Cell } from 'recharts';
 import { getWeddingAnalyticsSummary } from '@/lib/wedding-features';
 import UpgradeButton from '@/components/UpgradeButton';
-import { FREE_PLAN_LIMITS } from '@/lib/planner-limits';
+import { usePlanConfig } from '@/hooks/usePlanConfig';
 import { getCachedSession } from '@/lib/session-cache';
 
 interface AnalyticsPanelProps {
@@ -51,6 +51,7 @@ function MeasuredChartFrame({ children }: { children: (size: ChartSize) => React
 }
 
 export default function AnalyticsPanel({ weddingId, rsvpCount, pendingGuestCount, hasPlannerPro = false, guestEmailsUsed = 0 }: AnalyticsPanelProps) {
+    const FREE_PLAN_LIMITS = usePlanConfig().free;
     const [loading, setLoading] = useState(true);
     const [sendingReminder, setSendingReminder] = useState(false);
     const [summary, setSummary] = useState({

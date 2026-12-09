@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import MonetizationSettings from '@/components/admin/MonetizationSettings';
 import { AlertTriangle, Lock, Power, ShieldCheck, Zap } from 'lucide-react';
 
 export default function AdminSettingsPage() {
@@ -23,7 +24,9 @@ export default function AdminSettingsPage() {
                     </Link>
                 </div>
 
-                <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
+                <MonetizationSettings />
+
+                <div className="mt-6 mb-6 rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
                     <div className="flex items-start gap-3">
                         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
                         <div className="space-y-1 text-sm text-amber-950">

@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-04",
+  "branch": "feat/cinematic-seasonal-worlds",
+  "scope": "Resume the full QuickWeds user and QA audit, preserving the existing dirty worktree.",
+  "verdict": "Local automated checks pass after fixes. Production integrations and manual visual inspection of every section are not fully verified.",
+  "deployment": "Not deployed. Production data, schema, RLS and environment variables were not changed.",
+  "coverage": {
+    "templateStyleCombinations": 242,
+    "families": { "native": 60, "canva": 60, "cinematic": 60, "reference": 62 },
+    "rsvpChecks": "All 242 combinations exercised at 390px and 1440px, including compact announcement behavior, reply failure recovery and confirmation.",
+    "browserCasesWithPassingEvidenceAfterTargetedRechecks": 899,
+    "browserCountExplanation": "753 broad template cases + 58 landing/auth/onboarding/builder/planner cases + 62 feature cases + 26 new saved-content visibility cases. Counts are distinct test cases across selected suites, not a single clean 899-test invocation. Initial failures were diagnosed and the affected cases rerun successfully.",
+    "unitTests": 157,
+    "manualBrowser": [
+      "Landing page and login layout at desktop and phone widths",
+      "Reproduced mobile Pricing jump from 88px to about 970px; verified all four navigation targets remain about 88px after repair",
+      "Inspected Burgundy envelope and invitation, verified dates/time have opaque ink and no horizontal overflow",
+      "Inspected source artwork and imported layout differences through independent template QA"
+    ],
+    "features": [
+      "Password and OAuth callback routing with mocked authenticated users",
+      "New user onboarding, returning couples, suppliers and legacy wedding owners",
+      "Protected builder, draft File recovery, style selection, save/reload and preview",
+      "Planner overview and layouts from 320px to 1440px; budget/checklist/seating calculations and private/public boundaries",
+      "Independent ceremony and reception content, attire customization and entrance behavior",
+      "Guest photo capture/upload UI, gallery keyboard navigation, external websites, standalone RSVP, QR links and expired/private RSVP states",
+      "Actual public page rendering, cache invalidation and builder edit/clear/reload with isolated synthetic persistence for Emerald Lace, Bordeaux Jewel, Sofia Sand and Azzurra"
+    ]
+  },
+  "fixedFindings": [
+    {
+      "id": "canva-transparent-dynamic-text",
+      "severity": "high",
+      "problem": "Saved text was bound in the DOM but painted transparently in 12 stationery Save-the-Date designs and Mocha Mousse.",
+      "fix": "Retained visible source glyph fills during import, repaired both device layouts, and removed duplicate Mocha effect passes while retaining one visible date/time/venue slot.",
+      "files": ["scripts/import-pixaro-canva.mjs", "public/templates/canva-pages/*/layout.json", "tests/canva-text-visibility.test.mjs", "tests/canva-saved-content-visibility.spec.ts"],
+      "verification": "PASS: importer/asset unit checks, new mobile/desktop saved-content browser checks, independent ordered layout diff review."
+    },
+    {
+      "id": "canva-closing-contact-photo-and-monogram",
+      "severity": "high",
+      "problem": "Eleven closing contact slots displayed couple names; all twelve closing photographs retained source wedding imagery; Rose and Sage kept a sample monogram.",
+      "fix": "Mapped contact slots before sample-name matching, bound all closing photographs to the saved couple photo, normalized upload orientation within existing frames, and bound Rose and Sage's visible monogram to saved initials.",
+      "verification": "PASS: 24 device-specific contact and upright photo slots checked; new browser tests prove custom photo selection and thank-you photo hiding."
+    },
+    {
+      "id": "canva-default-accent-case",
+      "severity": "medium",
+      "problem": "Uppercase catalog colors were mistaken for custom motifs and overwrote original artwork text colors.",
+      "fix": "Compare both accent values in lowercase in text and region rendering.",
+      "files": ["src/components/templates/CanvaWeddingTemplate.tsx"],
+      "verification": "PASS: Burgundy source ink assertion at mobile and desktop."
+    },
+    {
+      "id": "landing-mobile-anchor-layout-shift",
+      "severity": "medium",
+      "problem": "Deferred content expanded after a mobile menu jump and displaced the destination below the viewport.",
+      "fix": "Materialize landing sections before measuring the anchor destination.",
+      "files": ["src/app/HomeClient.tsx"],
+      "verification": "PASS: desktop/mobile navigation tests and observed browser target positions."
+    },
+    {
+      "id": "unverified-email-wedding-access",
+      "severity": "high",
+      "problem": "The shared helper granted admin/collaborator email-based access without requiring verified email ownership; independent planner reads and shared-wedding listing had the same collaborator boundary gap.",
+      "fix": "Require email_confirmed_at before email-based authorization or shared lookup, preserving owner-by-ID access and deleted-wedding guards.",
+      "files": ["src/lib/wedding-access.ts", "src/app/api/planner/load/route.ts", "src/app/api/collaborators/shared/route.ts", "tests/security-public-boundaries.test.mjs"],
+      "verification": "PASS: verified/unverified admin, owner, collaborator and outsider matrix; unverified private-read rejection; full unit suite and independent caller-shape review. Production exploitability was not tested."
+    },
+    {
+      "id": "auth-input-label-associations",
+      "severity": "medium",
+      "problem": "Visible login and password-reset labels were not associated with their input fields.",
+      "fix": "Added input IDs and htmlFor associations.",
+      "files": ["src/app/login/page.tsx", "src/app/forgot-password/page.tsx", "tests/auth.spec.ts"],
+      "verification": "PASS: accessible field lookup assertions."
+    }
+  ],
+  "testCorrections": [
+    "Cinematic catalog assertions now use the complete registry and verify exact preview links instead of the outdated 48-design count.",
+    "External website gateway test uses accessible textbox locators, avoiding hidden preserved route fields.",
+    "Onboarding mock persists the selected account type so dashboard navigation does not immediately redirect back to account selection."
+  ],
+  "verification": [
+    { "check": "npm run test:unit", "status": "PASS", "result": "157 passed, zero failures/skips", "log": "/tmp/quickweds-audit-unit-final.log" },
+    { "check": "npm run lint", "status": "PASS", "result": "Zero errors; 763 existing warnings, unchanged from baseline", "log": "/tmp/quickweds-audit-lint-final.log" },
+    { "check": "npm run build", "status": "PASS", "result": "Production compilation, TypeScript, page generation and standalone preparation completed", "log": "/tmp/quickweds-audit-build-final.log" },
+    { "check": "Broad template Playwright suites", "status": "PASS_AFTER_TARGETED_RECHECK", "result": "752 passed initially; outdated catalog case repaired and passed separately", "logs": ["/tmp/quickweds-audit-templates.log", "/tmp/quickweds-audit-catalog-final.log"] },
+    { "check": "Landing/auth/onboarding/builder/planner Playwright suites", "status": "PASS_AFTER_TARGETED_RECHECK", "result": "58 cases have passing evidence; mobile anchors and onboarding mock repaired and affected suites rerun", "logs": ["/tmp/quickweds-audit-flows-final.log", "/tmp/quickweds-audit-flow-regressions-final.log"] },
+    { "check": "Additional feature suites", "status": "PASS_AFTER_TARGETED_RECHECK", "result": "57 initially passed; gateway locator repaired and passed; four isolated persistence cases later executed successfully", "logs": ["/tmp/quickweds-audit-features.log", "/tmp/quickweds-audit-flow-regressions-final.log", "/tmp/quickweds-audit-public-persistence-final.log"] },
+    { "check": "New saved-content visibility browser suite", "status": "PASS", "result": "26 passed", "log": "/tmp/quickweds-audit-visible-final.log" },
+    { "check": "Final public-page builder persistence on production build", "status": "PASS", "result": "Four isolated synthetic cases passed; external service access blocked by test preload", "log": "/tmp/quickweds-audit-public-persistence-final.log" },
+    { "check": "git diff --check and independent reviews", "status": "PASS", "result": "Scoped layout comparison, preserved artwork metadata, authorization caller review and whitespace checks accepted" }
+  ],
+  "databaseImpact": "None. No migration, schema, RLS or production data change.",
+  "remainingFollowUp": [
+    { "severity": "medium", "area": "Planner coordinator UX", "finding": "Planner overview offers gift/payment mutation controls to coordinators while the API rejects these writes. Authorization remains enforced; UI permissions should be aligned in a separate scoped change." },
+    { "status": "NOT_RUN", "area": "Live production integrations", "finding": "Real account signup/confirmation/reset delivery, Google/Apple OAuth provider redirects, live Supabase RLS deployment, Google Calendar sync, Stripe payments/webhooks and transactional email delivery were not exercised against production." },
+    { "status": "NOT_RUN", "area": "Exhaustive visual sign-off", "finding": "Automated render, overflow, data-binding and interaction coverage spans the catalog; every section of every design has not received a human-style screenshot review at every breakpoint." }
+  ]
+}

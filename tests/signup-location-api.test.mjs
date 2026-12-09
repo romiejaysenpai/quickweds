@@ -46,6 +46,7 @@ function profileHarness({ user = { id: 'own-user' }, existing = {}, upsertError 
     '@/lib/supabase-admin': { getSupabaseAdminClient: () => { databaseCalls++; return db; } },
     '@/lib/account': { isAccountType: value => value === 'couple' || value === 'supplier' },
     '@/lib/planner-limits': {},
+    '@/lib/monetization-server': { getFreePlanLimits: async () => ({userTriggeredEmails:50}) },
     '@/lib/countries': countries,
     '@/lib/onboarding': { isOnboardingGoal: value => ['site', 'external', 'guests', 'planner'].includes(value) },
   });

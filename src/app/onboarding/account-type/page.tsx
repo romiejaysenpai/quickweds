@@ -235,6 +235,7 @@ function AccountTypeOnboardingContent() {
             if (!token) throw new Error('Please sign in again to save your setup.');
             await updateClientAccountProfile(token, {
                 onboarding_goal: selectedGoal,
+                onboarding_completed: true,
                 ...(countryChanged ? { residence_country_code: residenceCountryCode || null } : {}),
             });
             setCountryChanged(false);

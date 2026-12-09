@@ -181,7 +181,7 @@ export default function StandaloneRsvp({ weddingId }: { weddingId: string }) {
                                                     <CalendarDays className="h-3.5 w-3.5 shrink-0 text-primary sm:h-4 sm:w-4" />
                                                     <span className="break-words">
                                                         {dayLabel(wedding.wedding_date)}
-                                                        {wedding.wedding_time ? ` · ${wedding.wedding_time.slice(0, 5)}` : ''}
+                                                        {wedding.wedding_time ? ` · ${/^\d{2}:\d{2}(:\d{2})?$/.test(wedding.wedding_time.trim()) ? wedding.wedding_time.trim().slice(0, 5) : wedding.wedding_time.trim()}` : ''}
                                                     </span>
                                                 </p>
                                             )}

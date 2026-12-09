@@ -8,6 +8,7 @@ import { redisDel, redisJsonGet, redisJsonSet } from '@/lib/redis';
 
 export const PUBLIC_WEDDING_FIELDS = [
     'id',
+    'hide_quickweds_branding',
     'public_slug',
     'bride_name',
     'groom_name',

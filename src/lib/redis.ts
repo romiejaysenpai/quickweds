@@ -7,8 +7,8 @@ let cachedRedis: Redis | null | undefined;
 export function getRedisClient() {
     if (cachedRedis !== undefined) return cachedRedis;
 
-    const url = process.env.UPSTASH_REDIS_REST_URL;
-    const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+    const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+    const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 
     if (!url || !token) {
         if (process.env.NODE_ENV === 'production') {
@@ -18,12 +18,19 @@ export function getRedisClient() {
         return cachedRedis;
     }
 
-    cachedRedis = Redis.fromEnv();
+    cachedRedis = new Redis({ url, token });
     return cachedRedis;
 }
 
 export function isRedisConfigured() {
-    return Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
+    return Boolean(
+        (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN)
+        || (process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN)
+    );
+}
+
+export function customDomainCacheKey(hostname: string) {
+    return `quickweds:domain:${hostname.trim().toLowerCase()}`;
 }
 
 export function logRedisFailure(action: string, error: unknown) {
@@ -65,6 +72,34 @@ export async function redisDel(...keys: string[]) {
         return true;
     } catch (error) {
         logRedisFailure(`del ${keys.join(',')}`, error);
+        return false;
+    }
+}
+
+export async function redisDelByPrefix(prefix: string, maxKeys = 200) {
+    const redis = getRedisClient();
+    if (!redis || !prefix) return false;
+
+    try {
+        let cursor = 0;
+        const keysToDelete: string[] = [];
+        for (let step = 0; step < 10; step += 1) {
+            const [nextCursor, keys] = await redis.scan(cursor, { match: `${prefix}*`, count: 50 });
+            if (Array.isArray(keys) && keys.length > 0) {
+                keysToDelete.push(...keys);
+            }
+            const parsedCursor = Number(nextCursor);
+            if (!Number.isFinite(parsedCursor) || parsedCursor === 0 || keysToDelete.length >= maxKeys) {
+                break;
+            }
+            cursor = parsedCursor;
+        }
+        if (keysToDelete.length > 0) {
+            await redis.del(...keysToDelete.slice(0, maxKeys));
+        }
+        return true;
+    } catch (error) {
+        logRedisFailure(`del prefix ${prefix}`, error);
         return false;
     }
 }

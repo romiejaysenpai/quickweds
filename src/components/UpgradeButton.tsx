@@ -7,6 +7,7 @@ import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
 import { getCachedSession } from '@/lib/session-cache';
 import { useProPricing } from '@/context/ProPricingContext';
+import { trackUpgrade } from '@/lib/monetization-client';
 import { isIosAppShell } from '@/lib/capacitor';
 
 interface UpgradeButtonProps {
@@ -17,12 +18,15 @@ interface UpgradeButtonProps {
     className?: string;
     label?: string;
     showPricingError?: boolean;
+    feature?: string;
+    source?: string;
 }
 
-export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planner_pro', scope = 'wedding', variant = 'primary', className = '', label, showPricingError = true }: UpgradeButtonProps) {
+export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planner_pro', scope = 'wedding', variant = 'primary', className = '', label, showPricingError = true, feature = 'pro', source = 'upgrade-button' }: UpgradeButtonProps) {
     const pricing = useProPricing();
     const { user, isAdmin } = useAuth();
     const [loading, setLoading] = useState(false);
+    const [checkoutError, setCheckoutError] = useState<string | null>(null);
     const [hideForIosApp, setHideForIosApp] = useState(false);
     const [weddingId, setWeddingId] = useState<string | null>(propWeddingId || null);
     const [fetchingWedding, setFetchingWedding] = useState(scope === 'wedding' && !propWeddingId && Boolean(user));
@@ -85,6 +89,7 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
     const handleUpgrade = async () => {
         if ((scope === 'wedding' && !weddingId) || loading) return;
 
+        void trackUpgrade('upgrade_cta_clicked', { weddingId: weddingId || undefined, feature, source, scope });
         setLoading(true);
         try {
             const { data: sessionData } = await getCachedSession();
@@ -96,6 +101,8 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
                 return;
             }
             const priceQuote = await pricing.checkoutQuote();
+            const params = new URLSearchParams(window.location.search);
+            const checkoutSource = params.get('utm_source') === 'nurture' ? `nurture:${params.get('stage') || 'planning'}` : source;
             const response = await fetch('/api/stripe/checkout', {
                 method: 'POST',
                 headers: {
@@ -103,7 +110,7 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
                     ...(isIosAppShell() ? { 'X-QuickWeds-Client': 'ios-capacitor' } : {}),
                     Authorization: `Bearer ${sessionData.session.access_token}`,
                 },
-                body: JSON.stringify({ weddingId: scope === 'wedding' ? weddingId : undefined, plan, scope, priceQuote }),
+                body: JSON.stringify({ weddingId: scope === 'wedding' ? weddingId : undefined, plan, scope, priceQuote, feature, source: checkoutSource }),
             });
             const data = await response.json().catch(() => ({}));
 
@@ -111,10 +118,11 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
                 throw new Error(data.error || 'Unable to start checkout.');
             }
 
+            setCheckoutError(null);
             window.location.href = data.url;
         } catch (error) {
             const message = error instanceof Error ? error.message : 'Unable to start checkout.';
-            alert(message);
+            setCheckoutError(message);
             setLoading(false);
         }
     };
@@ -164,6 +172,7 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
             </>
         )}
         </button>
+        {checkoutError && <span role="alert" className="text-xs leading-5 text-red-700">{checkoutError}</span>}
         {showPricingError && pricing.error && <span role="alert" className="text-xs leading-5 text-red-700">
             {pricing.error}{' '}
             <button type="button" className="min-h-11 underline" disabled={pricing.loading} onClick={() => void pricing.load(pricing.quote?.currency)}>Retry price</button>

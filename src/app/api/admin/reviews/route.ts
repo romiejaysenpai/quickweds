@@ -14,7 +14,8 @@ const updateReviewSchema = z.object({
     id: z.string().min(1).max(128),
     status: z.enum(['approved', 'pending', 'rejected']).optional(),
     is_featured: z.boolean().optional(),
-}).refine((data) => data.status !== undefined || data.is_featured !== undefined, {
+    verified_couple: z.boolean().optional(),
+}).refine((data) => data.status !== undefined || data.is_featured !== undefined || data.verified_couple !== undefined, {
     message: 'At least one update field is required.',
 });
 
@@ -97,6 +98,7 @@ export async function PATCH(req: NextRequest) {
         };
         if (parsed.data.status !== undefined) updatePayload.status = parsed.data.status;
         if (parsed.data.is_featured !== undefined) updatePayload.is_featured = parsed.data.is_featured;
+        if (parsed.data.verified_couple !== undefined) updatePayload.verified_couple = parsed.data.verified_couple;
 
         const db = getSupabaseAdminClient() as any;
         const { error } = await db

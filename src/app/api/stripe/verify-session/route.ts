@@ -1,3 +1,4 @@
+import { recordMonetizationEvent } from '@/lib/monetization-server';
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { getStripe } from '@/lib/stripe';
@@ -72,7 +73,8 @@ export async function POST(req: NextRequest) {
                 if (error) throw error;
             }
 
-            return NextResponse.json({ verified: true, scope: 'account' });
+            await recordMonetizationEvent(supabase, { eventType: 'purchase_succeeded', userId: user.id, weddingId: undefined, scope: 'account', eventKey: `purchase:${session.id}`, campaignId: session.metadata?.campaignId, source: session.metadata?.source, feature: session.metadata?.feature, configVersion: Number(session.metadata?.configVersion || 0) });
+        return NextResponse.json({ verified: true, scope: 'account' });
         }
 
         if (!metadataWeddingId) {
@@ -106,6 +108,7 @@ export async function POST(req: NextRequest) {
             if (error) throw error;
         }
 
+        await recordMonetizationEvent(supabase, { eventType: 'purchase_succeeded', userId: user.id, weddingId: metadataWeddingId, scope: 'wedding', eventKey: `purchase:${session.id}`, campaignId: session.metadata?.campaignId, source: session.metadata?.source, feature: session.metadata?.feature, configVersion: Number(session.metadata?.configVersion || 0) });
         return NextResponse.json({ verified: true, scope: 'wedding', weddingId: metadataWeddingId });
     } catch (error) {
         console.error('Stripe verify-session error:', error);
