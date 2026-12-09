@@ -1,4 +1,5 @@
 export interface Wedding {
+    hide_quickweds_branding?: boolean;
     id: string;
     public_slug?: string;
     planner_only?: boolean;

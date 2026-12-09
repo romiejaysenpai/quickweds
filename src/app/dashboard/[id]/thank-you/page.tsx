@@ -134,7 +134,7 @@ export default function ThankYouBuilderPage() {
                 setData(nextData);
                 setSubject(buildThankYouSubject(nextData.wedding?.bride_name, nextData.wedding?.groom_name));
                 setCoupleSignature(signature);
-                setMessage(THANK_YOU_DEFAULT_MESSAGE.replace('[Couple Names]', signature));
+                setMessage(THANK_YOU_DEFAULT_MESSAGE);
                 setTestEmail(sessionData.session?.user?.email || '');
             } catch (err) {
                 if (!cancelled) setError(err instanceof Error ? err.message : 'Unable to load thank-you builder.');
@@ -436,7 +436,11 @@ export default function ThankYouBuilderPage() {
                                     </button>
                                     <button
                                         type="button"
-                                        onClick={() => void postAction('send')}
+                                        onClick={() => {
+                                            if (window.confirm(`Send this thank-you email to ${data.unsentRecipients.length} unsent attending guest${data.unsentRecipients.length === 1 ? '' : 's'}?`)) {
+                                                void postAction('send');
+                                            }
+                                        }}
                                         disabled={Boolean(submitting) || !data.logSchemaAvailable || data.unsentRecipients.length === 0}
                                         className="inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-black text-white shadow-lg shadow-primary/20 transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50 sm:px-5"
                                     >

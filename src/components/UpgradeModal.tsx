@@ -3,7 +3,9 @@
 import { useProPricing } from '@/context/ProPricingContext';
 import ProCurrencySelector from '@/components/ProCurrencySelector';
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { trackUpgrade } from '@/lib/monetization-client';
+import { formatProPrice } from '@/lib/pro-pricing';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { X, Sparkles, CheckCircle2, Crown } from 'lucide-react';
 import UpgradeButton from '@/components/UpgradeButton';
 import { isIosAppShell } from '@/lib/capacitor';
@@ -18,6 +20,7 @@ export interface UpgradeModalProps {
     title?: string;
     description?: string;
     featureHighlight?: string;
+    feature?: string;
     features?: string[];
     secondaryAction?: {
         label: string;
@@ -37,7 +40,7 @@ const DEFAULT_PLANNER_FEATURES = [
 const DEFAULT_ACCOUNT_FEATURES = [
     'Create more than 3 active wedding websites',
     'Full Planner Pro access across all owned weddings',
-    'Unlimited guest emails, seating charts, and exports for every wedding',
+    'Guest emails, expanded seating capacity, and exports for every wedding',
 ];
 
 export default function UpgradeModal({
@@ -48,10 +51,21 @@ export default function UpgradeModal({
     title,
     description,
     featureHighlight,
+    feature = 'pro',
     features,
     secondaryAction,
 }: UpgradeModalProps) {
-    const { price } = useProPricing();
+    const { price, quote } = useProPricing();
+    const [preview, setPreview] = useState(false);
+    const impressed = useRef(false);
+    const dialog = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (!isOpen) { impressed.current = false; return; }
+        if (!impressed.current) { impressed.current = true; void trackUpgrade('upgrade_impression', { weddingId, feature, source: 'upgrade-modal', scope }); }
+        const previous = document.activeElement as HTMLElement | null;
+        dialog.current?.querySelector<HTMLButtonElement>('button')?.focus();
+        return () => previous?.focus();
+    }, [isOpen, weddingId, feature, scope]);
     const iosAppShell = useSyncExternalStore(subscribeNoop, isIosAppShell, () => false);
 
     useEffect(() => {
@@ -87,6 +101,8 @@ export default function UpgradeModal({
     return (
         <div
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-foreground/60 backdrop-blur-sm animate-in fade-in duration-200"
+            ref={dialog}
+            onKeyDown={event => { if (event.key !== 'Tab') return; const items = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],select') || []); const first = items[0]; const last = items[items.length - 1]; if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); } }}
             role="dialog"
             aria-modal="true"
             aria-labelledby="upgrade-modal-title"
@@ -159,17 +175,25 @@ export default function UpgradeModal({
                     </div>
                 )}
 
+                {quote?.campaignId && <p className="mb-4 text-sm text-primary"><span className="mr-2 text-text-secondary line-through">{formatProPrice(quote.currency, quote.regularAmountMinor || quote.amountMinor)}</span>{quote.campaignLabel}: {price}. {quote.endsAt ? `Ends ${new Date(quote.endsAt).toLocaleDateString()}.` : ''}</p>}
+                {preview && <div className="mb-4 rounded-2xl border border-primary/20 bg-neutral/40 p-4 text-left" aria-label="Pro feature sample">
+                    <p className="text-xs font-bold uppercase tracking-widest text-primary">Sample preview · no live changes</p>
+                    {feature === 'branding' ? <div className="mt-3 grid grid-cols-2 gap-3 text-center text-xs"><div className="rounded-xl bg-white p-4"><p className="font-serif text-lg">Alex & Sam</p><p className="mt-4 text-text-secondary">Made with QuickWeds</p><p className="mt-2 font-bold">Free footer</p></div><div className="rounded-xl bg-white p-4"><p className="font-serif text-lg">Alex & Sam</p><p className="mt-4">With all our love</p><p className="mt-2 font-bold">Pro · your wedding signature</p></div></div> : feature === 'photos' ? <div className="mt-3 rounded-xl bg-white p-4"><p className="font-serif text-lg">Our wedding memories</p><div className="my-3 grid grid-cols-3 gap-2">{['The first dance','A table of friends','One more happy moment'].map(label => <div key={label} className="flex aspect-square items-center justify-center rounded-lg bg-primary/10 p-2 text-center text-xs">{label}</div>)}</div><p className="text-xs">Sample photo roll · expanded capacity, reveal dates and approval tools.</p></div> : <><p className="mt-2 text-sm font-semibold">A calmer wedding day, all in one place</p><div className="mt-3 grid grid-cols-2 gap-2 text-xs"><div className="rounded-xl bg-white p-3">Garden Table<br /><strong>8 guests seated</strong></div><div className="rounded-xl bg-white p-3">Guest pass<br /><strong>Ready for check-in</strong></div><div className="rounded-xl bg-white p-3">RSVP follow-up<br /><strong>Review before sending</strong></div><div className="rounded-xl bg-white p-3">Photo collection<br /><strong>More shared memories</strong></div></div></> }
+                </div>}
                 <div className="space-y-2">
                     {!iosAppShell && (
                         <UpgradeButton
                             weddingId={weddingId}
+                            feature={feature}
+                            source="upgrade-modal"
                             scope={scope}
                             plan={isAccount ? 'account_pro' : 'planner_pro'}
                             className="w-full justify-center py-3.5 text-sm sm:text-base shadow-xl"
                             label={isAccount ? `Unlock Account Pro for ${price}` : `Unlock Planner Pro for ${price}`}
-                            showPricingError={false}
+                            showPricingError={true}
                         />
                     )}
+                    <button type="button" onClick={() => { setPreview(value => !value); void trackUpgrade('premium_preview', { weddingId, feature, scope, source: 'upgrade-modal' }); }} className="min-h-11 w-full rounded-xl border border-primary/20 py-3 text-sm font-bold text-primary">{preview ? 'Close sample preview' : 'Preview Pro before upgrading'}</button>
                     {secondaryAction && (
                         <button
                             type="button"

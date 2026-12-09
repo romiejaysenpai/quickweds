@@ -13,11 +13,13 @@ import ConfettiCelebration from '@/components/ConfettiCelebration';
 import CopyButton from '@/components/CopyButton';
 import UpgradeButton from '@/components/UpgradeButton';
 import UpgradeModal from '@/components/UpgradeModal';
+import PlanUsagePrompt from '@/components/PlanUsagePrompt';
+import { usePlanConfig } from '@/hooks/usePlanConfig';
 import { motion, AnimatePresence } from 'framer-motion';
 import { hasAccountPro } from '@/lib/account';
 import { copyToClipboard } from '@/lib/client-clipboard';
 import NotificationBell from '@/components/dashboard/NotificationBell';
-import { EMPTY_PLANNER_USAGE, FREE_PLAN_LIMITS, type PlannerUsage } from '@/lib/planner-limits';
+import { EMPTY_PLANNER_USAGE, type PlannerUsage } from '@/lib/planner-limits';
 import { getWeddingPublicUrl } from '@/lib/wedding-slugs';
 import { openExternalUrl } from '@/lib/native-actions';
 import {
@@ -120,6 +122,7 @@ const emptyGuestForm: GuestFormState = {
 export default function DashboardPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = use(params);
     const searchParams = useSearchParams();
+    const FREE_PLAN_LIMITS = usePlanConfig().free;
     const router = useRouter();
     const { user, isAdmin, adminChecked, loading: authLoading, logout } = useAuth();
     const created = searchParams?.get('created');
@@ -349,7 +352,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                 r.plus_one_name,
             ].some((value) => (value || '').toLowerCase().includes(normalizedQuery));
             let matchStatus = true;
-            if (filterStatus === 'confirmed') matchStatus = r.rsvp_status === 'confirmed' || r.attendance === 'Yes';
+            if (filterStatus === 'confirmed') matchStatus = r.rsvp_status === 'confirmed' || r.rsvp_status === 'confirmed_manual' || r.attendance === 'Yes';
             else if (filterStatus === 'declined') matchStatus = r.rsvp_status === 'declined' || r.attendance === 'No';
             else if (filterStatus === 'pending') matchStatus = r.rsvp_status === 'pending';
             const matchGroup = groupFilter === 'all' ? true : r.guest_group === groupFilter;
@@ -543,8 +546,10 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok) {
+            if (response.status === 402) openProUpgrade({ title: 'Make room for your whole celebration', description: 'Pro expands your planned guest capacity and helps you manage RSVPs and follow-up. Your existing guests can still reply.' });
             throw new Error(result.error || 'Unable to update guest list.');
         }
+        window.dispatchEvent(new Event('quickweds:plan-usage'));
         return result;
     };
 
@@ -602,16 +607,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
         e.preventDefault();
         if (!newGuest.guest_name) return;
 
-        const isAddingGuestEmail = Boolean(newGuest.guest_email.trim());
-        const currentGuestEmailCount = rsvps.filter((guest) => Boolean(guest.guest_email)).length;
-        if (!hasPlannerPro && isAddingGuestEmail && currentGuestEmailCount >= FREE_PLAN_LIMITS.guestEmails) {
-            openProUpgrade({
-                title: 'Guest Email Limit Reached',
-                description: `Free weddings include ${FREE_PLAN_LIMITS.guestEmails} guests with email addresses. Upgrade to Planner Pro for unlimited guest emails, reminders, and RSVP tracking.`,
-                featureHighlight: 'Send online invitations, updates, and reminders to all guests',
-            });
-            return;
-        }
+
 
         try {
             const result = await plannerGuestRequest({
@@ -1285,6 +1281,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                         )}
 
                         {/* Guest List Section - Mobile: guests only, Desktop: All */}
+                        {(activeTab === 'guests' || activeTab === 'home') && <PlanUsagePrompt weddingId={String(id)} />}
                         {(activeTab === 'guests' || activeTab === 'home') && (
                             <div className={`${activeTab === 'home' ? 'hidden sm:block' : 'block'} animate-in fade-in`}>
                                 {/* Song Requests */}
@@ -1322,7 +1319,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                                     {!hasPlannerPro && (
                                                         <>
                                                             <span className="px-2 py-1.5 rounded-lg bg-amber-50 text-amber-700 text-[8px] sm:text-[10px] font-bold uppercase tracking-widest">
-                                                                {planUsage.guestEmailCount} / {FREE_PLAN_LIMITS.guestEmails} guest emails
+                                                                {rsvps.reduce((total, guest) => total + Math.max(1, Number((guest as any).invited_guest_count ?? guest.num_guests ?? 1), guest.plus_one_allowed ? 2 : 1), 0)} / {FREE_PLAN_LIMITS.plannedGuests} planned guests
                                                             </span>
                                                             <span className="px-2 py-1.5 rounded-lg bg-amber-50 text-amber-700 text-[8px] sm:text-[10px] font-bold uppercase tracking-widest">
                                                                 {planUsage.userTriggeredEmailsUsed} / {FREE_PLAN_LIMITS.userTriggeredEmails} sends
@@ -1801,6 +1798,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
             />
 
             <UpgradeModal
+                feature="guests"
                 isOpen={upgradeModal.isOpen}
                 onClose={() => setUpgradeModal({ isOpen: false })}
                 weddingId={wedding?.id || id}

@@ -107,10 +107,11 @@ export default function SupplierDirectoryClient({ suppliers }: { suppliers: Supp
             ].some((value) => (value || '').toLowerCase().includes(normalizedQuery));
 
             const matchesCategory = category === 'All' || supplier.category === category;
+            const normalizedLocation = location.trim().toLowerCase();
             const matchesLocation = location === 'All'
-                || supplier.province === location
-                || supplier.city === location
-                || (supplier.service_areas || []).includes(location);
+                || (supplier.province || '').toLowerCase().includes(normalizedLocation)
+                || (supplier.city || '').toLowerCase().includes(normalizedLocation)
+                || (supplier.service_areas || []).some((area) => area.toLowerCase().includes(normalizedLocation));
             const matchesFeatured = !featuredOnly || supplier.is_featured;
 
             return matchesQuery && matchesCategory && matchesLocation && matchesFeatured;

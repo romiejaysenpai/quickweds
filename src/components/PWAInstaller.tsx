@@ -118,12 +118,6 @@ export default function PWAInstaller() {
             <p className="mt-1 text-xs leading-5 text-text-secondary">
               Add QuickWeds to your home screen for a faster app-like wedding workspace.
             </p>
-            {notificationReady && (
-              <p className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                <Bell className="h-3.5 w-3.5" />
-                Notification ready
-              </p>
-            )}
           </div>
           <button
             type="button"

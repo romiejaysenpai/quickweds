@@ -29,6 +29,7 @@ type SupportTicket = {
     browser?: string | null;
     device?: string | null;
     page_url?: string | null;
+    screenshot_url?: string | null;
     status: string;
     priority: string;
     resolution_note?: string | null;
@@ -309,11 +310,22 @@ export default function AdminSupportPage() {
                                         <h3 className="mb-3 text-sm font-black uppercase tracking-wider text-text-secondary">Ticket Details</h3>
                                         <dl className="space-y-2 text-sm">
                                             <div><dt className="font-bold text-foreground">User</dt><dd className="break-all text-text-secondary">{selectedTicket.user_id || 'Not provided'}</dd></div>
-                                            <div><dt className="font-bold text-foreground">Email</dt><dd className="break-all text-text-secondary">{selectedTicket.user_email ? 'Present' : 'Not provided'}</dd></div>
+                                            <div><dt className="font-bold text-foreground">Email</dt><dd className="break-all text-text-secondary">{selectedTicket.user_email || 'Not provided'}</dd></div>
                                             <div><dt className="font-bold text-foreground">Error Code</dt><dd className="break-all text-text-secondary">{selectedTicket.error_code || 'Not provided'}</dd></div>
+                                            <div><dt className="font-bold text-foreground">Page URL</dt><dd className="break-all text-text-secondary">{selectedTicket.page_url ? <a href={selectedTicket.page_url} target="_blank" rel="noopener noreferrer" className="text-primary underline">{selectedTicket.page_url}</a> : 'Not provided'}</dd></div>
                                             <div><dt className="font-bold text-foreground">Browser</dt><dd className="break-all text-text-secondary">{selectedTicket.browser || 'Not provided'}</dd></div>
                                             <div><dt className="font-bold text-foreground">Device</dt><dd className="break-all text-text-secondary">{selectedTicket.device || 'Not provided'}</dd></div>
                                             <div><dt className="font-bold text-foreground">Resolution Email</dt><dd className="break-all text-text-secondary">{selectedTicket.resolution_email_sent_at ? new Date(selectedTicket.resolution_email_sent_at).toLocaleString() : 'Not sent'}</dd></div>
+                                            {selectedTicket.screenshot_url && (
+                                                <div>
+                                                    <dt className="font-bold text-foreground">Screenshot</dt>
+                                                    <dd className="mt-1">
+                                                        <a href={selectedTicket.screenshot_url} target="_blank" rel="noopener noreferrer" className="inline-block overflow-hidden rounded-lg border border-border">
+                                                            <img src={selectedTicket.screenshot_url} alt="Ticket attachment" className="max-h-40 w-auto object-contain" />
+                                                        </a>
+                                                    </dd>
+                                                </div>
+                                            )}
                                         </dl>
                                     </section>
 

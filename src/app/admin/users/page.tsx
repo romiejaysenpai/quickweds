@@ -35,7 +35,7 @@ export default function AdminUsersPage() {
                             </p>
                             <p className="text-xs leading-5 text-amber-900/80">
                                 To inspect or manage live user accounts, plan statuses, or email verification right now, use the Supabase Auth dashboard or the{' '}
-                                <Link href="/admin/support-agent" className="font-bold underline">Support Agent</Link> queue.
+                                <Link href="/admin/support" className="font-bold underline">Support Agent</Link> queue.
                             </p>
                         </div>
                     </div>

@@ -1,3 +1,4 @@
+import { getFreePlanLimits } from '@/lib/monetization-server';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getRequestUser } from '@/lib/api-auth';
@@ -9,7 +10,7 @@ import { getWeddingPublicUrl } from '@/lib/wedding-slugs';
 import { createRateLimitMiddleware, sanitizeWeddingId } from '@/lib/rate-limit';
 import { isKnownAdminEmail } from '@/lib/admin';
 import { isGuestAttending } from '@/lib/guest-counts';
-import { hasPlannerProAccess, FREE_PLAN_LIMITS } from '@/lib/planner-limits';
+import { hasPlannerProAccess } from '@/lib/planner-limits';
 import { getWeddingAccess } from '@/lib/wedding-access';
 
 export const dynamic = 'force-dynamic';
@@ -35,6 +36,7 @@ export async function POST(req: NextRequest) {
         if (limited.limited) return limited.response;
 
         const db = getSupabaseAdminClient() as any;
+        const FREE_PLAN_LIMITS = await getFreePlanLimits();
         let access;
         try {
             access = await getWeddingAccess(db, user, weddingId, {

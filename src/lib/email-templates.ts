@@ -1,3 +1,4 @@
+import { NURTURE_COPY, type NurtureStage } from './nurture-strategy';
 import {
     THANK_YOU_DEFAULT_MESSAGE,
     getDefaultCoupleSignature,
@@ -723,24 +724,13 @@ const MARKETING_NURTURE_STEPS = [
         feature: { icon: '📋', title: 'Smart RSVP tracking', desc: 'Real-time responses, dietary notes, song requests, and guest codes.' },
     },
     {
-        subject: 'Planner Pro is now $15, down from $29',
-        eyebrow: 'Limited-time offer',
-        heading: 'Unlock the full planner for $15',
+        subject: 'More room for your wedding plans',
+        eyebrow: 'Explore Planner Pro',
+        heading: 'Keep the busy parts of planning together',
         hero: 'hero-nurture-3.jpg',
-        body: [
-            'Quick update: Planner Pro was $29, and it is now $15 for a limited-time offer.',
-            'That unlocks the bigger planning workspace: unlimited guest emails, seating, reminders, collaborators, budgets, suppliers, photo tools, exports, and more.',
-            'If QuickWeds is becoming the place you manage the wedding, this is the best time to take the limits off.',
-        ],
-        cta: 'Unlock Planner Pro for $15',
+        body: ['Explore expanded guest capacity, seating, RSVP management and wedding-day tools.', 'See the current one-time price in your QuickWeds account before upgrading.'],
+        cta: 'Explore Planner Pro',
         path: '/settings',
-        offer: {
-            label: 'Limited-time price update',
-            oldPrice: '$29',
-            newPrice: '$15',
-            note: 'One-time upgrade. No subscription.',
-            highlights: ['Unlimited guest emails', 'Full planner tools', 'Seating, reminders, exports'],
-        },
     },
     {
         subject: 'Your Pro plan is built for the busy part of planning',
@@ -803,7 +793,6 @@ export function getMarketingNurtureEmail(input: MarketingNurtureEmailInput) {
     const ctaUrl = `${safeAppUrl}${step.path}`;
     const safeCtaUrl = esc(ctaUrl);
     const safeUnsubscribeUrl = esc(input.unsubscribeUrl);
-    const offer = 'offer' in step ? step.offer : null;
     const feature = 'feature' in step ? step.feature : null;
     const heroSrc = NURTURE_HERO_MAP[step.hero] || IMG.heroNurture1;
 
@@ -814,30 +803,7 @@ export function getMarketingNurtureEmail(input: MarketingNurtureEmailInput) {
             ${featureCard(feature.icon, feature.title, feature.desc)}
         </td></tr>` : '';
 
-    const offerHtml = offer ? `
-        <tr><td class="qw-pad" style="padding:0 44px 28px;">
-            ${card(`
-                <p style="margin:0 0 16px;color:${C.primary};font-weight:700;letter-spacing:0.12em;text-transform:uppercase;font-size:10px;font-family:${FONT_BODY};">${esc(offer.label)}</p>
-                <table border="0" cellpadding="0" cellspacing="0" width="100%"><tr>
-                    <td style="vertical-align:bottom;padding:0 20px 14px 0;">
-                        <p style="margin:0;font-size:12px;color:${C.textMuted};font-weight:700;font-family:${FONT_BODY};">Was</p>
-                        <p style="margin:4px 0 0;font-size:28px;color:${C.textMuted};text-decoration:line-through;font-weight:400;font-family:${FONT_HEADING};">${esc(offer.oldPrice)}</p>
-                    </td>
-                    <td style="vertical-align:bottom;padding:0 0 14px;">
-                        <p style="margin:0;font-size:12px;color:${C.textMuted};font-weight:700;font-family:${FONT_BODY};">Now</p>
-                        <p style="margin:4px 0 0;font-size:48px;color:${C.text};font-weight:400;letter-spacing:0;font-family:${FONT_HEADING};">${esc(offer.newPrice)}</p>
-                    </td>
-                </tr></table>
-                <p style="margin:0 0 20px;font-size:14px;color:${C.textSecondary};font-weight:600;font-family:${FONT_BODY};">${esc(offer.note)}</p>
-                <table border="0" cellpadding="0" cellspacing="0" width="100%">
-                    ${offer.highlights.map((h) => `<tr>
-                        <td width="24" style="padding:6px 0;vertical-align:top;color:${C.primary};font-size:16px;font-weight:700;">&#10003;</td>
-                        <td style="padding:6px 0;color:${C.textSecondary};font-size:14px;line-height:1.5;font-weight:600;font-family:${FONT_BODY};">${esc(h)}</td>
-                    </tr>`).join('')}
-                </table>
-            `, { bg: '#FFF6F1', border: `${C.primary}33` })}
-        </td></tr>` : '';
-
+    const offerHtml = '';
     const content = emailTable(`
         ${logoBar()}
         ${heroImage(heroSrc, '')}
@@ -959,7 +925,7 @@ export function getAdminReviewNotificationHtml(input: AdminReviewEmailInput): {
             <p style="margin:0 0 10px;font-size:13px;color:${C.textSecondary};font-family:${FONT_BODY};">
                 Prefer to review all entries together? <a href="${esc(input.adminHubUrl)}" style="color:${C.primary};font-weight:700;text-decoration:underline;">Open Admin Reviews Hub &rarr;</a>
             </p>
-            <p style="margin:0;font-size:11px;color:${C.textMuted};font-family:${FONT_BODY};">These 1-click links are cryptographically signed with HMAC-SHA256 and expire in 30 days.</p>
+            <p style="margin:0;font-size:11px;color:${C.textMuted};font-family:${FONT_BODY};">These 1-click links are cryptographically signed with HMAC-SHA256 and expire in 7 days.</p>
         </td></tr>
         ${footer()}
     `);
@@ -970,3 +936,16 @@ export function getAdminReviewNotificationHtml(input: AdminReviewEmailInput): {
     };
 }
 
+
+export function getStageNurtureEmail(input: { userName: string; appUrl: string; unsubscribeUrl: string; stage: NurtureStage; weddingId?: string; campaignId?: string | null; price: string; regularPrice?: string; campaignLabel?: string | null; endsAt?: string | null }) {
+    const copy = NURTURE_COPY[input.stage];
+    const path = input.stage === 'publish' ? '/builder' : input.weddingId ? `/dashboard/${encodeURIComponent(input.weddingId)}${input.stage === 'guests' ? '' : input.stage === 'wedding-day' ? '/wedding-day' : '/planner'}` : '/settings';
+    const query = new URLSearchParams({ utm_source: 'nurture', utm_medium: 'email', stage: input.stage, campaign: input.campaignId || 'pro-evergreen' });
+    if (copy.tab) query.set('tab', copy.tab);
+    if (input.stage === 'publish' && input.weddingId) query.set('edit', input.weddingId);
+    const url = `${input.appUrl.replace(/\/+$/, '')}${path}?${query}`;
+    const promotional = input.stage !== 'publish';
+    const priceText = promotional ? `<tr><td class="qw-pad" style="padding:0 44px 24px;">${paragraph(`${input.campaignId && input.regularPrice ? `<span style="text-decoration:line-through">${esc(input.regularPrice)}</span> ` : ''}<strong>${esc(input.price)} one time.</strong> No recurring subscription.`)}${input.campaignId ? paragraph(`${esc(input.campaignLabel || 'Pro offer')}${input.endsAt ? ` · Ends ${esc(new Date(input.endsAt).toLocaleDateString('en-PH', { timeZone: 'Asia/Manila', month: 'long', day: 'numeric', year: 'numeric' }))}` : ''}. Checkout confirms the available price.`) : ''}</td></tr>` : '';
+    const content = emailTable(`${logoBar()}${heroImage(IMG.heroNurture1, '')}<tr><td class="qw-pad" style="padding:36px 44px 20px;">${eyebrow(promotional ? 'Your next planning step' : 'Start with Free')}${heading1(copy.heading)}${paragraph(`Hi ${esc(input.userName)},`)}${copy.body.map(line => paragraph(esc(line))).join('')}${featureCard('♡', 'Made for this stage of planning', copy.benefits.map(esc).join('<br />'))}</td></tr>${priceText}${ctaButton(url, copy.cta)}${footer(`<p style="font-size:12px;">You created a QuickWeds account. <a href="${esc(input.unsubscribeUrl)}">Unsubscribe from marketing emails</a></p>`)}`);
+    return { subject: copy.subject, html: emailShell(copy.subject, content, copy.heading) };
+}

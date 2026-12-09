@@ -1,3 +1,4 @@
+import { getFreePlanLimits } from '@/lib/monetization-server';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getRequestUser } from '@/lib/api-auth';
@@ -7,7 +8,6 @@ import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { createRateLimitMiddleware } from '@/lib/rate-limit';
 import { toSafeHttpUrl } from '@/lib/url-safety';
 import {
-    getPlannerLimitMessage,
     getPlannerUsage,
     hasPlannerProAccess,
     PLANNER_ITEM_LIMITS,
@@ -458,11 +458,12 @@ async function handleCreatePlannerItem(req: NextRequest, parsedBody?: Record<str
 
         if (!hasPlannerPro && Object.prototype.hasOwnProperty.call(PLANNER_ITEM_LIMITS, type)) {
             const usage = await getPlannerUsage(db, weddingId);
-            const limit = PLANNER_ITEM_LIMITS[type as PlannerItemType];
+            const limits = await getFreePlanLimits(db);
+            const limit = ({ task: limits.checklistTasks, budget: limits.budgetItems, vendor: limits.vendors, event: limits.calendarEvents, foodDrink: limits.foodDrinks, honeymoon: limits.honeymoonItems })[type as PlannerItemType];
             const usageKey = PLANNER_USAGE_KEYS[type as PlannerItemType];
             if (usage[usageKey] >= limit) {
                 return NextResponse.json({
-                    error: getPlannerLimitMessage(type as PlannerItemType),
+                    error: `Your Free allowance is ${limit}. Pro gives your wedding plans more room to grow.`,
                     code: 'planner_lite_limit_reached',
                     limit,
                     used: usage[usageKey],

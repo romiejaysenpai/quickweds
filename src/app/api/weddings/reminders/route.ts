@@ -1,3 +1,4 @@
+import { getFreePlanLimits } from '@/lib/monetization-server';
 import { NextRequest, NextResponse } from 'next/server';
 import { queueEmailBatch, retryStoredEmail } from '@/lib/email';
 import { reminderSchema, validateRequest } from '@/lib/validations';
@@ -6,7 +7,6 @@ import { getRequestUser } from '@/lib/api-auth';
 import { isKnownAdminEmail } from '@/lib/admin';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import {
-    FREE_PLAN_LIMITS,
     hasPlannerProAccess,
     logPlannerEmailEvent,
 } from '@/lib/planner-limits';
@@ -64,6 +64,7 @@ export async function POST(req: NextRequest) {
 
         const { weddingId, targetStatus } = validation.data;
         const db = getSupabaseAdminClient() as any;
+        const FREE_PLAN_LIMITS = await getFreePlanLimits();
 
         const access = await getWeddingAccess(db, user, weddingId, {
             select: '*',

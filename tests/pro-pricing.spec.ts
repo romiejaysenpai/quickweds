@@ -101,7 +101,7 @@ test('modal refreshes expired quote before checkout, submits the selected quote,
     await expect(upgrade).toContainText('$14.5');
     await upgrade.click();
     await expect.poll(() => checkoutBodies.length).toBe(1);
-    expect(checkoutBodies[0]).toEqual({ plan: 'account_pro', scope: 'account', priceQuote: 'selected-usd-token' });
+    expect(checkoutBodies[0]).toEqual({ plan: 'account_pro', scope: 'account', priceQuote: 'selected-usd-token', feature: 'pro', source: 'upgrade-modal' });
     failPrice = true;
     await modal.getByRole('combobox', { name: 'Pro pricing currency' }).selectOption('JPY');
     await expect(modal.getByRole('alert')).toBeVisible();

@@ -1,10 +1,11 @@
+import { getFreePlanLimits } from '@/lib/monetization-server';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getRequestUser } from '@/lib/api-auth';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { isAccountType, hasAccountPro, type AccountProfile } from '@/lib/account';
-import { getPlannerUsage, hasPlannerProAccess, FREE_PLAN_LIMITS } from '@/lib/planner-limits';
+import { getPlannerUsage, hasPlannerProAccess } from '@/lib/planner-limits';
 import { normalizeResidenceCountry } from '@/lib/countries';
 import { isOnboardingGoal } from '@/lib/onboarding';
 
@@ -147,6 +148,7 @@ export async function GET(req: NextRequest) {
 
         const isAccPro = hasAccountPro(profile);
 
+        const FREE_PLAN_LIMITS = await getFreePlanLimits();
         const weddingSummaries = await Promise.all(
             weddingsList.map(async (w: any) => {
                 const usage = await getPlannerUsage(db, w.id);

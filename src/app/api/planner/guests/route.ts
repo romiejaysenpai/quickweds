@@ -1,9 +1,10 @@
+import { getWeddingPlanStatus } from '@/lib/monetization-server';
 import { normalizeGuestGroup, planGuestImport, type ImportedGuestRow } from '@/lib/guest-list';
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { isKnownAdminEmail } from '@/lib/admin';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
-import { FREE_PLAN_LIMITS, hasPlannerProAccess } from '@/lib/planner-limits';
+import { hasPlannerProAccess } from '@/lib/planner-limits';
 import { sanitizeEmail, sanitizeInput, sanitizeWeddingId } from '@/lib/rate-limiter';
 import { getWeddingAccess } from '@/lib/wedding-access';
 import { invalidateDashboardCounters } from '@/lib/dashboard-counters';
@@ -182,31 +183,13 @@ async function getContext(req: NextRequest, weddingId: string) {
     };
 }
 
-async function getGuestEmailCount(db: any, weddingId: string) {
-    const { count, error } = await db
-        .from('rsvps')
-        .select('id', { count: 'exact', head: true })
-        .eq('wedding_id', weddingId)
-        .not('guest_email', 'is', null)
-        .neq('guest_email', '');
-
-    if (error) throw error;
-    return Number(count || 0);
-}
-
-async function enforceGuestEmailLimit(db: any, weddingId: string, hasPro: boolean, incomingEmailCount: number) {
-    if (hasPro || incomingEmailCount <= 0) return null;
-
-    const currentCount = await getGuestEmailCount(db, weddingId);
-    if (currentCount + incomingEmailCount <= FREE_PLAN_LIMITS.guestEmails) return null;
-
-    return NextResponse.json({
-        error: `Free weddings include ${FREE_PLAN_LIMITS.guestEmails} guests with email addresses. Remove email addresses from extra rows or upgrade to Planner Pro.`,
-        code: 'guest_email_limit_reached',
-        limit: FREE_PLAN_LIMITS.guestEmails,
-        used: currentCount,
-        requested: incomingEmailCount,
-    }, { status: 402 });
+function plannedSize(row: Record<string, any>) { return Math.max(1, Number(row.invited_guest_count ?? row.num_guests ?? 1), row.plus_one_allowed ? 2 : 1); }
+async function enforcePlannedLimit(db: any, weddingId: string, added: number) {
+    if (added <= 0) return null;
+    const status = await getWeddingPlanStatus(db, weddingId);
+    const limit = status.limits.plannedGuests;
+    if (limit === null || status.usage.plannedGuests + added <= limit) return null;
+    return NextResponse.json({ error: 'Make room for your whole celebration with expanded Pro guest capacity. Existing invited guests can still RSVP.', code: 'planned_guest_limit_reached', limit, used: status.usage.plannedGuests, requested: added }, { status: 402 });
 }
 
 export async function POST(req: NextRequest) {
@@ -220,7 +203,7 @@ export async function POST(req: NextRequest) {
     try {
         const context = await getContext(req, weddingId);
         if ('response' in context) return context.response;
-        const { db, hasPro } = context;
+        const { db } = context;
         const inputs = action === 'import' && Array.isArray(body.guests) ? body.guests : [action === 'update' ? body.patch : body.guest || body];
         if (inputs.some((input: any) => typeof input?.guest_group === 'string' && input.guest_group.trim().length > 80)) {
             return NextResponse.json({ error: 'Guest group names must be 80 characters or fewer.' }, { status: 400 });
@@ -246,8 +229,7 @@ export async function POST(req: NextRequest) {
 
             const payload = normalizeUpdatePayload(body.patch || {});
             if (payload.plus_one_allowed === true && !('invited_guest_count' in payload)) payload.invited_guest_count = Math.max(2, existing.data.invited_guest_count || existing.data.num_guests || 1);
-            const addsEmail = !existing.data.guest_email && Boolean(payload.guest_email);
-            const limitResponse = await enforceGuestEmailLimit(db, weddingId, hasPro, addsEmail ? 1 : 0);
+            const limitResponse = await enforcePlannedLimit(db, weddingId, plannedSize({ ...existing.data, ...payload }) - plannedSize(existing.data));
             if (limitResponse) return limitResponse;
 
             const { data, error } = await persistWithCapacityFallback(payload, (value) => db.from('rsvps').update(value).eq('id', id).eq('wedding_id', weddingId).select(RSVP_SELECT).single());
@@ -286,8 +268,8 @@ export async function POST(req: NextRequest) {
                 if (existing && row.invitation_sent === true && !Object.prototype.hasOwnProperty.call(row, 'invitation_sent_at') && (existing as any).invitation_sent) delete payload.invitation_sent_at;
                 return { existing, payload };
             });
-            const incomingEmailCount = prepared.filter(({ existing, payload }) => !existing?.guest_email && Boolean(payload.guest_email)).length;
-            const limitResponse = await enforceGuestEmailLimit(db, weddingId, hasPro, incomingEmailCount);
+            const added = prepared.reduce((sum, { existing, payload }) => sum + Math.max(0, plannedSize({ ...existing, ...payload }) - (existing ? plannedSize(existing) : 0)), 0);
+            const limitResponse = await enforcePlannedLimit(db, weddingId, added);
             if (limitResponse) return limitResponse;
 
             const guests = [];
@@ -308,7 +290,7 @@ export async function POST(req: NextRequest) {
         const payload = normalizeGuestPayload(weddingId, body.guest || body);
         if (!payload.guest_name) return NextResponse.json({ error: 'Guest name is required.' }, { status: 400 });
 
-        const limitResponse = await enforceGuestEmailLimit(db, weddingId, hasPro, payload.guest_email ? 1 : 0);
+        const limitResponse = await enforcePlannedLimit(db, weddingId, plannedSize(payload));
         if (limitResponse) return limitResponse;
 
         const { data, error } = await persistWithCapacityFallback(payload, (value) => db.from('rsvps').insert(value).select(RSVP_SELECT).single());
@@ -316,6 +298,10 @@ export async function POST(req: NextRequest) {
         await invalidateDashboardCounters(weddingId);
         return NextResponse.json({ guest: data });
     } catch (err) {
+        if (String((err as any)?.message || '').includes('planned_guest_limit_reached')) {
+            if (importedCount > 0) await invalidateDashboardCounters(weddingId);
+            return NextResponse.json({ error: `${importedCount ? `Saved ${importedCount} guests before reaching the limit. Refresh before retrying. ` : ''}Pro gives you more room for your guest list. Existing invited guests can still RSVP.`, code: 'planned_guest_limit_reached', appliedCount: importedCount }, { status: 402 });
+        }
         if (importedCount > 0) {
             await invalidateDashboardCounters(weddingId);
             return NextResponse.json({ error: `Import stopped after saving ${importedCount} guests. Refresh your guest list before retrying.`, appliedCount: importedCount }, { status: 500 });

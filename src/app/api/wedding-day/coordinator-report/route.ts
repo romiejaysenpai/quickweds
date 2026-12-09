@@ -59,7 +59,7 @@ export async function GET(req: NextRequest) {
             safeQueryList(
                 db
                     .from('rsvps')
-                    .select('id, guest_name, guest_email, rsvp_status, attendance, num_guests, guest_group, table_assignment, plus_one_allowed, plus_one_name, plus_one_email, plus_one_rsvp_status, children_count, meal_preference, dietary_details, message')
+                    .select('id, guest_name, guest_email, phone, rsvp_status, attendance, num_guests, guest_group, table_assignment, plus_one_allowed, plus_one_name, plus_one_email, plus_one_rsvp_status, children_count, meal_preference, dietary_details, message')
                     .eq('wedding_id', resolvedWeddingId)
                     .order('guest_name', { ascending: true })
                     .limit(2000),

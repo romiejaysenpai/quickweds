@@ -42,7 +42,17 @@ function isDeniedRequest(url, request) {
 
 function isCacheablePublicPage(url) {
   const path = url.pathname;
-  if (path === '/' || path === '/offline' || path === '/templates' || path === '/reviews' || path === '/tips') {
+  if (
+    path === '/'
+    || path === '/offline'
+    || path === '/templates'
+    || path === '/reviews'
+    || path === '/tips'
+    || path === '/suppliers'
+    || path.startsWith('/suppliers/')
+    || path === '/user-guide'
+    || path.startsWith('/user-guide/')
+  ) {
     return true;
   }
   if (path.startsWith('/w/') && !path.includes('/photos')) {

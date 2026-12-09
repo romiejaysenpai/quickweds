@@ -1,3 +1,4 @@
+import { getFreePlanLimits } from '@/lib/monetization-server';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
@@ -5,7 +6,7 @@ import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { getWeddingAccess } from '@/lib/wedding-access';
 import { sendEmail, getCollaboratorInviteHtml } from '@/lib/email';
 import { sanitizeEmail, sanitizeInput, sanitizeWeddingId } from '@/lib/rate-limiter';
-import { FREE_PLAN_LIMITS, hasPlannerProAccess } from '@/lib/planner-limits';
+import { hasPlannerProAccess } from '@/lib/planner-limits';
 import { isKnownAdminEmail } from '@/lib/admin';
 
 type WeddingInviteContext = {
@@ -45,6 +46,7 @@ export async function POST(req: NextRequest) {
 
     try {
         const body = await req.json().catch(() => null);
+        const FREE_PLAN_LIMITS = await getFreePlanLimits();
         const parsed = inviteSchema.safeParse(body);
         if (!parsed.success) {
             return NextResponse.json({ error: parsed.error.issues[0]?.message || 'Invalid invite details' }, { status: 400 });

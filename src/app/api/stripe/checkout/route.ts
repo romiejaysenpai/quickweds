@@ -6,6 +6,8 @@ import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { createRateLimitMiddleware, getClientIP, sanitizeWeddingId } from '@/lib/rate-limit';
 import { getWeddingAccess } from '@/lib/wedding-access';
 import { verifyPriceQuote } from '@/lib/pro-pricing-server';
+import { getMonetization, recordMonetizationEvent } from '@/lib/monetization-server';
+import { activeOffer } from '@/lib/monetization';
 
 export async function POST(req: NextRequest) {
     const userAgent = req.headers.get('user-agent') || '';
@@ -112,13 +114,18 @@ export async function POST(req: NextRequest) {
 
         const configuredAppUrl = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, '');
         const appUrl = configuredAppUrl || (process.env.NODE_ENV === 'production' ? 'https://www.quickweds.site' : req.nextUrl.origin);
+        const settings = await getMonetization(db);
+        const offer = activeOffer(settings.config, Math.round(PRICING.PLANNER_PRO_PRICE * 100));
+        if (settings.config.pricing.enabled && !validation.data.priceQuote) return NextResponse.json({ error: 'Refresh QuickWeds to review the current price before checkout.' }, { status: 409 });
         const quote = validation.data.priceQuote ? verifyPriceQuote(validation.data.priceQuote) : null;
         if (validation.data.priceQuote && !quote) {
             return NextResponse.json({ error: 'Your price quote expired or changed. Refresh the price and try again.' }, { status: 409 });
         }
         // Older clients retain the original PHP checkout behavior.
         const currency = quote?.currency.toLowerCase() || PRICING.CURRENCY;
-        const amountMinor = quote?.amountMinor ?? Math.round(PRICING.PLANNER_PRO_PRICE * 100);
+        const amountMinor = quote?.amountMinor ?? offer.amountMinor;
+        const attribution = { userId, weddingId, scope, feature: validation.data.feature, source: validation.data.source, campaignId: quote ? quote.campaignId ?? null : offer.campaignId, configVersion: quote?.configVersion ?? settings.version };
+        await recordMonetizationEvent(db, { ...attribution, eventType: 'checkout_attempted' });
         const productName = scope === 'account' ? 'QuickWeds Account Pro' : 'QuickWeds Planner Pro';
         const productDescription = scope === 'account'
             ? 'Account-level unlock for more than 3 wedding websites and planner access across owned weddings.'
@@ -165,11 +172,16 @@ export async function POST(req: NextRequest) {
                 ...(userId ? { userId } : {}),
                 scope,
                 plan,
+                feature: validation.data.feature || 'pro',
+                source: validation.data.source || 'app',
+                campaignId: (quote ? quote.campaignId : offer.campaignId) || '',
+                configVersion: String(quote?.configVersion ?? settings.version),
                 expectedAmount: String(amountCents),
                 expectedCurrency: currency,
             },
         }, { idempotencyKey });
 
+        await recordMonetizationEvent(db, { ...attribution, eventType: 'checkout_created', eventKey: `checkout:${session.id}` });
         return NextResponse.json({ url: session.url }, { headers: limited.headers });
     } catch (error: unknown) {
         console.error('Stripe checkout error:', error);

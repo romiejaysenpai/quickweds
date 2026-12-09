@@ -206,7 +206,7 @@ export default function WeddingFooter({ wedding }: { wedding: Wedding }) {
                         Back to top
                     </button>
 
-                    <a
+                    {!wedding.hide_quickweds_branding && <a
                         data-wedding-control="secondary"
                         href="https://www.quickweds.site"
                         target="_blank"
@@ -223,7 +223,7 @@ export default function WeddingFooter({ wedding }: { wedding: Wedding }) {
                             height={32}
                             className={`h-4 w-auto grayscale ${visual.isDark ? 'brightness-0 invert' : ''}`}
                         />
-                    </a>
+                    </a>}
                 </div>
             </div>
         </footer>

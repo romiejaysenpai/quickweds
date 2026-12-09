@@ -251,6 +251,7 @@ export async function POST(req: NextRequest) {
 
         return NextResponse.json({ success: true, photoId }, { headers: limited.headers });
     } catch (error) {
+        if (String((error as { message?: string })?.message || '').includes('guest_photo_limit_reached')) return NextResponse.json({ error: 'This wedding photo collection is full. Please let the couple know so they can make room for more memories.', code: 'guest_photo_limit_reached' }, { status: 403 });
         const message = error instanceof Error ? error.message : 'Unable to upload photo.';
         console.error('Guest photo upload failed:', message);
         return NextResponse.json({ error: 'Unable to upload photo.' }, { status: 500 });

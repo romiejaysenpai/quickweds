@@ -8,6 +8,7 @@ import { getWeddingAccess } from '@/lib/wedding-access';
 import { isKnownAdminEmail } from '@/lib/admin';
 import { hasPlannerProAccess } from '@/lib/planner-limits';
 import { invalidateWeddingPublicCache } from '@/lib/public-wedding';
+import { customDomainCacheKey, redisDel } from '@/lib/redis';
 
 type AccessCheckResult =
     | { ok: true; customDomain: string | null; isPremium: boolean; userId: string }
@@ -191,7 +192,14 @@ export async function POST(req: NextRequest) {
             ).catch(() => {});
         }
 
-        await invalidateWeddingPublicCache(weddingId);
+        const keysToClear = [customDomainCacheKey(domain)];
+        if (access.customDomain && access.customDomain !== domain) {
+            keysToClear.push(customDomainCacheKey(access.customDomain));
+        }
+        await Promise.all([
+            invalidateWeddingPublicCache(weddingId),
+            redisDel(...keysToClear),
+        ]);
         return NextResponse.json(data, { headers: limited.headers });
     } catch (err) {
         console.error('Domain POST failed:', err);
@@ -326,7 +334,14 @@ export async function DELETE(req: NextRequest) {
             );
         }
 
-        await invalidateWeddingPublicCache(weddingId);
+        const keysToClear = [customDomainCacheKey(domain)];
+        if (access.customDomain && access.customDomain !== domain) {
+            keysToClear.push(customDomainCacheKey(access.customDomain));
+        }
+        await Promise.all([
+            invalidateWeddingPublicCache(weddingId),
+            redisDel(...keysToClear),
+        ]);
         return NextResponse.json(data, { headers: limited.headers });
     } catch (err) {
         console.error('Domain DELETE failed:', err);

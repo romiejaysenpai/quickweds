@@ -1,13 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { createRateLimitMiddleware, getClientIP, sanitizeInput, sanitizeWeddingId } from '@/lib/rate-limit';
-import { resolvePublicWeddingById } from '@/lib/public-wedding-lookup';
+import { resolvePublicWeddingByIdentifier } from '@/lib/public-wedding-lookup';
 
 const GUEST_BOOK_COLUMNS = 'id, guest_name, message, photo_url, created_at';
 
+async function isGuestbookPausedByWeddingDayMode(db: any, weddingId: string): Promise<boolean> {
+    try {
+        const { data } = await db
+            .from('wedding_day_settings')
+            .select('is_enabled, guestbook_enabled')
+            .eq('wedding_id', weddingId)
+            .maybeSingle();
+        return Boolean(data?.is_enabled && data?.guestbook_enabled === false);
+    } catch {
+        return false;
+    }
+}
+
 export async function GET(req: NextRequest) {
-    const weddingId = sanitizeWeddingId(req.nextUrl.searchParams.get('weddingId') || '');
+    const rawIdentifier = (req.nextUrl.searchParams.get('weddingId') || '').trim();
+    const weddingId = sanitizeWeddingId(rawIdentifier);
     if (!weddingId) return NextResponse.json({ error: 'Wedding ID is required.' }, { status: 400 });
+
+    const rawLimit = Number(req.nextUrl.searchParams.get('limit') || 50);
+    const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(Math.floor(rawLimit), 1), 100) : 50;
+    const rawOffset = Number(req.nextUrl.searchParams.get('offset') || 0);
+    const offset = Number.isFinite(rawOffset) ? Math.max(Math.floor(rawOffset), 0) : 0;
 
     const rateLimit = createRateLimitMiddleware('WEDDING_READ');
     const limited = await rateLimit.check(`${getClientIP(req)}:${weddingId}:guest-book`);
@@ -15,7 +34,7 @@ export async function GET(req: NextRequest) {
 
     try {
         const db = getSupabaseAdminClient() as any;
-        const { wedding, error: weddingError } = await resolvePublicWeddingById(
+        const { wedding, error: weddingError } = await resolvePublicWeddingByIdentifier(
             db,
             weddingId,
             'id, is_thank_you_mode, show_guestbook_in_thank_you_mode'
@@ -23,9 +42,12 @@ export async function GET(req: NextRequest) {
 
         if (weddingError) throw weddingError;
         if (!wedding) return NextResponse.json({ error: 'Wedding not found.' }, { status: 404 });
-        if (wedding.is_thank_you_mode && wedding.show_guestbook_in_thank_you_mode === false) {
+        if (
+            (wedding.is_thank_you_mode && wedding.show_guestbook_in_thank_you_mode === false)
+            || await isGuestbookPausedByWeddingDayMode(db, wedding.id)
+        ) {
             return NextResponse.json(
-                { entries: [], disabled: true },
+                { entries: [], disabled: true, hasMore: false },
                 { headers: { ...limited.headers, 'Cache-Control': 'no-store' } }
             );
         }
@@ -33,13 +55,16 @@ export async function GET(req: NextRequest) {
         const { data, error } = await db
             .from('guest_book')
             .select(GUEST_BOOK_COLUMNS)
-            .eq('wedding_id', weddingId)
+            .eq('wedding_id', wedding.id)
             .order('created_at', { ascending: false })
-            .limit(50);
+            .range(offset, offset + limit);
 
         if (error) throw error;
+        const rows = data || [];
+        const hasMore = rows.length > limit;
+        const entries = hasMore ? rows.slice(0, limit) : rows;
         return NextResponse.json(
-            { entries: data || [] },
+            { entries, hasMore, nextOffset: hasMore ? offset + limit : null },
             { headers: { ...limited.headers, 'Cache-Control': 'no-store' } }
         );
     } catch (error) {
@@ -65,7 +90,7 @@ export async function POST(req: NextRequest) {
 
     try {
         const db = getSupabaseAdminClient() as any;
-        const { wedding, error: weddingError } = await resolvePublicWeddingById(
+        const { wedding, error: weddingError } = await resolvePublicWeddingByIdentifier(
             db,
             weddingId,
             'id, is_thank_you_mode, show_guestbook_in_thank_you_mode'
@@ -73,7 +98,10 @@ export async function POST(req: NextRequest) {
 
         if (weddingError) throw weddingError;
         if (!wedding) return NextResponse.json({ error: 'Wedding not found.' }, { status: 404 });
-        if (wedding.is_thank_you_mode && wedding.show_guestbook_in_thank_you_mode === false) {
+        if (
+            (wedding.is_thank_you_mode && wedding.show_guestbook_in_thank_you_mode === false)
+            || await isGuestbookPausedByWeddingDayMode(db, wedding.id)
+        ) {
             return NextResponse.json(
                 { error: 'The guest book is closed for this wedding.' },
                 { status: 403, headers: limited.headers }
@@ -83,7 +111,7 @@ export async function POST(req: NextRequest) {
         const { data, error } = await db
             .from('guest_book')
             .insert({
-                wedding_id: weddingId,
+                wedding_id: wedding.id,
                 guest_name: guestName,
                 message,
             })

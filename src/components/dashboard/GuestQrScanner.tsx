@@ -48,6 +48,8 @@ export default function GuestQrScanner({ onClose, onScan, busy = false }: GuestQ
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const streamRef = useRef<MediaStream | null>(null);
+    const [continuousScan, setContinuousScan] = useState(true);
+    const continuousScanRef = useRef(true);
     const animationFrameRef = useRef<number | null>(null);
     const closeTimerRef = useRef<number | null>(null);
     const busyRef = useRef(busy);
@@ -133,6 +135,16 @@ export default function GuestQrScanner({ onClose, onScan, busy = false }: GuestQ
 
                 if (successful) {
                     setTone(alreadyCheckedIn ? 'info' : 'success');
+                    if (continuousScanRef.current) {
+                        closeTimerRef.current = window.setTimeout(() => {
+                            if (cancelled) return;
+                            lastScanRef.current = '';
+                            processingRef.current = false;
+                            setTone('idle');
+                            setStatus('Ready for next guest QR code...');
+                        }, 1600);
+                        return;
+                    }
                     streamRef.current?.getTracks().forEach((track) => track.stop());
                     streamRef.current = null;
                     closeTimerRef.current = window.setTimeout(onClose, alreadyCheckedIn ? 1800 : 1200);
@@ -207,9 +219,22 @@ export default function GuestQrScanner({ onClose, onScan, busy = false }: GuestQ
                     <QrCode className="h-4 w-4 text-primary" />
                     <p className="text-sm font-black">Guest QR Scanner</p>
                 </div>
-                <button type="button" onClick={onClose} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-white/20" title="Close scanner">
-                    <X className="h-4 w-4" />
-                </button>
+                <div className="flex items-center gap-2">
+                    <button
+                        type="button"
+                        onClick={() => {
+                            const next = !continuousScan;
+                            setContinuousScan(next);
+                            continuousScanRef.current = next;
+                        }}
+                        className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition ${continuousScan ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-100' : 'border-white/15 bg-white/10 text-white/80 hover:bg-white/20'}`}
+                    >
+                        {continuousScan ? 'Continuous: ON' : 'Continuous: OFF'}
+                    </button>
+                    <button type="button" onClick={onClose} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-white/20" title="Close scanner">
+                        <X className="h-4 w-4" />
+                    </button>
+                </div>
             </div>
             <div className="relative min-h-0 flex-1 bg-black">
                 <video ref={videoRef} playsInline muted autoPlay className="h-full w-full object-cover" />

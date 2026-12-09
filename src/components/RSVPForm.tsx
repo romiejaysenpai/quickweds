@@ -335,7 +335,7 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
             const result = await response.json().catch(() => ({}));
 
             if (!response.ok) {
-                if (result.code === 'duplicate_rsvp') {
+                if (result.code === 'duplicate_rsvp' || result.code === 'verification_required') {
                     setDuplicateError(true);
                 }
                 setSubmitError(result.error || 'Submission failed. Please try again.');
@@ -470,15 +470,17 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
                                 )}
                             </div>
                         </div>
-                        <button data-wedding-control="quiet"
-                            type="button"
-                            onClick={handleClearSelectedGuest}
-                            className={`flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
-                                isDark ? 'border-white/20 bg-white/10 hover:bg-white/20 text-white' : 'border-border bg-white hover:bg-neutral text-text-secondary'
-                            }`}
-                        >
-                            <X className="h-3.5 w-3.5" /> Change
-                        </button>
+                        {!verifiedGuest && (
+                            <button data-wedding-control="quiet"
+                                type="button"
+                                onClick={handleClearSelectedGuest}
+                                className={`flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-bold transition-colors ${
+                                    isDark ? 'border-white/20 bg-white/10 hover:bg-white/20 text-white' : 'border-border bg-white hover:bg-neutral text-text-secondary'
+                                }`}
+                            >
+                                <X className="h-3.5 w-3.5" /> Change
+                            </button>
+                        )}
                     </div>
                 ) : enableSearch ? (
                     <div ref={searchRef} className="relative space-y-2">
@@ -854,11 +856,11 @@ export default function RSVPForm({ weddingId, wedding, verifiedGuest, accessToke
                     </div>
                 )}
 
-                {formData.mealPreference === 'Other (see message)' && (
+                {isAttending && (
                     <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="space-y-2">
-                        <label className={labelClass}>Dietary Details / Allergies</label>
+                        <label className={labelClass}>Dietary Details / Allergies (Optional)</label>
                         <input data-wedding-field="true"
-                            placeholder="Please describe your dietary requirements"
+                            placeholder="Any food allergies or dietary notes (e.g., nut-free, shellfish allergy)"
                             value={formData.dietaryDetails}
                             onChange={(e) => setFormData((prev) => ({ ...prev, dietaryDetails: e.target.value }))}
                             className={fieldClass}

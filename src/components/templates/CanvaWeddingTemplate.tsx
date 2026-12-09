@@ -635,7 +635,7 @@ export default function CanvaWeddingTemplate({ wedding, gallery, isExpired }: Te
                     <button type="button" className={styles.backToTop} onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>Back to top ↑</button>
                 </div>
                 {hashtagCopied && <p role="status" className={styles.copyToast}>{hashtagCopied}</p>}
-                <Link href="/" className={styles.footerBrand}>Made with QuickWeds</Link>
+                {!wedding.hide_quickweds_branding && <Link href="/" className={styles.footerBrand}>Made with QuickWeds</Link>}
             </div>
         </footer>
     </div>;

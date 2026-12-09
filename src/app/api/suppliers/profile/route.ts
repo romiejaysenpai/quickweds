@@ -313,6 +313,8 @@ export async function POST(req: NextRequest) {
             try {
                 revalidatePath('/suppliers');
                 if (data?.slug) revalidatePath(`/suppliers/${data.slug}`);
+                if (data?.category) revalidatePath(`/suppliers/category/${encodeURIComponent(String(data.category).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))}`);
+                if (data?.province) revalidatePath(`/suppliers/location/${encodeURIComponent(String(data.province).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))}`);
             } catch {
                 // Safe outside request lifecycle
             }

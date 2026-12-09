@@ -1,11 +1,11 @@
 'use client';
 
 import Image from 'next/image';
+import { usePlanConfig } from '@/hooks/usePlanConfig';
 import { getTemplateVisualProfile } from '@/lib/theme-engine';
 import { useMemo, useState } from 'react';
 import { CheckCircle2, Eye, Search, Sparkles } from 'lucide-react';
 import {
-    FREE_TEMPLATE_IDS,
     TEMPLATES,
     recommendTemplateIds,
     templateMatchesFilter,
@@ -27,6 +27,7 @@ const FILTERS: { id: TemplateFilter; label: string }[] = [
 ];
 
 export default function TemplatePicker({ selectedId, isPremium, onSelect, onOpenPreview }: Props) {
+    const FREE_TEMPLATE_IDS = usePlanConfig().freeTemplateIds;
     const [filter, setFilter] = useState<TemplateFilter>('all');
     const [query, setQuery] = useState('');
     const [answers, setAnswers] = useState<TemplateRecommendationInput>({});
@@ -81,7 +82,7 @@ export default function TemplatePicker({ selectedId, isPremium, onSelect, onOpen
                         const dark = getTemplateVisualProfile(template.id).isDark;
                         return (
                             <article key={template.id} className={`group overflow-hidden rounded-[1.5rem] border bg-white transition ${selected ? 'border-primary shadow-[0_20px_60px_rgba(192,128,129,.2)]' : 'border-border hover:border-primary/30'}`}>
-                                <button type="button" disabled={locked} onClick={() => onSelect(template.id)} className="block w-full text-left disabled:cursor-not-allowed disabled:opacity-60">
+                                <button type="button" onClick={() => onSelect(template.id)} className="block w-full text-left disabled:cursor-not-allowed disabled:opacity-60">
                                     <div className={`relative h-44 overflow-hidden p-5 ${dark ? 'text-white' : 'text-[#32292b]'}`} style={{ backgroundImage: template.previewGradient }}>
                                         <div className={`absolute inset-x-5 top-5 border ${dark ? 'border-white/25' : 'border-black/10'} ${['editorial','minimal','vogue','urban'].includes(template.id) ? 'h-24 rounded-none' : 'h-28 rounded-[45%_45%_1rem_1rem]'}`} />
                                         <div className="relative flex h-full flex-col items-center justify-center text-center">
@@ -105,8 +106,8 @@ export default function TemplatePicker({ selectedId, isPremium, onSelect, onOpen
                                     </div>
                                 </button>
                                 <div className="flex items-center justify-between border-t border-border/70 px-4 py-3">
-                                    <span className="text-[9px] font-bold uppercase tracking-[.2em] text-text-secondary">{template.eyebrow}</span>
-                                    <button type="button" onClick={() => { if (!locked) { onSelect(template.id); onOpenPreview(); } }} disabled={locked} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 text-[10px] font-bold text-primary hover:bg-primary/5 disabled:opacity-40"><Eye className="h-3.5 w-3.5" /> Live preview</button>
+                                    <span className="text-[9px] font-bold uppercase tracking-[.2em] text-text-secondary">{locked ? 'Pro · free preview' : template.eyebrow}</span>
+                                    <button type="button" onClick={() => { onSelect(template.id); onOpenPreview(); }} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 text-[10px] font-bold text-primary hover:bg-primary/5 disabled:opacity-40"><Eye className="h-3.5 w-3.5" /> Live preview</button>
                                 </div>
                             </article>
                         );

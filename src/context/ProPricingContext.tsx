@@ -59,6 +59,9 @@ export function ProPricingProvider({ children }: { children: ReactNode }) {
         if (!existing || existing.expiresAt <= Date.now() + 10000) {
             const refreshed = await load(existing?.currency);
             if (!refreshed) throw new Error('Unable to refresh the price. Please try again.');
+            if (existing && refreshed.currency === existing.currency && refreshed.amountMinor === existing.amountMinor) {
+                return refreshed.token;
+            }
             throw new Error(`Your price has been refreshed to ${formatProPrice(refreshed.currency, refreshed.amountMinor)} ${refreshed.currency}. Review the amount and select upgrade again.`);
         }
         return existing.token;

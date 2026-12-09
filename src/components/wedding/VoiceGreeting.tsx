@@ -91,7 +91,7 @@ export default function VoiceGreeting({ audioUrl, motifColor, coupleNames, templ
                         <motion.button
                             type="button"
                             data-wedding-control="media"
-                            data-music-toggle="true"
+                            data-voice-greeting="true"
                             whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
                             whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                             onClick={togglePlay}

@@ -1,9 +1,10 @@
+import { getFreePlanLimits } from '@/lib/monetization-server';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { getWeddingAccess } from '@/lib/wedding-access';
-import { FREE_PLAN_LIMITS, hasPlannerProAccess } from '@/lib/planner-limits';
+import { hasPlannerProAccess } from '@/lib/planner-limits';
 import { isKnownAdminEmail } from '@/lib/admin';
 const schema = z.object({ weddingId: z.string().min(1).max(100), rows: z.array(z.object({ title: z.string().trim().min(1).max(200), template_key: z.string().min(1).max(100), section: z.string().min(1).max(100), due_date: z.string().nullable().optional(), assigned_to: z.string().max(200).nullable().optional() })).min(1).max(100) });
 function isMissingChecklistRpcError(error: any) {
@@ -100,6 +101,7 @@ export async function POST(req: NextRequest) {
     if (!parsed.success) return NextResponse.json({ error: 'Invalid checklist.' }, { status: 400 });
     try {
         const db = getSupabaseAdminClient() as any;
+        const FREE_PLAN_LIMITS = await getFreePlanLimits();
         const { wedding, canManage } = await getWeddingAccess(db, user, parsed.data.weddingId, { select: 'id,user_id,is_premium,payment_status' });
         if (!wedding || !canManage) return NextResponse.json({ error: 'Wedding not found or access denied.' }, { status: 403 });
         const { data: profile, error: profileError } = await db.from('user_app_profiles').select('is_pro,payment_status').eq('user_id', wedding.user_id).maybeSingle();

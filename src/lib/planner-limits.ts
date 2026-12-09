@@ -83,10 +83,10 @@ export function getPlannerLimitMessage(type: PlannerItemType) {
     return `Free Planner Lite includes ${PLANNER_ITEM_LIMITS[type]} ${labels[type]}. Upgrade to Planner Pro for unlimited planning.`;
 }
 
-export function getEmailLimitMessage(needed = 1, used = 0) {
-    const remaining = Math.max(0, FREE_PLAN_LIMITS.userTriggeredEmails - used);
+export function getEmailLimitMessage(needed = 1, used = 0, limit: number = FREE_PLAN_LIMITS.userTriggeredEmails) {
+    const remaining = Math.max(0, limit - used);
     if (remaining <= 0) {
-        return 'Your guest list is ready for Pro. Free weddings include 50 guest emails; upgrade to Planner Pro for unlimited guest emails.';
+        return `Keep your guests up to date with Pro. Your Free allowance of ${limit} guest emails has been used.`;
     }
     return `This send needs ${needed} guest email${needed === 1 ? '' : 's'}, but only ${remaining} free guest email${remaining === 1 ? '' : 's'} remain. Upgrade to Planner Pro for unlimited guest emails.`;
 }

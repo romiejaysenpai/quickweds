@@ -1,10 +1,11 @@
+import { getFreePlanLimits } from '@/lib/monetization-server';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getRequestUser } from '@/lib/api-auth';
 import { isKnownAdminEmail } from '@/lib/admin';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import type { SupplierProfile } from '@/lib/suppliers';
-import { FREE_PLAN_LIMITS, hasPlannerProAccess } from '@/lib/planner-limits';
+import { hasPlannerProAccess } from '@/lib/planner-limits';
 
 export async function POST(req: NextRequest) {
     const { user, error } = await getRequestUser(req);
@@ -20,6 +21,7 @@ export async function POST(req: NextRequest) {
         }
 
         const db = getSupabaseAdminClient() as any;
+        const FREE_PLAN_LIMITS = await getFreePlanLimits();
         const { data: supplier, error: supplierError } = await db
             .from('supplier_profiles')
             .select('*')

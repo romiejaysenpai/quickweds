@@ -1,4 +1,6 @@
 'use client';
+import UpgradeModal from '@/components/UpgradeModal';
+import PlanUsagePrompt from '@/components/PlanUsagePrompt';
 import PhotoRecoveryPanel from './PhotoRecoveryPanel';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -113,6 +115,7 @@ export default function PhotoSharingManager({ weddingId, hasPlannerPro = true }:
     const [photos, setPhotos] = useState<Photo[]>([]);
     const [codes, setCodes] = useState<SharingCode[]>([]);
     const [settings, setSettings] = useState<PortalSettings>(DEFAULT_SETTINGS);
+    const [previewPro, setPreviewPro] = useState(false);
     const [hasPro, setHasPro] = useState(hasPlannerPro);
     const [filter, setFilter] = useState<FilterKey>('all');
     const [exporting, setExporting] = useState(false);
@@ -152,6 +155,7 @@ export default function PhotoSharingManager({ weddingId, hasPlannerPro = true }:
             setCodes(data.codes || []);
             setSettings({ ...DEFAULT_SETTINGS, ...(data.settings || {}) });
             setHasPro(Boolean(data.hasPro));
+            window.dispatchEvent(new Event('quickweds:plan-usage'));
             hasLoadedPhotosRef.current = true;
         } catch (err) {
             if (generation === loadGenerationRef.current) setError(err instanceof Error ? err.message : 'Unable to load photo portal.');
@@ -280,8 +284,8 @@ export default function PhotoSharingManager({ weddingId, hasPlannerPro = true }:
         try {
             const token = (await getCachedSession()).data.session?.access_token;
             if (!token) throw new Error('Please sign in again.');
-            // Explicit batches avoid opening dozens of browser tabs or unbounded server work.
-            const batch = approved.slice(exportOffset, exportOffset + 5);
+            // Explicit batches up to the API max (20) avoid opening dozens of browser tabs or unbounded server work.
+            const batch = approved.slice(exportOffset, exportOffset + 20);
             const response = await fetch('/api/photos/export', { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ weddingId, photoIds: batch.map(photo => photo.id) }) });
             if (!response.ok) { const result = await response.json(); throw new Error(result.error || 'Unable to export photos.'); }
             const url = URL.createObjectURL(await response.blob()); const link = document.createElement('a'); link.href = url; link.download = `quickweds-photos-${exportOffset + 1}.zip`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -326,6 +330,7 @@ export default function PhotoSharingManager({ weddingId, hasPlannerPro = true }:
 
     return (
         <div className="space-y-3 sm:space-y-4">
+            <PlanUsagePrompt weddingId={weddingId} feature="photos" /><UpgradeModal weddingId={weddingId} feature="photos" isOpen={previewPro} onClose={() => setPreviewPro(false)} title="Keep more of the moments guests capture" description="Explore expanded photo capacity and a guest photo roll built for your wedding." />
             {error && (
                 <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm font-semibold text-rose-700">
                     {error}
@@ -372,7 +377,7 @@ export default function PhotoSharingManager({ weddingId, hasPlannerPro = true }:
                                 <div>
                                     <h4 className="font-serif text-lg font-bold text-foreground">Disposable Camera Mode</h4>
                                     <p className="mt-1 max-w-md text-sm leading-6 text-text-secondary">Upgrade to Pro to unlock nostalgic guest photo collection, reveal dates, approval tools, and private QR uploads.</p>
-                                    <UpgradeButton weddingId={weddingId} label="Upgrade to Pro" className="mt-4 justify-center" />
+                                    <button type="button" onClick={() => setPreviewPro(true)} className="mt-4 min-h-11 rounded-xl border border-primary/20 px-4 text-sm font-bold text-primary">Preview photo tools</button><UpgradeButton weddingId={weddingId} feature="photos" label="Upgrade to Pro" className="mt-4 justify-center" />
                                 </div>
                             </div>
                         </div>
@@ -663,9 +668,27 @@ function PhotoCard({
                     <IconButton label="Approve" onClick={onApprove} disabled={acting}><CheckCircle2 className="h-4 w-4" /></IconButton>
                     <IconButton label="Reject" onClick={onReject} disabled={acting}><X className="h-4 w-4" /></IconButton>
                     <IconButton label="Delete" onClick={onDelete} disabled={acting}><Trash2 className="h-4 w-4" /></IconButton>
-                    <a href={photo.cloudinary_url} download className="flex min-h-[36px] items-center justify-center rounded-lg border border-border bg-neutral text-text-secondary hover:text-primary" title="Download">
+                    <button
+                        type="button"
+                        onClick={async () => {
+                            try {
+                                const res = await fetch(photo.cloudinary_url);
+                                if (!res.ok) throw new Error('download_failed');
+                                const blobUrl = URL.createObjectURL(await res.blob());
+                                const link = document.createElement('a');
+                                link.href = blobUrl;
+                                link.download = `wedding-photo-${photo.id.slice(0, 8)}.jpg`;
+                                link.click();
+                                setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+                            } catch {
+                                window.open(photo.cloudinary_url, '_blank', 'noopener,noreferrer');
+                            }
+                        }}
+                        className="flex min-h-[36px] items-center justify-center rounded-lg border border-border bg-neutral text-text-secondary hover:text-primary"
+                        title="Download"
+                    >
                         <Download className="h-4 w-4" />
-                    </a>
+                    </button>
                 </div>
             </div>
         </article>

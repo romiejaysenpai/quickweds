@@ -19,8 +19,10 @@ function load(file, mocks = {}, globals = {}) {
 const currencies = load('src/lib/currency.ts');
 const pricing = load('src/lib/pro-pricing.ts', { '@/lib/currency': currencies });
 const config = { PLANNER_PRO_PRICE: 850, CURRENCY: 'php' };
+const plans = load('src/lib/monetization.ts');
+const monetization = { getMonetization: async () => ({ config: plans.DEFAULT_MONETIZATION, version: 1 }), recordMonetizationEvent: async () => {} };
 function pricingServer(fetch = async () => { throw new Error('unavailable'); }) {
-  return load('src/lib/pro-pricing-server.ts', { 'server-only': {}, '@/lib/currency': currencies, '@/lib/pro-pricing': pricing, '@/lib/stripe': { PRICING: config } }, { fetch });
+  return load('src/lib/pro-pricing-server.ts', { 'server-only': {}, '@/lib/currency': currencies, '@/lib/pro-pricing': pricing, '@/lib/stripe': { PRICING: config }, '@/lib/monetization': plans, '@/lib/monetization-server': monetization, '@/lib/redis': { redisJsonGet: async () => null, redisJsonSet: async () => false } }, { fetch });
 }
 const payment = load('src/lib/stripe-payment.ts', { 'server-only': {}, '@/lib/currency': currencies, '@/lib/pro-pricing': pricing, '@/lib/stripe': { PRICING: config } });
 const next = { NextResponse: { json: (body, init = {}) => new Response(JSON.stringify(body), { ...init, headers: { 'content-type': 'application/json', ...init.headers } }) } };
@@ -64,6 +66,7 @@ function harness({ session = sessionFor(), current = 'paid', purchaser = 'purcha
     return chain;
   } };
   const common = {
+    '@/lib/monetization': plans, '@/lib/monetization-server': monetization,
     'next/server': next, '@/lib/stripe': { getStripe: () => stripe, PRICING: config }, '@/lib/stripe-payment': payment,
     '@/lib/supabase-admin': { getSupabaseAdminClient: () => db },
     '@/lib/api-auth': { getRequestUser: async () => ({ user: { id: purchaser, email: 'synthetic@example.test' } }) },
@@ -95,7 +98,7 @@ test('visitor country, explicit currency preference, and JPY decimal rules', () 
   assert.equal(pricing.formatProPrice('JPY', 2200).replaceAll(',', ''), '￥2200');
   assert.match(pricing.formatProPrice('USD', 1450), /14\.5/);
 });
-test('signed quote rejects tampering, expiry, different base price, and invalid rates', () => {
+test('signed quote rejects tampering, expiry and invalid rates while retaining issued price after config changes', () => {
   const server = pricingServer(); const quote = server.createPriceQuote('JPY', 2.6);
   assert.equal(quote.amountMinor, 2210); assert.equal(server.verifyPriceQuote(quote.token).currency, 'JPY');
   assert.equal(server.verifyPriceQuote(quote.token + 'x'), null);
@@ -103,7 +106,7 @@ test('signed quote rejects tampering, expiry, different base price, and invalid 
   const encoded = Buffer.from(JSON.stringify({ ...quote, amountMinor: 1 })).toString('base64url');
   assert.equal(server.verifyPriceQuote(encoded + '.' + quote.token.split('.')[1]), null);
   assert.throws(() => server.createPriceQuote('USD', NaN));
-  config.PLANNER_PRO_PRICE = 900; assert.equal(server.verifyPriceQuote(quote.token), null); config.PLANNER_PRO_PRICE = 850;
+  config.PLANNER_PRO_PRICE = 900; assert.equal(server.verifyPriceQuote(quote.token).baseAmountMinor, 85000); config.PLANNER_PRO_PRICE = 850;
 });
 test('fresh FX converts PHP base; stale, missing, invalid, failed FX visibly falls back to PHP', async () => {
   const rates = { result: 'success', base_code: 'PHP', time_last_update_unix: Date.now() / 1000, rates: { JPY: 2.6 } };

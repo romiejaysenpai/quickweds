@@ -19,6 +19,17 @@ export async function svgToCanvas(svg: SVGSVGElement, background: string | null)
     clone.setAttribute('width', '1080');
     clone.setAttribute('height', '1080');
     clone.setAttribute('viewBox', '0 0 240 240');
+    // Inline computed font properties on cloned text nodes so isolated SVG rendering preserves custom typography.
+    const originalTexts = svg.querySelectorAll('text, tspan');
+    const clonedTexts = clone.querySelectorAll('text, tspan');
+    originalTexts.forEach((node, index) => {
+        const target = clonedTexts[index];
+        if (!target) return;
+        const computed = window.getComputedStyle(node);
+        if (computed.fontFamily) target.setAttribute('font-family', computed.fontFamily);
+        if (computed.fontWeight) target.setAttribute('font-weight', computed.fontWeight);
+        if (computed.fontStyle) target.setAttribute('font-style', computed.fontStyle);
+    });
     clone.querySelectorAll('style').forEach((style) => style.remove());
 
     const source = new XMLSerializer().serializeToString(clone);

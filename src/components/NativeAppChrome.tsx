@@ -105,13 +105,21 @@ export default function NativeAppChrome() {
 
   if (!isNative || !shouldShowNativeTabs(currentPath)) return null;
 
-  const tabs = [
-    { href: '/dashboard', label: 'Home', icon: LayoutDashboard, active: currentPath.startsWith('/dashboard') },
-    { href: '/builder', label: 'Create', icon: Plus, active: currentPath.startsWith('/builder') || currentPath.startsWith('/preview') },
-    { href: '/suppliers', label: 'Vendors', icon: Store, active: currentPath.startsWith('/suppliers') },
-    { href: '/user-guide', label: 'Guide', icon: BookOpen, active: currentPath.startsWith('/user-guide') },
-    { href: '/settings', label: 'Settings', icon: Settings, active: currentPath.startsWith('/settings') },
-  ];
+  const isSupplierArea = currentPath.startsWith('/supplier');
+  const tabs = isSupplierArea
+    ? [
+        { href: '/supplier/dashboard', label: 'Portal', icon: Store, active: currentPath.startsWith('/supplier/dashboard') },
+        { href: '/suppliers', label: 'Directory', icon: LayoutDashboard, active: currentPath.startsWith('/suppliers') },
+        { href: '/user-guide', label: 'Guide', icon: BookOpen, active: currentPath.startsWith('/user-guide') },
+        { href: '/settings', label: 'Settings', icon: Settings, active: currentPath.startsWith('/settings') },
+      ]
+    : [
+        { href: '/dashboard', label: 'Home', icon: LayoutDashboard, active: currentPath.startsWith('/dashboard') },
+        { href: '/builder', label: 'Create', icon: Plus, active: currentPath.startsWith('/builder') || currentPath.startsWith('/preview') },
+        { href: '/suppliers', label: 'Vendors', icon: Store, active: currentPath.startsWith('/suppliers') },
+        { href: '/user-guide', label: 'Guide', icon: BookOpen, active: currentPath.startsWith('/user-guide') },
+        { href: '/settings', label: 'Settings', icon: Settings, active: currentPath.startsWith('/settings') },
+      ];
 
   return (
     <nav className="native-tabbar" aria-label="QuickWeds app navigation">

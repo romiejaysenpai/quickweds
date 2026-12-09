@@ -20,6 +20,12 @@ export default async function ShareTargetPage({
   const sharedText = params.text || '';
   const sharedUrl = toSafeHttpUrl(params.url);
 
+  const forwardQuery = new URLSearchParams();
+  if (params.title) forwardQuery.set('sharedTitle', params.title);
+  if (params.text) forwardQuery.set('sharedText', params.text);
+  if (sharedUrl) forwardQuery.set('sharedUrl', sharedUrl);
+  const querySuffix = forwardQuery.toString() ? `?${forwardQuery.toString()}` : '';
+
   return (
     <main className="mobile-safe-screen flex min-h-screen items-center justify-center bg-background px-4 py-10 mobile-safe-px">
       <section className="w-full max-w-lg rounded-[2rem] border border-border bg-white p-6 shadow-2xl shadow-primary/10 sm:p-8">
@@ -45,11 +51,11 @@ export default async function ShareTargetPage({
         </div>
 
         <div className="mt-7 grid gap-3 sm:grid-cols-2">
-          <Link href="/dashboard" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary-hover">
+          <Link href={`/dashboard${querySuffix}`} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary-hover">
             <LayoutDashboard className="h-4 w-4" />
             Dashboard
           </Link>
-          <Link href="/builder" className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-border bg-neutral px-5 py-3 text-sm font-bold text-foreground transition hover:border-primary/30 hover:text-primary">
+          <Link href={`/builder${querySuffix}`} className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-border bg-neutral px-5 py-3 text-sm font-bold text-foreground transition hover:border-primary/30 hover:text-primary">
             <Sparkles className="h-4 w-4 text-primary" />
             Builder
           </Link>

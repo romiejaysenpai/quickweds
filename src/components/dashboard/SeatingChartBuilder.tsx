@@ -41,7 +41,7 @@ import {
 } from '@/lib/guest-list';
 import UpgradeButton from '@/components/UpgradeButton';
 import UpgradeModal from '@/components/UpgradeModal';
-import { FREE_PLAN_LIMITS } from '@/lib/planner-limits';
+import { usePlanConfig, usePlanStatus } from '@/hooks/usePlanConfig';
 import { getCachedSession } from '@/lib/session-cache';
 import QrCodeActions from '@/components/dashboard/QrCodeActions';
 
@@ -232,6 +232,9 @@ export default function SeatingChartBuilder({
     const lastObjectDragPositionRef = useRef<Pick<VenueObject, 'x' | 'y'> | null>(null);
     const hasLoadedSeatingDataRef = useRef(false);
     const loadGenerationRef = useRef(0);
+    const config = usePlanConfig();
+    const planStatus = usePlanStatus(weddingId);
+    const FREE_PLAN_LIMITS = { ...config.free, seatingTables: planStatus?.limits.seatingTables ?? config.free.seatingTables };
     const [loading, setLoading] = useState(true);
     const [guests, setGuests] = useState<EnhancedRSVP[]>([]);
     const [tables, setTables] = useState<Table[]>([]);
@@ -414,14 +417,33 @@ export default function SeatingChartBuilder({
 
     const getSeatsUsed = useCallback((tableId: string) => seatsUsedByTable.get(tableId) || 0, [seatsUsedByTable]);
 
-    const getNextSeatNumber = (tableId: string) => {
-        return assignments
-            .filter((assignment) => assignment.table_id === tableId)
-            .reduce((nextSeat, assignment) => {
-                const guest = guestMap.get(assignment.rsvp_id);
-                const startSeat = Number(assignment.seat_number || nextSeat);
-                return Math.max(nextSeat, startSeat + getPartySize(guest));
-            }, 1);
+    const getNextSeatNumber = (tableId: string, partySize = 1) => {
+        const table = tables.find((t) => t.id === tableId);
+        const capacity = Math.max(1, Number(table?.capacity || 8));
+        const occupied = new Set<number>();
+        for (const assignment of assignments) {
+            if (assignment.table_id !== tableId) continue;
+            const guest = guestMap.get(assignment.rsvp_id);
+            const start = Math.max(1, Number(assignment.seat_number || 1));
+            const size = getPartySize(guest);
+            for (let s = start; s < start + size; s += 1) {
+                occupied.add(s);
+            }
+        }
+        const needed = Math.max(1, partySize);
+        for (let start = 1; start <= capacity - needed + 1; start += 1) {
+            let fits = true;
+            for (let offset = 0; offset < needed; offset += 1) {
+                if (occupied.has(start + offset)) {
+                    fits = false;
+                    break;
+                }
+            }
+            if (fits) return start;
+        }
+        let maxSeat = 0;
+        occupied.forEach((s) => { if (s > maxSeat) maxSeat = s; });
+        return maxSeat + 1;
     };
 
     const getSeatLabel = (assignment: Assignment) => {
@@ -475,6 +497,21 @@ export default function SeatingChartBuilder({
         }
     };
 
+    const layoutSaveTimerRef = useRef<number | null>(null);
+    const scheduleSaveLayout = useCallback((nextLayout: SeatingLayout) => {
+        if (layoutSaveTimerRef.current) {
+            window.clearTimeout(layoutSaveTimerRef.current);
+        }
+        layoutSaveTimerRef.current = window.setTimeout(() => {
+            layoutSaveTimerRef.current = null;
+            void saveLayout(nextLayout);
+        }, 400);
+    }, [saveLayout]);
+
+    useEffect(() => () => {
+        if (layoutSaveTimerRef.current) window.clearTimeout(layoutSaveTimerRef.current);
+    }, []);
+
     const updateLayout = (patch: Partial<SeatingLayout>) => {
         const nextLayout = {
             ...layout,
@@ -488,7 +525,7 @@ export default function SeatingChartBuilder({
         }
 
         setLayout(nextLayout);
-        void saveLayout(nextLayout);
+        scheduleSaveLayout(nextLayout);
     };
 
     const updateLayoutData = (patch: Partial<SeatingLayoutData>) => {
@@ -500,7 +537,7 @@ export default function SeatingChartBuilder({
             },
         };
         setLayout(nextLayout);
-        void saveLayout(nextLayout);
+        scheduleSaveLayout(nextLayout);
     };
 
     const addVenueObject = (type: VenueObjectType) => {
@@ -548,8 +585,8 @@ export default function SeatingChartBuilder({
         if (!hasPlannerPro && tables.length >= FREE_PLAN_LIMITS.seatingTables) {
             openProUpgrade({
                 title: 'Unlock Full Seating Chart',
-                description: `Free seating includes ${FREE_PLAN_LIMITS.seatingTables} sample tables. Upgrade to Planner Pro for unlimited tables, floor plans, and seating assignments.`,
-                featureHighlight: 'Unlimited tables, customizable layout shapes, and guest assignments',
+                description: `Free seating includes ${FREE_PLAN_LIMITS.seatingTables} sample tables. Upgrade to Planner Pro for expanded table capacity, floor plans, and seating assignments.`,
+                featureHighlight: 'Expanded table capacity, customizable layout shapes, and guest assignments',
             });
             return;
         }
@@ -627,8 +664,10 @@ export default function SeatingChartBuilder({
             }
 
             setIsTableModalOpen(false);
+            window.dispatchEvent(new Event('quickweds:plan-usage'));
             void loadData(false);
         } catch (err: unknown) {
+            if (String((err as { message?: string })?.message || '').includes('seating_table_limit_reached')) { setIsTableModalOpen(false); openProUpgrade({ title: 'Make room for every table', description: 'Pro expands your seating plan and adds QR passes and seat finding.' }); return; }
             const message = err instanceof Error ? err.message : 'Unknown seating save error';
             const guidance = /permission denied|rls|row level security|could not find|blocked by database permissions/i.test(message)
                 ? ' Please run the seating RLS migration SQL in Supabase or verify the seating table policies.'
@@ -717,6 +756,7 @@ export default function SeatingChartBuilder({
             setGuests((current) => current.map((guest) => (
                 assignedRsvpIdSet.has(guest.id) ? { ...guest, table_assignment: undefined } : guest
             )));
+            window.dispatchEvent(new Event('quickweds:plan-usage'));
             void loadData(false);
         } catch (err: unknown) {
             const message = err instanceof Error ? err.message : 'Unknown seating delete error';
@@ -760,6 +800,7 @@ export default function SeatingChartBuilder({
 
             if (data) setAssignments((current) => [...current, data]);
             setGuests((current) => current.map((item) => item.id === guest.id ? { ...item, table_assignment: table.table_name } : item));
+            window.dispatchEvent(new Event('quickweds:plan-usage'));
             void loadData(false);
         } catch (err: unknown) {
             const message = err instanceof Error ? err.message : 'Unknown seating assignment error';
@@ -774,6 +815,7 @@ export default function SeatingChartBuilder({
 
             setAssignments((current) => current.filter((item) => item.id !== assignment.id));
             setGuests((current) => current.map((guest) => guest.id === assignment.rsvp_id ? { ...guest, table_assignment: undefined } : guest));
+            window.dispatchEvent(new Event('quickweds:plan-usage'));
             void loadData(false);
         } catch (err: unknown) {
             const message = err instanceof Error ? err.message : 'Unknown seat removal error';
@@ -1319,7 +1361,7 @@ export default function SeatingChartBuilder({
                     <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <p className="text-sm font-bold text-foreground">Free seating sample: {Math.min(tables.length, FREE_PLAN_LIMITS.seatingTables)} / {FREE_PLAN_LIMITS.seatingTables} tables</p>
-                            <p className="mt-1 text-xs text-text-secondary">Upgrade for unlimited tables, guest check-in, seat links, and bulk seat emails.</p>
+                            <p className="mt-1 text-xs text-text-secondary">Upgrade for expanded table capacity, guest check-in, seat links, and bulk seat emails.</p>
                         </div>
                         <UpgradeButton weddingId={weddingId} className="justify-center text-sm" />
                     </div>
@@ -1904,6 +1946,7 @@ export default function SeatingChartBuilder({
             </AnimatePresence>
 
             <UpgradeModal
+                feature="seating"
                 isOpen={upgradeModal.isOpen}
                 onClose={() => setUpgradeModal({ isOpen: false })}
                 weddingId={weddingId}
