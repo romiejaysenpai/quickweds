@@ -90,10 +90,9 @@ for (const flow of ['password', 'oauth callback'] as const) {
     });
 }
 
-test('auth pages show the selected design and preserve it in real sign-up/sign-in links', async ({ page }) => {
+test('auth pages preserve the selected design in sign-up/sign-in links without showing the banner on login', async ({ page }) => {
     await page.goto(`/login?next=${encodeURIComponent(explicitTemplateNext)}`);
-    await expect(page.getByLabel('Selected wedding design')).toContainText('Wisteria');
-    await expect(page.getByLabel('Selected wedding design')).toContainText('Pro required to publish');
+    await expect(page.getByLabel('Selected wedding design')).toHaveCount(0);
     const signupLink = page.getByRole('link', { name: 'Sign Up', exact: true });
     await expect(signupLink).toHaveAttribute('href', `/signup?next=${encodeURIComponent(explicitTemplateNext)}`);
     await signupLink.click();

@@ -1,12 +1,13 @@
 import type { Wedding } from '@/types/wedding';
 import framerDesigns from './pixaro-framer-designs.json';
 import canvaDesigns from './pixaro-canva-designs.json';
+import editorialDesigns from './editorial-cinematic-designs.json';
 import worldDesigns from './cinematic-world-designs.json';
 
 export type CinematicInvitation = {
   id: string; slug: string; name: string; templateId: string; accent: string; paper: string;
   fontStyle: string; titleFontStyle: string; source: string; description: string;
-  renderer?: 'expanded' | 'canva' | 'world'; format?: 'invitation' | 'save-the-date'; family?: string;
+  renderer?: 'expanded' | 'canva' | 'world' | 'editorial'; format?: 'invitation' | 'save-the-date'; family?: string;
   preview?: string; demoNames?: string[]; demoPalette?: string[];
   capabilities?: string[];
 };
@@ -17,6 +18,7 @@ export const CINEMATIC_INVITATIONS: readonly CinematicInvitation[] = [
   { id: 'cinematic-emerald-lace', slug: 'emerald-lace', name: 'Emerald Lace', templateId: 'royal', accent: '#2F3D2C', paper: '#F6F1E3', fontStyle: 'PremiumScript', titleFontStyle: 'romantic-script', source: 'https://emerald-lace-invitation.framer.website/', description: 'Light the chandelier above emerald velvet, scalloped paper and gold details.' },
   ...framerDesigns as CinematicInvitation[],
   ...canvaDesigns as CinematicInvitation[],
+  ...editorialDesigns as CinematicInvitation[],
   ...worldDesigns as CinematicInvitation[],
 ];
 

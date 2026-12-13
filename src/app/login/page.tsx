@@ -7,7 +7,6 @@ import Link from 'next/link';
 import { Mail, Lock, ArrowRight, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { getPublicRedirectUrl } from '@/lib/site-url';
-import TemplateAuthNotice from '@/components/TemplateAuthNotice';
 import { getTemplateUseIntent, hasTemplateUseIntent } from '@/lib/template-use';
 import { getClientAccountProfileForIntent, getClientAdminStatus, getPostLoginRedirect, getSafeAppPath } from '@/lib/account';
 import { useAuth } from '@/context/AuthContext';
@@ -179,8 +178,6 @@ export default function LoginPage() {
                         {error}
                     </div>
                 )}
-
-                <TemplateAuthNotice nextPath={authNextPath} />
 
                 <form onSubmit={handleLogin} className="space-y-6">
                     <div className="space-y-2">

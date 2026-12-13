@@ -179,16 +179,16 @@ function PublishHealthPanel({
         ...health.criticalItems,
         ...health.warningItems,
         ...health.suggestionItems,
-    ].slice(0, 8);
+    ];
 
     return (
         <section className="rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
-                    <p className="text-[10px] font-black uppercase tracking-[0.22em] text-primary">Publish Health Check</p>
+                    <p className="text-[10px] font-black uppercase tracking-[0.22em] text-primary">Pre-publish checklist</p>
                     <h3 className="mt-2 font-serif text-2xl font-bold text-foreground">Invitation readiness</h3>
                     <p className="mt-1 text-sm leading-6 text-text-secondary">
-                        Review launch blockers and important guest-experience gaps before publishing.
+                        Check your names, date, venue and guest details before sharing your invitation.
                     </p>
                 </div>
                 <div className={`flex min-w-[132px] items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-black ${statusConfig.className}`}>
@@ -238,7 +238,7 @@ function PublishHealthPanel({
                 </div>
             ) : (
                 <div className="mt-5 rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-sm font-semibold text-emerald-700">
-                    All readiness checks passed. You can publish with confidence.
+                    Your invitation details are ready. Preview the guest experience before publishing.
                 </div>
             )}
         </section>
@@ -2315,7 +2315,9 @@ export default function BuilderForm() {
                                 <option value="">Browse {CANVA_WEDDING_DESIGNS.length} wedding page designs</option>
                                 {CANVA_WEDDING_DESIGNS.map(design => { const locked = !(accountIsPro || weddingIsPro || isAdmin) && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} >{design.name}{locked ? ' · Premium' : ''}</option>; })}
                             </select>
-                            <a href="/templates/canva-style" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Preview all Canva-style Wedding Pages</a>
+                            <a href="/templates/canva-style" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Browse sample wedding pages</a>
+                            <button type="button" onClick={() => setIsPreviewModalOpen(true)} className="mt-2 min-h-11 rounded-xl border border-primary/25 px-4 text-sm font-bold text-primary lg:hidden">Preview selected design with my details</button>
+                            <p className="hidden text-xs leading-5 text-text-secondary lg:block">Select a design to see your names, photos and wedding details in the live preview.</p>
                         </div>
                         <div className="rounded-2xl border border-border bg-white p-4">
                             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2334,13 +2336,16 @@ export default function BuilderForm() {
                             }} className="mt-3 min-h-12 w-full rounded-xl border border-border bg-neutral px-3 text-sm">
                                 <option value="">Browse cinematic invitations</option>
                                 {[
-                                    { label: 'Wedding invitations', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer !== 'world' && (!design.format || design.format === 'invitation')) },
+                                    { label: 'Wedding invitations', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer !== 'world' && design.renderer !== 'editorial' && (!design.format || design.format === 'invitation')) },
+                                    { label: 'Editorial cinema', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'editorial') },
                                     { label: 'Cinematic save the dates', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer !== 'world' && design.renderer !== 'canva' && design.format === 'save-the-date') },
                                     { label: 'Stationery save the dates', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'canva') },
                                     { label: 'Illustrated & seasonal invitations', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'world') },
                                 ].map(group => <optgroup key={group.label} label={group.label}>{group.designs.map(design => { const locked = !(accountIsPro || weddingIsPro || isAdmin) && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} >{design.name}{locked ? ' · Premium' : ''}</option>; })}</optgroup>)}
                             </select>
-                            <a href="/templates/cinematic" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Preview Cinematic Invitations</a>
+                            <a href="/templates/cinematic" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Browse sample cinematic invitations</a>
+                            <button type="button" onClick={() => setIsPreviewModalOpen(true)} className="mt-2 min-h-11 rounded-xl border border-primary/25 px-4 text-sm font-bold text-primary lg:hidden">Preview selected design with my details</button>
+                            <p className="hidden text-xs leading-5 text-text-secondary lg:block">Select a design to see your names, photos and wedding details in the live preview.</p>
                             {(selectedCinematicDesign || selectedCanvaDesign) && <CinematicInvitationFields slug={selectedCinematicDesign?.slug || selectedCanvaDesign!.id} notes={formData.faqItems || []} onChange={(question, answer) => setFormData((previous: typeof formData) => {
                                 const found = previous.faqItems.some((item: { question: string }) => item.question.trim().toLowerCase() === question.toLowerCase());
                                 return { ...previous, faqItems: found ? previous.faqItems.map((item: { question: string; answer: string }) => item.question.trim().toLowerCase() === question.toLowerCase() ? { ...item, answer } : item) : [...previous.faqItems, { question, answer }] };
@@ -2578,7 +2583,7 @@ export default function BuilderForm() {
                                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-neutral/40 p-4 text-sm">
                                     <p>Your custom colours and fonts are preserved.</p>
                                     <button type="button" className="min-h-11 rounded-lg border border-primary/30 px-4 py-2 text-primary" onClick={() => setFormData((prev: typeof INITIAL_FORM_DATA) => ({ ...prev, motifColor: selectedCanvaDesign.accent, fontStyle: selectedCanvaDesign.fontStyle, sectionTitleFontStyle: selectedCanvaDesign.titleFontStyle, designCustomization: { ...UNCUSTOMIZED_DESIGN } }))}>Use original {selectedCanvaDesign.name} palette &amp; fonts</button>
-                                    <a href={selectedCanvaDesign.id === 'sofia-sand' ? '/preview/sofia-sand' : `/preview/canva/${selectedCanvaDesign.id}`} target="_blank" rel="noopener noreferrer" className="min-h-11 py-3 underline underline-offset-4">Preview {selectedCanvaDesign.name}</a>
+                                    <a href={selectedCanvaDesign.id === 'sofia-sand' ? '/preview/sofia-sand' : `/preview/canva/${selectedCanvaDesign.id}`} target="_blank" rel="noopener noreferrer" className="min-h-11 py-3 underline underline-offset-4">View sample {selectedCanvaDesign.name}</a>
                                 </div>
                             )}
                             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
@@ -4405,6 +4410,20 @@ return (
                         <motion.div className="h-full bg-primary" animate={{ width: `${((currentStep + 1) / STEPS.length) * 100}%` }} transition={{ duration: 0.3 }} />
                     </div>
                 </nav>
+
+                {currentStep !== STEPS.length - 1 && (
+                    <section aria-label="Your invitation launch plan" className="mb-5 rounded-2xl border border-primary/20 bg-primary/5 p-4">
+                        <h3 className="font-serif text-lg font-bold">{editId ? 'Keep your invitation ready for guests' : 'Publish your first invitation'}</h3>
+                        <p className="mt-1 text-sm text-text-secondary">Add your wedding details, choose a design, preview it, then review and publish.</p>
+                        <p className="mt-2 text-sm font-semibold">{publishHealth.completedChecks} of {publishHealth.totalChecks} readiness checks complete</p>
+                        {publishHealth.items[0] && <p className="mt-1 text-sm">Next up · {publishHealth.items[0].title}</p>}
+                        <div className="mt-2 flex flex-wrap gap-2">
+                            {publishHealth.items[0] && <button type="button" onClick={() => setCurrentStep(publishHealth.items[0].stepIndex)} className="min-h-11 rounded-lg bg-white px-3 text-sm font-bold text-primary">Complete next detail</button>}
+                            <button type="button" onClick={() => setIsPreviewModalOpen(true)} className="min-h-11 rounded-lg bg-white px-3 text-sm font-bold text-primary lg:hidden">Preview my invitation</button>
+                            <button type="button" onClick={() => setCurrentStep(STEPS.length - 1)} className="min-h-11 rounded-lg border border-primary/20 px-3 text-sm font-bold text-primary">Review publish checklist</button>
+                        </div>
+                    </section>
+                )}
 
                 {/* Undo/Redo Controls */}
                 <div className="flex items-center justify-between mb-4 px-1">

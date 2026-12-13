@@ -137,11 +137,21 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
     .filter((row) => !seated.has(row.id))
     .reduce((sum, row) => sum + guestPartySize(row), 0);
   const incomplete = data.planner_tasks.filter(
-    (row) => !["completed", "done"].includes(row.status),
+    (row) => !["completed", "done", "prepared"].includes(row.status),
   );
   const overdue = incomplete.filter(
     (row) => row.due_date && new Date(row.due_date).getTime() < Date.now(),
   );
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const horizon = new Date(today);
+  horizon.setDate(horizon.getDate() + 14);
+  const deadlines = [
+    ...incomplete.map((row) => ({ id: `task-${row.id}`, title: String(row.title || 'Planning task'), date: String(row.due_date || ''), kind: 'Task' })),
+    ...data.planner_payment_milestones.filter((row) => !row.paid_at).map((row) => ({ id: `payment-${row.id}`, title: String(row.title || 'Payment'), date: String(row.due_date || ''), kind: 'Payment' })),
+  ].map((row) => ({ ...row, parsed: new Date(`${row.date.slice(0, 10)}T00:00:00`) }))
+    .filter((row) => Number.isFinite(row.parsed.getTime()) && row.parsed <= horizon)
+    .sort((a, b) => a.parsed.getTime() - b.parsed.getTime());
   const catering = summarizeCatering(
     data.rsvps as Parameters<typeof summarizeCatering>[0],
     event || undefined,
@@ -293,6 +303,21 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
         >
           Download caterer CSV
         </button>
+      </section>
+      <section className={box} aria-label="Upcoming planning deadlines">
+        <h2 className="text-xl font-serif">Due soon</h2>
+        <p className="text-sm text-text-secondary">Open tasks and unpaid installments due in the next 14 days, including overdue items.</p>
+        {!deadlines.length && <p>No open deadlines recorded in this period.</p>}
+        <ul className="space-y-3">
+          {deadlines.slice(0, 8).map((row) => (
+            <li key={row.id} className="flex flex-wrap justify-between gap-2 rounded-xl bg-neutral p-3">
+              <span className="min-w-0 break-words"><span className="text-xs text-text-secondary">{row.kind} · </span>{row.title}</span>
+              <strong className={row.parsed < today ? 'text-red-700' : 'text-primary'}>{row.parsed.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}{row.parsed < today ? ' · Overdue' : ''}</strong>
+            </li>
+          ))}
+        </ul>
+        {deadlines.length > 8 && <p className="text-sm">{deadlines.length - 8} more deadlines in your checklist and installments.</p>}
+        <Link className="inline-flex min-h-[44px] items-center text-sm font-bold underline" href={`/dashboard/${weddingId}/planner`}>Open planning checklist</Link>
       </section>
       <section className={box}>
         <h2 className="text-xl font-serif">Deposits and installments</h2>

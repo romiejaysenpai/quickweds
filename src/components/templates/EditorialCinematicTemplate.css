@@ -1,0 +1,1349 @@
+.qw-ed-scene {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.qw-ed-svg-sprites {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.qw-ed-loading {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* Keep Framer top-fixed navbars/valances anchored cleanly inside QuickWeds public preview boundary */
+[data-public-template-preview] .qw-ed-scene .ed-cotswold-manor--framer-bov0ae-container,
+[data-public-template-preview] .qw-ed-scene .ed-sorrento-sun--framer-rgigub-container {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+}
+
+[data-public-template-preview] .qw-ed-scene .ed-cedar-verse--framer-ugjn92-container {
+  position: absolute !important;
+  inset: 0 0 auto 0 !important;
+  width: 100% !important;
+  transform: none !important;
+}
+
+@media (min-width: 810px) {
+  [data-public-template-preview] .qw-ed-scene .ed-travertine--framer-1uhhw3-container {
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    overflow: visible !important;
+  }
+}
+
+@media (max-width: 809.98px) {
+  [data-public-template-preview] .qw-ed-scene .ed-travertine--framer-1uhhw3-container {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+}
+
+[data-public-template-preview] .qw-ed-scene[data-editorial-scene="garnet-suite"] [data-framer-name="Curtain Valance"],
+[data-public-template-preview] .qw-ed-scene[data-editorial-scene="garnet-suite"] [data-framer-name="Pull Cord MENU"],
+[data-public-template-preview] .qw-ed-scene[data-editorial-scene="garnet-suite"] [data-framer-name="Music Toggle"] {
+  position: absolute !important;
+}
+
+[data-public-template-preview] .qw-ed-scene[data-editorial-scene="travertine"] [data-framer-name="RSVP"],
+[data-public-template-preview] .qw-ed-scene[data-editorial-scene="travertine"] .ed-travertine--framer-sge4mb-container {
+  bottom: 76px !important;
+}
+
+/* Smooth Framer-style scroll reveals */
+.qw-ed-scene [data-ed-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.qw-ed-scene [data-ed-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Frame-safe scroll reveal using CSS `translate` so tilted Polaroids & cards preserve their Framer `transform: rotate(...)` */
+.qw-ed-scene [data-ed-frame-reveal="pending"] {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1), translate 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, translate;
+}
+
+.qw-ed-scene [data-ed-frame-reveal="visible"] {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1), translate 0.82s cubic-bezier(0.22, 1, 0.36, 1), scale 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
+}
+
+.qw-ed-open-trigger {
+  cursor: pointer;
+}
+
+/* Gentle cinematic Ken Burns motion for film/hero photo replacements */
+.qw-ed-ken-burns {
+  animation: qwEdKenBurns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes qwEdKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+/* Empty photo placeholder when user has not uploaded wedding photos yet */
+.qw-ed-photo-empty {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(145deg, rgba(160, 145, 130, 0.14), rgba(120, 108, 96, 0.24));
+  color: inherit;
+  border: 1px dashed rgba(128, 128, 128, 0.35);
+}
+
+.qw-ed-photo-empty span {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.2rem, 2.8vw, 2rem);
+  letter-spacing: 0.12em;
+  opacity: 0.72;
+}
+
+/* ============================================================================
+   1. CRIMSON SEAL (Bordeaux — 7-Stage Interactive 3D Wax-Seal Stationery Deck)
+   ============================================================================ */
+.qw-ed-scene[data-editorial-scene="crimson-seal"] {
+  height: 100dvh;
+  min-height: 680px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.qw-ed-scene[data-editorial-scene="crimson-seal"] [data-framer-name="Breathe"] {
+  animation: qwEdSealBreathe 3.2s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.qw-ed-scene[data-editorial-scene="crimson-seal"] [data-framer-name="Ring"] {
+  animation: qwEdHintPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes qwEdSealBreathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes qwEdHintPulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.qw-ed-scene[data-editorial-scene="crimson-seal"] [data-ed-deck-slide] {
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.qw-ed-scene[data-editorial-scene="crimson-seal"] [data-ed-deck-slide="active"] {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  z-index: 6 !important;
+}
+
+.qw-ed-scene[data-editorial-scene="crimson-seal"] [data-ed-deck-slide="inactive"] {
+  opacity: 0 !important;
+  transform: scale(0.96) !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+/* 3D Wax Seal Pop + Envelope Flap Swing on open */
+.qw-ed-scene[data-editorial-scene="crimson-seal"][data-ed-deck-opening="true"] [data-framer-name="Wax Seal"] {
+  transform: rotate(24deg) scale(1.38) !important;
+  opacity: 0 !important;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease !important;
+}
+
+.qw-ed-scene[data-editorial-scene="crimson-seal"][data-ed-deck-opening="true"] [data-framer-name="Flap"] {
+  transform-origin: right center !important;
+  transform: perspective(1400px) rotateY(-122deg) !important;
+  opacity: 0 !important;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease 0.25s !important;
+}
+
+.qw-ed-scene[data-editorial-scene="crimson-seal"][data-ed-deck-opening="true"] [data-framer-name="Body"] {
+  transform: scale(1.16) !important;
+  opacity: 0 !important;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease 0.18s !important;
+}
+
+.qw-ed-scene[data-editorial-scene="crimson-seal"][data-ed-deck-opening="true"] [data-framer-name="Hint"] {
+  opacity: 0 !important;
+  transform: translateY(14px) !important;
+  transition: opacity 0.3s ease, transform 0.3s ease !important;
+}
+
+.qw-ed-scene[data-editorial-scene="crimson-seal"] [data-framer-name="Progress"] {
+  z-index: 25 !important;
+  pointer-events: auto !important;
+}
+
+.qw-ed-scene[data-editorial-scene="crimson-seal"] [data-framer-name="Progress"] > * {
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.qw-ed-scene[data-editorial-scene="crimson-seal"] [data-framer-name="Progress"] > [data-ed-dot-active="true"] {
+  opacity: 1 !important;
+  transform: scaleX(1.35);
+}
+
+.qw-ed-deck-nav {
+  position: absolute;
+  inset-inline: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.qw-ed-deck-arrow {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 236, 222, 0.35);
+  background: rgba(24, 2, 4, 0.68);
+  color: #f4ecde;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.qw-ed-deck-arrow:hover {
+  background: rgba(90, 13, 24, 0.92);
+  transform: scale(1.06);
+}
+
+.qw-ed-deck-rsvp-wrap {
+  position: relative;
+  z-index: 12;
+  width: min(460px, 88vw);
+  max-height: 54vh;
+  overflow-y: auto;
+  margin-top: 14px;
+  padding: 18px;
+  border-radius: 8px;
+  background: rgba(248, 242, 232, 0.97);
+  color: #2b0c10;
+  border: 1px solid rgba(114, 22, 34, 0.22);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+  user-select: text;
+}
+
+/* ============================================================================
+   2. GARNET SUITE (Velvet Vow — 3D Velvet Envelope + Pull-Cord Theater Curtain)
+   ============================================================================ */
+.qw-ed-scene[data-editorial-scene="garnet-suite"] {
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.qw-ed-scene[data-editorial-scene="garnet-suite"] [data-framer-name="Pull Cord MENU"],
+.qw-ed-scene[data-editorial-scene="garnet-suite"] [data-framer-name="Pull Cord CLOSE"] {
+  cursor: pointer !important;
+  z-index: 45 !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top center;
+}
+
+.qw-ed-scene[data-editorial-scene="garnet-suite"] [data-framer-name="Pull Cord MENU"]:hover,
+.qw-ed-scene[data-editorial-scene="garnet-suite"] [data-framer-name="Pull Cord CLOSE"]:hover {
+  transform: translateY(6px);
+}
+
+.qw-ed-scene[data-editorial-scene="garnet-suite"][data-cinematic-phase="open"] [data-framer-name="Card"] {
+  animation: qwEdCardGlideUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes qwEdCardGlideUp {
+  0% {
+    opacity: 0.25;
+    transform: translateY(110px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.qw-ed-garnet-curtain-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  animation: qwEdCurtainDrop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.qw-ed-scene[data-ed-curtain-open="true"] [data-framer-name="Pull Cord MENU"],
+.qw-ed-scene[data-ed-curtain-open="true"] > :not(.qw-ed-garnet-curtain-wrap) [data-framer-name="Curtain Valance"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@keyframes qwEdCurtainDrop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.qw-ed-garnet-card-btn {
+  cursor: pointer !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+}
+
+.qw-ed-garnet-card-btn:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ============================================================================
+   3. NOIR EDITION (Champagne — 100vh 4-Panel Interactive Editorial Accordion)
+   ============================================================================ */
+.qw-ed-scene[data-editorial-scene="noir-edition"] {
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.qw-ed-scene[data-editorial-scene="noir-edition"] .ed-noir-edition--framer-i0coxx {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.qw-ed-scene[data-editorial-scene="noir-edition"] [data-framer-name="Image Gallery"] img {
+  filter: grayscale(100%) contrast(1.06);
+  transition: filter 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qw-ed-scene[data-editorial-scene="noir-edition"] [data-framer-name="Image Gallery"] img:hover {
+  filter: grayscale(20%) contrast(1.04);
+  transform: scale(1.03);
+}
+
+.qw-ed-scene[data-editorial-scene="noir-edition"] .ed-noir-edition--framer-q3r13q,
+.qw-ed-scene[data-editorial-scene="noir-edition"] .ed-noir-edition--framer-1fau2p0,
+.qw-ed-scene[data-editorial-scene="noir-edition"] .ed-noir-edition--framer-1t9fjcj,
+.qw-ed-scene[data-editorial-scene="noir-edition"] .ed-noir-edition--framer-be5f3m {
+  transition: right 0.58s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.qw-ed-scene[data-editorial-scene="noir-edition"] [data-ed-noir-spine="true"] {
+  cursor: pointer !important;
+  transition: background-color 0.22s ease;
+}
+
+.qw-ed-scene[data-editorial-scene="noir-edition"] [data-ed-noir-spine="true"]:hover {
+  background-color: rgba(17, 17, 17, 0.04);
+}
+
+.qw-ed-scene[data-editorial-scene="noir-edition"] [data-ed-noir-open="true"] [data-framer-name="Line 1"] {
+  opacity: 0 !important;
+  transform: rotate(90deg) !important;
+  transition: opacity 0.25s ease, transform 0.25s ease !important;
+}
+
+.qw-ed-scene[data-editorial-scene="noir-edition"] [data-framer-name="Line 1"] {
+  transition: opacity 0.25s ease, transform 0.25s ease !important;
+}
+
+.qw-ed-scene[data-editorial-scene="noir-edition"] .qw-ed-rsvp-slot {
+  max-width: 100%;
+  background: transparent;
+  box-shadow: none;
+  padding: 8px 0;
+  border-radius: 0;
+}
+
+/* ============================================================================
+   4. SIENA SCRIPT (Promessa — Floating Chrome Rings, Rotating Seal & Marquee)
+   ============================================================================ */
+.qw-ed-scene[data-editorial-scene="siena-script"] [data-framer-name="Chrome Rings"] img,
+.qw-ed-scene[data-editorial-scene="siena-script"] [data-framer-name="Rings Image"] img {
+  animation: qwEdFloatRings 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes qwEdFloatRings {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.2deg);
+  }
+}
+
+.qw-ed-scene[data-editorial-scene="siena-script"] [data-framer-name="Seal"] svg:first-of-type {
+  animation: qwEdSpinSlow 28s linear infinite;
+}
+
+@keyframes qwEdSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.qw-ed-scene[data-editorial-scene="siena-script"] [data-framer-name="Hover Preview List"] > *,
+.qw-ed-scene[data-editorial-scene="como-noir"] [data-framer-name="Number Item"] {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, opacity 0.25s ease;
+}
+
+.qw-ed-scene[data-editorial-scene="siena-script"] [data-framer-name="Hover Preview List"] > *:hover,
+.qw-ed-scene[data-editorial-scene="como-noir"] [data-framer-name="Number Item"]:hover {
+  transform: translateY(-3px);
+}
+
+/* Continuous drift for marquee / ticker strips (pauses on hover) */
+.qw-ed-scene[data-editorial-scene="como-noir"] [data-framer-name="Gallery Ticker"] > *,
+.qw-ed-scene[data-editorial-scene="siena-script"] [data-framer-name="Film Strip"] > * {
+  animation: qwEdDriftStrip 34s linear infinite alternate;
+  will-change: transform;
+}
+
+.qw-ed-scene[data-editorial-scene="como-noir"] [data-framer-name="Gallery Ticker"]:hover > *,
+.qw-ed-scene[data-editorial-scene="siena-script"] [data-framer-name="Film Strip"]:hover > * {
+  animation-play-state: paused;
+}
+
+@keyframes qwEdDriftStrip {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-18%);
+  }
+}
+
+/* ============================================================================
+   5. TRAVERTINE (Amorette — Floating Petals, Blur-In Names & Oval Portrait Mask)
+   ============================================================================ */
+.qw-ed-scene[data-editorial-scene="travertine"] [data-framer-name="Main image"] img {
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 54%, rgba(0, 0, 0, 0.45) 78%, transparent 99%);
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 54%, rgba(0, 0, 0, 0.45) 78%, transparent 99%);
+}
+
+.qw-ed-scene[data-editorial-scene="travertine"] [data-framer-name="Frame"] img {
+  animation: qwEdPetalFloat 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.qw-ed-scene[data-editorial-scene="travertine"] [data-framer-name="Frame"]:nth-of-type(even) img {
+  animation-duration: 11s;
+  animation-delay: -2.4s;
+}
+
+@keyframes qwEdPetalFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+.qw-ed-scene[data-editorial-scene="travertine"] h1 {
+  animation: qwEdBlurIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes qwEdBlurIn {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+/* ============================================================================
+   6. SORRENTO SUN (Clara & Theo — Paper Grain, Hero Readability, Sticky Gallery
+      Horizontal Pan, Polaroid Frame Motion, QuickWeds Palette & FAQ Accordion)
+   ============================================================================ */
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Hero"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 58%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(238, 244, 249, 0.88) 0%,
+    rgba(238, 244, 249, 0.62) 48%,
+    rgba(238, 244, 249, 0) 100%
+  );
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] .ed-sorrento-sun--framer-mcrxlu,
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] .ed-sorrento-sun--framer-4kv6xh,
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] .ed-sorrento-sun--framer-1lcc0k1 {
+  z-index: 2 !important;
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Hero"] [data-framer-name="Photo"] img {
+  animation: qwEdKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Tactile Polaroid frames (Invitation, Our story, Dress code Outfits, Gallery) */
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="4:5"],
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="1:1"],
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Gallery portrait"],
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Gallery landscape"] {
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1), scale 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  will-change: translate, scale;
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="4:5"] img,
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="1:1"] img,
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Gallery portrait"] img,
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Gallery landscape"] img,
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="The weekend"] [data-framer-name="Photo"] img,
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name^="Gift /"] [data-framer-name="Photo"] img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="4:5"]:hover,
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="1:1"]:hover,
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Gallery portrait"]:hover,
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Gallery landscape"]:hover {
+    translate: 0 -10px;
+    scale: 1.028;
+    box-shadow: 0 30px 64px -22px rgba(22, 33, 63, 0.45), 0 4px 12px rgba(22, 33, 63, 0.12) !important;
+    z-index: 6;
+  }
+
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="4:5"]:hover img,
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="1:1"]:hover img,
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Gallery portrait"]:hover img,
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Gallery landscape"]:hover img,
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="The weekend"] [data-framer-name="Photo"]:hover img,
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name^="Gift /"]:hover [data-framer-name="Photo"] img {
+    transform: scale(1.05);
+  }
+
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Reply card"]:hover,
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Invitation card"]:hover,
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Ticket"]:hover,
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-ed-stay-index]:hover,
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name^="Gift /"]:hover {
+    translate: 0 -7px;
+  }
+
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name^="Swatch /"]:hover {
+    translate: 0 -8px;
+  }
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name^="Swatch /"] {
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep Dress Code swatches & Hotel cards centered cleanly when couple has fewer items */
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Palette"] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 16px !important;
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Palette"] > [data-framer-name^="Swatch /"] {
+  width: clamp(92px, 11vw, 138px) !important;
+  flex: 0 0 auto !important;
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] .ed-sorrento-sun--framer-59jhx9 {
+  justify-content: center !important;
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] .ed-sorrento-sun--framer-59jhx9 > [data-ed-stay-index] {
+  max-width: 420px;
+}
+
+/* Ensure Gift cards & Venue plaque stay legible above user photos */
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name^="Gift /"] [data-framer-name="Text"],
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Footer"] [data-framer-name="Content"] {
+  position: relative;
+  z-index: 2;
+}
+
+/* Interactive FAQ accordion (+ / - circle animation & cleanly stacked answer below row) */
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-ed-faq-open] [data-framer-name="Toggle"] {
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-ed-faq-open] [data-framer-name="Bar"] {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-ed-faq-open="true"] [data-framer-name="Toggle"] {
+  background-color: var(--token-OS_MVNe3D, #2546a6) !important;
+  --border-color: var(--token-OS_MVNe3D, #2546a6) !important;
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-ed-faq-open="true"] [data-framer-name="Bar"] {
+  background-color: var(--token-H8rgXMyO0, #ffffff) !important;
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-ed-faq-open="true"] .ed-sorrento-sun--framer-1dp0yu9 {
+  transform: rotate(0deg) !important;
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-ed-faq-open="false"] [data-framer-name="Toggle"] {
+  background-color: transparent !important;
+  --border-color: var(--token-SsG8tJngu, #cbd8e4) !important;
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-ed-faq-open="false"] [data-framer-name="Bar"] {
+  background-color: var(--token-OS_MVNe3D, #2546a6) !important;
+}
+
+.qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-ed-faq-open="false"] .ed-sorrento-sun--framer-1dp0yu9 {
+  transform: rotate(90deg) !important;
+}
+
+.qw-ed-sorrento-faq-answer {
+  width: 100%;
+  padding: 0 40px 24px 44px;
+  color: var(--token-HNyC4S_zc, #4b5573);
+  font-size: 15px;
+  line-height: 1.65;
+  animation: qwEdFadeIn 0.28s ease both;
+}
+
+@media (max-width: 809.98px) {
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Palette"] {
+    gap: 10px 8px !important;
+  }
+
+  .qw-ed-scene[data-editorial-scene="sorrento-sun"] [data-framer-name="Palette"] > [data-framer-name^="Swatch /"] {
+    width: calc(25% - 6px) !important;
+    min-width: 76px !important;
+    max-width: 112px !important;
+  }
+
+  .qw-ed-sorrento-faq-answer {
+    padding: 0 12px 20px 30px;
+    font-size: 14px;
+  }
+}
+
+/* ============================================================================
+   7. COTSWOLD MANOR (Sanctun — Rolling Nav Links & Monochrome Hero)
+   ============================================================================ */
+.qw-ed-scene[data-editorial-scene="cotswold-manor"] [data-framer-name="Nav_Links"] a {
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qw-ed-scene[data-editorial-scene="cotswold-manor"] [data-framer-name="Nav_Links"] a:hover {
+  transform: translateY(-2px);
+  opacity: 0.72;
+}
+
+/* ============================================================================
+   8. TEMPLATE-THEMED MOBILE NAVIGATION DRAWER (Cedar Verse, Siena, Sorrento, Travertine)
+   ============================================================================ */
+.qw-ed-mobile-menu-trigger {
+  cursor: pointer !important;
+  touch-action: manipulation;
+}
+
+.qw-ed-mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: color-mix(in srgb, var(--ed-connected-bg, #181715) 97%, transparent);
+  color: var(--ed-connected-ink, #f4efe6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: max(28px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
+  backdrop-filter: blur(14px);
+  animation: qwEdFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.qw-ed-mobile-drawer-kicker {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.qw-ed-mobile-drawer a {
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.65rem, 6vw, 2.4rem);
+  letter-spacing: 0.03em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.qw-ed-mobile-drawer a:hover {
+  opacity: 0.72;
+  transform: translateX(4px);
+}
+
+.qw-ed-mobile-drawer-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.qw-ed-mobile-drawer-close {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: 20px;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  color: inherit;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* ============================================================================
+   9. INTERACTIVE FAQ ACCORDIONS (Sorrento Sun, Cotswold Manor, Travertine, Noir)
+   ============================================================================ */
+.qw-ed-faq-trigger {
+  cursor: pointer !important;
+}
+
+.qw-ed-faq-answer {
+  padding: 10px 0 14px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  opacity: 0.86;
+  animation: qwEdFadeIn 0.28s ease both;
+}
+
+@keyframes qwEdFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================================
+   LIVE QUICKWEDS RSVP FORM + SLEEK TEMPLATE-MATCHED GUESTBOOK / GIFTS MODAL
+   ============================================================================ */
+.qw-ed-rsvp-slot {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #181715;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+}
+
+.qw-ed-rsvp-sample {
+  margin: 0 0 12px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+
+/* Compact, template-matched bottom editorial strip for full-scroll templates */
+.qw-ed-footer-strip {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  padding: 28px 20px 36px;
+  background: var(--ed-connected-bg, #faf7f2);
+  color: var(--ed-connected-ink, #1e1b18);
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.qw-ed-footer-strip-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.qw-ed-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.qw-ed-pill-btn {
+  min-height: 38px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  background: transparent;
+  color: inherit;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.qw-ed-pill-btn:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  transform: translateY(-1px);
+}
+
+.qw-ed-footer-meta {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.qw-ed-footer-meta a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Subtle floating button on viewport-locked 100vh templates (crimson-seal, garnet-suite, noir-edition) */
+.qw-ed-floating-extras {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 48;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 16, 16, 0.82);
+  color: #f4efe6;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+[data-public-template-preview] .qw-ed-floating-extras {
+  bottom: 84px;
+}
+
+.qw-ed-floating-extras:hover {
+  transform: translateY(-2px);
+  background: rgba(20, 16, 16, 0.96);
+}
+
+/* Modal sheet for Wishes, Gifts, and Garnet Suite curtain cards */
+.qw-ed-fallback {
+  padding: clamp(24px, 6vw, 72px);
+  text-align: center;
+  background: var(--ed-connected-bg);
+  color: var(--ed-connected-ink);
+  overflow-wrap: anywhere;
+}
+
+.qw-ed-modal-backdrop::backdrop {
+  background: transparent;
+}
+
+.qw-ed-modal-backdrop {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(12, 8, 9, 0.72);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: qwEdFadeIn 0.25s ease both;
+}
+
+.qw-ed-modal-card {
+  position: relative;
+  width: min(640px, 100%);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: clamp(22px, 4vw, 36px);
+  border-radius: 12px;
+  background: #faf6ee;
+  color: #1e1917;
+  border: 1px solid rgba(30, 25, 23, 0.14);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+}
+
+.qw-ed-modal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(30, 25, 23, 0.2);
+  background: #faf6ee;
+  color: #1e1917;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.qw-ed-modal-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  margin: 0 0 14px;
+}
+
+.qw-ed-modal-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.qw-ed-modal-row {
+  padding: 12px 14px;
+  border: 1px solid rgba(30, 25, 23, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.qw-ed-music-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 48;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.92);
+  color: #181715;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+[data-public-template-preview] .qw-ed-music-btn {
+  bottom: 84px;
+}
+
+.qw-ed-thank-you {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+.qw-ed-garnet-curtain-footer {
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px max(28px, env(safe-area-inset-bottom));
+  color: #f4ecde;
+}
+
+.qw-ed-noir-mobile-bar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 16px max(18px, env(safe-area-inset-bottom));
+  background: #edece8;
+  color: #141414;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================================================
+   PHONE-VIEW OPTIMIZATIONS (All 9 Editorial Cinematic Templates, < 810px)
+   ============================================================================ */
+@media (max-width: 809.98px) {
+  /* Comfortable RSVP inset, anchor scroll margin, and iOS auto-zoom prevention */
+  .qw-ed-scene #rsvp,
+  .qw-ed-rsvp-slot {
+    scroll-margin-top: 84px;
+  }
+
+  .qw-ed-rsvp-slot {
+    width: calc(100% - 24px);
+    max-width: 520px;
+    margin: 12px auto;
+    padding: 18px 16px;
+    border-radius: 12px;
+  }
+
+  .qw-ed-rsvp-slot input,
+  .qw-ed-rsvp-slot select,
+  .qw-ed-rsvp-slot textarea,
+  .qw-ed-modal-card input,
+  .qw-ed-modal-card select,
+  .qw-ed-modal-card textarea {
+    font-size: max(16px, 1rem) !important;
+  }
+
+  /* Native mobile bottom-sheet modal */
+  .qw-ed-modal-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+
+  .qw-ed-modal-card {
+    width: 100%;
+    max-height: 88dvh;
+    border-radius: 18px 18px 0 0;
+    padding: 20px 18px max(26px, env(safe-area-inset-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .qw-ed-modal-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .qw-ed-pill-btn {
+    min-height: 44px;
+    padding: 10px 18px;
+  }
+
+  .qw-ed-faq-trigger {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  /* Touch momentum scrolling for horizontal editorial galleries */
+  .qw-ed-scene [data-framer-name="Gallery Ticker"],
+  .qw-ed-scene [data-framer-name="Film Strip"],
+  .qw-ed-scene [data-framer-name="Gallery"] {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 1. CRIMSON SEAL: non-overlapping bottom deck arrows & top-right Wishes pill */
+  .qw-ed-scene[data-editorial-scene="crimson-seal"] .qw-ed-deck-nav {
+    top: auto;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    transform: none;
+    inset-inline: 14px;
+  }
+
+  .qw-ed-scene[data-editorial-scene="crimson-seal"] .qw-ed-deck-arrow {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .qw-ed-scene[data-editorial-scene="crimson-seal"] .qw-ed-deck-rsvp-wrap {
+    width: min(352px, 88vw);
+    max-height: 50dvh;
+    padding: 12px;
+    margin-top: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .qw-ed-scene[data-editorial-scene="crimson-seal"] .qw-ed-deck-rsvp-wrap .qw-ed-rsvp-slot {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    box-shadow: none;
+  }
+
+  .qw-ed-scene[data-editorial-scene="crimson-seal"] .qw-ed-floating-extras[data-ed-floating-pos="top-right"] {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    left: auto;
+    bottom: auto;
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  /* 2. GARNET SUITE: scrollable velvet curtain (hide duplicate underlying envelope inside curtain wrapper) */
+  .qw-ed-scene[data-editorial-scene="garnet-suite"] .qw-ed-garnet-curtain-wrap {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #5a0a15;
+  }
+
+  .qw-ed-scene[data-editorial-scene="garnet-suite"] .qw-ed-garnet-curtain-wrap [data-framer-name="Section Invitation"],
+  .qw-ed-scene[data-editorial-scene="garnet-suite"] .qw-ed-garnet-curtain-wrap [data-framer-name="Pull Cord MENU"] {
+    display: none !important;
+  }
+
+  .qw-ed-scene[data-editorial-scene="garnet-suite"] .qw-ed-garnet-curtain-wrap [data-framer-name="Curtain Overlay"],
+  .qw-ed-scene[data-editorial-scene="garnet-suite"] .qw-ed-garnet-curtain-wrap [data-framer-name="Curtain Panel"] {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow: visible !important;
+    padding-bottom: 24px !important;
+  }
+
+  .qw-ed-scene[data-editorial-scene="garnet-suite"] .qw-ed-garnet-curtain-wrap [data-framer-name="Curtain Panel"] > div {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .qw-ed-scene[data-editorial-scene="garnet-suite"][data-cinematic-phase="open"] [data-framer-name="Envelope Holder"] {
+    transform: scale(0.91);
+    transform-origin: center 56%;
+  }
+
+  .qw-ed-scene[data-editorial-scene="garnet-suite"] .qw-ed-floating-extras[data-ed-floating-pos="top-right"] {
+    position: absolute;
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    min-height: 36px;
+    padding: 6px 16px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+
+  .qw-ed-scene[data-editorial-scene="garnet-suite"] .qw-ed-floating-extras[data-ed-floating-pos="top-right"]:hover {
+    transform: translateX(-50%) translateY(-1px);
+  }
+
+  /* 3. NOIR EDITION: full-width centered interactive mobile 4-panel drawers + date/contact guards */
+  .qw-ed-scene[data-editorial-scene="noir-edition"] {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: visible;
+  }
+
+  .qw-ed-scene[data-editorial-scene="noir-edition"] .ed-noir-edition--framer-wnap7z,
+  .qw-ed-scene[data-editorial-scene="noir-edition"] .ed-noir-edition--framer-14dmlda,
+  .qw-ed-scene[data-editorial-scene="noir-edition"] .ed-noir-edition--framer-1weh9v6,
+  .qw-ed-scene[data-editorial-scene="noir-edition"] .ed-noir-edition--framer-bu3v9f {
+    transition: top 0.48s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.48s cubic-bezier(0.22, 1, 0.36, 1), height 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  /* Clear inline translateX(-50%) & keep active mobile drawer opaque above hero collage/date/contact */
+  .qw-ed-scene[data-editorial-scene="noir-edition"][data-ed-noir-panel] .ed-noir-edition--framer-7CNjW {
+    position: relative !important;
+    z-index: 25 !important;
+    background: #edece8 !important;
+  }
+
+  .qw-ed-scene[data-editorial-scene="noir-edition"][data-ed-noir-panel] [data-framer-name="Date"],
+  .qw-ed-scene[data-editorial-scene="noir-edition"][data-ed-noir-panel] [data-framer-name="Imagery Gallery"],
+  .qw-ed-scene[data-editorial-scene="noir-edition"][data-ed-noir-panel] .ed-noir-edition--framer-i0coxx {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .qw-ed-scene[data-editorial-scene="noir-edition"][data-ed-noir-panel] .ed-noir-edition--framer-wnap7z,
+  .qw-ed-scene[data-editorial-scene="noir-edition"][data-ed-noir-panel] .ed-noir-edition--framer-14dmlda,
+  .qw-ed-scene[data-editorial-scene="noir-edition"][data-ed-noir-panel] .ed-noir-edition--framer-1weh9v6,
+  .qw-ed-scene[data-editorial-scene="noir-edition"][data-ed-noir-panel] .ed-noir-edition--framer-bu3v9f {
+    left: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+    background: #edece8 !important;
+  }
+
+  .qw-ed-scene[data-editorial-scene="noir-edition"] [data-ed-noir-mobile-panel][data-ed-noir-open="true"] {
+    z-index: 30 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .qw-ed-scene[data-editorial-scene="noir-edition"] [data-ed-noir-mobile-panel][data-ed-noir-open="true"] [data-framer-name="Phone"],
+  .qw-ed-scene[data-editorial-scene="noir-edition"] [data-ed-noir-mobile-panel][data-ed-noir-open="true"] [data-framer-name="Container"] {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding-bottom: 32px !important;
+  }
+
+  .qw-ed-scene[data-editorial-scene="noir-edition"] [data-ed-noir-spine="true"] {
+    min-height: 54px;
+    touch-action: manipulation;
+  }
+
+  .qw-ed-scene[data-editorial-scene="noir-edition"] [data-framer-name="Date"] {
+    right: 16px !important;
+    left: auto !important;
+    z-index: 6 !important;
+    max-width: calc(100vw - 32px) !important;
+  }
+
+  .qw-ed-scene[data-editorial-scene="noir-edition"] [data-framer-name="Date"] p {
+    font-size: 13px !important;
+    white-space: nowrap;
+  }
+
+  .qw-ed-scene[data-editorial-scene="noir-edition"] .ed-noir-edition--framer-i0coxx,
+  .qw-ed-scene[data-editorial-scene="noir-edition"] .ed-noir-edition--framer-i0coxx p,
+  .qw-ed-scene[data-editorial-scene="noir-edition"] .ed-noir-edition--framer-i0coxx a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* 4. COTSWOLD MANOR: fit Emma & James hero display heading cleanly above the phone fold */
+  .qw-ed-scene[data-editorial-scene="cotswold-manor"] [data-framer-name="Hero_Section"] {
+    height: calc(100dvh - 82px) !important;
+    min-height: 540px !important;
+    padding-top: 28px !important;
+    padding-bottom: 24px !important;
+  }
+
+  /* 5. TRAVERTINE: keep mobile MENU | C & O | RSVP single-line horizontal */
+  .qw-ed-scene[data-editorial-scene="travertine"] [data-framer-name="Mobile"] p,
+  .qw-ed-scene[data-editorial-scene="travertine"] [data-framer-name="Mobile"] a {
+    white-space: nowrap !important;
+  }
+
+  .qw-ed-scene[data-editorial-scene="travertine"] .qw-ed-mobile-menu-trigger {
+    padding: 10px 8px;
+  }
+
+  /* Compact stacked footer strip on phones */
+  .qw-ed-footer-strip {
+    padding: 24px 16px max(28px, env(safe-area-inset-bottom));
+  }
+
+  .qw-ed-footer-strip-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .qw-ed-footer-actions {
+    justify-content: center;
+  }
+}
+
+.qw-ed-modal-card .qw-ed-modal-title {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  padding: 0 48px 16px 0;
+  text-wrap: balance;
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 4vw, 38px);
+}
+
+.qw-ed-modal-close, .qw-ed-pill-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .qw-ed-modal-card {
+    animation: qwEdSheetEnter 380ms cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  @keyframes qwEdSheetEnter {
+    from { opacity: 0; translate: 0 24px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qw-ed-scene [data-ed-reveal="pending"],
+  .qw-ed-scene [data-ed-reveal="visible"],
+  .qw-ed-scene [data-ed-frame-reveal="pending"],
+  .qw-ed-scene [data-ed-frame-reveal="visible"],
+  .qw-ed-ken-burns {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+
+  .qw-ed-scene * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

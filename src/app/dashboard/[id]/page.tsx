@@ -1,5 +1,7 @@
 'use client';
 
+import { isRsvpDeadlineExpired } from '@/lib/rsvp-deadline';
+
 import { useSearchParams } from 'next/navigation';
 import { Heart, Users, Share2, ExternalLink, Calendar, CheckCircle2, Loader2, Download, Search, Trash2, Copy, MessageCircle, Mail, X, Music, Baby, AlertCircle, ListTodo, Wallet, Plus, Coins, ArrowRight, ShieldCheck, Upload, ChevronDown, Sparkles, LayoutDashboard, PieChartIcon, Settings, Smartphone, Printer, QrCode, LogOut, Menu, MapPin, BookOpen, LifeBuoy, PlayCircle, Bell, BellOff, Info, Camera } from 'lucide-react';
 import Link from 'next/link';
@@ -1048,6 +1050,20 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                     </div>
                                 </div>
                             </motion.section>
+                        )}
+
+                        {activeTab === 'home' && (
+                            <section aria-label="Replies and deadlines" className="mb-5 grid gap-3 sm:grid-cols-2">
+                                <button type="button" onClick={() => { setFilterStatus('pending'); setActiveTab('guests'); }} className="min-h-[88px] rounded-2xl border border-amber-200 bg-amber-50 p-4 text-left">
+                                    <strong className="block text-base text-foreground">{stats.pending} {stats.pending === 1 ? 'invitation awaiting a reply' : 'invitations awaiting replies'}</strong>
+                                    <span className="mt-1 block text-sm text-text-secondary">{stats.pending ? 'Review your pending guest list →' : stats.total ? 'All recorded invitations have a response.' : 'Add guests to start tracking replies.'}</span>
+                                </button>
+                                <div className="rounded-2xl border border-border bg-white p-4">
+                                    <strong className="block text-base text-foreground">RSVP deadline</strong>
+                                    <p className="mt-1 text-sm text-text-secondary">{wedding.rsvp_deadline ? `${wedding.rsvp_deadline.slice(0, 10)}${isRsvpDeadlineExpired(wedding.rsvp_deadline) ? ' · Replies are closed' : ' · Replies remain open'}` : 'Set a deadline to help guests reply in time.'}</p>
+                                    <Link href={isPrivateWorkspace ? connectionPath : `/builder?edit=${wedding.id}`} className="inline-flex min-h-[44px] items-center text-sm font-bold text-primary underline">Review invitation details</Link>
+                                </div>
+                            </section>
                         )}
 
                         {/* Mobile Home Hub / Widgets - Even smaller now */}

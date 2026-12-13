@@ -1,0 +1,532 @@
+{
+  "conditions": "Local production build, Chromium mobile viewport 390x844, 4x CPU slowdown, 150ms latency, 1.6Mbps download. One sample per design. LCP observed for five seconds after DOM ready. Frames sampled over two seconds after opening.",
+  "results": [
+    {
+      "slug": "como-noir",
+      "lcp": 4916,
+      "longTasks": 2,
+      "longTaskMs": 139,
+      "images": [
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        }
+      ],
+      "imageTransferBytes": 0,
+      "animation": {
+        "frames": 122,
+        "gapsOver50ms": 0,
+        "maxGapMs": 16.80000000000109
+      }
+    },
+    {
+      "slug": "siena-script",
+      "lcp": 5268,
+      "longTasks": 2,
+      "longTaskMs": 158,
+      "images": [
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        }
+      ],
+      "imageTransferBytes": 0,
+      "animation": {
+        "frames": 121,
+        "gapsOver50ms": 0,
+        "maxGapMs": 16.80000000000109
+      }
+    },
+    {
+      "slug": "cedar-verse",
+      "lcp": 1812,
+      "longTasks": 2,
+      "longTaskMs": 131,
+      "images": [
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        }
+      ],
+      "imageTransferBytes": 0,
+      "animation": {
+        "frames": 121,
+        "gapsOver50ms": 0,
+        "maxGapMs": 16.80000000000109
+      }
+    },
+    {
+      "slug": "crimson-seal",
+      "lcp": 1816,
+      "longTasks": 1,
+      "longTaskMs": 73,
+      "images": [
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        }
+      ],
+      "imageTransferBytes": 0,
+      "animation": {
+        "frames": 121,
+        "gapsOver50ms": 0,
+        "maxGapMs": 16.80000000000109
+      }
+    },
+    {
+      "slug": "sorrento-sun",
+      "lcp": 5168,
+      "longTasks": 2,
+      "longTaskMs": 190,
+      "images": [
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        }
+      ],
+      "imageTransferBytes": 0,
+      "animation": {
+        "frames": 121,
+        "gapsOver50ms": 0,
+        "maxGapMs": 16.80000000000109
+      }
+    },
+    {
+      "slug": "cotswold-manor",
+      "lcp": 5128,
+      "longTasks": 1,
+      "longTaskMs": 79,
+      "images": [
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": true
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": false,
+          "lazy": true
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        },
+        {
+          "loaded": true,
+          "lazy": false
+        }
+      ],
+      "imageTransferBytes": 0,
+      "animation": {
+        "frames": 122,
+        "gapsOver50ms": 0,
+        "maxGapMs": 16.800000000000182
+      }
+    },
+    {
+      "slug": "travertine",
+      "lcp": 1516,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "images": [],
+      "imageTransferBytes": 0,
+      "animation": {
+        "frames": 122,
+        "gapsOver50ms": 0,
+        "maxGapMs": 16.799999999999272
+      }
+    },
+    {
+      "slug": "garnet-suite",
+      "lcp": 396,
+      "longTasks": 0,
+      "longTaskMs": 0,
+      "images": [],
+      "imageTransferBytes": 0,
+      "animation": {
+        "frames": 122,
+        "gapsOver50ms": 0,
+        "maxGapMs": 16.800000000000182
+      }
+    },
+    {
+      "slug": "noir-edition",
+      "lcp": 1820,
+      "longTasks": 1,
+      "longTaskMs": 70,
+      "images": [],
+      "imageTransferBytes": 0,
+      "animation": {
+        "frames": 122,
+        "gapsOver50ms": 0,
+        "maxGapMs": 16.800000000000182
+      }
+    }
+  ]
+}
