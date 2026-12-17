@@ -20,6 +20,7 @@ async function seed(page: Page, template: string, style: string, fields: Record<
       await page.locator('[data-cinematic-open]').filter({ visible: true }).first().click();
     }
     await expect(phase).toHaveAttribute('data-cinematic-phase', 'open');
+    const turn = page.locator('[data-source-turn-page]').filter({visible:true}).last(); if (await turn.count()) await turn.click();
   }
 }
 async function setup(page: Page) {

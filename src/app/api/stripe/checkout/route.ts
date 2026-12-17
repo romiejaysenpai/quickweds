@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
                 .eq('user_id', user.id)
                 .maybeSingle();
 
-            if (userProfileError && userProfileError.code !== '42P01' && userProfileError.code !== 'PGRST205') {
+            if (userProfileError) {
                 console.error('Stripe checkout account profile lookup failed:', userProfileError);
                 return NextResponse.json({ error: 'Unable to verify account plan status right now. Please try again.' }, { status: 500 });
             }

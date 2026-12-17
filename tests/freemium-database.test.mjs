@@ -132,3 +132,25 @@ test('Config writes are optimistic and audited; snapshots/config/report deny bro
  for(const sql of ['SELECT * FROM monetization_config','SELECT * FROM wedding_plan_legacy',"SELECT quickweds_plan_status('new')",'SELECT quickweds_monetization_report()'])await assert.rejects(db.exec(sql),/permission denied/);
  }finally {await db.close();}
 });
+
+test('celebration styles allow drafts and require Pro for publication even on a free base template', async () => {
+ const db = await fixture();
+ try {
+  const sql = fs.readFileSync('supabase/migrations/20261217000000_celebration_invitation_styles.sql', 'utf8');
+  const styles = ['forever-on-vinyl', 'lucky-in-love', 'paws-and-promises', 'ever-after-national-park', 'a-perfect-match',
+   'groovy-ever-after', 'library-of-us', 'casa-amor', 'golden-heritage', 'double-happiness'];
+  await db.exec('RESET ROLE');
+  await db.exec(sql);
+  await db.exec(sql);
+  await db.exec(`SELECT set_config('test.uid','${newcomer}',false); SET ROLE authenticated`);
+  for (const style of styles) {
+   await db.query("UPDATE weddings SET is_published=false, template='classic', template_style=$1 WHERE id='new'", [style]);
+   await assert.rejects(db.exec("UPDATE weddings SET is_published=true WHERE id='new'"), /premium_template_required/, style);
+  }
+  await db.exec(`SET ROLE service_role; UPDATE user_app_profiles SET is_pro=true WHERE user_id='${newcomer}'; SET ROLE authenticated`);
+  for (const style of styles) {
+   const result = await db.query("UPDATE weddings SET template_style=$1, is_published=true WHERE id='new' RETURNING template_style", [style]);
+   assert.equal(result.rows[0].template_style, style);
+  }
+ } finally { await db.close(); }
+});

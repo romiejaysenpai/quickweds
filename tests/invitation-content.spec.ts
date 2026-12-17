@@ -34,8 +34,11 @@ async function seed(page: Page, wedding: ReturnType<typeof weddingForTemplate>, 
   await expect(page.locator('[data-cinematic-open], [data-cinematic-phase="open"], [data-canva-page], [data-sofia-page]').first()).toBeAttached();
 }
 async function open(page: Page) {
+  const canva = page.locator('[data-canva-page]');
+  if (await canva.count()) { const envelope = page.locator('[data-canva-open-envelope]').filter({visible:true}).first(); if (await envelope.count()) await envelope.click(); }
   const control=page.locator('[data-cinematic-open]').first();
   if (await control.count()) { await control.click(); await expect(page.locator('[data-cinematic-phase]').first()).toHaveAttribute('data-cinematic-phase','open'); }
+  const turn = page.locator('[data-source-turn-page]').filter({visible:true}).last(); if (await turn.count()) await turn.click();
 }
 async function visibleText(page: Page, renderer?: string) {
   let text=await page.locator('body').innerText();
@@ -101,6 +104,7 @@ for(const design of CINEMATIC_INVITATIONS.filter(design=>design.format!=='save-t
   const wedding=data(design.templateId,design.id,'Isolated');
   Object.assign(wedding,{story:'',quote:'',contact_person:'',hashtag:'',faq_items:[],wedding_party:'[]',gallery_images:'[]',hero_image:'',couple_photo:'',venue_name:'',venue_address:'',reception_venue_name:'',reception_venue_address:'',maps_link:'',reception_maps_link:'',gift_bank:'',gift_account_name:'',gift_account_number:'',gift_qr_image:'',dress_code:'',program_timeline:''});
   await seed(page,wedding,true);await open(page);
+  if (design.renderer === 'canva') { const details = page.locator('a[href="#page-details"]').filter({visible:true}).first(); if (await details.count()) await details.click(); }
   await seed(page,{...wedding,quote:'Our personal quote without any photos'});
   await expect(page.locator('body')).toContainText('Our personal quote without any photos');
   for(const [question,answer,field] of [['Welcome date','Our welcome date alone','welcome event'],['Venue note','Our personal venue description alone','venue note'],['Gift note','Our personal gift message alone','gift note']]){

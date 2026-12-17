@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { CANVA_WEDDING_DESIGNS } from '@/lib/canva-wedding-designs';
+import { CINEMATIC_INVITATIONS } from '@/lib/cinematic-invitations';
 import { featuredWeddingDesigns } from '@/lib/featured-wedding-designs';
 import { landingTemplatePreviews } from '@/lib/landing-templates';
 
@@ -10,15 +11,26 @@ const invitationDesigns = [
   ...CANVA_WEDDING_DESIGNS.filter(design => ['coastal-shell-lace', 'disco-floral'].includes(design.id)),
 ];
 
+const featuredCinematicSlugs = ['wisteria', 'siena-script'] as const;
+
+const cinematicShowcaseDesigns = featuredCinematicSlugs
+  .map(slug => CINEMATIC_INVITATIONS.find(design => design.slug === slug))
+  .filter((design): design is (typeof CINEMATIC_INVITATIONS)[number] => Boolean(design))
+  .map(design => ({
+    id: design.id,
+    name: design.name,
+    image: design.preview || `/templates/cinematic/previews/${design.slug}.webp`,
+    paper: design.paper,
+    category: design.renderer === 'editorial' ? 'Editorial cinema' : 'Cinematic invitation',
+    href: `/preview/cinematic/${design.slug}`,
+  }));
+
 const showcaseDesigns = [
   ...invitationDesigns.map(design => ({
     id: design.id, name: design.name, image: design.preview, paper: design.paper,
     category: 'Interactive invitation', href: `/preview/canva/${design.id}#invitation`,
   })),
-  ...landingTemplatePreviews.filter(design => ['royal', 'petal-note'].includes(design.id)).map(design => ({
-    id: design.id, name: design.name, image: design.image, paper: '#fbf8f3',
-    category: 'Wedding website', href: `/templates/${design.id}`,
-  })),
+  ...cinematicShowcaseDesigns,
 ];
 
 export default function HomeTemplateShowcase() {

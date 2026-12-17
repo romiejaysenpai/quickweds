@@ -513,6 +513,136 @@ export const CANVA_WEDDING_DESIGNS = [
         "preview": "/templates/canva-pages/previews/dutch-still-life-reference.webp"
     },
     {
+        "id": "forever-on-vinyl",
+        "samplePhoto": "/templates/canva-pages/previews/couple-reception.webp",
+        "collection": "celebration",
+        "name": "Forever on Vinyl",
+        "templateId": "film",
+        "accent": "#372f2a",
+        "paper": "#f4f2ee",
+        "source": "https://quickweds.site/preview/canva/forever-on-vinyl",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/forever-on-vinyl.webp"
+    },
+    {
+        "id": "lucky-in-love",
+        "samplePhoto": "/templates/canva-pages/previews/couple-city.webp",
+        "collection": "celebration",
+        "name": "Lucky in Love",
+        "templateId": "vintage",
+        "accent": "#af222c",
+        "paper": "#ffe8e6",
+        "source": "https://quickweds.site/preview/canva/lucky-in-love",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/lucky-in-love.webp"
+    },
+    {
+        "id": "paws-and-promises",
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
+        "collection": "celebration",
+        "name": "Paws & Promises",
+        "templateId": "garden",
+        "accent": "#49512d",
+        "paper": "#f5f4e9",
+        "source": "https://quickweds.site/preview/canva/paws-and-promises",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/paws-and-promises.webp"
+    },
+    {
+        "id": "ever-after-national-park",
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
+        "collection": "celebration",
+        "name": "Ever After National Park",
+        "templateId": "elopement",
+        "accent": "#435542",
+        "paper": "#f8f1e8",
+        "source": "https://quickweds.site/preview/canva/ever-after-national-park",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/ever-after-national-park.webp"
+    },
+    {
+        "id": "a-perfect-match",
+        "samplePhoto": "/templates/canva-pages/previews/couple-city.webp",
+        "collection": "celebration",
+        "name": "A Perfect Match",
+        "templateId": "editorial",
+        "accent": "#5b3125",
+        "paper": "#f7f2ea",
+        "source": "https://quickweds.site/preview/canva/a-perfect-match",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/a-perfect-match.webp"
+    },
+    {
+        "id": "groovy-ever-after",
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
+        "collection": "celebration",
+        "name": "Groovy Ever After",
+        "templateId": "editorial",
+        "accent": "#533858",
+        "paper": "#f7f3f9",
+        "source": "https://quickweds.site/preview/canva/groovy-ever-after",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/groovy-ever-after.webp"
+    },
+    {
+        "id": "library-of-us",
+        "samplePhoto": "/templates/canva-pages/previews/couple-reception.webp",
+        "collection": "celebration",
+        "name": "The Library of Us",
+        "templateId": "luxury",
+        "accent": "#551e26",
+        "paper": "#f3eee5",
+        "source": "https://quickweds.site/preview/canva/library-of-us",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/library-of-us.webp"
+    },
+    {
+        "id": "casa-amor",
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
+        "collection": "celebration",
+        "name": "Casa Amor",
+        "templateId": "elopement",
+        "accent": "#8b5131",
+        "paper": "#fffaf4",
+        "source": "https://quickweds.site/preview/canva/casa-amor",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/casa-amor.webp"
+    },
+    {
+        "id": "golden-heritage",
+        "samplePhoto": "/templates/canva-pages/previews/couple-heritage.webp",
+        "collection": "celebration",
+        "name": "Golden Heritage",
+        "templateId": "traditional",
+        "accent": "#81441a",
+        "paper": "#fff3d8",
+        "source": "https://quickweds.site/preview/canva/golden-heritage",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/golden-heritage.webp"
+    },
+    {
+        "id": "double-happiness",
+        "samplePhoto": "/templates/canva-pages/previews/couple-reception.webp",
+        "collection": "celebration",
+        "name": "Double Happiness",
+        "templateId": "royal",
+        "accent": "#8b141c",
+        "paper": "#fff6f1",
+        "source": "https://quickweds.site/preview/canva/double-happiness",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/double-happiness.webp"
+    },
+    {
         "id": "amalfi-limoni",
         "name": "Amalfi Limoni · Capri Tile",
         "templateId": "coastal-vow",
@@ -667,6 +797,18 @@ export const CANVA_WEDDING_DESIGNS = [
         "preview": "/templates/canva-pages/previews/vintage-photobooth.webp"
     }
 ] as const;
+
+const WITHOUT_ENVELOPE = new Set([
+    'secret-garden-postcards', 'retro-checkered',
+    'forever-on-vinyl', 'lucky-in-love', 'ever-after-national-park', 'groovy-ever-after', 'library-of-us', 'casa-amor',
+    'sofia-sand', 'beach', 'sofia-gold',
+    'pearls-and-pears', 'tropical-aloha', 'italian-burgundy', 'garden-green-botanical',
+    'beige-editorial-neutral', 'colorful-bloom-summer', 'western-desert-romance', 'lavender-sage-floral',
+]);
+
+export function hasCanvaEnvelope(id: string) {
+    return !WITHOUT_ENVELOPE.has(id);
+}
 
 export type CanvaWeddingDesign = typeof CANVA_WEDDING_DESIGNS[number];
 export function getCanvaWeddingDesign(wedding: Pick<Wedding, 'template' | 'template_style'>) {

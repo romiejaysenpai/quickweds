@@ -33,10 +33,26 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
     };
     if (width < 1024) {
       const header = await nav.boundingBox();
-      expect(header!.height).toBeLessThanOrEqual(64);
-      await expect(nav.getByRole('button')).toHaveCount(0);
+      expect(header!.height).toBeLessThanOrEqual(76);
+      await expect(nav.getByRole('button', { name: 'Previous builder section' })).toBeDisabled();
+      await nav.getByRole('button', { name: 'Next builder section' }).click();
+      await expect(nav.getByRole('combobox')).toHaveValue('1');
+      await chooseStep(0);
+    }
+    if (width >= 1024) {
+      expect((await nav.boundingBox())!.height).toBeLessThanOrEqual(112);
+      const topPositions = await nav.locator('ol button').evaluateAll(buttons => buttons.map(button => Math.round(button.getBoundingClientRect().top)));
+      expect(new Set(topPositions).size).toBe(1);
     }
     if (width < 640) {
+      const readiness = page.getByRole('region', { name: 'Your invitation launch plan' });
+      expect((await readiness.boundingBox())!.height).toBeLessThanOrEqual(72);
+      await readiness.getByRole('button', { name: 'Preview my invitation', exact: true }).click();
+      await expect(page.getByRole('button', { name: 'Close mobile preview' })).toBeVisible();
+      await page.getByRole('button', { name: 'Close mobile preview' }).click();
+      await readiness.getByRole('button', { name: 'Checklist', exact: true }).click();
+      await expect(page.locator('[data-builder-step="9"]')).toBeVisible();
+      await chooseStep(0);
       const box = await card.boundingBox();
       expect(box!.width).toBeGreaterThanOrEqual(width - 18);
       await expect(page.locator('[name="brideName"]')).toHaveCSS('font-size', '16px');
@@ -46,7 +62,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
       const control = width < 1024 ? nav.getByRole('combobox') : nav.getByRole('button', { name: title, exact: true });
       if (width < 1024) await expect(control).toHaveValue(String(index));
       else await expect(control).toHaveAttribute('aria-current', 'step');
-      await expect(nav.getByRole('heading')).toHaveText(title);
+      await expect(nav.getByRole('heading', { level: 2 })).toHaveText(title);
       await expect(page.getByRole('progressbar', { name: 'Builder progress' })).toHaveAttribute('aria-valuenow', String(index + 1));
       // Wait for AnimatePresence to mount this step before measuring its layout.
       await expect(page.locator(`[data-builder-step="${index}"]`)).toBeVisible();

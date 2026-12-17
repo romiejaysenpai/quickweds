@@ -50,12 +50,12 @@ test('saved custom styling and thank-you restrictions apply to the artwork rende
     await expect(page.locator('footer a[href="#rsvp"]')).toHaveCount(0);
 });
 
-test('sample collection has 60 previews and blocks RSVP writes', async ({ page }) => {
+test('sample collection has 70 previews and blocks RSVP writes', async ({ page }) => {
     const writes: string[] = [];
     await page.route('**/api/**', route => { if (route.request().method() === 'POST') writes.push(route.request().url()); return route.fulfill({ json: { entries: [] } }); });
     await page.goto('/templates/canva-style');
     await expect(page.getByRole('heading', { name: 'Canva-style Wedding Pages', exact: true })).toBeVisible();
-    await expect(page.locator('article')).toHaveCount(60);
+    await expect(page.locator('article')).toHaveCount(70);
     await page.goto('/preview/canva/azzurra#rsvp');
     const form = page.locator('#rsvp form');
     await expect(form).toBeVisible();
@@ -105,16 +105,24 @@ test('dark velvet contrast, QuickWeds calendar/save-the-date/scans/details nav, 
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
 
     await page.goto('/templates/canva-style');
-    await expect(page.locator('article')).toHaveCount(60);
+    await expect(page.locator('article')).toHaveCount(70);
+    await page.getByRole('tab', { name: /New designs/ }).click();
+    await expect(page.locator('article')).toHaveCount(10);
+    for (const design of celebrationDesigns) {
+        const card = page.locator('article').filter({ has: page.getByRole('heading', { name: design.name, exact: true }) });
+        await expect(card.getByRole('link', { name: 'Preview invitation →' })).toHaveAttribute('href', `/preview/canva/${design.id}#invitation`);
+    }
     await page.getByRole('tab', { name: /Luxury & Evening/ }).click();
     const luxuryCount = await page.locator('article').count();
     expect(luxuryCount).toBeGreaterThan(0);
-    expect(luxuryCount).toBeLessThan(60);
+    expect(luxuryCount).toBeLessThan(70);
     await page.getByRole('tab', { name: /All designs/ }).click();
-    await expect(page.locator('article')).toHaveCount(60);
+    await expect(page.locator('article')).toHaveCount(70);
 });
 
-for (const designId of ['azzurra', 'coastal-shell-lace', 'burgundy-silver-tray', 'secret-garden-postcards']) test(`builder selects, saves and reloads ${designId} without losing custom settings`, async ({ page }) => {
+const celebrationDesigns = CANVA_WEDDING_DESIGNS.filter(design => 'collection' in design && design.collection === 'celebration');
+
+for (const designId of ['azzurra', 'coastal-shell-lace', 'burgundy-silver-tray', 'secret-garden-postcards', ...celebrationDesigns.map(design => design.id)]) test(`builder selects, saves and reloads ${designId} without losing custom settings`, async ({ page }) => {
     const design = CANVA_WEDDING_DESIGNS.find(design => design.id === designId)!;
     test.setTimeout(90_000);
     const id = '11111111-1111-4111-8111-111111111111';
@@ -123,6 +131,7 @@ for (const designId of ['azzurra', 'coastal-shell-lace', 'burgundy-silver-tray',
     let wedding = weddingForTemplate('classic', { id, user_id: user.id, font_style: 'Modern', motif_color: '#123456', section_title_font_style: 'modern-sans' });
     const writes: Record<string, unknown>[] = [];
     await page.route('**/api/**', route => route.fulfill({ json: {} }));
+    await page.route('**/api/builder/can-publish', route => route.fulfill({ json: { allowed: true } }));
     await page.route('**/api/auth/check-admin', route => route.fulfill({ json: { isAdmin: false } }));
     await page.route('**/api/planner/load?**', route => route.fulfill({ json: { wedding, accessRole: 'owner', accountProfile: { is_pro: true } } }));
     await page.route('https://*.supabase.co/**', async route => {
@@ -147,3 +156,40 @@ for (const designId of ['azzurra', 'coastal-shell-lace', 'burgundy-silver-tray',
     await expect.poll(() => writes.length).toBe(2);
     expect(writes[1]).toMatchObject({ motif_color: design.accent, font_style: design.fontStyle, section_title_font_style: design.titleFontStyle, bride_name: wedding.bride_name, story: wedding.story });
 });
+
+for (const design of celebrationDesigns) {
+    test(`${design.id} keeps long names readable without photos and hides replies in announcement mode`, async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 844 });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.route('**/api/**', route => route.fulfill({ json: { entries: [], photos: [] } }));
+        const wedding = weddingForTemplate(design.templateId, {
+            template_style: design.id, font_style: design.fontStyle, motif_color: design.accent,
+            bride_name: 'Isabella Maria Alexandra', groom_name: 'Julian Antonio Christopher',
+            hero_image: '', couple_photo: '', gallery_images: '[]', is_save_the_date: true,
+        });
+        await page.goto('/preview?preview=announcement');
+        await page.evaluate(wedding => sessionStorage.setItem('quickweds-builder-preview:announcement', JSON.stringify({
+            type: 'UPDATE_PREVIEW', wedding, gallery: [], previewRevision: 1,
+        })), wedding);
+        await page.reload();
+        const root = page.locator(`[data-canva-wedding="${design.id}"]`);
+        await expect(root).toBeVisible();
+        await expect(root.locator('[data-canva-photo], #rsvp form, a[href="#rsvp"]')).toHaveCount(0);
+        if (await root.locator('[data-canva-open-envelope]').count()) await root.locator('[data-canva-open-envelope]').click();
+        const invite = root.locator('[data-canva-page="invitation"]');
+        await expect(invite).toBeVisible();
+        await expect(root.locator('a[href="#story"], a[href="#page-details"], a[href="#rsvp"]')).toHaveCount(0);
+        await expect(invite).toContainText(wedding.bride_name);
+        await expect(invite).toContainText(wedding.groom_name);
+        for (const width of [320, 768, 1440]) {
+            await page.setViewportSize({ width, height: 900 });
+            const region = invite.locator('[data-canva-region="scene"]').first();
+            await expect.poll(() => region.evaluate(el => el.firstElementChild?.clientWidth)).toBe(width < 640 ? 390 : 1280);
+            await expect.poll(() => region.locator('[data-canva-text]').evaluateAll(nodes =>
+                nodes.filter(el => el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 3)
+                    .map(el => el.getAttribute('data-canva-text'))
+            )).toEqual([]);
+            expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
+        }
+    });
+}

@@ -10,11 +10,15 @@ import { sanitizeWeddingId } from '@/lib/rate-limiter';
 
 function SuccessContent() {
     const searchParams = useSearchParams();
-    const rawWeddingId = searchParams?.get('wedding_id') || '';
-    const weddingId = sanitizeWeddingId(rawWeddingId) || null;
     const sessionId = searchParams?.get('session_id')?.trim() || '';
-    const scope = searchParams?.get('scope');
-    const [verified, setVerified] = useState(false);
+    return <PaymentStatus key={sessionId} sessionId={sessionId} />;
+}
+
+function PaymentStatus({ sessionId }: { sessionId: string }) {
+    const [purchase, setPurchase] = useState<{ scope: 'account' | 'wedding'; weddingId?: string } | null>(null);
+    const verified = Boolean(purchase);
+    const scope = purchase?.scope;
+    const weddingId = purchase?.weddingId;
     const [checking, setChecking] = useState(true);
     const [pollAttempt, setPollAttempt] = useState(0);
     const [builderReturnPath] = useState<string | null>(() => {
@@ -31,110 +35,57 @@ function SuccessContent() {
     });
 
     useEffect(() => {
-        let active = true;
-        let interval: ReturnType<typeof setInterval> | null = null;
-        let timeout: ReturnType<typeof setTimeout> | null = null;
-        let serverVerifyAttempted = false;
-
-        const stopPolling = () => {
-            if (interval) {
-                clearInterval(interval);
-                interval = null;
-            }
-            if (timeout) {
-                clearTimeout(timeout);
-                timeout = null;
-            }
+        const controller = new AbortController();
+        const { signal } = controller;
+        let retry: ReturnType<typeof setTimeout> | undefined;
+        const finish = () => {
+            clearTimeout(retry);
+            controller.abort();
+            setChecking(false);
         };
+        const deadline = setTimeout(finish, 18000);
 
         const verifyPayment = async () => {
             try {
-                if (sessionId && !serverVerifyAttempted) {
-                    serverVerifyAttempted = true;
-                    const { data: sessionData } = await supabase.auth.getSession();
-                    const token = sessionData.session?.access_token;
-                    if (token && active) {
-                        const res = await fetch('/api/stripe/verify-session', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                Authorization: `Bearer ${token}`,
-                            },
-                            body: JSON.stringify({ sessionId }),
-                        });
-                        const payload = await res.json().catch(() => ({}));
-                        if (active && res.ok && payload?.verified) {
-                            setVerified(true);
-                            setChecking(false);
-                            stopPolling();
-                            return;
-                        }
+                if (!sessionId) return finish();
+                const { data } = await supabase.auth.getSession();
+                if (signal.aborted) return;
+                const token = data.session?.access_token;
+                if (!token) return finish();
+                const res = await fetch('/api/stripe/verify-session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                    body: JSON.stringify({ sessionId }),
+                    signal,
+                });
+                const payload = await res.json();
+                if (signal.aborted) return;
+                if (res.ok && payload?.verified === true) {
+                    if (payload.scope === 'account') {
+                        setPurchase({ scope: 'account' });
+                    } else if (payload.scope === 'wedding' && typeof payload.weddingId === 'string') {
+                        const id = sanitizeWeddingId(payload.weddingId);
+                        if (id) setPurchase({ scope: 'wedding', weddingId: id });
                     }
+                    return finish();
                 }
-                if (scope === 'account') {
-                    const { data: userData } = await supabase.auth.getUser();
-                    if (!active) return;
-                    const userId = userData.user?.id;
-                    if (!userId) {
-                        setChecking(false);
-                        stopPolling();
-                        return;
-                    }
-
-                    const { data, error } = await supabase
-                        .from('user_app_profiles')
-                        .select('is_pro, payment_status')
-                        .eq('user_id', userId)
-                        .maybeSingle();
-                    if (!active || error) return;
-
-                    if (data?.is_pro || data?.payment_status === 'paid') {
-                        setVerified(true);
-                        setChecking(false);
-                        stopPolling();
-                    }
-                    return;
-                }
-
-                if (!weddingId) {
-                    if (active) setChecking(false);
-                    stopPolling();
-                    return;
-                }
-
-                const { data, error } = await supabase
-                    .from('weddings')
-                    .select('is_premium, payment_status')
-                    .eq('id', weddingId)
-                    .maybeSingle();
-                if (!active || error) return;
-
-                if (data?.is_premium || data?.payment_status === 'paid') {
-                    setVerified(true);
-                    setChecking(false);
-                    stopPolling();
-                }
+                if (res.status >= 400 && res.status < 500 || ['refunded', 'disputed'].includes(payload?.status)) return finish();
             } catch (error) {
+                if (signal.aborted) return;
                 console.error('Error verifying payment status:', error);
             }
+            retry = setTimeout(verifyPayment, 3000);
         };
 
         void verifyPayment();
-        interval = setInterval(() => {
-            void verifyPayment();
-        }, 2000);
-        timeout = setTimeout(() => {
-            stopPolling();
-            if (active) setChecking(false);
-        }, 18000);
-
         return () => {
-            active = false;
-            stopPolling();
+            controller.abort();
+            clearTimeout(retry);
+            clearTimeout(deadline);
         };
-    }, [weddingId, sessionId, scope, pollAttempt]);
+    }, [sessionId, pollAttempt]);
 
-    const planLabel = scope === 'account' ? 'Account Pro' : 'Planner Pro';
+    const planLabel = scope === 'account' ? 'Account Pro' : scope === 'wedding' ? 'Planner Pro' : 'Payment';
 
     return (
         <div className="min-h-screen mobile-safe-screen mobile-safe-bottom bg-neutral flex items-center justify-center px-4 py-8 sm:px-6">
@@ -166,7 +117,7 @@ function SuccessContent() {
 
                 <p className="text-base sm:text-lg text-text-secondary mb-8">
                     {checking
-                        ? `We're verifying your Stripe payment and activating ${planLabel}...`
+                        ? `We're verifying your Stripe payment and checking your upgrade...`
                         : verified
                             ? (scope === 'account'
                                 ? 'Your account can now create more wedding websites and open planners for owned weddings.'
@@ -190,7 +141,7 @@ function SuccessContent() {
                     </div>
                 )}
 
-                <div className="bg-neutral rounded-2xl p-5 sm:p-6 mb-8 text-left">
+                {verified && <div className="bg-neutral rounded-2xl p-5 sm:p-6 mb-8 text-left">
                     <h3 className="text-sm uppercase tracking-widest font-bold text-text-secondary mb-4">
                         {planLabel} includes
                     </h3>
@@ -207,10 +158,10 @@ function SuccessContent() {
                             </li>
                         ))}
                     </ul>
-                </div>
+                </div>}
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    {builderReturnPath && (
+                    {verified && builderReturnPath && (
                         <Link
                             href={builderReturnPath}
                             onClick={() => {

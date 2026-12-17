@@ -5504,7 +5504,7 @@
       "weekday",
       "welcome"
     ],
-    "photoSlots": 0
+    "photoSlots": 4
   },
   {
     "id": "cinematic-rose-gate-save-the-date",
@@ -6133,7 +6133,7 @@
       "welcome",
       "womenNotes"
     ],
-    "photoSlots": 16
+    "photoSlots": 20
   },
   {
     "id": "cinematic-ivory-seal-save-the-date",
@@ -7420,5 +7420,530 @@
       "slot.attire-portrait"
     ],
     "photoSlots": 8
+  },
+  {
+    "id": "cinematic-velvet-coronation",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "source",
+    "bindingScopes": {
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "venue",
+      "timeline",
+      "rsvp",
+      "attire",
+      "gift"
+    ],
+    "bindings": [
+      "story",
+      "quote",
+      "hashtag",
+      "venueNote",
+      "giftNote"
+    ],
+    "photoSlots": 6
+  },
+  {
+    "id": "cinematic-candlelight-passage",
+    "templateId": "cinematic",
+    "format": "invitation",
+    "renderer": "source",
+    "bindingScopes": {
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "venue",
+      "timeline",
+      "rsvp",
+      "attire",
+      "gift",
+      "gallery"
+    ],
+    "bindings": [
+      "story",
+      "quote",
+      "venueNote",
+      "giftNote"
+    ],
+    "photoSlots": 6
+  },
+  {
+    "id": "cinematic-firefly-vows",
+    "templateId": "garden",
+    "format": "invitation",
+    "renderer": "source",
+    "bindingScopes": {
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "venue",
+      "timeline",
+      "rsvp",
+      "attire",
+      "gift",
+      "gallery"
+    ],
+    "bindings": [
+      "story",
+      "quote",
+      "venueNote",
+      "giftNote"
+    ],
+    "photoSlots": 100
+  },
+  {
+    "id": "cinematic-azure-reverie",
+    "templateId": "riviera",
+    "format": "invitation",
+    "renderer": "source",
+    "bindingScopes": {
+      "venueNote": [
+        [
+          "venue"
+        ]
+      ]
+    },
+    "sections": [
+      "venue",
+      "timeline",
+      "rsvp",
+      "attire",
+      "gift"
+    ],
+    "bindings": [
+      "story",
+      "quote",
+      "hashtag",
+      "venueNote",
+      "giftNote"
+    ],
+    "photoSlots": 6
+  },
+  {
+    "id": "cinematic-moonlit-fable",
+    "templateId": "cinematic",
+    "format": "invitation",
+    "renderer": "source",
+    "bindingScopes": {},
+    "sections": [
+      "venue",
+      "story",
+      "timeline",
+      "rsvp",
+      "gallery",
+      "attire",
+      "gift"
+    ],
+    "bindings": [
+      "story",
+      "quote",
+      "giftNote"
+    ],
+    "photoSlots": 100
+  },
+  {
+    "id": "cinematic-blue-hour",
+    "templateId": "cinematic",
+    "format": "invitation",
+    "renderer": "studio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "gift",
+      "rsvp"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "date",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-paper-studio",
+    "templateId": "minimal",
+    "format": "invitation",
+    "renderer": "studio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "gift",
+      "rsvp"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "date",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-cinema-club",
+    "templateId": "film",
+    "format": "invitation",
+    "renderer": "studio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "gift",
+      "rsvp"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "date",
+      "venue"
+    ],
+    "photoSlots": 3
+  },
+  {
+    "id": "cinematic-passport-to-always",
+    "templateId": "elopement",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:scene",
+      "envelope:scene",
+      "invitation:scene",
+      "rsvp:scene",
+      "story:scene"
+    ],
+    "bindings": [
+      "address",
+      "brideAmpSuffix",
+      "date",
+      "groom",
+      "initialOne",
+      "initialTwo",
+      "musicPrompt",
+      "names",
+      "venue"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "cinematic-the-vow-gazette",
+    "templateId": "editorial",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "invitation:scene"
+    ],
+    "bindings": [
+      "address",
+      "date",
+      "deadline",
+      "hashtag",
+      "names",
+      "venue"
+    ],
+    "photoSlots": 3
+  },
+  {
+    "id": "cinematic-confetti-post",
+    "templateId": "minimal",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "envelope:scene",
+      "invitation:scene"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "day",
+      "deadline",
+      "groom",
+      "initials",
+      "monthNumeric",
+      "names",
+      "yearShort"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "forever-on-vinyl",
+    "templateId": "film",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "brideAmpSuffix",
+      "date",
+      "dateNumeric",
+      "groom",
+      "initials",
+      "names",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "lucky-in-love",
+    "templateId": "vintage",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "date",
+      "names",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "paws-and-promises",
+    "templateId": "garden",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "bride",
+      "date",
+      "dateNumeric",
+      "groom",
+      "groomAmp",
+      "initials",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "ever-after-national-park",
+    "templateId": "elopement",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "date",
+      "names",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "a-perfect-match",
+    "templateId": "editorial",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "dateNumeric",
+      "initials",
+      "names",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "groovy-ever-after",
+    "templateId": "editorial",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "dateNumeric",
+      "initials",
+      "names",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 2
+  },
+  {
+    "id": "library-of-us",
+    "templateId": "luxury",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "date",
+      "names",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "casa-amor",
+    "templateId": "elopement",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "dateNumeric",
+      "destination",
+      "names"
+    ],
+    "photoSlots": 0
+  },
+  {
+    "id": "golden-heritage",
+    "templateId": "traditional",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "date",
+      "dateNumeric",
+      "initials",
+      "names",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "double-happiness",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "canva",
+    "bindingScopes": {},
+    "sections": [
+      "details:attire",
+      "details:details",
+      "details:faq",
+      "details:gift",
+      "details:timeline",
+      "details:travel",
+      "envelope:scene",
+      "invitation:scene",
+      "story:story"
+    ],
+    "bindings": [
+      "address",
+      "date",
+      "dateNumeric",
+      "initials",
+      "names",
+      "time",
+      "venue"
+    ],
+    "photoSlots": 0
   }
 ]

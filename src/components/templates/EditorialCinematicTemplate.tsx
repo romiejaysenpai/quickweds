@@ -2,6 +2,8 @@
 
 import {
   createElement,
+  createContext,
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -11,6 +13,7 @@ import {
   type ReactNode,
   type TouchEvent,
 } from 'react';
+import { getImageProps } from 'next/image';
 import type { TemplateProps } from '@/types/wedding';
 import { getCinematicInvitation } from '@/lib/cinematic-invitations';
 import { invitationInitials, invitationNotes, isInvitationContentNote } from '@/lib/invitation-content';
@@ -27,7 +30,7 @@ import InvitationContentSections from './InvitationContentSections';
 import { formatWeddingDate, useCountdown } from './shared';
 import './EditorialCinematicTemplate.css';
 
-const EDITORIAL_SCENE_REVISION = '2026-12-12-sorrento-aligned-v7';
+const EDITORIAL_SCENE_REVISION = '2026-12-13-responsive-media-v8';
 
 const SORRENTO_COLOR_SWATCH_NAMES = [
   'Swatch / Sea blue',
@@ -197,10 +200,39 @@ const NOIR_MOBILE_CONTAINERS: Record<string, number> = {
   'RSVP Container': 4,
 };
 
+const sceneText = new WeakMap<object, string>();
+
 function textOf(node: EditorialNode | null | undefined): string {
   if (!node) return '';
   if (typeof node === 'string') return node;
-  return (node.children || []).map(textOf).join(' ');
+  const cached = sceneText.get(node);
+  if (cached !== undefined) return cached;
+  const text = (node.children || []).map(textOf).join(' ');
+  sceneText.set(node, text);
+  return text;
+}
+
+// Keep each tick local to the clock. The scene tree stays stable between edits.
+const ClockContext = createContext<Record<string, string>>({});
+
+function InvitationClock({ wedding, enabled, children }: Pick<TemplateProps, 'wedding'> & { enabled: boolean; children: ReactNode }) {
+  const { timeLeft } = useCountdown(enabled ? wedding.wedding_date : undefined, wedding.wedding_time);
+  const values = Object.fromEntries(Object.entries(timeLeft).map(([unit, value]) =>
+    [`count.${unit}`, String(value).padStart(2, '0')]));
+  return <ClockContext.Provider value={values}>{children}</ClockContext.Provider>;
+}
+
+function ClockText({ format }: { format: string }) {
+  const values = useContext(ClockContext);
+  return format.replace(/\{\{(count\.\w+)\}\}/g, (_, unit) => values[unit] ?? '00');
+}
+
+function ClockLabel({ tag, attributes, label, children }: {
+  tag: string; attributes: Record<string, unknown>; label: string; children: ReactNode;
+}) {
+  const values = useContext(ClockContext);
+  const ariaLabel = label.replace(/\{\{(count\.\w+)\}\}/g, (_, unit) => values[unit] ?? '00');
+  return createElement(tag, { ...attributes, 'aria-label': ariaLabel }, children);
 }
 
 export default function EditorialCinematicTemplate({ wedding, gallery, isExpired }: TemplateProps) {
@@ -393,7 +425,6 @@ export default function EditorialCinematicTemplate({ wedding, gallery, isExpired
     };
   }, [design.slug, scene, styled, phase, viewportWidth]);
 
-  const { timeLeft } = useCountdown(wedding.wedding_date, wedding.wedding_time);
   const calendar = buildSmartCalendarLinks(wedding);
   const notes = invitationNotes(wedding);
   const attire = parseDressCodeValue(wedding.dress_code, wedding.motif_color || design.accent);
@@ -674,10 +705,6 @@ export default function EditorialCinematicTemplate({ wedding, gallery, isExpired
     stayTitle,
     stay: staySummary,
     transport: transportVal,
-    'count.days': String(timeLeft.days).padStart(2, '0'),
-    'count.hours': String(timeLeft.hours).padStart(2, '0'),
-    'count.minutes': String(timeLeft.minutes).padStart(2, '0'),
-    'count.seconds': String(timeLeft.seconds).padStart(2, '0'),
     ...timelineBindings,
     ...storyMomentBindings,
     ...captionBindings,
@@ -783,9 +810,28 @@ export default function EditorialCinematicTemplate({ wedding, gallery, isExpired
     stayIdx?: number;
   };
 
+  const sectionContent: Record<string, boolean> = {
+    story: Boolean(wedding.story?.trim() || storyMoments.length),
+    'our-story': Boolean(wedding.story?.trim() || storyMoments.length),
+    us: Boolean(wedding.story?.trim()),
+    schedule: timelineItems.length > 0,
+    weekend: timelineItems.length > 0,
+    gallery: userPhotos.length > 0,
+    images: userPhotos.length > 0,
+    countdown: validDate,
+    stay: parsedStayCards.length > 0,
+    reception: Boolean(wedding.reception_venue_name?.trim()),
+    'morning-after': Boolean(notes['recovery day'] || notes['welcome event']),
+    ceremony: Boolean(wedding.venue_name?.trim() || wedding.venue_address?.trim()),
+    the_venue: Boolean(wedding.venue_name?.trim() || wedding.venue_address?.trim()),
+    gifts: Boolean(wedding.gift_account_number || notes['gift note']),
+  };
+
   const renderNode = (node: EditorialNode, key: string, ctx: RenderCtx = {}): ReactNode => {
     const parentName = ctx.parentName || '';
-    if (typeof node === 'string') return interpolate(node);
+    if (typeof node === 'string') {
+      return node.includes('{{count.') ? <ClockText key={key} format={node} /> : interpolate(node);
+    }
 
     const tag = SVG_TAGS[node.tag] || node.tag;
     const framerName = node.attrs?.['data-framer-name'] || '';
@@ -793,22 +839,6 @@ export default function EditorialCinematicTemplate({ wedding, gallery, isExpired
     // Optional sections disappear when the couple has not supplied their content.
     const sectionId = node.attrs?.id || '';
     const content = textOf(node);
-    const sectionContent: Record<string, boolean> = {
-      story: Boolean(wedding.story?.trim() || storyMoments.length),
-      'our-story': Boolean(wedding.story?.trim() || storyMoments.length),
-      us: Boolean(wedding.story?.trim()),
-      schedule: timelineItems.length > 0,
-      weekend: timelineItems.length > 0,
-      gallery: userPhotos.length > 0,
-      images: userPhotos.length > 0,
-      countdown: validDate,
-      stay: parsedStayCards.length > 0,
-      reception: Boolean(wedding.reception_venue_name?.trim()),
-      'morning-after': Boolean(notes['recovery day'] || notes['welcome event']),
-      ceremony: Boolean(wedding.venue_name?.trim() || wedding.venue_address?.trim()),
-      the_venue: Boolean(wedding.venue_name?.trim() || wedding.venue_address?.trim()),
-      gifts: Boolean(wedding.gift_account_number || notes['gift note']),
-    };
     if (sectionContent[sectionId] === false) return null;
     if (tag === 'a' && sectionContent[normalizeHref(node.attrs?.href || '').slice(1)] === false) return null;
     if (sectionId === 'details' && /dress/i.test(framerName) && !wedding.dress_code?.trim()) return null;
@@ -949,6 +979,22 @@ export default function EditorialCinematicTemplate({ wedding, gallery, isExpired
       }
     }
 
+    if (tag === 'img') {
+      props.decoding = 'async';
+      // The first personal portrait remains eager. Below-the-fold photos load on demand.
+      if (typeof node.photoIndex === 'number' && node.photoIndex > 0) props.loading = 'lazy';
+      if (typeof node.photoIndex === 'number' && node.photoIndex === 0) props.fetchPriority = 'high';
+      const src = typeof props.src === 'string' ? props.src : '';
+      // Match the existing Next Image allowlist. Blob drafts and other hosts retain their original URL.
+      if (/^https:\/\/(?:[^/]+\.supabase\.co|res\.cloudinary\.com)\//i.test(src)) {
+        const { props: image } = getImageProps({ src, alt: String(props.alt || ''), width: 1600, height: 2000,
+          sizes: '(max-width: 809px) 100vw, 80vw', quality: 75 });
+        props.src = image.src;
+        props.srcSet = image.srcSet;
+        props.sizes = image.sizes;
+      }
+    }
+
     if (node.reveal && phase === 'open' && !isViewportLocked) {
       props['data-ed-reveal'] = 'pending';
     }
@@ -1010,29 +1056,34 @@ export default function EditorialCinematicTemplate({ wedding, gallery, isExpired
           }
         };
       }
-      if (curtainOpen && /view details/i.test(textOf(node)) && node.children.length >= 2 && node.children.length <= 6) {
-        const txt = textOf(node);
-        const modalKind = /events/i.test(txt)
-          ? 'events'
-          : /countdown/i.test(txt)
-            ? 'countdown'
-            : /venue/i.test(txt)
-              ? 'venue'
-              : /rsvp/i.test(txt)
-                ? 'rsvp'
-                : /your invitation/i.test(txt)
-                  ? 'invitation'
-                  : null;
+      // Only the five menu cards are interactive. An ancestor handler would
+      // receive the same click and replace the selected dialog with Events.
+      if (curtainOpen && parentName === 'Cards') {
+        const cards = {
+          'Card Events': 'events',
+          'Card Countdown': 'countdown',
+          'Card Venue': 'venue',
+          'Card RSVP': 'rsvp',
+          'Card Your Invitation': 'invitation',
+        } as const;
+        const modalKind = cards[framerName as keyof typeof cards];
         if (modalKind) {
           props.className = [props.className, 'qw-ed-garnet-card-btn'].filter(Boolean).join(' ');
           props.role = 'button';
           props.tabIndex = 0;
-          props.onClick = () => {
+          const selectCard = () => {
             if (modalKind === 'invitation') {
               setCurtainOpen(false);
               setPhase('open');
             } else {
               setActiveModal(modalKind);
+            }
+          };
+          props.onClick = selectCard;
+          props.onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              selectCard();
             }
           };
         }
@@ -1178,6 +1229,10 @@ export default function EditorialCinematicTemplate({ wedding, gallery, isExpired
       );
     }
 
+    const label = node.attrs?.['aria-label'];
+    if (label?.includes('{{count.')) {
+      return <ClockLabel key={key} tag={tag} attributes={props} label={label}>{children}</ClockLabel>;
+    }
     return createElement(tag, props, ...children);
   };
 
@@ -1240,7 +1295,7 @@ export default function EditorialCinematicTemplate({ wedding, gallery, isExpired
     }
   };
 
-  return (
+  const invitation = (
     <div
       id="top"
       ref={rootRef}
@@ -1480,7 +1535,7 @@ export default function EditorialCinematicTemplate({ wedding, gallery, isExpired
                   <>
                     <h2 id="ed-dialog-heading" className="qw-ed-modal-title">Counting Down</h2>
                     <p style={{ fontSize: '1.35rem', letterSpacing: '0.08em' }}>
-                      {bindings['count.days']} Days · {bindings['count.hours']} Hours · {bindings['count.minutes']} Min · {bindings['count.seconds']} Sec
+                      <ClockText format="{{count.days}} Days · {{count.hours}} Hours · {{count.minutes}} Min · {{count.seconds}} Sec" />
                     </p>
                     <p style={{ marginTop: 12, opacity: 0.78 }}>{weekday}, {dateFull} at {weddingTime}</p>
                   </>
@@ -1576,4 +1631,6 @@ export default function EditorialCinematicTemplate({ wedding, gallery, isExpired
       )}
     </div>
   );
+  const hasClock = activeModal === 'countdown' || (activeTree && textOf(activeTree).includes('{{count.'));
+  return <InvitationClock wedding={wedding} enabled={Boolean(hasClock)}>{invitation}</InvitationClock>;
 }

@@ -65,8 +65,12 @@ test('builder selects cinematic designs, edits guest content, saves it and resto
   await expect(selector).toHaveValue('cinematic-wisteria');
   await openContentEditor();
   await expect(page.getByLabel('Invitation message', { exact: true })).toHaveValue('Our own invitation wording, saved by QuickWeds.');
-  for (const [style, slug] of CINEMATIC_INVITATIONS.filter(design => design.slug !== 'wisteria').map(design => [design.id, design.slug])) {
+  for (const { id: style, slug, renderer } of CINEMATIC_INVITATIONS.filter(design => design.slug !== 'wisteria')) {
     await selector.selectOption(style);
-    await expect(preview.locator('[data-cinematic-invitation]')).toHaveAttribute('data-cinematic-invitation', slug);
+    if (renderer === 'canva') {
+      await expect(preview.locator('[data-canva-wedding]')).toHaveAttribute('data-canva-wedding', style);
+    } else {
+      await expect(preview.locator('[data-cinematic-invitation]')).toHaveAttribute('data-cinematic-invitation', slug);
+    }
   }
 });

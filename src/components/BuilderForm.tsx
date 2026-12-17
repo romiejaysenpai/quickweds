@@ -1,5 +1,6 @@
 'use client';
 
+import BuilderStepNavigation from '@/components/BuilderStepNavigation';
 import AttireArtworkEditor from '@/components/AttireArtworkEditor';
 import DecorationControls from '@/components/DecorationControls';
 import { DEFAULT_DECORATION_SETTINGS, parseDecorationSettings, serializeDecorationSettings } from '@/lib/decoration-settings';
@@ -61,7 +62,6 @@ import {
     withWeddingSlugSuffix,
 } from '@/lib/wedding-slugs';
 import { getCachedSession } from '@/lib/session-cache';
-import { hasStoredSupabaseSession } from '@/lib/supabase-auth';
 import { CARD_CONTAINER_STYLES, getMotifSectionTitleGradient, SECTION_TITLE_COLOR_STYLES, SECTION_TITLE_FONT_STYLES } from '@/lib/theme-engine';
 import { parseCsv } from '@/lib/guest-list';
 import {
@@ -770,7 +770,7 @@ export default function BuilderForm() {
         : undefined;
     const scopeKey = userId ? builderDraftKey(userId, editId || selectionDraftScope) : '';
     const isHiddenFaq = (question: string) => isVenueStorageNote(question) || isInvitationContentNote(question);
-    const draftFingerprint = JSON.stringify({ formData, previews, files: Object.entries(mediaFiles).sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => [key, (Array.isArray(value) ? value : value ? [value] : []).map(file => [file.name, file.size, file.lastModified])]) });
+    const draftFingerprint = useMemo(() => JSON.stringify({ formData, previews, files: Object.entries(mediaFiles).sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => [key, (Array.isArray(value) ? value : value ? [value] : []).map(file => [file.name, file.size, file.lastModified])]) }), [formData, previews, mediaFiles]);
     const restoreDraft = useCallback((draft: BuilderDraftSnapshot) => {
         importedLegacyRef.current = Boolean(draft.legacyImport);
         initializeFormData({ ...INITIAL_FORM_DATA, ...draft.formData, designCustomization: readBuilderDesignCustomization(draft.formData.designCustomization) });
@@ -823,7 +823,7 @@ export default function BuilderForm() {
             const draftPayload: BuilderDraftSnapshot = { formData, currentStep, updatedAt: new Date().toISOString(), mediaFiles, previews };
             saveBuilderDraft(scopeKey, draftPayload).then(() => setDraftStatus('Draft saved on this device. Invitation changes still need saving.'))
                 .catch(() => setDraftStatus('Could not save a local draft. Save your invitation before leaving.'));
-        }, 750);
+        }, 400);
         return () => clearTimeout(timer);
     }, [scopeKey, draftReadyKey, draftFingerprint, formData, currentStep, mediaFiles, previews, isSubmitting, detectedDraft, draftDismissed, invalidTemplateUseIntent]);
     useEffect(() => {
@@ -922,11 +922,11 @@ export default function BuilderForm() {
             router.replace('/templates?unavailable=1');
             return;
         }
-        if (authLoading || user || hasStoredSupabaseSession()) return;
+        if (authLoading || user) return;
         const currentTarget = typeof window !== 'undefined'
             ? `${window.location.pathname}${window.location.search}`
             : '/builder';
-        window.location.replace(`/login?next=${encodeURIComponent(currentTarget)}`);
+        router.replace(`/login?next=${encodeURIComponent(currentTarget)}`);
     }, [authLoading, user, invalidTemplateUseIntent, router]);
 
     const loadAccountLimitState = useCallback(async () => {
@@ -971,13 +971,6 @@ export default function BuilderForm() {
 
     useEffect(() => {
         if (invalidTemplateUseIntent) return;
-        if (!authLoading && !user) {
-            const currentTarget = typeof window !== 'undefined'
-                ? `${window.location.pathname}${window.location.search}`
-                : '/builder';
-            router.replace(`/login?next=${encodeURIComponent(currentTarget)}`);
-        }
-
         setIsPremium(true);
 
         // BUG #12 FIX: Restore pending wedding data from sessionStorage after login redirect
@@ -1623,6 +1616,9 @@ export default function BuilderForm() {
                 if (!publishCheckRes.ok) {
                     throw new Error(publishCheck?.error || 'Unable to verify Pro publishing eligibility.');
                 }
+                if (typeof publishCheck?.allowed !== 'boolean') {
+                    throw new Error('Publishing eligibility could not be confirmed. Please retry.');
+                }
                 if (!publishCheck.allowed) {
                     if (typeof window !== 'undefined') {
                         try {
@@ -1634,7 +1630,7 @@ export default function BuilderForm() {
                             // Ignore storage errors
                         }
                     }
-                    const collectionName = publishCheck.collectionLabel || selectedProTemplateLabel;
+                    const collectionName = publishCheck.collectionLabel || selectedProTemplateLabel || 'premium';
                     openProUpgrade({
                         scope: publishCheck.scope === 'wedding' && editId ? 'wedding' : 'account',
                         title: `Upgrade to Pro to Publish`,
@@ -2339,7 +2335,7 @@ export default function BuilderForm() {
                                     { label: 'Wedding invitations', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer !== 'world' && design.renderer !== 'editorial' && (!design.format || design.format === 'invitation')) },
                                     { label: 'Editorial cinema', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'editorial') },
                                     { label: 'Cinematic save the dates', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer !== 'world' && design.renderer !== 'canva' && design.format === 'save-the-date') },
-                                    { label: 'Stationery save the dates', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'canva') },
+                                    { label: 'Stationery save the dates', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'canva' && design.format === 'save-the-date') },
                                     { label: 'Illustrated & seasonal invitations', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'world') },
                                 ].map(group => <optgroup key={group.label} label={group.label}>{group.designs.map(design => { const locked = !(accountIsPro || weddingIsPro || isAdmin) && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} >{design.name}{locked ? ' · Premium' : ''}</option>; })}</optgroup>)}
                             </select>
@@ -4373,46 +4369,25 @@ return (
 
         <div className="qw-builder-layout w-full max-w-7xl mx-auto grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start">
             <div className="qw-builder min-w-0 w-full bg-white/80 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-8 soft-shadow border border-primary/10">
-                <nav aria-label="Builder steps" className="qw-builder-steps mb-4 lg:mb-6">
-                    <div className="lg:mb-3 flex items-baseline justify-between gap-2">
-                        <h2 className="sr-only lg:not-sr-only lg:text-xl lg:font-serif lg:font-bold lg:text-foreground">{STEPS[currentStep].title}</h2>
-                        <p className="hidden text-xs font-bold text-text-secondary lg:block">Step {currentStep + 1} of {STEPS.length}</p>
-                    </div>
-                    <select
-                        aria-label="Jump to builder step"
-                        value={currentStep}
-                        onChange={(event) => setCurrentStep(Number(event.target.value))}
-                        className="min-h-11 w-full rounded-xl border border-primary/20 bg-neutral px-3 py-2 text-base font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
-                    >
-                        {STEPS.map((step, idx) => (
-                            <option key={step.id} value={idx}>Step {idx + 1} of {STEPS.length} · {step.title}</option>
-                        ))}
-                    </select>
-                    <ol className="hidden grid-cols-5 gap-2 lg:grid">
-                        {STEPS.map((step, idx) => (
-                            <li key={step.id} className="min-w-0">
-                                <button
-                                    type="button"
-                                    onClick={() => setCurrentStep(idx)}
-                                    aria-label={step.title}
-                                    aria-current={idx === currentStep ? 'step' : undefined}
-                                    className={`qw-builder-step flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${idx === currentStep ? 'bg-primary/10 text-primary' : 'text-text-secondary hover:bg-neutral hover:text-primary'}`}
-                                >
-                                    <span aria-hidden="true" className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${idx === currentStep ? 'bg-primary text-white' : idx < currentStep ? 'bg-secondary text-foreground' : 'border border-border bg-neutral'}`}>
-                                        {idx < currentStep ? <CheckCircle2 className="h-4 w-4" /> : idx + 1}
-                                    </span>
-                                    <span className="hidden max-w-full text-[10px] font-bold leading-tight sm:block">{step.title}</span>
-                                </button>
-                            </li>
-                        ))}
-                    </ol>
-                    <div role="progressbar" aria-label="Builder progress" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={currentStep + 1} className="mt-3 h-1 overflow-hidden rounded-full bg-neutral">
-                        <motion.div className="h-full bg-primary" animate={{ width: `${((currentStep + 1) / STEPS.length) * 100}%` }} transition={{ duration: 0.3 }} />
-                    </div>
-                </nav>
+                <BuilderStepNavigation steps={STEPS} currentStep={currentStep} onChange={setCurrentStep} />
 
                 {currentStep !== STEPS.length - 1 && (
-                    <section aria-label="Your invitation launch plan" className="mb-5 rounded-2xl border border-primary/20 bg-primary/5 p-4">
+                    <section aria-label="Your invitation launch plan" className="mb-4 rounded-xl border border-primary/20 bg-primary/5 p-2 sm:mb-5 sm:rounded-2xl sm:p-4">
+                        <div className="flex min-h-11 items-center gap-1.5 sm:hidden">
+                            <div className="min-w-0 flex-1">
+                                {publishHealth.items[0] ? (
+                                    <button type="button" onClick={() => setCurrentStep(publishHealth.items[0].stepIndex)} className="min-h-11 w-full text-left text-xs font-semibold text-primary" aria-label={`Complete next detail: ${publishHealth.items[0].title}`}>
+                                        Next detail <ArrowRight className="inline h-3 w-3" aria-hidden="true" />
+                                        <span className="block text-[10px] font-normal text-text-secondary">{publishHealth.completedChecks}/{publishHealth.totalChecks} checks ready</span>
+                                    </button>
+                                ) : (
+                                    <p className="text-xs font-semibold text-foreground">Ready to review<span className="block text-[10px] font-normal text-text-secondary">{publishHealth.completedChecks}/{publishHealth.totalChecks} checks ready</span></p>
+                                )}
+                            </div>
+                            <button type="button" aria-label="Preview my invitation" onClick={() => setIsPreviewModalOpen(true)} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white text-primary"><Eye className="h-4 w-4" aria-hidden="true" /></button>
+                            <button type="button" onClick={() => setCurrentStep(STEPS.length - 1)} className="min-h-11 shrink-0 rounded-lg border border-primary/20 px-2.5 text-xs font-semibold text-primary">Checklist</button>
+                        </div>
+                        <div className="hidden sm:block">
                         <h3 className="font-serif text-lg font-bold">{editId ? 'Keep your invitation ready for guests' : 'Publish your first invitation'}</h3>
                         <p className="mt-1 text-sm text-text-secondary">Add your wedding details, choose a design, preview it, then review and publish.</p>
                         <p className="mt-2 text-sm font-semibold">{publishHealth.completedChecks} of {publishHealth.totalChecks} readiness checks complete</p>
@@ -4421,6 +4396,7 @@ return (
                             {publishHealth.items[0] && <button type="button" onClick={() => setCurrentStep(publishHealth.items[0].stepIndex)} className="min-h-11 rounded-lg bg-white px-3 text-sm font-bold text-primary">Complete next detail</button>}
                             <button type="button" onClick={() => setIsPreviewModalOpen(true)} className="min-h-11 rounded-lg bg-white px-3 text-sm font-bold text-primary lg:hidden">Preview my invitation</button>
                             <button type="button" onClick={() => setCurrentStep(STEPS.length - 1)} className="min-h-11 rounded-lg border border-primary/20 px-3 text-sm font-bold text-primary">Review publish checklist</button>
+                        </div>
                         </div>
                     </section>
                 )}

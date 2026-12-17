@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { landingTemplatePreviews } from '@/lib/landing-templates';
-import { CANVA_WEDDING_DESIGNS } from '@/lib/canva-wedding-designs';
+import { CANVA_WEDDING_DESIGNS, hasCanvaEnvelope } from '@/lib/canva-wedding-designs';
 import { catalogWeddingDesigns } from '@/lib/featured-wedding-designs';
 import { templateMatchesFilter, type TemplateFilter } from '@/lib/template-catalog';
 import {
@@ -27,13 +27,6 @@ const CATALOG_FILTERS: { id: TemplateFilter; label: string }[] = [
   { id: 'destination', label: 'Destination' },
   { id: 'bold', label: 'Bold' },
 ];
-
-const WITHOUT_ENVELOPE = new Set([
-  'secret-garden-postcards', 'retro-checkered',
-  'sofia-sand', 'beach', 'sofia-gold',
-  'pearls-and-pears', 'tropical-aloha', 'italian-burgundy', 'garden-green-botanical',
-  'beige-editorial-neutral', 'colorful-bloom-summer', 'western-desert-romance', 'lavender-sage-floral',
-]);
 
 function UnavailableTemplateNotice() {
   const searchParams = useSearchParams();
@@ -132,7 +125,7 @@ export default function TemplatesPage() {
           <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {visibleCanvaDesigns.map((design) => {
               const invitationHref = design.id === 'sofia-sand' ? '/preview/sofia-sand' : `/preview/canva/${design.id}#invitation`;
-              const hasEnvelope = !WITHOUT_ENVELOPE.has(design.id);
+              const hasEnvelope = hasCanvaEnvelope(design.id);
               return (
                 <article
                   key={design.id}

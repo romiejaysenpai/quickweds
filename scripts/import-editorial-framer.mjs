@@ -634,6 +634,7 @@ try {
 
     // Localize all remote font/CSS assets in CSS (only fonts go in assets/)
     combinedCss = await localizeUrlsInString(combinedCss, ASSETS_DIR, '/templates/cinematic/editorial/assets');
+    combinedCss = combinedCss.replace(/@font-face\s*\{[^}]+\}/g, face => /font-display/.test(face) ? face : face.slice(0, -1) + '; font-display: swap; }');
     let sceneJson = JSON.stringify(scene);
 
     // Namespace all @font-face font families so they never collide with QuickWeds fonts

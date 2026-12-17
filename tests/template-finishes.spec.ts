@@ -42,6 +42,14 @@ for (const width of [320, 1440]) {
       expect(artwork.failures, 'every active image finish decodes').toEqual([]);
       expect(artwork.sources.length).toBeGreaterThan(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
+      // Wait for the title and its animated parents to finish fading in.
+      await expect.poll(() => page.locator('h1').first().evaluate(heading => {
+        let opacity = 1;
+        for (let node: Element | null = heading; node; node = node.parentElement) {
+          opacity *= Number(getComputedStyle(node).opacity);
+        }
+        return opacity;
+      })).toBeGreaterThan(0.95);
       await page.screenshot({ path: `/tmp/quickweds-finishes-${design.template}-${design.style}-${width}.png` });
       if (framed.includes(design.template) && design.style === 'default') {
         await page.locator('[data-template-frame]').first().scrollIntoViewIfNeeded();

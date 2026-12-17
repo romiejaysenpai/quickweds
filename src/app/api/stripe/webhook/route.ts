@@ -123,8 +123,9 @@ export async function POST(req: NextRequest) {
                 { status: 500 }
             );
         }
-    } catch (err) {
-        console.error('Stripe webhook signature verification failed:', err);
+    } catch {
+        // Stripe's verification error includes the raw request body and signature.
+        console.error('Stripe webhook signature verification failed.');
         return NextResponse.json({ error: 'Invalid webhook signature' }, { status: 400 });
     }
 

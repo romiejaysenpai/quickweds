@@ -34,7 +34,7 @@ function sessionFor(currency = 'php', scope = 'account') {
   return { id: 'cs_test_isolated', mode: 'payment', payment_status: 'paid', currency, amount_total: amount, payment_intent: 'pi_isolated',
     metadata: { userId: 'purchaser', ...(scope === 'wedding' ? { weddingId: 'wedding-1' } : {}), scope, plan: scope === 'account' ? 'account_pro' : 'planner_pro', expectedCurrency: currency, expectedAmount: String(amount) } };
 }
-function harness({ session = sessionFor(), current = 'paid', purchaser = 'purchaser', access = true, profile = null, wedding = { id: 'wedding-1', user_id: 'purchaser' }, failUpdate = false, intentError = false } = {}) {
+function harness({ session = sessionFor(), current = 'paid', purchaser = 'purchaser', access = true, profile = null, profileError = null, wedding = { id: 'wedding-1', user_id: 'purchaser' }, failUpdate = false, intentError = false } = {}) {
   const writes = [], claimed = new Set(), checkoutCalls = [];
   let failNext = failUpdate;
   const stripe = {
@@ -48,7 +48,7 @@ function harness({ session = sessionFor(), current = 'paid', purchaser = 'purcha
     let operation = 'select', payload, query = {};
     const chain = {
       select() { operation = 'select'; return chain; }, eq(key, value) { query[key] = value; return chain; }, is() { return chain; }, in() { return chain; },
-      maybeSingle: async () => ({ data: table === 'user_app_profiles' ? profile : wedding, error: null }),
+      maybeSingle: async () => ({ data: table === 'user_app_profiles' ? profile : wedding, error: table === 'user_app_profiles' ? profileError : null }),
       update(value) { operation = 'update'; payload = value; return chain; },
       upsert(value) { operation = 'upsert'; payload = value; return chain; },
       insert(value) { operation = 'insert'; payload = value; return chain; },
@@ -160,6 +160,13 @@ test('another user cannot verify; purchaser partner may verify only while access
   assert.equal((await (await partner.verify.POST(request({ sessionId: partner.session.id }))).json()).verified, true);
   const removed = harness({ session: sessionFor('php', 'wedding'), access: false }); assert.equal((await removed.verify.POST(request({ sessionId: removed.session.id }))).status, 403); assert.equal(removed.writes.length, 0);
 });
+test('rejected Stripe signatures never log the SDK error containing the request body and header', async t => {
+  const log = t.mock.method(console, 'error', () => {});
+  const h = harness();
+  const response = await h.webhook.POST(h.webhookRequest(undefined, undefined, 'evt_private_fixture', true));
+  assert.equal(response.status, 400);
+  assert.deepEqual(Array.from(log.mock.calls, call => Array.from(call.arguments)), [['Stripe webhook signature verification failed.']]);
+});
 test('real Stripe signature rejection occurs before database writes; transient DB failure releases claim for retry', async () => {
   const h = harness({ failUpdate: true });
   assert.equal((await h.webhook.POST(h.webhookRequest(undefined, undefined, undefined, true))).status, 400); assert.equal(h.claimed.size, 0); assert.equal(h.writes.length, 0);
@@ -204,3 +211,47 @@ test('currency migration preserves old PHP amounts and prevents user edits on bo
     }
   } finally { await db.close(); }
 });
+
+for (const code of ['42P01', 'PGRST205']) test(`missing account profile storage (${code}) blocks checkout before Stripe`, async () => {
+  const h = harness({ profileError: { code } });
+  assert.equal((await h.checkout.POST(request({ scope: 'account' }))).status, 500);
+  assert.equal(h.checkoutCalls.length, 0);
+});
+
+for (const scope of ['account', 'wedding']) {
+  test(`${scope} checkout metadata survives delayed payment, replay and full refund`, async () => {
+    const session = sessionFor('jpy', scope);
+    const h = harness({ session });
+    const quote = pricingServer().createPriceQuote('JPY', 2.6);
+    const checkout = await h.checkout.POST(request({ scope, weddingId: session.metadata.weddingId, priceQuote: quote.token }));
+    assert.equal(checkout.status, 200);
+    const { metadata, line_items, success_url } = h.checkoutCalls[0].params;
+    assert.match(success_url, /session_id=\{CHECKOUT_SESSION_ID\}/);
+    const { currency, unit_amount } = line_items[0].price_data;
+    Object.assign(session, { metadata, currency, amount_total: unit_amount, payment_status: 'unpaid' });
+    const dispatch = async (type, object, id) => {
+      const res = await h.webhook.POST(h.webhookRequest(type, object, id));
+      assert.equal(res.status, 200);
+    };
+    await dispatch('checkout.session.completed', session, 'evt_pending');
+    assert.equal(h.writes.length, 0);
+    session.payment_status = 'paid';
+    await dispatch('checkout.session.async_payment_succeeded', session, 'evt_success');
+    await dispatch('checkout.session.async_payment_succeeded', session, 'evt_success');
+    assert.equal(h.writes.length, 1);
+    assert.equal(h.writes[0].table, scope === 'account' ? 'user_app_profiles' : 'weddings');
+    assert.equal(h.writes[0].payload.stripe_payment_intent_id, session.payment_intent);
+    const charge = { payment_intent: session.payment_intent, refunded: false };
+    await dispatch('charge.refunded', charge, 'evt_partial');
+    assert.equal(h.writes.length, 1);
+    charge.refunded = true;
+    await dispatch('charge.refunded', charge, 'evt_full');
+    await dispatch('charge.refunded', charge, 'evt_full');
+    assert.equal(h.writes.length, 3);
+    for (const write of h.writes.slice(1)) {
+      assert.equal(write.query.stripe_payment_intent_id, session.payment_intent);
+      assert.equal(write.payload.payment_status, 'refunded');
+      assert.equal(write.payload[write.table === 'weddings' ? 'is_premium' : 'is_pro'], false);
+    }
+  });
+}

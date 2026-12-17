@@ -21,6 +21,7 @@ for(const design of [...CANVA_WEDDING_DESIGNS,...CINEMATIC_INVITATIONS])test(`${
   if (CANVA_WEDDING_DESIGNS.some(item=>item.id===design.id)) {
     await page.locator('footer').getByRole('link',{name:'Our story',exact:true}).click();
     await expect(page.locator('[data-canva-page="story"], [data-sofia-page="story"]').first()).toBeVisible();
+    await expect(page.locator('[data-canva-region="story"] #bio img, [data-canva-photo]')).toHaveCount(0);
     await page.locator('footer').getByRole('link',{name:'Finer details',exact:true}).click();
     await expect(page.getByText(wedding.thank_you_message,{exact:true}).filter({visible:true}).first()).toBeVisible();
   }

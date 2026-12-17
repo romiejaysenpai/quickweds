@@ -19,9 +19,9 @@ const venueContent = load('src/lib/wedding-venues.ts', { './url-safety': load('s
 const invitationContent = load('src/lib/invitation-content.ts', { './invitation-content-contracts.json': { default: JSON.parse(fs.readFileSync('src/lib/invitation-content-contracts.json', 'utf8')) } });
 const reference = load('src/lib/canva-reference-content.ts', { './invitation-content': invitationContent, './dress-code': dressCode, './wedding-venues': venueContent });
 
-test('all 60 collection designs are distinct saved styles within existing template families', () => {
-    assert.equal(collection.CANVA_WEDDING_DESIGNS.length, 60);
-    assert.equal(new Set(collection.CANVA_WEDDING_DESIGNS.map(d => d.id)).size, 60);
+test('all 70 collection designs are distinct saved styles within existing template families', () => {
+    assert.equal(collection.CANVA_WEDDING_DESIGNS.length, 70);
+    assert.equal(new Set(collection.CANVA_WEDDING_DESIGNS.map(d => d.id)).size, 70);
     assert.equal(catalog.TEMPLATES.length, 60);
     for (const design of collection.CANVA_WEDDING_DESIGNS) {
         assert.ok(fs.existsSync(`public${design.preview}`), `${design.id}: catalog preview`);

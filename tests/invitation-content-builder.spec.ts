@@ -16,6 +16,7 @@ for(const [template,style] of [['royal','cinematic-emerald-lace'],['royal','cine
     const persist=()=>fs.writeFileSync(fixture,JSON.stringify({...wedding,couple_email:'private-never-public@example.test',user_id:user.id}));persist();
     await page.addInitScript(user=>localStorage.setItem('sb-jioouyzzitvtlpzqqbkz-auth-token',JSON.stringify({access_token:'aaa.bbb.ccc',refresh_token:'synthetic-refresh-token',expires_at:Math.floor(Date.now()/1000)+3600,token_type:'bearer',user})),user);
     await page.route('**/api/**',route=>route.request().url().includes('/api/public/weddings/invalidate-cache') ? route.continue() : route.fulfill({json:{}}));
+    await page.route('**/api/builder/can-publish',route=>route.fulfill({json:{allowed:true}}));
     await page.route('**/api/auth/check-admin',route=>route.fulfill({json:{isAdmin:false}}));
     await page.route('**/api/planner/load?**',route=>route.fulfill({json:{wedding,accessRole:'owner',accountProfile:{is_pro:true}}}));
     let writes=0;

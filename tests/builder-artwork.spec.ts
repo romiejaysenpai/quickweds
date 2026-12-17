@@ -12,6 +12,7 @@ test('builder uploads and removes a reference, saves custom outfits, and reloads
     const uploads: string[] = [];
     const writes: Record<string, unknown>[] = [];
     await page.route('**/api/**', route => route.fulfill({ json: {} }));
+    await page.route('**/api/builder/can-publish', route => route.fulfill({ json: { allowed: true } }));
     await page.route('**/api/auth/check-admin', route => route.fulfill({ json: { isAdmin: false } }));
     await page.route('**/api/planner/load?**', route => route.fulfill({ json: { wedding, accessRole: 'owner', accountProfile: { is_pro: true } } }));
     await page.route('https://*.supabase.co/**', async route => {

@@ -1,0 +1,9 @@
+{
+  "id": "golden-heritage",
+  "assets": [
+    "/templates/canva-pages/golden-heritage/ivory.svg",
+    "/templates/canva-pages/golden-heritage/border.svg",
+    "/templates/canva-pages/golden-heritage/bouquet.svg",
+    "/templates/canva-pages/golden-heritage/panel.svg"
+  ]
+}

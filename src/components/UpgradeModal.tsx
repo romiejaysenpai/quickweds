@@ -190,7 +190,7 @@ export default function UpgradeModal({
                             plan={isAccount ? 'account_pro' : 'planner_pro'}
                             className="w-full justify-center py-3.5 text-sm sm:text-base shadow-xl"
                             label={isAccount ? `Unlock Account Pro for ${price}` : `Unlock Planner Pro for ${price}`}
-                            showPricingError={true}
+                            showPricingError={false}
                         />
                     )}
                     <button type="button" onClick={() => { setPreview(value => !value); void trackUpgrade('premium_preview', { weddingId, feature, scope, source: 'upgrade-modal' }); }} className="min-h-11 w-full rounded-xl border border-primary/20 py-3 text-sm font-bold text-primary">{preview ? 'Close sample preview' : 'Preview Pro before upgrading'}</button>

@@ -8,7 +8,7 @@ import { CINEMATIC_INVITATIONS } from '@/lib/cinematic-invitations';
 
 export default function CinematicInvitationCatalog() {
   const [format, setFormat] = useState('all');
-  const designs = CINEMATIC_INVITATIONS.filter(design => format === 'all' || (format === 'invitation' ? !design.format || design.format === 'invitation' : format === 'stationery' ? design.renderer === 'canva' : design.format === 'save-the-date' && design.renderer !== 'canva'));
+  const designs = CINEMATIC_INVITATIONS.filter(design => format === 'all' || (format === 'invitation' ? !design.format || design.format === 'invitation' : format === 'stationery' ? design.renderer === 'canva' && design.format === 'save-the-date' : design.format === 'save-the-date' && design.renderer !== 'canva'));
   return <section aria-labelledby="cinematic-catalog-title" className="mb-14 rounded-3xl border border-primary/20 bg-white p-5 sm:p-8">
     <div className="flex flex-wrap items-center gap-2.5">
       <p className="text-xs font-bold uppercase tracking-widest text-primary">Cinematic Invitations</p>
@@ -23,7 +23,7 @@ export default function CinematicInvitationCatalog() {
     <div className="mt-6 grid gap-5 sm:grid-cols-3">{designs.map(design => <article key={design.id} className="overflow-hidden rounded-2xl border border-border">
       <Link href={`/preview/cinematic/${design.slug}`} aria-label={`Preview ${design.name} cinematic invitation`}>
         <div className="relative aspect-[3/4]" style={{ background: design.paper }}><Image src={`/templates/cinematic/previews/${design.slug}.webp`} alt={`${design.name} invitation`} fill sizes="(max-width: 639px) 90vw, 380px" className="object-cover object-top" /></div>
-        <div className="p-4"><p className="mb-2 text-xs uppercase tracking-wider text-text-secondary">{design.renderer === 'canva' ? 'Stationery · Save the date' : design.renderer === 'editorial' ? 'Editorial cinema' : design.format === 'save-the-date' ? 'Cinematic · Save the date' : 'Wedding invitation'}</p><h3 className="font-serif text-xl font-bold">{design.name}</h3><p className="mt-2 text-sm leading-6 text-text-secondary">{design.description}</p><span className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-primary">Preview Template →</span></div>
+        <div className="p-4"><p className="mb-2 text-xs uppercase tracking-wider text-text-secondary">{design.renderer === 'canva' ? (design.format === 'invitation' ? 'Canva-style invitation' : 'Stationery · Save the date') : design.renderer === 'editorial' ? 'Editorial cinema' : design.format === 'save-the-date' ? 'Cinematic · Save the date' : 'Wedding invitation'}</p><h3 className="font-serif text-xl font-bold">{design.name}</h3><p className="mt-2 text-sm leading-6 text-text-secondary">{design.description}</p><span className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-primary">Preview Template →</span></div>
       </Link>
       <div className="px-4 pb-4"><UseTemplateButton templateId={design.templateId} style={design.id} /></div>
     </article>)}</div>

@@ -1,0 +1,234 @@
+{
+  "velvet-coronation": {
+    "bride_name": "Jos\u00e9phine",
+    "groom_name": "Henri",
+    "logo_initials": "J\u00b7H",
+    "hashtag": "#JosephineEtHenri",
+    "wedding_date": "2027-06-12",
+    "wedding_time": "4:00 PM",
+    "venue_name": "Ch\u00e2teau de Vaux-le-Vicomte",
+    "venue_address": "77950 Maincy, France",
+    "maps_link": "https://maps.google.com/?q=Chateau+de+Vaux-le-Vicomte",
+    "reception_venue_name": "",
+    "reception_venue_address": "",
+    "reception_maps_link": "",
+    "story": "Some love stories deserve a palace. After eight years, we invite you to the evening we are crowned husband and wife \u2014 beneath the chandeliers, with everyone we love.",
+    "quote": "",
+    "dress_code": "White tie & ball gowns. Jewel tones and, of course, your finest crown jewels \u2014 real or otherwise.",
+    "gift_bank": "",
+    "gift_account_name": "",
+    "gift_account_number": "",
+    "gift_qr_image": "",
+    "gift_registry_links": "[]",
+    "payment_links": "[]",
+    "cash_funds": "[]",
+    "faq_items": [
+      {
+        "question": "Venue note",
+        "answer": "Carriages and cars enter through the Grand Gates from 3:15 PM. Black-tie attire is requested for the evening."
+      },
+      {
+        "question": "Gift note",
+        "answer": "Your presence in our court is the truest honour. Should you wish to give, a contribution to our wedding voyage awaits in lieu of gifts."
+      },
+      {
+        "question": "Ceremony photos",
+        "answer": "[\"/templates/cinematic/source/assets/7ecbe3a3ba271b25f2000c92.jpg\"]"
+      }
+    ],
+    "program_timeline": "4:00 PM - The Receiving | Champagne on the south terrace\n5:00 PM - The Ceremony | In the Grand Salon\n7:30 PM - The Banquet | A feast beneath the chandeliers\n10:00 PM - The Ball | Dancing until the candles surrender",
+    "hero_image": "",
+    "couple_photo": "",
+    "gallery_images": [],
+    "teaser_video": "",
+    "wedding_party": "[]",
+    "spotify_playlist_url": "",
+    "contact_person": "",
+    "invitation_image": "",
+    "rsvp_deadline": ""
+  },
+  "candlelight-passage": {
+    "bride_name": "Isabella",
+    "groom_name": "Sebastian",
+    "logo_initials": "I \u00b7 S",
+    "hashtag": "#IsabellaAndSebastian",
+    "wedding_date": "2027-10-09",
+    "wedding_time": "5:00 PM",
+    "venue_name": "Ashford Manor",
+    "venue_address": "Ashford-in-the-Water, Derbyshire, England",
+    "maps_link": "https://maps.google.com/?q=Ashford+in+the+Water+Derbyshire",
+    "reception_venue_name": "",
+    "reception_venue_address": "",
+    "reception_maps_link": "",
+    "story": "Come in from the cold \u2014 there's firelight, music, and the best night of our lives waiting just inside.",
+    "quote": "",
+    "dress_code": "Black tie, warmly. Velvet, silk and deep autumn tones by candlelight.",
+    "gift_bank": "",
+    "gift_account_name": "",
+    "gift_account_number": "",
+    "gift_qr_image": "",
+    "gift_registry_links": "[]",
+    "payment_links": "[]",
+    "cash_funds": "[]",
+    "faq_items": [
+      {
+        "question": "Venue note",
+        "answer": "Rooms are held for guests at the manor \u2014 ask us. The drive is lit; arrive from 4:30 PM."
+      },
+      {
+        "question": "Gift note",
+        "answer": "Your warmth on the night is the gift. If you wish for more, a note toward our first home means the world."
+      },
+      {
+        "question": "Ceremony photos",
+        "answer": "[\"/templates/cinematic/source/assets/8cb294afd42013464c017738.jpg\"]"
+      }
+    ],
+    "program_timeline": "5:00 PM - Ceremony | The Fireside Hall\n6:30 PM - Champagne hour | The library & terrace\n8:00 PM - Dinner | The Grand Ballroom\n10:00 PM - Dancing | Until the candles burn low",
+    "hero_image": "/templates/cinematic/source/assets/d760a4157a7604185cd23fc6.jpg",
+    "couple_photo": "/templates/cinematic/source/assets/d760a4157a7604185cd23fc6.jpg",
+    "gallery_images": [],
+    "teaser_video": "",
+    "wedding_party": "[]",
+    "spotify_playlist_url": "",
+    "contact_person": "",
+    "invitation_image": "",
+    "rsvp_deadline": ""
+  },
+  "firefly-vows": {
+    "bride_name": "Elena",
+    "groom_name": "Marco",
+    "logo_initials": "E\u00b7M",
+    "hashtag": "#ElenaEMarco",
+    "wedding_date": "2026-09-05",
+    "wedding_time": "5:00 PM",
+    "venue_name": "Val d'Orcia \u00b7 Tuscany",
+    "venue_address": "",
+    "maps_link": "",
+    "reception_venue_name": "",
+    "reception_venue_address": "",
+    "reception_maps_link": "",
+    "story": "In a garden at dusk, between the vines and the fireflies, we found the rest of our lives. Come share the first evening of it with us.",
+    "quote": "",
+    "dress_code": "Garden elegant \u2014 linen suits, flowing dresses, earthy tones and soft pastels. The lawn is kind to flats and brave to heels.",
+    "gift_bank": "",
+    "gift_account_name": "",
+    "gift_account_number": "",
+    "gift_qr_image": "",
+    "gift_registry_links": "[]",
+    "payment_links": "[]",
+    "cash_funds": "[]",
+    "faq_items": [
+      {
+        "question": "Gift note",
+        "answer": "Having you in our garden is gift enough. If you wish for more, our honeymoon dreams of the Amalfi Coast."
+      }
+    ],
+    "program_timeline": "Saturday, Sep 5 \u00b7 5:00 PM - Welcome Aperitivo | The Olive Terrace, Borgo San Felice\nSaturday, Sep 5 \u00b7 6:00 PM - Ceremony | The Wisteria Pergola\nSaturday, Sep 5 \u00b7 8:00 PM - Dinner in the Garden | The Long Table, under the lights\nSaturday, Sep 5 \u00b7 11:00 PM - Dancing under the stars | The Lower Lawn",
+    "hero_image": "",
+    "couple_photo": "",
+    "gallery_images": [
+      "/templates/cinematic/source/assets/745b12e048344c37324fe3c6.jpg",
+      "/templates/cinematic/source/assets/10a874d327517ce098811279.jpg",
+      "/templates/cinematic/source/assets/36d494fe739a81bb245e9ccd.jpg"
+    ],
+    "teaser_video": "",
+    "wedding_party": "[]",
+    "spotify_playlist_url": "",
+    "contact_person": "",
+    "invitation_image": "",
+    "rsvp_deadline": ""
+  },
+  "azure-reverie": {
+    "bride_name": "Sofia",
+    "groom_name": "Alessandro",
+    "logo_initials": "S\u00b7A",
+    "hashtag": "#SofiaEAlessandro",
+    "wedding_date": "2027-06-20",
+    "wedding_time": "11:00 AM",
+    "venue_name": "Villa Aurelia",
+    "venue_address": "Via Regina 71, Lago di Como, Italia",
+    "maps_link": "https://maps.google.com/?q=Lake+Como+Italy",
+    "reception_venue_name": "",
+    "reception_venue_address": "",
+    "reception_maps_link": "",
+    "story": "We met on a morning like this one \u2014 light on the water, nowhere to be. Ten summers later, we are inviting you to the morning everything becomes forever.",
+    "quote": "",
+    "dress_code": "Riviera formal \u2014 light suits, silk, soft whites and champagne welcome; the bride has graciously unreserved ivory.",
+    "gift_bank": "",
+    "gift_account_name": "",
+    "gift_account_number": "",
+    "gift_qr_image": "",
+    "gift_registry_links": "[]",
+    "payment_links": "[]",
+    "cash_funds": "[]",
+    "faq_items": [
+      {
+        "question": "Venue note",
+        "answer": "A water taxi will collect guests from Como Pier No. 3 at 10:15, returning after midnight. Arriving by car? The villa's gates open at 10:00."
+      },
+      {
+        "question": "Gift note",
+        "answer": "Crossing a border to stand beside us is the gift. Should you insist, our first sailing boat has a name picked out already."
+      },
+      {
+        "question": "Ceremony photos",
+        "answer": "[\"/templates/cinematic/source/assets/73fd60207bd4d7802122fbbc.jpg\"]"
+      }
+    ],
+    "program_timeline": "11:00 in the morning - Ceremony on the Terrace | Above the water, beneath the roses\n1:00 in the afternoon - Lunch on the Lawn | Long tables, lake breeze, no speeches before dessert\n6:30 in the evening - Golden Hour on the Water | Wooden boats and prosecco at the private dock\n9:00 at night - Dancing in the Orangerie | Until the candles give up",
+    "hero_image": "",
+    "couple_photo": "",
+    "gallery_images": [],
+    "teaser_video": "",
+    "wedding_party": "[]",
+    "spotify_playlist_url": "",
+    "contact_person": "",
+    "invitation_image": "",
+    "rsvp_deadline": ""
+  },
+  "moonlit-fable": {
+    "bride_name": "Isabelle",
+    "groom_name": "Adrian",
+    "wedding_date": "2027-10-09",
+    "wedding_time": "5:00 PM",
+    "venue_name": "Rosewood Castle",
+    "venue_address": "Napa Valley, California",
+    "hero_image": "/templates/cinematic/source/assets/4add2f7ad10799869da3818f.webp",
+    "couple_photo": "/templates/cinematic/source/assets/4add2f7ad10799869da3818f.webp",
+    "gallery_images": [
+      "/templates/cinematic/source/assets/5ab9076d670340dc9e667c76.webp",
+      "/templates/cinematic/source/assets/4f81fd2193bca045cbb76231.webp",
+      "/templates/cinematic/source/assets/e9249b8e6081ecf896feb3f1.webp",
+      "/templates/cinematic/source/assets/763de0366288a9875c0142da.webp"
+    ],
+    "story": "We met on a rainy afternoon in a little bookshop, both reaching for the same old book of fairy tales. We ended up sharing it, then a coffee, and then every chapter since.Now we'd love you to be part of the most beautiful page of our story. Join us at the castle for an evening of candlelight, music and dancing under the stars.",
+    "quote": "",
+    "program_timeline": "5:00 PM - The ceremony | Together with our families\n6:00 PM - Aperitivo | Drinks in the courtyard\n7:30 PM - Dinner | The castle terrace\n9:00 PM - Dancing | Under the stars",
+    "dress_code": "Black tie \u00b7 midnight blue, ivory & gold",
+    "faq_items": [
+      {
+        "question": "Gift note",
+        "answer": "Your presence is the greatest gift. If you\u2019d like to add a little something, a contribution towards our honeymoon would make us very happy."
+      }
+    ],
+    "contact_person": "A question? Isabelle is happy to help",
+    "logo_initials": "IA",
+    "gift_bank": "",
+    "gift_account_name": "",
+    "gift_account_number": "",
+    "gift_registry_links": "[]",
+    "cash_funds": "[]",
+    "payment_links": "[]",
+    "gift_qr_image": "",
+    "reception_venue_name": "",
+    "reception_venue_address": "",
+    "maps_link": "https://www.google.com/maps/search/?api=1&query=Rosewood+Castle+Napa",
+    "teaser_video": "",
+    "invitation_image": "",
+    "wedding_party": "[]",
+    "spotify_playlist_url": "",
+    "rsvp_deadline": "2027-08-28",
+    "hashtag": ""
+  }
+}

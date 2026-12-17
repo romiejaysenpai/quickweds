@@ -191,12 +191,12 @@ export async function POST(req: NextRequest) {
         let { data: rsvp, error: insertError } = await persistRsvp(activePayload);
 
         while (insertError) {
-            const errorText = String(insertError.message || '').toLowerCase();
-            const missing = OPTIONAL_RSVP_COLUMNS.filter((col) => col in activePayload && errorText.includes(col.toLowerCase()));
-            if (missing.length === 0) break;
-            for (const col of missing) {
-                delete activePayload[col];
-            }
+            if (insertError.code && !['PGRST204', '42703'].includes(insertError.code)) break;
+            const field = insertError.message.match(/^Could not find the '([a-z_]+)' column of 'rsvps'/i)?.[1]
+                ?? insertError.message.match(/^column "([a-z_]+)" of relation "rsvps" does not exist/i)?.[1];
+            const missing = OPTIONAL_RSVP_COLUMNS.find(column => column === field && column in activePayload);
+            if (!missing) break;
+            delete activePayload[missing];
             const retry = await persistRsvp(activePayload);
             rsvp = retry.data;
             insertError = retry.error;
@@ -219,12 +219,12 @@ export async function POST(req: NextRequest) {
             attendance: parsed.data.attendance,
             numGuests: resolvedNumGuests,
             message,
-            dietaryDetails: typeof insertData.dietary_details === 'string' ? insertData.dietary_details : '',
-            songRequest: typeof insertData.song_request === 'string' ? insertData.song_request : '',
-            plusOneNames: isDeclined ? '' : plusOneNames,
-            childrenCount: resolvedChildrenCount,
-            guestCode: typeof insertData.guest_code === 'string' ? insertData.guest_code : '',
-            seatLookupToken: typeof insertData.seat_lookup_token === 'string' ? insertData.seat_lookup_token : '',
+            dietaryDetails: typeof activePayload.dietary_details === 'string' ? activePayload.dietary_details : '',
+            songRequest: typeof activePayload.song_request === 'string' ? activePayload.song_request : '',
+            plusOneNames: String(activePayload.plus_one_names ?? activePayload.plus_one_name ?? ''),
+            childrenCount: Number(activePayload.children_count ?? 0),
+            guestCode: typeof activePayload.guest_code === 'string' ? activePayload.guest_code : '',
+            seatLookupToken: typeof activePayload.seat_lookup_token === 'string' ? activePayload.seat_lookup_token : '',
         });
 
         const guestNotificationResult = Array.isArray((notifications as any)?.results)

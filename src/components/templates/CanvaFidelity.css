@@ -1,0 +1,26 @@
+[data-canva-fidelity="true"] { --wedding-ink:#302a26; --wedding-heading:#302a26; }
+[data-canva-fidelity="true"][data-canva-wedding="cinematic-the-vow-gazette"] { background:#f0d0e6; }
+[data-canva-fidelity="true"][data-canva-wedding="cinematic-confetti-post"] { background:#fffef0; }
+[data-canva-fidelity="true"] [data-wedding-footer] { display:none; }
+[data-canva-fidelity="true"] [data-wedding-field] { color:#302a26; }
+
+[data-canva-fidelity="true"] [data-wedding-section="rsvp"] { max-width:680px; margin:0 auto; }
+.qw-fidelity-content, .qw-fidelity-reply { color:#302a26; background:var(--qw-paper,#fff); }
+[data-canva-wedding="cinematic-the-vow-gazette"] .qw-fidelity-reply { background:#f0d0e6; }
+[data-canva-wedding="cinematic-confetti-post"] .qw-fidelity-reply { background:#fffef0; }
+.qw-fidelity-reply { padding:48px 20px; }
+.qw-fidelity-reply > :is(h2,p,form) { max-width:680px; margin:0 auto 20px; }
+.qw-fidelity-reply > h2 { font:400 2.5rem/1.2 var(--builder-heading-font,Georgia,serif); text-align:center; }
+.qw-fidelity-reply > p { text-align:center; }
+.qw-fidelity-content .qw-invitation-content { background:var(--qw-paper); color:#302a26; }
+.qw-fidelity-content section { background:transparent!important; }
+.qw-fidelity-content [data-template-element], .qw-fidelity-content [data-section-template-element] { display:none; }
+.qw-fidelity-content [data-wedding-card], .qw-fidelity-content [data-wedding-section] { background:transparent!important; box-shadow:none!important; }
+.qw-fidelity-venues { text-align:center; padding:48px 20px; }
+.qw-fidelity-venues h2 { font:400 2.5rem/1.2 var(--builder-heading-font,Georgia,serif); margin:0 0 24px; }
+.qw-fidelity-venues article { padding:16px; }
+.qw-fidelity-venues a { display:inline-flex; min-height:44px; align-items:center; text-decoration:underline; }
+[data-canva-wedding="cinematic-the-vow-gazette"] [data-canva-page="invitation"] > :first-child [data-canva-photo] img { filter:grayscale(1); }
+[data-canva-wedding="cinematic-the-vow-gazette"][data-canva-custom-accent="true"] .qw-fidelity-reply { background:color-mix(in srgb,var(--canva-accent) 18%,white); }
+.qw-fidelity-brand { background:#111; color:white; padding:10px 16px; text-align:right; font:11px/1.5 Arial,sans-serif; }
+.qw-fidelity-brand a { display:inline-flex; min-height:24px; align-items:center; color:inherit; }

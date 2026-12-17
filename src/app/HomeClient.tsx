@@ -35,8 +35,8 @@ import {
 } from 'lucide-react';
 import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionStyle, type MotionValue } from 'framer-motion';
 import { useRouter } from 'next/navigation';
-import DemoSection from '@/components/DemoSection';
 import AppDemoVideo from '@/components/AppDemoVideo';
+import TutorialLink from '@/components/TutorialLink';
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
 import UpgradeButton from '@/components/UpgradeButton';
@@ -715,8 +715,14 @@ function HomepageDemoSection() {
 
         <div className="relative z-20 mx-auto mt-6 w-full max-w-4xl px-2 sm:mt-10 sm:px-4 lg:max-w-5xl">
           <div className="relative overflow-hidden rounded-[1.6rem] border border-[#d9c9bf] bg-white p-2 sm:rounded-[2.25rem] sm:p-3.5 shadow-[0_20px_50px_rgba(82,40,50,0.12)]">
-            <AppDemoVideo className="w-full" autoPlay />
+            <AppDemoVideo
+              className="w-full"
+              autoPlay
+              playWithSound
+              floatingAudioControl
+            />
           </div>
+          <TutorialLink />
         </div>
 
       </div>
@@ -1248,7 +1254,6 @@ function LandingHero() {
 
 export default function Home({ initialReviews, templateShowcase }: { initialReviews?: AppReview[]; templateShowcase: ReactNode }) {
   const { price: plannerProDisplayPrice } = useProPricing();
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hasWeddingSite, setHasWeddingSite] = useState(false);
   const [coupleReviews, setCoupleReviews] = useState<AppReview[]>(
@@ -1323,10 +1328,6 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
     const clearance = window.matchMedia('(min-width: 640px)').matches ? 104 : 88;
     window.scrollTo({ top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - clearance), behavior: 'instant' });
   };
-  const openDemo = () => {
-    setIsDemoOpen(true);
-    closeMobileMenu();
-  };
 
   return (
     <div className="min-h-screen overflow-x-clip bg-neutral text-foreground">
@@ -1340,7 +1341,7 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
             <a href="#features" onClick={(event) => navigateToSection(event, 'features')} className={navItemClass}>Features</a>
             <a href="#templates" onClick={(event) => navigateToSection(event, 'templates')} className={navItemClass}>Templates</a>
             <Link href="/suppliers" className={navItemClass}>Directory</Link>
-            <button type="button" onClick={openDemo} className={navItemClass}>Demo</button>
+            <Link href="/demo" className={navItemClass}>Demo</Link>
             <a href="#pricing" onClick={(event) => navigateToSection(event, 'pricing')} className={navItemClass}>Pricing</a>
             <a href="#contact" onClick={(event) => navigateToSection(event, 'contact')} className={navItemClass}>Contact</a>
           </div>
@@ -1420,14 +1421,14 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
                 Directory
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <button
-                type="button"
-                onClick={openDemo}
+              <Link
+                href="/demo"
+                onClick={closeMobileMenu}
                 className="flex min-h-[48px] items-center justify-between rounded-2xl bg-neutral px-4 text-left text-sm font-bold text-text-secondary transition hover:bg-primary/10 hover:text-primary"
               >
                 Demo
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </Link>
               <Link
                 href="/user-guide"
                 onClick={closeMobileMenu}
@@ -1989,8 +1990,6 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
           <ChevronDown className="h-6 w-6 rotate-180" />
         </button>
       </div>
-
-      <DemoSection isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
 
       <ReviewModal
         isOpen={isReviewModalOpen}

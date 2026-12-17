@@ -4,6 +4,7 @@ import PublicTemplatePreview from './PublicTemplatePreview';
 import WeddingFontProvider from '@/components/WeddingFontProvider';
 import { CINEMATIC_INVITATIONS } from '@/lib/cinematic-invitations';
 import { makeTemplateReviewWedding } from '@/lib/template-review';
+import sourceSamples from '@/lib/source-invitation-samples.json';
 import type { Wedding } from '@/types/wedding';
 import { renderWeddingTemplate } from './TemplateRenderer';
 
@@ -12,7 +13,11 @@ const emeraldPhotos = ['/templates/cinematic/assets/97a23e33d3e033ee.jpg', '/tem
 
 export function cinematicDemoWedding(slug: string): Wedding {
   const design = CINEMATIC_INVITATIONS.find(item => item.slug === slug)!;
+  const samplePhotos = slug === 'emerald-lace' || slug === 'blue-hour' ? emeraldPhotos : portraits;
+  const cover = slug === 'blue-hour' || slug === 'paper-studio' ? samplePhotos[1] : portraits[0];
   const base = makeTemplateReviewWedding(design.templateId, design.id, { photos: true });
+  const sourceSample = (sourceSamples as Record<string, Partial<Wedding>>)[slug];
+  if (sourceSample) return { ...base, ...sourceSample, id: 'preview', motif_color: design.accent, font_style: design.fontStyle, section_title_font_style: 'default' };
   const data = slug === 'wisteria' ? { bride_name: 'Olivia', groom_name: 'James', wedding_date: '2027-07-13', wedding_time: '5:00 PM', venue_name: 'Villa Belvedere', venue_address: 'Florence, Italy' }
     : slug === 'amalfi' ? { bride_name: 'Sofia', groom_name: 'Marco', wedding_date: '2027-06-19', wedding_time: '5:30 PM', venue_name: 'Villa Le Agavi', venue_address: 'Positano, Amalfi Coast' }
       : slug === 'emerald-lace' ? { bride_name: 'Valeria', groom_name: 'Alexander', wedding_date: '2027-09-25', wedding_time: '4:00 PM', venue_name: 'Chiesa di Santa Maria', venue_address: 'Bellagio, Lake Como, Italy' }
@@ -20,7 +25,7 @@ export function cinematicDemoWedding(slug: string): Wedding {
   const palette = design.demoPalette || (slug === 'emerald-lace' ? ['#2F3D2C', '#A4B49A', '#737A46', '#DFCFAA', '#69503D'] : slug === 'amalfi' ? ['#DCC875', '#A4B49A', '#A8C7E0', '#D7B9AD'] : ['#7A6898', '#A9B79C', '#D9C89E', '#D8BFCC']);
   const attire = { attire: slug === 'amalfi' ? 'Black tie' : 'Formal Attire', color: palette[0], colors: palette, notes: 'Elegant evening wear in our wedding colours. Please choose comfortable shoes for the celebration.' };
   return { ...base, ...data, id: 'preview', motif_color: design.accent, font_style: design.fontStyle,
-    logo_initials: '', hero_image: portraits[0], couple_photo: portraits[0], gallery_images: slug === 'emerald-lace' ? emeraldPhotos : portraits,
+    logo_initials: '', hero_image: cover, couple_photo: cover, gallery_images: samplePhotos,
     maps_link: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.venue_name + ', ' + data.venue_address)}`,
     reception_venue_name: 'Villa Aurora', reception_venue_address: 'Bellagio, Italy',
     reception_maps_link: 'https://www.google.com/maps/search/?api=1&query=Bellagio+Italy',
@@ -29,8 +34,8 @@ export function cinematicDemoWedding(slug: string): Wedding {
     dress_code: JSON.stringify({ v: 3, sponsors: attire, guests: attire, bridesmaids: { ...attire, attire: 'Long or midi dress' }, groomsmen: { ...attire, attire: 'Suit, tie optional' } }),
     program_timeline: '4:00 PM - Guests arrive | Welcome drinks in the garden\n5:00 PM - Ceremony | Together with our families\n6:30 PM - Aperitivo | Drinks and conversation\n8:00 PM - Dinner | An evening around the table\n10:30 PM - Dancing | Our first dance and yours',
     gift_bank: 'Sample bank', gift_account_name: `${data.bride_name} & ${data.groom_name}`, gift_account_number: 'DEMO · NOT A REAL ACCOUNT',
-    contact_person: 'Sophie · Sample wedding coordinator', rsvp_search_guest_list: false,
-    faq_items: design.renderer === 'canva' ? [] : [
+    contact_person: ['passport-to-always','the-vow-gazette','confetti-post'].includes(slug) ? 'Sophie · Sample coordinator\n+1 555 010 0200\ncoordinator@example.test' : 'Sophie · Sample wedding coordinator', rsvp_search_guest_list: false,
+    faq_items: design.renderer === 'canva' && !['passport-to-always','the-vow-gazette','confetti-post'].includes(slug) ? [] : [
       ...(design.renderer === 'expanded' ? [
         { question: 'Story moments', answer: '2022 | The first hello | A summer evening together\n2024 | Side by side | A home and a thousand shared adventures\n2026 | The question | The easiest yes' },
         { question: 'Traditions', answer: 'Something old | A treasured piece of family history.\nSomething new | The beginning of our next chapter together.\nSomething borrowed | A little kindness shared by someone we love.\nSomething blue | A ribbon in the colours of our day.' },

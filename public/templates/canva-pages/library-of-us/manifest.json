@@ -1,0 +1,10 @@
+{
+  "id": "library-of-us",
+  "assets": [
+    "/templates/canva-pages/library-of-us/vignette-mobile.svg",
+    "/templates/canva-pages/library-of-us/stacks.svg",
+    "/templates/canva-pages/library-of-us/parchment-mobile.svg",
+    "/templates/canva-pages/library-of-us/vignette-desktop.svg",
+    "/templates/canva-pages/library-of-us/parchment-desktop.svg"
+  ]
+}

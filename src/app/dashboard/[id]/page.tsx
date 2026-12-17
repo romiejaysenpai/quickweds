@@ -252,8 +252,21 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                 setPlanUsage(workspaceResult.planUsage || EMPTY_PLANNER_USAGE);
                 setLoading(false);
 
+                const fetchAllGuests = async () => {
+                    const guests: EnhancedRSVP[] = [];
+                    const batchSize = 1000;
+                    for (let offset = 0; active; offset += batchSize) {
+                        const result = await supabase.from('rsvps').select('*').eq('wedding_id', id)
+                            .order('created_at', { ascending: false }).order('id', { ascending: false })
+                            .range(offset, offset + batchSize - 1);
+                        if (result.error) throw result.error;
+                        guests.push(...(result.data || []));
+                        if (!result.data || result.data.length < batchSize) break;
+                    }
+                    return { data: guests };
+                };
                 const [rsvpsRes, vendorsRes, budgetsRes, countersRes] = await Promise.all([
-                    supabase.from('rsvps').select('*').eq('wedding_id', id).order('created_at', { ascending: false }),
+                    fetchAllGuests(),
                     supabase.from('planner_vendors').select('*').eq('wedding_id', id),
                     supabase.from('planner_budgets').select('*').eq('wedding_id', id),
                     fetch(`/api/dashboard/counters?weddingId=${encodeURIComponent(id)}`, {
@@ -342,70 +355,46 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
         };
     }, [rsvps, vendors, wedding, budgets, cachedCounters]);
 
-    // Filtered list
+    // Build lowercase search fields once per data update, then reuse them while typing.
+    const guestSearchIndex = useMemo(() => rsvps.map(guest => ({
+        guest,
+        fields: [guest.guest_name, guest.guest_email, guest.table_assignment,
+            getGuestGroupLabel(guest.guest_group), guest.plus_one_name]
+            .map(value => (value || '').toLowerCase()),
+    })), [rsvps]);
     const filteredRsvps = useMemo(() => {
-        return rsvps.filter(r => {
-            const normalizedQuery = deferredSearchQuery.toLowerCase();
-            const matchSearch = [
-                r.guest_name,
-                r.guest_email,
-                r.table_assignment,
-                getGuestGroupLabel(r.guest_group),
-                r.plus_one_name,
-            ].some((value) => (value || '').toLowerCase().includes(normalizedQuery));
-            let matchStatus = true;
-            if (filterStatus === 'confirmed') matchStatus = r.rsvp_status === 'confirmed' || r.rsvp_status === 'confirmed_manual' || r.attendance === 'Yes';
-            else if (filterStatus === 'declined') matchStatus = r.rsvp_status === 'declined' || r.attendance === 'No';
-            else if (filterStatus === 'pending') matchStatus = r.rsvp_status === 'pending';
-            const matchGroup = groupFilter === 'all' ? true : r.guest_group === groupFilter;
-            const matchInvitation = invitationFilter === 'all'
-                ? true
-                : invitationFilter === 'sent'
-                    ? Boolean(r.invitation_sent)
-                    : !r.invitation_sent;
-            return matchSearch && matchStatus && matchGroup && matchInvitation;
-        });
-    }, [rsvps, deferredSearchQuery, filterStatus, groupFilter, invitationFilter]);
+        const query = deferredSearchQuery.toLowerCase();
+        if (!query && filterStatus === 'all' && groupFilter === 'all' && invitationFilter === 'all') return rsvps;
+        return guestSearchIndex.filter(({ guest: r, fields }) => {
+            if (query && !fields.some(value => value.includes(query))) return false;
+            if (filterStatus === 'confirmed' && !(r.rsvp_status === 'confirmed' || r.rsvp_status === 'confirmed_manual' || r.attendance === 'Yes')) return false;
+            if (filterStatus === 'declined' && !(r.rsvp_status === 'declined' || r.attendance === 'No')) return false;
+            if (filterStatus === 'pending' && r.rsvp_status !== 'pending') return false;
+            if (groupFilter !== 'all' && r.guest_group !== groupFilter) return false;
+            return invitationFilter === 'all' || (invitationFilter === 'sent' ? Boolean(r.invitation_sent) : !r.invitation_sent);
+        }).map(({ guest }) => guest);
+    }, [rsvps, guestSearchIndex, deferredSearchQuery, filterStatus, groupFilter, invitationFilter]);
 
-    // Feature: Infinite scroll state and logic (must be after filteredRsvps)
-    const [visibleCount, setVisibleCount] = useState(20);
-    const [hasMore, setHasMore] = useState(true);
-    const guestListRef = useRef<HTMLDivElement>(null);
-    const ITEMS_PER_PAGE = 20;
+    // Bound the mounted rows even for weddings with thousands of invitations.
+    const [guestPage, setGuestPage] = useState(0);
+    const GUEST_PAGE_SIZE = 50;
+    const guestPageCount = Math.max(1, Math.ceil(filteredRsvps.length / GUEST_PAGE_SIZE));
+    const currentGuestPage = Math.min(guestPage, guestPageCount - 1);
+    useEffect(() => { setGuestPage(0); }, [deferredSearchQuery, filterStatus, groupFilter, invitationFilter]);
+    useEffect(() => { setGuestPage(page => Math.min(page, guestPageCount - 1)); }, [guestPageCount]);
 
-    // Infinite scroll handler
-    const loadMore = useCallback(() => {
-        if (filteredRsvps.length > visibleCount) {
-            setVisibleCount(prev => Math.min(prev + ITEMS_PER_PAGE, filteredRsvps.length));
-        } else {
-            setHasMore(false);
-        }
-    }, [filteredRsvps.length, visibleCount]);
-
-    // Intersection Observer for infinite scroll
+    const [showDesktopPanels, setShowDesktopPanels] = useState(false);
     useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                if (entries[0].isIntersecting && hasMore) {
-                    loadMore();
-                }
-            },
-            { threshold: 0.1 }
-        );
-
-        const sentinel = document.getElementById('guest-list-sentinel');
-        if (sentinel) {
-            observer.observe(sentinel);
-        }
-
-        return () => observer.disconnect();
-    }, [loadMore, hasMore]);
-
-    // Reset visible count when filters change
-    useEffect(() => {
-        setVisibleCount(ITEMS_PER_PAGE);
-        setHasMore(filteredRsvps.length > ITEMS_PER_PAGE);
-    }, [deferredSearchQuery, filterStatus, groupFilter, invitationFilter, filteredRsvps.length]);
+        const media = window.matchMedia('(min-width: 640px)');
+        const update = () => setShowDesktopPanels(media.matches);
+        update();
+        media.addEventListener('change', update);
+        return () => media.removeEventListener('change', update);
+    }, []);
+    const prepareTab = (tab: string) => {
+        if (tab === 'analytics') void import('@/components/dashboard/AnalyticsPanel').catch(() => undefined);
+        if (tab === 'team') void import('@/components/dashboard/CollaboratorsPanel').catch(() => undefined);
+    };
 
     const [isSavingSettings, setIsSavingSettings] = useState(false);
     const [activeTab, setActiveTab] = useState<'home' | 'guests' | 'analytics' | 'team' | 'settings'>(() => searchParams?.get('tab') === 'guests' ? 'guests' : 'home');
@@ -932,11 +921,11 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                         <Users className="w-5 h-5" />
                         <span className="text-[8px] font-black uppercase tracking-widest">Guests</span>
                     </button>
-                    <button onClick={() => setActiveTab('analytics')} className={`flex flex-col items-center gap-1 p-2 ${activeTab === 'analytics' ? 'text-primary' : 'text-text-secondary/50'}`}>
+                    <button onPointerEnter={() => prepareTab('analytics')} onFocus={() => prepareTab('analytics')} onClick={() => setActiveTab('analytics')} className={`flex flex-col items-center gap-1 p-2 ${activeTab === 'analytics' ? 'text-primary' : 'text-text-secondary/50'}`}>
                         <PieChartIcon className="w-5 h-5" />
                         <span className="text-[8px] font-black uppercase tracking-widest">Stats</span>
                     </button>
-                    <button onClick={() => setActiveTab('team')} className={`flex flex-col items-center gap-1 p-2 ${activeTab === 'team' ? 'text-primary' : 'text-text-secondary/50'}`}>
+                    <button onPointerEnter={() => prepareTab('team')} onFocus={() => prepareTab('team')} onClick={() => setActiveTab('team')} className={`flex flex-col items-center gap-1 p-2 ${activeTab === 'team' ? 'text-primary' : 'text-text-secondary/50'}`}>
                         <Share2 className="w-5 h-5" />
                         <span className="text-[8px] font-black uppercase tracking-widest">Team</span>
                     </button>
@@ -959,6 +948,8 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                     ].map((tab) => (
                         <button
                             key={tab.id}
+                            onPointerEnter={() => prepareTab(tab.id)}
+                            onFocus={() => prepareTab(tab.id)}
                             onClick={() => setActiveTab(tab.id as any)}
                             className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold transition-all ${
                                 activeTab === tab.id
@@ -1403,7 +1394,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                                 </tr>
                                             </thead>
                                             <tbody className="divide-y divide-border/50">
-                                                {filteredRsvps.slice(0, visibleCount).map((rsvp) => (
+                                                {filteredRsvps.slice(currentGuestPage * GUEST_PAGE_SIZE, (currentGuestPage + 1) * GUEST_PAGE_SIZE).map((rsvp) => (
                                                     <tr key={rsvp.id} className="hover:bg-neutral/30 transition-colors group/row">
                                                         <td className="px-3 sm:px-6 py-3 sm:py-5">
                                                             <div className="flex items-center gap-3 sm:gap-4">
@@ -1456,7 +1447,15 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                             </div>
                                         )}
                                     </div>
-                                    <div id="guest-list-sentinel" className="h-4" />
+                                    {filteredRsvps.length > 0 && (
+                                        <nav aria-label="Guest list pages" className="flex flex-wrap items-center justify-between gap-3 border-t border-border p-4 text-sm">
+                                            <span role="status">{currentGuestPage * GUEST_PAGE_SIZE + 1}–{Math.min((currentGuestPage + 1) * GUEST_PAGE_SIZE, filteredRsvps.length)} of {filteredRsvps.length} invitations</span>
+                                            <div className="flex gap-2">
+                                                <button type="button" disabled={currentGuestPage === 0} onClick={() => setGuestPage(currentGuestPage - 1)} className="min-h-11 rounded-lg border border-border px-4 disabled:opacity-40">Previous</button>
+                                                <button type="button" disabled={currentGuestPage === guestPageCount - 1} onClick={() => setGuestPage(currentGuestPage + 1)} className="min-h-11 rounded-lg border border-border px-4 disabled:opacity-40">Next</button>
+                                            </div>
+                                        </nav>
+                                    )}
                                 </div>
                             </div>
                         )}
@@ -1541,7 +1540,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                             </div>
                         )}
 
-                        {(activeTab === 'home' || activeTab === 'analytics') && (
+                        {(activeTab === 'analytics' || (activeTab === 'home' && showDesktopPanels)) && (
                             <div className={activeTab === 'analytics' ? 'block' : 'hidden sm:block'}>
                                 <AnalyticsPanel
                                     weddingId={id}
@@ -1553,7 +1552,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                             </div>
                         )}
 
-                        {(activeTab === 'team' || activeTab === 'home') && (
+                        {(activeTab === 'team' || (activeTab === 'home' && showDesktopPanels)) && (
                             <div className={`${activeTab === 'home' ? 'hidden sm:block' : 'block'} animate-in fade-in`}>
                                 <CollaboratorsPanel
                                     weddingId={id}

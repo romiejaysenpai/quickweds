@@ -54,3 +54,39 @@ for (const slug of ['como-noir', 'siena-script', 'sorrento-sun', 'cotswold-manor
     await expect(scene).toContainText('Morgan');
   });
 }
+
+test('live countdown advances while the guest panel stays open', async ({ page }) => {
+  const design = designs.find(item => item.slug === 'como-noir')!;
+  const wedding = weddingForTemplate(design.templateId, {
+    id: 'preview', template_style: design.id, wedding_date: '2099-06-20',
+  });
+  await page.addInitScript(wedding => sessionStorage.setItem('quickweds-builder-preview:default',
+    JSON.stringify({ type: 'UPDATE_PREVIEW', wedding, gallery: [] })), wedding);
+  await page.goto('/preview');
+  const clock = page.locator('#countdown');
+  await expect(clock).toContainText(/\d{4,}/);
+  await page.locator('.qw-ed-footer-strip').getByRole('button', { name: /Wishes/ }).click();
+  const before = await clock.textContent();
+  await expect.poll(() => clock.textContent()).not.toBe(before);
+  await expect(page.getByRole('dialog', { name: /Wishes/ })).toBeVisible();
+});
+
+test('editorial photos prioritize the first portrait and defer the rest', async ({ page }) => {
+  await page.goto('/preview/cinematic/como-noir');
+  const photos = page.locator('[data-editorial-scene] img');
+  await expect(photos.first()).toHaveAttribute('fetchpriority', 'high');
+  await expect(photos.nth(1)).toHaveAttribute('loading', 'lazy');
+  await expect(photos.first()).toHaveAttribute('decoding', 'async');
+});
+
+test('supported wedding photos receive responsive image candidates', async ({ page }) => {
+  const design = designs.find(item => item.slug === 'como-noir')!;
+  const wedding = weddingForTemplate(design.templateId, { id: 'preview', template_style: design.id,
+    hero_image: 'https://res.cloudinary.com/demo/image/upload/sample.jpg' });
+  await page.addInitScript(wedding => sessionStorage.setItem('quickweds-builder-preview:default',
+    JSON.stringify({ type: 'UPDATE_PREVIEW', wedding, gallery: [] })), wedding);
+  await page.goto('/preview');
+  const portrait = page.locator('[data-editorial-scene] img[fetchpriority="high"]').first();
+  await expect(portrait).toHaveAttribute('srcset', /640w/);
+  await expect(portrait).toHaveAttribute('sizes', /100vw/);
+});

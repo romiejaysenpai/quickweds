@@ -74,6 +74,10 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: '/templates/cinematic/editorial/assets/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
         source: '/icons/:path*',
         headers: [
           {

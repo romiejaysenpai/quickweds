@@ -134,3 +134,39 @@ for (const scenario of [
         }
     });
 }
+
+for (const valid of [true, false]) {
+    test(`OAuth code exchange ${valid ? 'creates a fresh session' : 'rejects a stale session after failure'}`, async ({ page }) => {
+        const session = { access_token: 'synthetic-fresh', refresh_token: 'synthetic-refresh', expires_in: 3600,
+            expires_at: Math.floor(Date.now() / 1000) + 3600, token_type: 'bearer', user };
+        await page.addInitScript(({ key, valid, session }) => {
+            if (location.pathname !== '/auth/callback') return;
+            localStorage.setItem(key + '-code-verifier', JSON.stringify('synthetic-verifier'));
+            if (!valid) localStorage.setItem(key, JSON.stringify({ ...session, access_token: 'synthetic-old' }));
+        }, { key: storageKey, valid, session });
+        const exchanges: string[] = [];
+        const profiles: string[] = [];
+        await page.route('**/auth/v1/**', async route => {
+            const req = route.request();
+            if (new URL(req.url()).pathname.endsWith('/token')) {
+                exchanges.push(req.postDataJSON().auth_code);
+                return valid ? route.fulfill({ json: session }) : route.fulfill({ status: 400, json: { message: 'Expired auth code' } });
+            }
+            return route.fulfill({ json: user });
+        });
+        await page.route('**/rest/v1/**', route => route.fulfill({ json: [] }));
+        await page.route('**/api/**', route => {
+            if (route.request().url().includes('/api/account/profile')) profiles.push(route.request().headers().authorization);
+            return route.fulfill({ json: { profile: { user_id: user.id, account_type: 'couple', onboarding_completed: true }, isAdmin: false } });
+        });
+        await page.goto('/auth/callback?code=synthetic-authorization');
+        if (valid) {
+            await expect(page).toHaveURL(/\/dashboard$/);
+            expect(profiles).toContain('Bearer synthetic-fresh');
+        } else {
+            await expect(page).toHaveURL(/\/login\?error=oauth-session-missing/);
+            expect(profiles).not.toContain('Bearer synthetic-old');
+        }
+        expect(exchanges).toEqual(['synthetic-authorization']);
+    });
+}

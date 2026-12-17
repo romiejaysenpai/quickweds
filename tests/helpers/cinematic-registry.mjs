@@ -6,6 +6,9 @@ import ts from 'typescript';
 const dependencies = Object.fromEntries(['pixaro-framer-designs', 'pixaro-canva-designs', 'editorial-cinematic-designs', 'cinematic-world-designs'].map(name => [
   `./${name}.json`, { default: JSON.parse(fs.readFileSync(new URL(`../../src/lib/${name}.json`, import.meta.url), 'utf8')) },
 ]));
+const immersive = { exports: {} };
+vm.runInNewContext(ts.transpileModule(fs.readFileSync(new URL('../../src/lib/immersive-invitations.ts', import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, { module: immersive, exports: immersive.exports });
+dependencies['./immersive-invitations'] = immersive.exports;
 const loaded = { exports: {} };
 const code = ts.transpileModule(fs.readFileSync(new URL('../../src/lib/cinematic-invitations.ts', import.meta.url), 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },

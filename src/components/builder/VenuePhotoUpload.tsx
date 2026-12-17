@@ -8,10 +8,10 @@ export default function VenuePhotoUpload({ label, photos, onChange, onRemove }: 
   onRemove: (index: number) => void;
 }) {
   return <div className="space-y-3 rounded-2xl border border-border bg-white/70 p-4">
-    <div className="flex items-center justify-between gap-3"><div>
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"><div className="min-w-0">
       <p className="text-xs font-bold uppercase tracking-widest text-text-secondary">{label} photos</p>
       <p className="mt-1 text-xs text-text-secondary/70">Optional. Only your uploaded photos appear on your wedding page.</p>
-    </div><span className="text-[10px] font-black uppercase tracking-widest text-primary">{photos.length} Photos</span></div>
+    </div><span className="shrink-0 whitespace-nowrap text-[10px] font-black uppercase tracking-widest text-primary">{photos.length} {photos.length === 1 ? 'Photo' : 'Photos'}</span></div>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {photos.map((src, index) => <div key={`${src}-${index}`} className="relative aspect-square overflow-hidden rounded-xl border border-border bg-neutral">
         {/* eslint-disable-next-line @next/next/no-img-element */}

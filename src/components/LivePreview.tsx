@@ -141,12 +141,15 @@ function LivePreview({
 
     const latestPayloadRef = useRef<typeof previewPayload & { previewRevision?: number }>(previewPayload);
 
+    const storedRevision = useRef<{ key: string; revision?: number } | null>(null);
     const sendUpdate = useCallback(() => {
         const payload = latestPayloadRef.current;
         try {
-            const serializedPayload = JSON.stringify(payload);
-            // Keep preview drafts scoped to sessionStorage (never persist bank/gift details to localStorage)
-            window.sessionStorage.setItem(previewStorageKey, serializedPayload);
+            // Frame retries still deliver messages, but the draft only needs one storage write.
+            if (storedRevision.current?.key !== previewStorageKey || storedRevision.current.revision !== payload.previewRevision) {
+                window.sessionStorage.setItem(previewStorageKey, JSON.stringify(payload));
+                storedRevision.current = { key: previewStorageKey, revision: payload.previewRevision };
+            }
         } catch {
             // postMessage remains available if storage is unavailable.
         }
@@ -176,6 +179,7 @@ function LivePreview({
             channelRef.current?.close();
             channelRef.current = null;
             try {
+                storedRevision.current = null;
                 window.sessionStorage.removeItem(previewStorageKey);
                 window.localStorage.removeItem(previewStorageKey);
             } catch {

@@ -1,0 +1,9 @@
+{
+  "id": "forever-on-vinyl",
+  "assets": [
+    "/templates/canva-pages/forever-on-vinyl/vinyl.svg",
+    "/templates/canva-pages/forever-on-vinyl/sleeve.svg",
+    "/templates/canva-pages/forever-on-vinyl/shade.svg",
+    "/templates/canva-pages/forever-on-vinyl/code.svg"
+  ]
+}

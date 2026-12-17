@@ -3,17 +3,22 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
 import vm from 'node:vm';
+import { cinematicRegistry } from './helpers/cinematic-registry.mjs';
 const contracts = JSON.parse(fs.readFileSync('src/lib/invitation-content-contracts.json'));
 const mod = { exports: {} };
 vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/invitation-content.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports: mod.exports, require: () => ({ default: contracts }) });
 const content = mod.exports;
 const walk = (n, visit) => { if (!n || typeof n !== 'object') return; visit(n); n.children?.forEach(child => walk(child, visit)); };
 
-test('all 129 styles have a unique typed content contract and declared presentation format', () => {
-  assert.equal(content.INVITATION_CONTENT_CONTRACTS.length,129);
+test('all 150 styles have a unique typed content contract and declared presentation format', () => {
+  assert.equal(content.INVITATION_CONTENT_CONTRACTS.length,150);
   assert.equal(content.getInvitationContentContract('cinematic-bordeaux-jewel','classic'),undefined);
   assert.equal(content.getInvitationContentContract('cinematic-emerald-lace').format,'invitation');
-  assert.equal(contracts.length, 129); assert.equal(new Set(contracts.map(row => row.id)).size, 129);
+  assert.equal(contracts.length, 150); assert.equal(new Set(contracts.map(row => row.id)).size, 150);
+  for (const design of cinematicRegistry.CINEMATIC_INVITATIONS) {
+    const contract = content.getInvitationContentContract(design.id, design.templateId);
+    assert.equal(contract?.format, design.format || 'invitation', design.id);
+  }
   assert.equal(contracts.filter(row => row.format === 'save-the-date').length, 30);
   for (const row of contracts) { assert.ok(['invitation','save-the-date'].includes(row.format)); assert.ok(row.bindings.every(value => typeof value === 'string')); }
 });

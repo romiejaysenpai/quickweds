@@ -1,0 +1,4480 @@
+{
+  "source": "https://theroyalinvite.com/templates/celeste/",
+  "folder": "celeste",
+  "tree": [
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "clouds",
+        "aria-hidden": "true"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "cloud cloud-a"
+          },
+          "style": {},
+          "children": []
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "cloud cloud-b"
+          },
+          "style": {},
+          "children": []
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "cloud cloud-c"
+          },
+          "style": {},
+          "children": []
+        },
+        "\n"
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "gate",
+        "id": "gate"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "clouds",
+            "aria-hidden": "true"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "cloud cloud-a"
+              },
+              "style": {},
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "cloud cloud-b"
+              },
+              "style": {},
+              "children": []
+            },
+            "\n  "
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "gate-langs",
+            "id": "langPills"
+          },
+          "style": {},
+          "children": [
+            {
+              "tag": "button",
+              "attrs": {
+                "class": "lang-pill active"
+              },
+              "style": {},
+              "children": [
+                "English"
+              ]
+            },
+            {
+              "tag": "button",
+              "attrs": {
+                "class": "lang-pill"
+              },
+              "style": {},
+              "children": [
+                "Italiano"
+              ]
+            },
+            {
+              "tag": "button",
+              "attrs": {
+                "class": "lang-pill"
+              },
+              "style": {},
+              "children": [
+                "Français"
+              ]
+            }
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "envelope",
+            "id": "envelope",
+            "role": "button",
+            "tabindex": "0",
+            "aria-label": "Open invitation"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-back"
+              },
+              "style": {},
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-card"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "env-c-mono",
+                    "id": "envMono"
+                  },
+                  "style": {},
+                  "children": [
+                    "S·A"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "env-c-names",
+                    "id": "envNames"
+                  },
+                  "style": {},
+                  "children": [
+                    "Sofia & Alessandro"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "env-c-date",
+                    "id": "envDate"
+                  },
+                  "style": {},
+                  "children": [
+                    "20 · 06 · 2027"
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-front"
+              },
+              "style": {},
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-flap"
+              },
+              "style": {},
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "wax-seal",
+                "id": "waxSeal"
+              },
+              "style": {},
+              "children": [
+                "S·A"
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "p",
+          "attrs": {
+            "class": "gate-hint",
+            "data-i18n": "tapToOpen"
+          },
+          "style": {},
+          "children": [
+            "Tap the seal to open"
+          ]
+        },
+        "\n"
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "float-controls"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "float-btn",
+            "id": "musicBtn",
+            "title": "Music"
+          },
+          "style": {},
+          "children": [
+            "♪"
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "float-btn",
+            "id": "langBtn",
+            "title": "Italiano"
+          },
+          "style": {},
+          "children": [
+            "IT"
+          ]
+        },
+        "\n"
+      ]
+    },
+    {
+      "tag": "header",
+      "attrs": {
+        "class": "hero"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "video",
+          "attrs": {
+            "class": "hero-video",
+            "id": "heroVideo",
+            "autoplay": "",
+            "muted": "",
+            "loop": "",
+            "playsinline": "",
+            "poster": "/templates/cinematic/source/assets/d38774a132081b904b6e4cff.jpg",
+            "src": "/templates/cinematic/source/assets/cb521cbee7508403802fc474.mp4"
+          },
+          "style": {},
+          "children": []
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "hero-shade"
+          },
+          "style": {},
+          "children": []
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "hero-content"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "hero-kicker",
+                "data-i18n": "weAreGettingMarried"
+              },
+              "style": {},
+              "children": [
+                "Together with our families, we invite you to our wedding"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "h1",
+              "attrs": {
+                "class": "hero-names"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "track-in",
+                    "id": "name1"
+                  },
+                  "style": {},
+                  "children": [
+                    "Sofia"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "amp"
+                  },
+                  "style": {},
+                  "children": [
+                    "&"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "track-in",
+                    "id": "name2"
+                  },
+                  "style": {},
+                  "children": [
+                    "Alessandro"
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "hero-date",
+                "id": "heroDate"
+              },
+              "style": {},
+              "children": [
+                "June 20, 2027"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "hero-city",
+                "id": "heroCity"
+              },
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "hero-scroll",
+            "aria-hidden": "true"
+          },
+          "style": {},
+          "children": [
+            "↓"
+          ]
+        },
+        "\n"
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "ribbon",
+        "aria-hidden": "true"
+      },
+      "style": {},
+      "children": [
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "ribbon-track",
+            "id": "ribbon1"
+          },
+          "style": {},
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "main",
+      "attrs": {
+        "class": "invite"
+      },
+      "style": {},
+      "children": [
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect fade-in"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "label",
+                "data-i18n": "aWordFromUs"
+              },
+              "style": {},
+              "children": [
+                "A word from us"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "kinetic",
+                "data-kinetic": "",
+                "data-i18n": "storyTitle"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0s"
+                  },
+                  "children": [
+                    "H"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.035s"
+                  },
+                  "children": [
+                    "o"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.07s"
+                  },
+                  "children": [
+                    "w"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.10500000000000001s"
+                  },
+                  "children": [
+                    " "
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.14s"
+                  },
+                  "children": [
+                    "i"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.17500000000000002s"
+                  },
+                  "children": [
+                    "t"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.21000000000000002s"
+                  },
+                  "children": [
+                    " "
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.24500000000000002s"
+                  },
+                  "children": [
+                    "b"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.28s"
+                  },
+                  "children": [
+                    "e"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.31500000000000006s"
+                  },
+                  "children": [
+                    "g"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.35000000000000003s"
+                  },
+                  "children": [
+                    "a"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.385s"
+                  },
+                  "children": [
+                    "n"
+                  ]
+                }
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "story-text",
+                "id": "storyText"
+              },
+              "style": {},
+              "children": [
+                "We met on a morning like this one — light on the water, nowhere to be. Ten summers later, we are inviting you to the morning everything becomes forever."
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "story-hash",
+                "id": "hashtag"
+              },
+              "style": {},
+              "children": [
+                "#SofiaEAlessandro"
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect fade-in"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "label",
+                "data-i18n": "untilTheMorning"
+              },
+              "style": {},
+              "children": [
+                "Until the morning"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "count-wrap"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "count-ring"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "cd-days",
+                        "id": "cdDays"
+                      },
+                      "style": {},
+                      "children": [
+                        "188"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "cd-days-label",
+                        "data-i18n": "daysWord"
+                      },
+                      "style": {},
+                      "children": [
+                        "Days"
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "cd-line",
+                    "id": "cdLine"
+                  },
+                  "style": {},
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "n"
+                      },
+                      "style": {},
+                      "children": [
+                        "9"
+                      ]
+                    },
+                    " hours, ",
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "n"
+                      },
+                      "style": {},
+                      "children": [
+                        "46"
+                      ]
+                    },
+                    " minutes and ",
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "n"
+                      },
+                      "style": {},
+                      "children": [
+                        "46"
+                      ]
+                    },
+                    " seconds"
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "ribbon reverse",
+        "aria-hidden": "true"
+      },
+      "style": {},
+      "children": [
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "ribbon-track",
+            "id": "ribbon2"
+          },
+          "style": {},
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "main",
+      "attrs": {
+        "class": "invite"
+      },
+      "style": {},
+      "children": [
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "label fade-in",
+                "data-i18n": "theDay"
+              },
+              "style": {},
+              "children": [
+                "The day"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "kinetic fade-in",
+                "data-kinetic": "",
+                "data-i18n": "chaptersTitle"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0s"
+                  },
+                  "children": [
+                    "F"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.035s"
+                  },
+                  "children": [
+                    "o"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.07s"
+                  },
+                  "children": [
+                    "u"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.10500000000000001s"
+                  },
+                  "children": [
+                    "r"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.14s"
+                  },
+                  "children": [
+                    " "
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.17500000000000002s"
+                  },
+                  "children": [
+                    "c"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.21000000000000002s"
+                  },
+                  "children": [
+                    "h"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.24500000000000002s"
+                  },
+                  "children": [
+                    "a"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.28s"
+                  },
+                  "children": [
+                    "p"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.31500000000000006s"
+                  },
+                  "children": [
+                    "t"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.35000000000000003s"
+                  },
+                  "children": [
+                    "e"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.385s"
+                  },
+                  "children": [
+                    "r"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.42000000000000004s"
+                  },
+                  "children": [
+                    "s"
+                  ]
+                }
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "id": "chapters"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "chapter fade-in"
+                  },
+                  "style": {},
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "ch-numeral"
+                      },
+                      "style": {},
+                      "children": [
+                        "I"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {
+                        "class": "ch-name"
+                      },
+                      "style": {},
+                      "children": [
+                        "Ceremony on the Terrace"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "ch-when"
+                      },
+                      "style": {},
+                      "children": [
+                        "11:00 in the morning"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "ch-detail"
+                      },
+                      "style": {},
+                      "children": [
+                        "Above the water, beneath the roses"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "chapter fade-in"
+                  },
+                  "style": {},
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "ch-numeral"
+                      },
+                      "style": {},
+                      "children": [
+                        "II"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {
+                        "class": "ch-name"
+                      },
+                      "style": {},
+                      "children": [
+                        "Lunch on the Lawn"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "ch-when"
+                      },
+                      "style": {},
+                      "children": [
+                        "1:00 in the afternoon"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "ch-detail"
+                      },
+                      "style": {},
+                      "children": [
+                        "Long tables, lake breeze, no speeches before dessert"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "chapter fade-in"
+                  },
+                  "style": {},
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "ch-numeral"
+                      },
+                      "style": {},
+                      "children": [
+                        "III"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {
+                        "class": "ch-name"
+                      },
+                      "style": {},
+                      "children": [
+                        "Golden Hour on the Water"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "ch-when"
+                      },
+                      "style": {},
+                      "children": [
+                        "6:30 in the evening"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "ch-detail"
+                      },
+                      "style": {},
+                      "children": [
+                        "Wooden boats and prosecco at the private dock"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "chapter fade-in"
+                  },
+                  "style": {},
+                  "children": [
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "ch-numeral"
+                      },
+                      "style": {},
+                      "children": [
+                        "IV"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {
+                        "class": "ch-name"
+                      },
+                      "style": {},
+                      "children": [
+                        "Dancing in the Orangerie"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "ch-when"
+                      },
+                      "style": {},
+                      "children": [
+                        "9:00 at night"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "ch-detail"
+                      },
+                      "style": {},
+                      "children": [
+                        "Until the candles give up"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect fade-in"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "label",
+                "data-i18n": "theVenue"
+              },
+              "style": {},
+              "children": [
+                "The venue"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "kinetic",
+                "data-kinetic": "",
+                "id": "venueName"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0s"
+                  },
+                  "children": [
+                    "V"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.035s"
+                  },
+                  "children": [
+                    "i"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.07s"
+                  },
+                  "children": [
+                    "l"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.10500000000000001s"
+                  },
+                  "children": [
+                    "l"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.14s"
+                  },
+                  "children": [
+                    "a"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.17500000000000002s"
+                  },
+                  "children": [
+                    " "
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.21000000000000002s"
+                  },
+                  "children": [
+                    "A"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.24500000000000002s"
+                  },
+                  "children": [
+                    "u"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.28s"
+                  },
+                  "children": [
+                    "r"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.31500000000000006s"
+                  },
+                  "children": [
+                    "e"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.35000000000000003s"
+                  },
+                  "children": [
+                    "l"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.385s"
+                  },
+                  "children": [
+                    "i"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.42000000000000004s"
+                  },
+                  "children": [
+                    "a"
+                  ]
+                }
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "venue-addr",
+                "id": "venueAddr"
+              },
+              "style": {},
+              "children": [
+                "Via Regina 71, Lago di Como, Italia"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "venue-frame"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "venue-window"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "id": "venueImg",
+                        "src": "/templates/cinematic/source/assets/73fd60207bd4d7802122fbbc.jpg",
+                        "alt": "The venue"
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "venue-note",
+                "id": "venueNote"
+              },
+              "style": {},
+              "children": [
+                "A water taxi will collect guests from Como Pier No. 3 at 10:15, returning after midnight. Arriving by car? The villa's gates open at 10:00."
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "a",
+              "attrs": {
+                "class": "btn-line",
+                "id": "venueMap",
+                "target": "_blank",
+                "rel": "noopener",
+                "data-i18n": "openMap",
+                "href": "https://maps.google.com/?q=Lake+Como+Italy"
+              },
+              "style": {},
+              "children": [
+                "Open in maps"
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect fade-in"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "notes"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "note-card"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "h3",
+                      "attrs": {
+                        "id": "dressTitle"
+                      },
+                      "style": {},
+                      "children": [
+                        "Dress code"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "id": "dressText"
+                      },
+                      "style": {},
+                      "children": [
+                        "Riviera formal — light suits, silk, soft whites and champagne welcome; the bride has graciously unreserved ivory."
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "note-card"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "h3",
+                      "attrs": {
+                        "id": "giftsTitle"
+                      },
+                      "style": {},
+                      "children": [
+                        "Gifts"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "id": "giftsText"
+                      },
+                      "style": {},
+                      "children": [
+                        "Crossing a border to stand beside us is the gift. Should you insist, our first sailing boat has a name picked out already."
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect fade-in",
+            "id": "rsvp"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "label"
+              },
+              "style": {},
+              "children": [
+                "RSVP"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "h2",
+              "attrs": {
+                "class": "kinetic",
+                "data-kinetic": "",
+                "data-i18n": "willYouJoinUs"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0s"
+                  },
+                  "children": [
+                    "W"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.035s"
+                  },
+                  "children": [
+                    "i"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.07s"
+                  },
+                  "children": [
+                    "l"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.10500000000000001s"
+                  },
+                  "children": [
+                    "l"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.14s"
+                  },
+                  "children": [
+                    " "
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.17500000000000002s"
+                  },
+                  "children": [
+                    "y"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.21000000000000002s"
+                  },
+                  "children": [
+                    "o"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.24500000000000002s"
+                  },
+                  "children": [
+                    "u"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.28s"
+                  },
+                  "children": [
+                    " "
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.31500000000000006s"
+                  },
+                  "children": [
+                    "j"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.35000000000000003s"
+                  },
+                  "children": [
+                    "o"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.385s"
+                  },
+                  "children": [
+                    "i"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.42000000000000004s"
+                  },
+                  "children": [
+                    "n"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.45500000000000007s"
+                  },
+                  "children": [
+                    " "
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.49000000000000005s"
+                  },
+                  "children": [
+                    "u"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.525s"
+                  },
+                  "children": [
+                    "s"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "k"
+                  },
+                  "style": {
+                    "--kd": "0.56s"
+                  },
+                  "children": [
+                    "?"
+                  ]
+                }
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "rsvp-deadline",
+                "id": "rsvpDeadline"
+              },
+              "style": {},
+              "children": [
+                "Kindly respond by April 30, 2027"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "form",
+              "attrs": {
+                "class": "stationery",
+                "id": "rsvpForm",
+                "novalidate": ""
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "stationery-mono",
+                    "id": "stationeryMono"
+                  },
+                  "style": {},
+                  "children": [
+                    "— S·A —"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "r-field"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "label",
+                      "attrs": {
+                        "for": "rName",
+                        "data-i18n": "fullName"
+                      },
+                      "style": {},
+                      "children": [
+                        "Full name"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "input",
+                      "attrs": {
+                        "id": "rName",
+                        "name": "name",
+                        "type": "text",
+                        "required": ""
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "r-field"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "label",
+                      "attrs": {
+                        "data-i18n": "willYouAttend"
+                      },
+                      "style": {},
+                      "children": [
+                        "Will you attend?"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "attend-toggle"
+                      },
+                      "style": {},
+                      "children": [
+                        "\n          ",
+                        {
+                          "tag": "button",
+                          "attrs": {
+                            "type": "button",
+                            "class": "attend-btn",
+                            "id": "btnYes",
+                            "data-i18n": "joyfullyAccepts"
+                          },
+                          "style": {},
+                          "children": [
+                            "With great pleasure"
+                          ]
+                        },
+                        "\n          ",
+                        {
+                          "tag": "button",
+                          "attrs": {
+                            "type": "button",
+                            "class": "attend-btn",
+                            "id": "btnNo",
+                            "data-i18n": "regretfullyDeclines"
+                          },
+                          "style": {},
+                          "children": [
+                            "Regretfully, no"
+                          ]
+                        },
+                        "\n        "
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "input",
+                      "attrs": {
+                        "type": "hidden",
+                        "id": "rAttending",
+                        "name": "attending",
+                        "value": ""
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "r-row"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "r-field"
+                      },
+                      "style": {},
+                      "children": [
+                        "\n          ",
+                        {
+                          "tag": "label",
+                          "attrs": {
+                            "for": "rGuests",
+                            "data-i18n": "numberOfGuests"
+                          },
+                          "style": {},
+                          "children": [
+                            "Guests (including you)"
+                          ]
+                        },
+                        "\n          ",
+                        {
+                          "tag": "select",
+                          "attrs": {
+                            "id": "rGuests",
+                            "name": "guests"
+                          },
+                          "style": {},
+                          "children": [
+                            "\n            ",
+                            {
+                              "tag": "option",
+                              "attrs": {},
+                              "style": {},
+                              "children": [
+                                "1"
+                              ]
+                            },
+                            {
+                              "tag": "option",
+                              "attrs": {},
+                              "style": {},
+                              "children": [
+                                "2"
+                              ]
+                            },
+                            {
+                              "tag": "option",
+                              "attrs": {},
+                              "style": {},
+                              "children": [
+                                "3"
+                              ]
+                            },
+                            {
+                              "tag": "option",
+                              "attrs": {},
+                              "style": {},
+                              "children": [
+                                "4"
+                              ]
+                            },
+                            {
+                              "tag": "option",
+                              "attrs": {},
+                              "style": {},
+                              "children": [
+                                "5"
+                              ]
+                            },
+                            "\n          "
+                          ]
+                        },
+                        "\n        "
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "r-field"
+                      },
+                      "style": {},
+                      "children": [
+                        "\n          ",
+                        {
+                          "tag": "label",
+                          "attrs": {
+                            "for": "rDiet",
+                            "data-i18n": "dietary"
+                          },
+                          "style": {},
+                          "children": [
+                            "Dietary requirements"
+                          ]
+                        },
+                        "\n          ",
+                        {
+                          "tag": "input",
+                          "attrs": {
+                            "id": "rDiet",
+                            "name": "dietary",
+                            "type": "text"
+                          },
+                          "style": {},
+                          "children": []
+                        },
+                        "\n        "
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "r-field"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "label",
+                      "attrs": {
+                        "for": "rMsg",
+                        "data-i18n": "messageForCouple"
+                      },
+                      "style": {},
+                      "children": [
+                        "A note for the couple"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "textarea",
+                      "attrs": {
+                        "id": "rMsg",
+                        "name": "message"
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "button",
+                  "attrs": {
+                    "class": "rsvp-submit",
+                    "type": "submit",
+                    "id": "rsvpSubmit",
+                    "data-i18n": "confirm"
+                  },
+                  "style": {},
+                  "children": [
+                    "Confirm attendance"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "rsvp-status",
+                    "id": "rsvpStatus"
+                  },
+                  "style": {},
+                  "children": []
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "ribbon",
+        "aria-hidden": "true"
+      },
+      "style": {},
+      "children": [
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "ribbon-track",
+            "id": "ribbon3"
+          },
+          "style": {},
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Sofia & Alessandro"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "20 · 06 · 2027"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "Lake Como · Italy"
+              ]
+            },
+            {
+              "tag": "span",
+              "attrs": {
+                "class": "rb-sep"
+              },
+              "style": {},
+              "children": [
+                "✦"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "footer",
+      "attrs": {
+        "class": "invite-footer fade-in"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "p",
+          "attrs": {
+            "class": "footer-script",
+            "data-i18n": "seeYouThere"
+          },
+          "style": {},
+          "children": [
+            "Until the morning on the lake"
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "p",
+          "attrs": {
+            "class": "footer-brand"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "span",
+              "attrs": {
+                "data-i18n": "craftedBy"
+              },
+              "style": {},
+              "children": [
+                "Crafted with love by"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "/"
+              },
+              "style": {},
+              "children": [
+                "The Royal Invite"
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n"
+      ]
+    }
+  ],
+  "defaults": {
+    "couple": {
+      "name1": "Sofia",
+      "name2": "Alessandro",
+      "monogram": "S·A",
+      "hashtag": "#SofiaEAlessandro"
+    },
+    "languages": [
+      "en",
+      "it",
+      "fr"
+    ],
+    "defaultLang": "en",
+    "weddingDate": "2027-06-20T11:00:00",
+    "dateDisplay": {
+      "en": "June 20, 2027",
+      "it": "20 giugno 2027",
+      "fr": "20 juin 2027"
+    },
+    "dateShort": "20 · 06 · 2027",
+    "cityDisplay": {
+      "en": "Lake Como · Italy",
+      "it": "Lago di Como · Italia",
+      "fr": "Lac de Côme · Italie"
+    },
+    "media": {
+      "heroVideo": "media/como-hero.mp4",
+      "heroPoster": "media/como-hero.jpg",
+      "venueImage": "media/villa.jpg",
+      "music": "media/celeste-theme.m4a"
+    },
+    "story": {
+      "en": "We met on a morning like this one — light on the water, nowhere to be. Ten summers later, we are inviting you to the morning everything becomes forever.",
+      "it": "Ci siamo conosciuti in una mattina come questa — luce sull'acqua, nessuna fretta. Dieci estati dopo, vi invitiamo alla mattina in cui tutto diventa per sempre.",
+      "fr": "Nous nous sommes rencontrés par un matin comme celui-ci — la lumière sur l'eau, nulle part où aller. Dix étés plus tard, nous vous invitons au matin où tout devient pour toujours."
+    },
+    "events": [
+      {
+        "name": {
+          "en": "Ceremony on the Terrace",
+          "it": "Cerimonia sulla terrazza",
+          "fr": "Cérémonie sur la terrasse"
+        },
+        "when": {
+          "en": "11:00 in the morning",
+          "it": "Ore 11:00",
+          "fr": "11 h 00"
+        },
+        "detail": {
+          "en": "Above the water, beneath the roses",
+          "it": "Sopra l'acqua, sotto le rose",
+          "fr": "Au-dessus de l'eau, sous les roses"
+        }
+      },
+      {
+        "name": {
+          "en": "Lunch on the Lawn",
+          "it": "Pranzo sul prato",
+          "fr": "Déjeuner sur la pelouse"
+        },
+        "when": {
+          "en": "1:00 in the afternoon",
+          "it": "Ore 13:00",
+          "fr": "13 h 00"
+        },
+        "detail": {
+          "en": "Long tables, lake breeze, no speeches before dessert",
+          "it": "Tavoli lunghi, brezza di lago, niente discorsi prima del dolce",
+          "fr": "Grandes tablées, brise du lac, pas de discours avant le dessert"
+        }
+      },
+      {
+        "name": {
+          "en": "Golden Hour on the Water",
+          "it": "Ora d'oro sull'acqua",
+          "fr": "Heure dorée sur l'eau"
+        },
+        "when": {
+          "en": "6:30 in the evening",
+          "it": "Ore 18:30",
+          "fr": "18 h 30"
+        },
+        "detail": {
+          "en": "Wooden boats and prosecco at the private dock",
+          "it": "Barche di legno e prosecco al pontile privato",
+          "fr": "Bateaux en bois et prosecco au ponton privé"
+        }
+      },
+      {
+        "name": {
+          "en": "Dancing in the Orangerie",
+          "it": "Balli nell'orangerie",
+          "fr": "Bal dans l'orangerie"
+        },
+        "when": {
+          "en": "9:00 at night",
+          "it": "Ore 21:00",
+          "fr": "21 h 00"
+        },
+        "detail": {
+          "en": "Until the candles give up",
+          "it": "Finché le candele non si arrendono",
+          "fr": "Jusqu'à ce que les bougies rendent l'âme"
+        }
+      }
+    ],
+    "venue": {
+      "name": "Villa Aurelia",
+      "address": "Via Regina 71, Lago di Como, Italia",
+      "mapUrl": "https://maps.google.com/?q=Lake+Como+Italy",
+      "note": {
+        "en": "A water taxi will collect guests from Como Pier No. 3 at 10:15, returning after midnight. Arriving by car? The villa's gates open at 10:00.",
+        "it": "Un taxi boat accoglierà gli ospiti al Pontile n. 3 di Como alle 10:15, con rientro dopo mezzanotte. In auto? I cancelli della villa aprono alle 10:00.",
+        "fr": "Un bateau-taxi prendra les invités au quai n° 3 de Côme à 10 h 15, retour après minuit. En voiture ? Les grilles de la villa ouvrent à 10 h 00."
+      }
+    },
+    "dressCode": {
+      "title": {
+        "en": "Dress code",
+        "it": "Dress code",
+        "fr": "Dress code"
+      },
+      "text": {
+        "en": "Riviera formal — light suits, silk, soft whites and champagne welcome; the bride has graciously unreserved ivory.",
+        "it": "Eleganza da Riviera — abiti chiari, seta, bianchi tenui e champagne benvenuti; la sposa, generosamente, non riserva l'avorio.",
+        "fr": "Élégance Riviera — costumes clairs, soie, blancs doux et champagne bienvenus ; la mariée, généreuse, ne réserve pas l'ivoire."
+      }
+    },
+    "gifts": {
+      "title": {
+        "en": "Gifts",
+        "it": "Regali",
+        "fr": "Cadeaux"
+      },
+      "text": {
+        "en": "Crossing a border to stand beside us is the gift. Should you insist, our first sailing boat has a name picked out already.",
+        "it": "Attraversare un confine per starci accanto è già il regalo. Se insistete, la nostra prima barca a vela ha già un nome.",
+        "fr": "Traverser une frontière pour être à nos côtés est déjà le cadeau. Si vous insistez, notre premier voilier a déjà son nom."
+      }
+    },
+    "rsvp": {
+      "endpoint": "",
+      "deadline": {
+        "en": "Kindly respond by April 30, 2027",
+        "it": "Vi preghiamo di rispondere entro il 30 aprile 2027",
+        "fr": "Merci de répondre avant le 30 avril 2027"
+      }
+    }
+  },
+  "translations": {
+    "en": {
+      "keys": {
+        "tapToOpen": "Tap the seal to open",
+        "weAreGettingMarried": "Together with our families, we invite you to our wedding",
+        "aWordFromUs": "A word from us",
+        "storyTitle": "How it began",
+        "untilTheMorning": "Until the morning",
+        "daysWord": "Days",
+        "theDay": "The day",
+        "chaptersTitle": "Four chapters",
+        "theVenue": "The venue",
+        "openMap": "Open in maps",
+        "willYouJoinUs": "Will you join us?",
+        "fullName": "Full name",
+        "willYouAttend": "Will you attend?",
+        "joyfullyAccepts": "With great pleasure",
+        "regretfullyDeclines": "Regretfully, no",
+        "numberOfGuests": "Guests (including you)",
+        "dietary": "Dietary requirements",
+        "messageForCouple": "A note for the couple",
+        "confirm": "Confirm attendance",
+        "seeYouThere": "Until the morning on the lake",
+        "craftedBy": "Crafted with love by"
+      },
+      "ids": {
+        "envMono": "S·A",
+        "envNames": "Sofia & Alessandro",
+        "envDate": "20 · 06 · 2027",
+        "waxSeal": "S·A",
+        "musicBtn": "♪",
+        "langBtn": "IT",
+        "bgMusic": "",
+        "heroVideo": "",
+        "name1": "Sofia",
+        "name2": "Alessandro",
+        "heroDate": "June 20, 2027",
+        "heroCity": "Lake Como · Italy",
+        "storyText": "We met on a morning like this one — light on the water, nowhere to be. Ten summers later, we are inviting you to the morning everything becomes forever.",
+        "hashtag": "#SofiaEAlessandro",
+        "cdDays": "188",
+        "venueAddr": "Via Regina 71, Lago di Como, Italia",
+        "venueImg": "",
+        "venueNote": "A water taxi will collect guests from Como Pier No. 3 at 10:15, returning after midnight. Arriving by car? The villa's gates open at 10:00.",
+        "venueMap": "Open in maps",
+        "dressTitle": "Dress code",
+        "dressText": "Riviera formal — light suits, silk, soft whites and champagne welcome; the bride has graciously unreserved ivory.",
+        "giftsTitle": "Gifts",
+        "giftsText": "Crossing a border to stand beside us is the gift. Should you insist, our first sailing boat has a name picked out already.",
+        "rsvpDeadline": "Kindly respond by April 30, 2027",
+        "stationeryMono": "— S·A —",
+        "rName": "",
+        "btnYes": "With great pleasure",
+        "btnNo": "Regretfully, no",
+        "rAttending": "",
+        "rDiet": "",
+        "rMsg": "",
+        "rsvpSubmit": "Confirm attendance",
+        "rsvpStatus": "",
+        "adminTableWrap": "",
+        "adminCsv": "Download CSV",
+        "adminClose": "Close"
+      }
+    },
+    "it": {
+      "keys": {
+        "tapToOpen": "Tocca il sigillo per aprire",
+        "weAreGettingMarried": "Insieme alle nostre famiglie, vi invitiamo al nostro matrimonio",
+        "aWordFromUs": "Due parole da noi",
+        "storyTitle": "Com'è cominciata",
+        "untilTheMorning": "Alla mattina",
+        "daysWord": "Giorni",
+        "theDay": "Il giorno",
+        "chaptersTitle": "Quattro capitoli",
+        "theVenue": "Il luogo",
+        "openMap": "Apri la mappa",
+        "willYouJoinUs": "Sarete dei nostri?",
+        "fullName": "Nome e cognome",
+        "willYouAttend": "Parteciperete?",
+        "joyfullyAccepts": "Con grande piacere",
+        "regretfullyDeclines": "Purtroppo no",
+        "numberOfGuests": "Ospiti (incluso te)",
+        "dietary": "Esigenze alimentari",
+        "messageForCouple": "Un biglietto per gli sposi",
+        "confirm": "Conferma la presenza",
+        "seeYouThere": "Alla mattina sul lago",
+        "craftedBy": "Creato con amore da"
+      },
+      "ids": {
+        "envMono": "S·A",
+        "envNames": "Sofia & Alessandro",
+        "envDate": "20 · 06 · 2027",
+        "waxSeal": "S·A",
+        "musicBtn": "♪",
+        "langBtn": "FR",
+        "bgMusic": "",
+        "heroVideo": "",
+        "name1": "Sofia",
+        "name2": "Alessandro",
+        "heroDate": "20 giugno 2027",
+        "heroCity": "Lago di Como · Italia",
+        "storyText": "Ci siamo conosciuti in una mattina come questa — luce sull'acqua, nessuna fretta. Dieci estati dopo, vi invitiamo alla mattina in cui tutto diventa per sempre.",
+        "hashtag": "#SofiaEAlessandro",
+        "cdDays": "188",
+        "venueAddr": "Via Regina 71, Lago di Como, Italia",
+        "venueImg": "",
+        "venueNote": "Un taxi boat accoglierà gli ospiti al Pontile n. 3 di Como alle 10:15, con rientro dopo mezzanotte. In auto? I cancelli della villa aprono alle 10:00.",
+        "venueMap": "Apri la mappa",
+        "dressTitle": "Dress code",
+        "dressText": "Eleganza da Riviera — abiti chiari, seta, bianchi tenui e champagne benvenuti; la sposa, generosamente, non riserva l'avorio.",
+        "giftsTitle": "Regali",
+        "giftsText": "Attraversare un confine per starci accanto è già il regalo. Se insistete, la nostra prima barca a vela ha già un nome.",
+        "rsvpDeadline": "Vi preghiamo di rispondere entro il 30 aprile 2027",
+        "stationeryMono": "— S·A —",
+        "rName": "",
+        "btnYes": "Con grande piacere",
+        "btnNo": "Purtroppo no",
+        "rAttending": "",
+        "rDiet": "",
+        "rMsg": "",
+        "rsvpSubmit": "Conferma la presenza",
+        "rsvpStatus": "",
+        "adminTableWrap": "",
+        "adminCsv": "Download CSV",
+        "adminClose": "Close"
+      }
+    },
+    "fr": {
+      "keys": {
+        "tapToOpen": "Touchez le sceau pour ouvrir",
+        "weAreGettingMarried": "Avec nos familles, nous vous invitons à notre mariage",
+        "aWordFromUs": "Un mot de nous",
+        "storyTitle": "Comment tout a commencé",
+        "untilTheMorning": "Jusqu'au matin",
+        "daysWord": "Jours",
+        "theDay": "Le jour J",
+        "chaptersTitle": "Quatre chapitres",
+        "theVenue": "Le lieu",
+        "openMap": "Ouvrir la carte",
+        "willYouJoinUs": "Serez-vous des nôtres ?",
+        "fullName": "Nom complet",
+        "willYouAttend": "Serez-vous présent ?",
+        "joyfullyAccepts": "Avec grand plaisir",
+        "regretfullyDeclines": "Hélas, non",
+        "numberOfGuests": "Invités (vous compris)",
+        "dietary": "Régimes alimentaires",
+        "messageForCouple": "Un mot pour les mariés",
+        "confirm": "Confirmer la présence",
+        "seeYouThere": "À bientôt, au bord du lac",
+        "craftedBy": "Créé avec amour par"
+      },
+      "ids": {
+        "envMono": "S·A",
+        "envNames": "Sofia & Alessandro",
+        "envDate": "20 · 06 · 2027",
+        "waxSeal": "S·A",
+        "musicBtn": "♪",
+        "langBtn": "EN",
+        "bgMusic": "",
+        "heroVideo": "",
+        "name1": "Sofia",
+        "name2": "Alessandro",
+        "heroDate": "20 juin 2027",
+        "heroCity": "Lac de Côme · Italie",
+        "storyText": "Nous nous sommes rencontrés par un matin comme celui-ci — la lumière sur l'eau, nulle part où aller. Dix étés plus tard, nous vous invitons au matin où tout devient pour toujours.",
+        "hashtag": "#SofiaEAlessandro",
+        "cdDays": "188",
+        "venueAddr": "Via Regina 71, Lago di Como, Italia",
+        "venueImg": "",
+        "venueNote": "Un bateau-taxi prendra les invités au quai n° 3 de Côme à 10 h 15, retour après minuit. En voiture ? Les grilles de la villa ouvrent à 10 h 00.",
+        "venueMap": "Ouvrir la carte",
+        "dressTitle": "Dress code",
+        "dressText": "Élégance Riviera — costumes clairs, soie, blancs doux et champagne bienvenus ; la mariée, généreuse, ne réserve pas l'ivoire.",
+        "giftsTitle": "Cadeaux",
+        "giftsText": "Traverser une frontière pour être à nos côtés est déjà le cadeau. Si vous insistez, notre premier voilier a déjà son nom.",
+        "rsvpDeadline": "Merci de répondre avant le 30 avril 2027",
+        "stationeryMono": "— S·A —",
+        "rName": "",
+        "btnYes": "Avec grand plaisir",
+        "btnNo": "Hélas, non",
+        "rAttending": "",
+        "rDiet": "",
+        "rMsg": "",
+        "rsvpSubmit": "Confirmer la présence",
+        "rsvpStatus": "",
+        "adminTableWrap": "",
+        "adminCsv": "Download CSV",
+        "adminClose": "Close"
+      }
+    }
+  },
+  "media": {
+    "https://theroyalinvite.com/templates/celeste/media/como-hero.mp4": "/templates/cinematic/source/assets/cb521cbee7508403802fc474.mp4",
+    "https://theroyalinvite.com/templates/celeste/media/como-hero.jpg": "/templates/cinematic/source/assets/d38774a132081b904b6e4cff.jpg",
+    "https://theroyalinvite.com/templates/celeste/media/villa.jpg": "/templates/cinematic/source/assets/73fd60207bd4d7802122fbbc.jpg",
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jDOjw.ttf": "/templates/cinematic/source/assets/0b9a8a33cfaa624d30f70f9b.ttf",
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_v86GnM.ttf": "/templates/cinematic/source/assets/6d37a86241a25d63f8fe6018.ttf",
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_s06GnM.ttf": "/templates/cinematic/source/assets/1724047c8988ca5155bff667.ttf",
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_iE9GnM.ttf": "/templates/cinematic/source/assets/69e7ae35cba23d962227b86f.ttf",
+    "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN-XC.ttf": "/templates/cinematic/source/assets/9d76b8c67f5289c310114c93.ttf",
+    "https://fonts.gstatic.com/s/jost/v20/92zPtBhPNqw79Ij1E865zBUv7mz9JQVG.ttf": "/templates/cinematic/source/assets/f6fe95f2bd642e9cbab84430.ttf",
+    "https://fonts.gstatic.com/s/jost/v20/92zPtBhPNqw79Ij1E865zBUv7myjJQVG.ttf": "/templates/cinematic/source/assets/c3143e923ed1ca7bdf27f96c.ttf",
+    "https://fonts.gstatic.com/s/jost/v20/92zPtBhPNqw79Ij1E865zBUv7myRJQVG.ttf": "/templates/cinematic/source/assets/d6ff7726ec21576cf2fdac55.ttf"
+  }
+}

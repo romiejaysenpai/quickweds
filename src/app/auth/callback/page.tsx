@@ -167,33 +167,27 @@ export default function AuthCallbackPage() {
                 if (code) {
                     // Always exchange a fresh authorization code first so an older browser session cannot hijack a new sign-in.
                     // Deduplicate single-use PKCE exchange across React Strict Mode remounts.
-                    const { error: exchangeError } = await exchangeAuthCodeOnce(code);
+                    const { data, error: exchangeError } = await exchangeAuthCodeOnce(code);
                     if (!active) return;
 
-                    if (exchangeError) {
-                        // Re-check session in case GoTrueClient._initialize completed the exchange concurrently
-                        const { session: concurrentSession } = await getSafeSupabaseSession();
-                        if (!active) return;
-                        if (concurrentSession?.user && concurrentSession.access_token) {
-                            await finishSignIn(concurrentSession.user, concurrentSession.access_token, nextPath);
-                            return;
-                        }
-
-                        console.error('OAuth code exchange failed.');
-                        setError(`Code exchange failed: ${exchangeError.message}`);
-                        setDebug('Authorization code exchange failed. Please sign in again.');
-                        await clearLocalSupabaseSession();
-                        clearAuthNext();
-
-                        const errorCode = /code verifier|pkce|auth code/i.test(exchangeError.message)
-                            ? 'oauth-session-missing'
-                            : 'exchange-failed';
-                        scheduleRedirect(loginErrorPath(errorCode), 2000);
+                    if (!exchangeError && data.session?.user && data.session.access_token) {
+                        await finishSignIn(data.session.user, data.session.access_token, nextPath);
                         return;
                     }
+
+                    // A previously stored session is not evidence that this code succeeded.
+                    console.error('OAuth code exchange failed.');
+                    setError('Authorization code exchange failed. Please sign in again.');
+                    await clearLocalSupabaseSession();
+                    clearAuthNext();
+                    const errorCode = !exchangeError || /code verifier|pkce|auth code/i.test(exchangeError.message)
+                        ? 'oauth-session-missing'
+                        : 'exchange-failed';
+                    scheduleRedirect(loginErrorPath(errorCode), 2000);
+                    return;
                 }
 
-                // Double-check session. This also handles implicit/hash OAuth callbacks where no code is present.
+                // Implicit/hash callbacks do not supply an authorization code.
                 const { session, error: sessionError } = await getSafeSupabaseSession();
                 if (!active) return;
 
