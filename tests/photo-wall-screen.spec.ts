@@ -2,6 +2,26 @@ import { expect, test } from '@playwright/test';
 import jsQR from 'jsqr';
 import sharp from 'sharp';
 
+test('Pair a screen opens from rehearsal without rendering a script on client navigation', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', message => {
+        if (message.type() === 'error' && /script tag while rendering/i.test(message.text())) errors.push(message.text());
+    });
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/api/public/photo-wall', route => route.fulfill({ status: 401, json: {} }));
+    await page.goto('/live-photo-wall');
+    await page.getByRole('button', { name: 'Guest & host' }).click();
+    await expect(page.getByRole('button', { name: 'Guest & host' })).toHaveAttribute('aria-pressed', 'true');
+    const navigations: string[] = [];
+    page.on('request', request => {
+        if (request.isNavigationRequest() && request.frame() === page.mainFrame()) navigations.push(request.url());
+    });
+    await page.getByRole('link', { name: 'Pair a screen' }).click();
+    await expect(page.getByLabel('Pairing code')).toBeVisible();
+    expect(navigations).toEqual([]);
+    expect(errors).toEqual([]);
+});
+
 test('a pairing link stays out of GET requests, waits for visibility and pairs only once', async ({ page }) => {
     const requests: string[] = [];
     const posts: string[] = [];
@@ -17,8 +37,8 @@ test('a pairing link stays out of GET requests, waits for visibility and pairs o
         return posts.length ? route.fulfill({ json: { title: 'Alex & Sam', photos: [] } })
             : route.fulfill({ status: 401, json: {} });
     });
-    await page.goto('/live-photo-wall/screen#pair=WALL2345');
-    await expect(page).toHaveURL('/live-photo-wall/screen');
+    await page.goto('/live-photo-wall/screen?source=venue#pair=WALL2345');
+    await expect(page).toHaveURL('/live-photo-wall/screen?source=venue');
     await expect.poll(() => page.evaluate(() => '__quickwedsScreenPair' in window)).toBe(false);
     expect(posts).toEqual([]);
     await page.evaluate(() => {

@@ -5,6 +5,7 @@ import { Loader2, Maximize, MonitorPlay } from 'lucide-react';
 import Link from 'next/link';
 import WallFrame from '../WallFrame';
 import { defaultWallDesign, type WallDesign, type WallWebsite } from '@/lib/photo-wall';
+import { consumePairingFragment } from '@/lib/photo-wall-pairing';
 import type { ScreenDisplay } from '@/lib/reception-screen';
 
 type Slide = { id: string; featured: boolean };
@@ -14,12 +15,6 @@ type Feed = {
     screen?: ScreenDisplay | null;
 };
 const endpoint = '/api/public/photo-wall';
-
-declare global {
-    interface Window {
-        __quickwedsScreenPair?: string;
-    }
-}
 
 function Slideshow({ feed }: { feed: Feed }) {
     const [failed, setFailed] = useState<string[]>([]);
@@ -75,13 +70,11 @@ export default function VenueScreen() {
 
     useEffect(() => {
         function readLink() {
-            const fragment = window.__quickwedsScreenPair || window.location.hash;
-            delete window.__quickwedsScreenPair;
-            if (!fragment.startsWith('#pair=')) {
+            const fragment = consumePairingFragment();
+            if (!fragment) {
                 setLinkCode(current => current ?? '');
                 return;
             }
-            window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
             if (connecting.current) return;
             const value = fragment.slice(6).toUpperCase();
             setFeed(null);
