@@ -7,10 +7,11 @@ import { useAuth } from '@/context/AuthContext';
 import { getClientAccountProfile, getPostLoginRedirect } from '@/lib/account';
 import { getCachedSession } from '@/lib/session-cache';
 import { getTemplateUsePath } from '@/lib/template-use';
+import { rememberSignatureSelection } from '@/lib/signature-layout';
 
-type Props = { templateId: string; style?: string; className?: string };
+type Props = { templateId: string; style?: string; className?: string; signatureFullLayout?: boolean };
 
-export default function UseTemplateButton({ templateId, style, className }: Props) {
+export default function UseTemplateButton({ templateId, style, className, signatureFullLayout = false }: Props) {
     const { user, loading } = useAuth();
     const router = useRouter();
     const [hydrated, setHydrated] = useState(false);
@@ -25,6 +26,7 @@ export default function UseTemplateButton({ templateId, style, className }: Prop
     const handleClick = async (event: MouseEvent<HTMLAnchorElement>) => {
         if (pending) { event.preventDefault(); return; }
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        rememberSignatureSelection(style || '', signatureFullLayout && destination.startsWith('/builder?'));
         if (!user || !destination.startsWith('/builder?')) return;
         event.preventDefault();
         setChecking(true);

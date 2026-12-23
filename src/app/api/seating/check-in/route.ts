@@ -121,7 +121,12 @@ export async function POST(req: NextRequest) {
         if (context.response) return context.response;
         const { db, user } = context;
 
-        if (!(await requireProFeature(db, weddingId))) return NextResponse.json({ error: 'Pro helps your team welcome guests with QR check-in.', code: 'planner_pro_required' }, { status: 402 });
+        try {
+            if (!(await requireProFeature(db, weddingId, 'check-in'))) return NextResponse.json({ error: 'Pro helps your team welcome guests with QR check-in.', code: 'planner_pro_required' }, { status: 402 });
+        } catch {
+            console.error('Unable to verify the wedding check-in plan.');
+            return NextResponse.json({ error: 'Unable to verify check-in access.' }, { status: 500 });
+        }
 
         // Key by authenticated staff user + wedding with a realistic wedding-day reception limit (500/hr).
         const rateLimit = createRateLimitMiddleware('SEAT_CHECKIN');

@@ -1,6 +1,7 @@
 'use client';
 
-import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef } from 'react';
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
+import type { SignaturePreviewAction } from './SignatureLayoutControls';
 import { ExternalLink, MailOpen, Monitor } from 'lucide-react';
 import { getTemplateMeta, getTemplateStyleLabel } from '@/lib/template-catalog';
 import { serializeDecorationSettings } from '@/lib/decoration-settings';
@@ -16,13 +17,23 @@ function LivePreview({
     previews,
     isMobileView = false,
     hasMonogramPro = false,
+    signatureControls,
+    signatureAction,
+    signatureName,
+    announcementOnly = false,
 }: {
     formData: any;
     previews: any;
     isMobileView?: boolean;
     hasMonogramPro?: boolean;
+    signatureControls?: ReactNode;
+    signatureAction?: SignaturePreviewAction | null;
+    signatureName?: string;
+    announcementOnly?: boolean;
 }) {
     const iframeRef = useRef<HTMLIFrameElement>(null);
+    const deviceSpace = useRef<HTMLDivElement>(null);
+    const device = useRef<HTMLDivElement>(null);
     const retryTimersRef = useRef<number[]>([]);
     const payloadRevisionRef = useRef(0);
     const channelRef = useRef<BroadcastChannel | null>(null);
@@ -123,6 +134,7 @@ function LivePreview({
                 cash_funds: formData.cashFunds,
                 payment_links: formData.paymentLinks,
                 is_thank_you_mode: formData.isThankYouMode,
+                is_save_the_date: announcementOnly,
                 thank_you_message: formData.thankYouMessage,
                 photo_album_link: formData.photoAlbumLink,
                 ...getBuilderRecapSettings(formData),
@@ -137,16 +149,19 @@ function LivePreview({
             },
             gallery: previews.galleryImages || [],
         };
-    }, [formData, previews, hasMonogramPro]);
+    }, [formData, previews, hasMonogramPro, announcementOnly]);
 
     const latestPayloadRef = useRef<typeof previewPayload & { previewRevision?: number }>(previewPayload);
 
+    const storedRevision = useRef<{ key: string; revision?: number } | null>(null);
     const sendUpdate = useCallback(() => {
         const payload = latestPayloadRef.current;
         try {
-            const serializedPayload = JSON.stringify(payload);
-            // Keep preview drafts scoped to sessionStorage (never persist bank/gift details to localStorage)
-            window.sessionStorage.setItem(previewStorageKey, serializedPayload);
+            // Frame retries still deliver messages, but the draft only needs one storage write.
+            if (storedRevision.current?.key !== previewStorageKey || storedRevision.current.revision !== payload.previewRevision) {
+                window.sessionStorage.setItem(previewStorageKey, JSON.stringify(payload));
+                storedRevision.current = { key: previewStorageKey, revision: payload.previewRevision };
+            }
         } catch {
             // postMessage remains available if storage is unavailable.
         }
@@ -176,6 +191,7 @@ function LivePreview({
             channelRef.current?.close();
             channelRef.current = null;
             try {
+                storedRevision.current = null;
                 window.sessionStorage.removeItem(previewStorageKey);
                 window.localStorage.removeItem(previewStorageKey);
             } catch {
@@ -219,34 +235,69 @@ function LivePreview({
         };
     }, [sendUpdate]);
 
+    // A style change mounts a new invitation asynchronously. Resend the
+    // requested view only when this iframe reports that exact layout ready.
+    useEffect(() => {
+        if (!signatureAction || signatureAction.styleId !== formData.templateStyle) return;
+        const send = () => iframeRef.current?.contentWindow?.postMessage(signatureAction, window.location.origin);
+        const ready = (event: MessageEvent) => {
+            if (event.origin !== window.location.origin || event.source !== iframeRef.current?.contentWindow) return;
+            if (event.data?.type === 'SIGNATURE_PREVIEW_READY' && event.data.styleId === signatureAction.styleId &&
+                event.data.compact === signatureAction.compact) send();
+        };
+        window.addEventListener('message', ready);
+        send();
+        return () => window.removeEventListener('message', ready);
+    }, [signatureAction, formData.templateStyle]);
+
+    // Resize only the physical phone, keeping the iframe's mobile layout and
+    // scroll position stable as the toolbar wraps or the browser is resized.
+    useLayoutEffect(() => {
+        const space = deviceSpace.current;
+        const bezel = device.current;
+        if (!space || !bezel) return;
+        const fit = () => {
+            const bounds = space.getBoundingClientRect();
+            if (!bezel.offsetWidth || !bezel.offsetHeight) return;
+            const scale = Math.min(1.15, bounds.width / bezel.offsetWidth, bounds.height / bezel.offsetHeight);
+            bezel.style.transform = `translate(-50%, -50%) scale(${scale})`;
+        };
+        const observer = new ResizeObserver(fit);
+        observer.observe(space);
+        fit();
+        return () => observer.disconnect();
+    }, [isMobileView]);
+
     if (isMobileView) {
         return (
-            <div className="relative h-full w-full overflow-hidden bg-white">
+            <div className="relative flex h-full w-full flex-col overflow-hidden bg-white">
+                {signatureControls && <div className="shrink-0 px-2 pt-2">{signatureControls}</div>}
                 <iframe
                     ref={iframeRef}
                     src={`/preview?preview=${encodeURIComponent(previewInstanceId)}`}
                     allow="clipboard-write"
                     onLoad={syncAfterFrameLoad}
-                    className="block h-full w-full border-0"
+                    className="block min-h-0 w-full flex-1 border-0"
                     title="Live Preview"
                 />
             </div>
         );
     }
 
+    const styleLabel = signatureName || getTemplateStyleLabel(formData.templateStyle);
+    const previewName = styleLabel === 'Original (V1)' ? templateMeta.name : styleLabel;
     return (
-        <div className="relative overflow-hidden rounded-[2rem] border border-white/60 bg-[linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,248,244,0.72))] p-4 shadow-[0_30px_90px_rgba(58,42,45,0.12)] backdrop-blur-sm">
+        <div data-preview-panel className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-[1.75rem] border border-white/60 bg-[linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,248,244,0.72))] p-3 shadow-[0_30px_90px_rgba(58,42,45,0.12)] backdrop-blur-sm">
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-            <div className="absolute -left-12 top-8 h-32 w-32 rounded-full bg-primary/10 blur-3xl" />
-            <div className="absolute -right-12 bottom-8 h-32 w-32 rounded-full bg-accent/10 blur-3xl" />
-            <div className="mb-4 flex items-center justify-between gap-2 px-1">
-                <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-text-secondary/60">Live Preview</p>
-                    <p className="mt-1 text-sm font-semibold text-foreground">{templateMeta.name}</p>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-text-secondary/50">{getTemplateStyleLabel(formData.templateStyle)}</p>
+            <div className="pointer-events-none absolute -left-12 top-8 h-32 w-32 rounded-full bg-primary/10 blur-3xl" />
+            <div className="pointer-events-none absolute -right-12 bottom-8 h-32 w-32 rounded-full bg-accent/10 blur-3xl" />
+            <div className="relative mb-2 flex shrink-0 items-center justify-between gap-2 px-1">
+                <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-text-secondary">Live Preview</p>
+                    <p className="text-sm font-semibold leading-tight text-foreground" title={templateMeta.name}>{previewName}</p>
                 </div>
-                <div className="flex items-center gap-2">
-                    <button
+                <div className="flex shrink-0 items-center gap-1.5">
+                    {!signatureControls && <button
                         type="button"
                         onClick={() => {
                             iframeRef.current?.contentWindow?.postMessage(
@@ -255,39 +306,40 @@ function LivePreview({
                             );
                         }}
                         title="Replay the opening envelope / entrance door animation"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-3 py-1.5 text-[11px] font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-white hover:text-primary active:scale-95"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-2.5 text-[11px] font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-white hover:text-primary active:scale-95"
                     >
                         <MailOpen className="h-3.5 w-3.5 text-primary" />
                         <span>Opening Card</span>
-                    </button>
+                    </button>}
                     <a
                         href={`/preview?preview=${encodeURIComponent(previewInstanceId)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         title="Open full desktop preview in new tab"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-3 py-1.5 text-[11px] font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-white hover:text-primary active:scale-95"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-2.5 text-[11px] font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-white hover:text-primary active:scale-95"
                     >
                         <Monitor className="h-3.5 w-3.5 text-primary" />
                         <span>Desktop View</span>
-                        <ExternalLink className="h-3 w-3 text-text-secondary/60" />
+                        <ExternalLink className="hidden h-3 w-3 text-text-secondary/60 xl:block" />
                     </a>
-                    <span className="hidden 2xl:inline-block rounded-full border border-primary/15 bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-primary shadow-sm">{templateMeta.eyebrow}</span>
                 </div>
             </div>
 
-            <div
-                className="relative mx-auto overflow-hidden border-[#171717] bg-[#111111] shadow-[0_35px_80px_rgba(0,0,0,0.35)] transition-all duration-300 w-full max-w-[360px] rounded-[2.5rem] border-[8px] h-[640px]"
-            >
-                <div className="absolute left-1/2 top-0 z-30 h-7 w-36 -translate-x-1/2 rounded-b-[1.4rem] bg-black" />
-                <div className="absolute inset-[3px] overflow-hidden bg-white rounded-[2.1rem]">
-                    <iframe
-                        ref={iframeRef}
-                        src={`/preview?preview=${encodeURIComponent(previewInstanceId)}`}
-                        allow="clipboard-write"
-                        onLoad={syncAfterFrameLoad}
-                        className="h-full w-full border-0 rounded-[2.1rem]"
-                        title="Live Preview"
-                    />
+            {signatureControls}
+            <div ref={deviceSpace} className="relative min-h-0 flex-1">
+                <div ref={device} data-preview-device
+                    className="absolute left-1/2 top-1/2 h-[640px] w-[360px] overflow-hidden rounded-[2.5rem] border-[8px] border-[#171717] bg-[#111111] shadow-[0_16px_40px_rgba(0,0,0,0.24)]">
+                    <div className="pointer-events-none absolute left-1/2 top-0 z-30 h-7 w-36 -translate-x-1/2 rounded-b-[1.4rem] bg-black" />
+                    <div className="absolute inset-[3px] overflow-hidden rounded-[2.1rem] bg-white">
+                        <iframe
+                            ref={iframeRef}
+                            src={`/preview?preview=${encodeURIComponent(previewInstanceId)}`}
+                            allow="clipboard-write"
+                            onLoad={syncAfterFrameLoad}
+                            className="block h-full w-full rounded-[2.1rem] border-0"
+                            title="Live Preview"
+                        />
+                    </div>
                 </div>
             </div>
         </div>

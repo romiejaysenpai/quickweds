@@ -76,12 +76,12 @@ test('third collection adds 12 distinct source designs and keeps the underwater 
 });
 
 
-test('all 69 cinematic presentations are selectable and preserve their saved family identity', () => {
-  assert.equal(cinematicRegistry.CINEMATIC_INVITATIONS.length, 69);
+test('all 91 cinematic presentations are selectable and preserve their saved family identity', () => {
+  assert.equal(cinematicRegistry.CINEMATIC_INVITATIONS.length, 91);
   for (const design of cinematicRegistry.CINEMATIC_INVITATIONS) {
     assert.equal(catalog.isTemplateStyleAvailable(design.templateId, design.id), true, design.id);
     assert.ok(catalog.getTemplateStyleLabel(design.id).includes(design.name), design.id);
     assert.equal(cinematicRegistry.getCinematicInvitation({ template: design.templateId, template_style: design.id }).id, design.id);
-    assert.equal(cinematicRegistry.getCinematicInvitation({ template: 'minimal', template_style: design.id }), undefined);
+    assert.equal(cinematicRegistry.getCinematicInvitation({ template: design.templateId === 'minimal' ? 'classic' : 'minimal', template_style: design.id }), undefined);
   }
 });

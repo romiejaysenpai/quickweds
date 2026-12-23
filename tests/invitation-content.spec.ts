@@ -39,6 +39,16 @@ async function open(page: Page) {
 }
 async function visibleText(page: Page, renderer?: string) {
   let text=await page.locator('body').innerText();
+  if (renderer === 'istudio') {
+    const frames = page.locator('iframe[data-studio-main], iframe[data-studio-closing]');
+    await expect(frames.first().contentFrame().locator('html[data-flow="open"]')).toBeAttached();
+    for (const frame of await frames.all()) {
+      const body = frame.contentFrame().locator('html[data-flow] body');
+      await expect(body).toBeAttached();
+      text += '\n' + await body.innerText();
+      expect(await body.textContent()).not.toMatch(/private-never-render|private-proposal-never-render/);
+    }
+  }
   if (renderer==='sofia' || renderer==='canva') {
     for (const hash of renderer==='sofia' ? ['#home','#story','#details'] : ['#invitation','#story','#page-details','#rsvp']) {
       await page.evaluate(hash=>{ location.hash=hash; },hash);
@@ -68,7 +78,16 @@ for (const width of [390,1440]) for (const design of styles) {
     if (compact) { await expect(page.locator('form')).toHaveCount(0); await expect(page.getByRole('link',{name:'RSVP',exact:true})).toHaveCount(0); }
     await page.locator('img').evaluateAll(images => images.forEach(image => { (image as HTMLImageElement).loading = 'eager'; }));
     const userPhotos=page.locator('img[src*="Alphagallery.jpg"],img[src*="Alphahero.jpg"],img[src*="Alphacouple.jpg"]');
-    expect(await userPhotos.count()).toBeGreaterThan(0);
+    if (design.renderer === 'istudio') {
+      const count = await page.locator('iframe[data-studio-main],iframe[data-studio-closing]').evaluateAll(async frames => {
+        const photos = frames.flatMap(frame => [...((frame as HTMLIFrameElement).contentDocument?.querySelectorAll('img') || [])])
+          .filter(image => /Alpha(gallery|hero|couple)\.jpg/.test(image.src));
+        await Promise.all(photos.map(image => { image.loading = 'eager'; return image.decode(); }));
+        if (photos.some(image => !image.complete || image.naturalWidth <= 0)) throw new Error('Missing personalized invitation photo');
+        return photos.length;
+      });
+      expect(await userPhotos.count() + count).toBeGreaterThan(0);
+    } else expect(await userPhotos.count()).toBeGreaterThan(0);
     await expect.poll(() => userPhotos.evaluateAll(images => images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
     if(!compact){
       for(const marker of ['Alphastoryend','Alphaquoteend','Alphacontactend','Alphatagend','Alphapartyend','Alphanote2end','Alphanote3end','Alphanote5end','Alphanote14end']) expect(text,`${design.id}: ${marker}`).toContain(marker.toLowerCase());
@@ -102,15 +121,18 @@ for(const design of CINEMATIC_INVITATIONS.filter(design=>design.format!=='save-t
   Object.assign(wedding,{story:'',quote:'',contact_person:'',hashtag:'',faq_items:[],wedding_party:'[]',gallery_images:'[]',hero_image:'',couple_photo:'',venue_name:'',venue_address:'',reception_venue_name:'',reception_venue_address:'',maps_link:'',reception_maps_link:'',gift_bank:'',gift_account_name:'',gift_account_number:'',gift_qr_image:'',dress_code:'',program_timeline:''});
   await seed(page,wedding,true);await open(page);
   await seed(page,{...wedding,quote:'Our personal quote without any photos'});
-  await expect(page.locator('body')).toContainText('Our personal quote without any photos');
+  if (design.renderer === 'istudio') await expect.poll(() => visibleText(page, design.renderer)).toContain('our personal quote without any photos');
+  else await expect(page.locator('body')).toContainText('Our personal quote without any photos');
   for(const [question,answer,field] of [['Welcome date','Our welcome date alone','welcome event'],['Venue note','Our personal venue description alone','venue note'],['Gift note','Our personal gift message alone','gift note']]){
     await seed(page,{...wedding,faq_items:[{question,answer}]} as unknown as ReturnType<typeof weddingForTemplate>);
     await expect(page.locator(`[data-invitation-field="${field}"]`)).toContainText(answer);
     await expect(page.locator(`[data-invitation-field="${field}"]`)).toBeVisible();
   }
   await seed(page,{...wedding,faq_items:[{question:'Invitation wording',answer:'Our invitation message independently'},{question:'Welcome message',answer:'Our welcome message independently'}]} as unknown as ReturnType<typeof weddingForTemplate>);
-  await expect(page.locator('body')).toContainText('Our invitation message independently');
-  await expect(page.locator('body')).toContainText('Our welcome message independently');
+  for (const message of ['Our invitation message independently', 'Our welcome message independently']) {
+    if (design.renderer === 'istudio') await expect.poll(() => visibleText(page, design.renderer)).toContain(message.toLowerCase());
+    else await expect(page.locator('body')).toContainText(message);
+  }
 });
 
 for(const slug of ['velvet','navy-velvet','rosette','rose-gate'])test(`${slug} applies saved motif and font choices to its source typography`,async({page})=>{

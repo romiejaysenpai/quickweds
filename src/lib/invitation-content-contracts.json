@@ -7420,5 +7420,534 @@
       "slot.attire-portrait"
     ],
     "photoSlots": 8
+  },
+  {
+    "id": "cinematic-istudio-lustre",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-verona",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-valse",
+    "templateId": "royal",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-noisette",
+    "templateId": "midnight",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-rotonda",
+    "templateId": "cinematic",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-cygne",
+    "templateId": "pearl-coastal",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-roseraie",
+    "templateId": "garden",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-lago",
+    "templateId": "riviera",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-vesper",
+    "templateId": "minimal",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-riviera",
+    "templateId": "riviera",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-couture",
+    "templateId": "editorial",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-aurelia",
+    "templateId": "romantic",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-amara",
+    "templateId": "minimal",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-sienna",
+    "templateId": "romantic",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-peony",
+    "templateId": "classic",
+    "format": "invitation",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "timeline",
+      "venue",
+      "rsvp",
+      "wishes"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-rideau-save-the-date",
+    "templateId": "royal",
+    "format": "save-the-date",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "venue"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-dentelle-save-the-date",
+    "templateId": "classic",
+    "format": "save-the-date",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "venue"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-verona-save-the-date",
+    "templateId": "royal",
+    "format": "save-the-date",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "venue"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-noisette-save-the-date",
+    "templateId": "midnight",
+    "format": "save-the-date",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "venue"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-cygne-save-the-date",
+    "templateId": "pearl-coastal",
+    "format": "save-the-date",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "venue"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-lago-save-the-date",
+    "templateId": "riviera",
+    "format": "save-the-date",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "venue"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
+  },
+  {
+    "id": "cinematic-istudio-vesper-save-the-date",
+    "templateId": "minimal",
+    "format": "save-the-date",
+    "renderer": "istudio",
+    "bindingScopes": {},
+    "sections": [
+      "details",
+      "venue"
+    ],
+    "bindings": [
+      "bride",
+      "groom",
+      "names",
+      "initials",
+      "date",
+      "time",
+      "venue",
+      "address"
+    ],
+    "photoSlots": 1
   }
 ]

@@ -1,16 +1,17 @@
 'use client';
 
 import { CINEMATIC_INVITATIONS } from '@/lib/cinematic-invitations';
+import { signatureLayout } from '@/lib/signature-layout';
 
 type GuestNote = { question: string; answer: string };
-type Props = { slug: string; notes: GuestNote[]; onChange: (name: string, value: string) => void };
+type Props = { slug: string; notes: GuestNote[]; onChange: (name: string, value: string) => void; announcementOnly?: boolean };
 const fieldClass = 'mt-1 min-h-11 w-full rounded-lg border border-border bg-white px-3 py-2 text-sm';
 
 /** Uses the existing guest-information storage; couples edit labelled fields, never layout markup. */
-export default function CinematicInvitationFields({ slug, notes, onChange }: Props) {
+export default function CinematicInvitationFields({ slug, notes, onChange, announcementOnly }: Props) {
   const family = slug.replace(/-save-the-date$/, '');
   const cinematic = CINEMATIC_INVITATIONS.find(design => design.slug === slug);
-  const compact = cinematic?.format === 'save-the-date';
+  const compact = cinematic?.renderer === 'istudio' ? announcementOnly || signatureLayout(cinematic, notes).compact : cinematic?.format === 'save-the-date';
   const capabilities = new Set(CINEMATIC_INVITATIONS.find(design => design.slug === slug)?.capabilities || ({ wisteria: ['menu', 'travel', 'venue', 'attire', 'gift'], amalfi: ['welcome-event', 'stay', 'venue', 'gift'], 'emerald-lace': ['photo', 'attire', 'venue', 'gift'] } as Record<string, string[]>)[family] || []);
   if (!compact) for (const feature of ['menu', 'travel', 'welcome-event', 'stay', 'venue', 'photo', 'attire', 'story', 'gift']) capabilities.add(feature);
   const value = (name: string) => notes.find(item => item.question.trim().toLowerCase() === name.toLowerCase())?.answer || '';

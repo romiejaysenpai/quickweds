@@ -127,7 +127,8 @@ export async function sendRsvpNotifications(db: any, input: RsvpNotificationInpu
         ? `https://${wedding.custom_domain}`
         : getWeddingPublicUrl(appBaseUrl, { ...wedding, id: weddingId }));
     const dashboardUrl = `${appBaseUrl}/dashboard/${weddingId}`;
-    const checkInUrl = seatLookupToken ? `${appBaseUrl}/seat/${encodeURIComponent(seatLookupToken)}` : '';
+    const checkInUrl = attendance === 'Yes' && seatLookupToken && guestCode?.trim() && wedding.seat_finder_enabled !== false
+        ? `${appBaseUrl}/seat/${encodeURIComponent(seatLookupToken)}` : '';
     const confirmationImageUrl = getWeddingConfirmationImageUrl(wedding, rootDomain);
 
     if (wedding.user_id) {

@@ -1,8 +1,10 @@
 import 'server-only';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { DEFAULT_MONETIZATION, monetizationSchema, type MonetizationConfig, type PlanStatus } from '@/lib/monetization';
 import { isSchemaMissingError } from '@/lib/planner-limits';
 import { redisDel, redisJsonGet, redisJsonSet } from '@/lib/redis';
+import signatureDesigns from './istudio-designs.json';
 
 type CachedMonetization = { version: number; config: MonetizationConfig; persisted: boolean };
 const MONETIZATION_CACHE_KEY = 'quickweds:monetization:config';
@@ -48,8 +50,40 @@ export async function getWeddingPlanStatus(db: any, weddingId: string): Promise<
     if (!data) throw new Error('Wedding plan is unavailable.');
     return data as PlanStatus;
 }
-export async function requireProFeature(db: any, weddingId: string) {
-    const status = await getWeddingPlanStatus(db, weddingId);
+const signatureStyles = new Set(signatureDesigns.map(design => design.id));
+type FeatureAccess = Pick<PlanStatus, 'hasPro' | 'premiumFeatures' | 'legacyTemplate'>;
+
+// Some installations predate the plan RPC. Only these two Signature flows
+// can use stored purchases there. A denied or broken RPC remains authoritative.
+export async function getWeddingFeatureAccess(db: SupabaseClient, weddingId: string,
+    request: { feature: 'publish'; style?: string } | { feature: 'check-in' }): Promise<FeatureAccess> {
+    try {
+        return await getWeddingPlanStatus(db, weddingId);
+    } catch (error) {
+        const failure = error as { code?: string; message?: string };
+        if (!['PGRST202', '42883'].includes(failure?.code || '') ||
+            !/\bfunction\s+(?:public\.)?quickweds_plan_status\s*\(/i.test(failure?.message || '')) throw error;
+        if (request.feature === 'publish' && !signatureStyles.has(request.style || '')) throw error;
+
+        const { data: wedding, error: weddingError } = await db.from('weddings')
+            .select('user_id, template_style, is_premium, payment_status, deleted_at')
+            .eq('id', weddingId).is('deleted_at', null).maybeSingle();
+        if (weddingError) throw weddingError;
+        if (!wedding?.user_id || wedding.deleted_at) return { hasPro: false };
+        if (request.feature === 'check-in' && !signatureStyles.has(wedding.template_style)) throw error;
+        if (wedding.is_premium === true || wedding.payment_status === 'paid') return { hasPro: true };
+
+        const { data: owner, error: ownerError } = await db.from('user_app_profiles')
+            .select('is_pro, payment_status').eq('user_id', wedding.user_id).maybeSingle();
+        if (ownerError) throw ownerError;
+        return { hasPro: owner?.is_pro === true || owner?.payment_status === 'paid' };
+    }
+}
+
+export async function requireProFeature(db: any, weddingId: string, feature?: 'check-in') {
+    const status = feature === 'check-in'
+        ? await getWeddingFeatureAccess(db, weddingId, { feature })
+        : await getWeddingPlanStatus(db, weddingId);
     return status.hasPro || Boolean(status.premiumFeatures);
 }
 export async function recordMonetizationEvent(db: any, input: { eventType: string; userId: string; weddingId?: string | null; eventKey?: string; feature?: string; source?: string; campaignId?: string | null; configVersion?: number; scope?: string }) {

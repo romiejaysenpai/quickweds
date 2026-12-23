@@ -7,6 +7,19 @@ export const metadata = publicPageMetadata(
   'Cinematic Wedding Invitations & Save the Dates | QuickWeds',
   'Explore interactive wedding invitations, cinematic save the dates and illustrated stationery with editable wedding details and QuickWeds RSVP.',
 );
-export default function CinematicTemplatesPage() {
-  return <main className="min-h-screen bg-neutral px-4 py-12 text-foreground sm:px-6"><div className="mx-auto max-w-6xl"><Link href="/templates" className="mb-8 inline-flex min-h-11 items-center text-sm text-primary">← All templates</Link><h1 className="mb-8 font-serif text-4xl font-bold sm:text-6xl">Cinematic Wedding Invitations</h1><CinematicInvitationCatalog /></div></main>;
+
+export default async function CinematicTemplatesPage({ searchParams }: {
+  searchParams: Promise<{ collection?: string | string[] }>;
+}) {
+  const { collection } = await searchParams;
+  const signature = collection === 'signature';
+  return <main className={`min-h-screen bg-neutral px-4 text-foreground sm:px-6 ${signature ? 'py-3 sm:py-5' : 'py-12'}`}>
+    <div className="mx-auto max-w-6xl">
+      <Link href="/templates" className={`inline-flex min-h-11 items-center text-sm text-[#933f56] ${signature ? 'mb-1' : 'mb-8'}`}>← All templates</Link>
+      <h1 className={`font-serif font-bold ${signature ? 'mb-3 text-3xl sm:text-5xl' : 'mb-8 text-4xl sm:text-6xl'}`}>
+        {signature ? 'Signature collection' : 'Cinematic Wedding Invitations'}
+      </h1>
+      <CinematicInvitationCatalog collection={typeof collection === 'string' ? collection : 'all'} />
+    </div>
+  </main>;
 }

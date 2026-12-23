@@ -2,12 +2,13 @@ import type { Wedding } from '@/types/wedding';
 import framerDesigns from './pixaro-framer-designs.json';
 import canvaDesigns from './pixaro-canva-designs.json';
 import editorialDesigns from './editorial-cinematic-designs.json';
+import istudioDesigns from './istudio-designs.json';
 import worldDesigns from './cinematic-world-designs.json';
 
 export type CinematicInvitation = {
   id: string; slug: string; name: string; templateId: string; accent: string; paper: string;
   fontStyle: string; titleFontStyle: string; source: string; description: string;
-  renderer?: 'expanded' | 'canva' | 'world' | 'editorial'; format?: 'invitation' | 'save-the-date'; family?: string;
+  renderer?: 'expanded' | 'canva' | 'world' | 'editorial' | 'istudio'; format?: 'invitation' | 'save-the-date'; family?: string;
   preview?: string; demoNames?: string[]; demoPalette?: string[];
   capabilities?: string[];
 };
@@ -19,6 +20,7 @@ export const CINEMATIC_INVITATIONS: readonly CinematicInvitation[] = [
   ...framerDesigns as CinematicInvitation[],
   ...canvaDesigns as CinematicInvitation[],
   ...editorialDesigns as CinematicInvitation[],
+  ...istudioDesigns as CinematicInvitation[],
   ...worldDesigns as CinematicInvitation[],
 ];
 

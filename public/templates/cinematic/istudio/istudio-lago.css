@@ -1,0 +1,740 @@
+@font-face { unicode-range: U+26; font-family: citadelAmpersand; src: url("/templates/cinematic/istudio/assets/beb49b4433b18a0fdd6cbf51.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+.citadelampersand_76354944-module___83cSq__className { font-family: citadelAmpersand; font-weight: 400; }
+@font-face { font-family: imperialScript; src: url("/templates/cinematic/istudio/assets/fe82d618c0d5f52aefff06cc.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "imperialScript Fallback"; src: local("Arial"); ascent-override: 141.49%; descent-override: 53.06%; line-gap-override: 0%; size-adjust: 62.19%; }
+.imperialscript_320105cc-module__DN_qsq__className { font-family: imperialScript, "imperialScript Fallback"; font-weight: 400; }
+.imperialscript_320105cc-module__DN_qsq__variable { --ff-imperial: "imperialScript", "imperialScript Fallback"; }
+@font-face { font-family: blostaScript; src: url("/templates/cinematic/istudio/assets/4c26bc07a47720ed39b85b8b.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "blostaScript Fallback"; src: local("Arial"); ascent-override: 233.1%; descent-override: 118.93%; line-gap-override: 1.34%; size-adjust: 67.18%; }
+.blostascript_fb5305c7-module__-s2P6W__className { font-family: blostaScript, "blostaScript Fallback"; font-weight: 400; }
+.blostascript_fb5305c7-module__-s2P6W__variable { --ff-blosta-script: "blostaScript", "blostaScript Fallback"; }
+@font-face { font-family: blostaRegular; src: url("/templates/cinematic/istudio/assets/3039129fe8b1b8839af0ae0e.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "blostaRegular Fallback"; src: local("Arial"); ascent-override: 84.42%; descent-override: 25.97%; line-gap-override: 0.83%; size-adjust: 108.98%; }
+.blostaregular_248587e9-module__VawRTW__className { font-family: blostaRegular, "blostaRegular Fallback"; font-weight: 400; }
+.blostaregular_248587e9-module__VawRTW__variable { --ff-blosta: "blostaRegular", "blostaRegular Fallback"; }
+@font-face { font-family: ekaterinaVelikaya; src: url("/templates/cinematic/istudio/assets/994020ed94bc6e23909a8f87.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "ekaterinaVelikaya Fallback"; src: local("Arial"); ascent-override: 126.07%; descent-override: 83.56%; line-gap-override: 0%; size-adjust: 81.86%; }
+.ekaterinavelikaya_c4eabb0a-module__VPFa7q__className { font-family: ekaterinaVelikaya, "ekaterinaVelikaya Fallback"; font-weight: 400; }
+@font-face { size-adjust: 200%; font-family: miltonTwoBold; src: url("/templates/cinematic/istudio/assets/7b6b5870d354d21d0443a16d.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+.miltontwobold_1c327956-module__go4rwa__className { font-family: miltonTwoBold; font-weight: 400; }
+@font-face { font-family: shelleyVolante; src: url("/templates/cinematic/istudio/assets/735aeb684eaefbb485a5228f.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "shelleyVolante Fallback"; src: local("Arial"); ascent-override: 136.55%; descent-override: 45.59%; line-gap-override: 0%; size-adjust: 69.3%; }
+.shelleyvolante_a914be20-module__OFLQ4G__className { font-family: shelleyVolante, "shelleyVolante Fallback"; font-weight: 400; }
+@font-face { font-family: brachetto; src: url("/templates/cinematic/istudio/assets/5d4c9e1ce4fd0c563dd1570d.ttf") format("truetype"); font-display: block; font-weight: 400; }
+@font-face { font-family: "brachetto Fallback"; src: local("Arial"); ascent-override: 121.17%; descent-override: 62.06%; line-gap-override: 0%; size-adjust: 87.81%; }
+.brachetto_c5d31f41-module__8G-E7G__className { font-family: brachetto, "brachetto Fallback"; font-weight: 400; }
+@font-face { font-family: pinyonScript; src: url("/templates/cinematic/istudio/assets/864089ac457461b0d0607f4b.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "pinyonScript Fallback"; src: local("Arial"); ascent-override: 110.78%; descent-override: 49.31%; line-gap-override: 0%; size-adjust: 77.93%; }
+.pinyonscript_fd968b90-module__S7eVVa__className { font-family: pinyonScript, "pinyonScript Fallback"; font-weight: 400; }
+.pinyonscript_fd968b90-module__S7eVVa__variable { --ff-pinyon: "pinyonScript", "pinyonScript Fallback"; }
+@font-face { font-family: newIconScript; src: url("/templates/cinematic/istudio/assets/340f7abd062c95988fb9d309.otf") format("opentype"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "newIconScript Fallback"; src: local("Arial"); ascent-override: 100.57%; descent-override: 41.04%; line-gap-override: 0%; size-adjust: 94.06%; }
+.newiconscript_eeecd98c-module___0JDSG__className { font-family: newIconScript, "newIconScript Fallback"; font-weight: 400; }
+.newiconscript_eeecd98c-module___0JDSG__variable { --ff-new-icon: "newIconScript", "newIconScript Fallback"; }
+@font-face { font-family: fulgateMedium; src: url("/templates/cinematic/istudio/assets/d31f0f7f34fec5503eeb3843.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "fulgateMedium Fallback"; src: local("Arial"); ascent-override: 78.97%; descent-override: 29.06%; line-gap-override: 21.61%; size-adjust: 92.56%; }
+.fulgatemedium_26985661-module__KWlXlq__className { font-family: fulgateMedium, "fulgateMedium Fallback"; font-weight: 400; }
+.fulgatemedium_26985661-module__KWlXlq__variable { --ff-fulgate: "fulgateMedium", "fulgateMedium Fallback"; }
+@font-face { font-family: citadelScript; src: url("/templates/cinematic/istudio/assets/beb49b4433b18a0fdd6cbf51.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "citadelScript Fallback"; src: local("Arial"); ascent-override: 129.95%; descent-override: 26.62%; line-gap-override: 31.31%; size-adjust: 63.87%; }
+.citadelscript_a86571dd-module__Of6BZG__className { font-family: citadelScript, "citadelScript Fallback"; font-weight: 400; }
+.citadelscript_a86571dd-module__Of6BZG__variable { --ff-citadel: "citadelScript", "citadelScript Fallback"; }
+@font-face { font-family: freeSerif; src: url("/templates/cinematic/istudio/assets/c2c4f897233d2f104da85820.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "freeSerif Fallback"; src: local("Arial"); ascent-override: 99.34%; descent-override: 22.08%; line-gap-override: 11.04%; size-adjust: 90.6%; }
+.freeserif_49510508-module__YktU_G__className { font-family: freeSerif, "freeSerif Fallback"; font-weight: 400; }
+.freeserif_49510508-module__YktU_G__variable { --ff-free-serif: "freeSerif", "freeSerif Fallback"; }
+@font-face { font-family: playfairDisplay; src: url("/templates/cinematic/istudio/assets/6e1b414b4d26f2c045397260.woff2") format("woff2"); font-display: swap; font-weight: 400 900; }
+@font-face { font-family: "playfairDisplay Fallback"; src: local("Arial"); ascent-override: 106.51%; descent-override: 24.71%; line-gap-override: 0%; size-adjust: 101.58%; }
+.playfairdisplay_4b52a436-module__nFodFq__className { font-family: playfairDisplay, "playfairDisplay Fallback"; }
+.playfairdisplay_4b52a436-module__nFodFq__variable { --ff-playfair: "playfairDisplay", "playfairDisplay Fallback"; }
+@font-face { font-family: aboveTheBeyond; src: url("/templates/cinematic/istudio/assets/6fc469f1b8f0482f919abea8.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "aboveTheBeyond Fallback"; src: local("Arial"); ascent-override: 147.95%; descent-override: 95.72%; line-gap-override: 0%; size-adjust: 112.2%; }
+.abovethebeyond_c6f3d087-module__BUzd6q__className { font-family: aboveTheBeyond, "aboveTheBeyond Fallback"; font-weight: 400; }
+.abovethebeyond_c6f3d087-module__BUzd6q__variable { --ff-above-beyond: "aboveTheBeyond", "aboveTheBeyond Fallback"; }
+@font-face { font-family: cinzelDecorative; src: url("/templates/cinematic/istudio/assets/92503928c20f5d739822f203.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "cinzelDecorative Fallback"; src: local("Arial"); ascent-override: 97.6%; descent-override: 37.2%; line-gap-override: 0%; size-adjust: 100%; }
+.cinzeldecorative_8633d5fe-module__AkMbVW__className { font-family: cinzelDecorative, "cinzelDecorative Fallback"; font-weight: 400; }
+.cinzeldecorative_8633d5fe-module__AkMbVW__variable { --ff-cinzel-decorative: "cinzelDecorative", "cinzelDecorative Fallback"; }
+@font-face { font-family: Amiri; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/4c2750cf6100ce8854fa06f6.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: Amiri; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/18b9d9c89a96e772dfd10785.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Amiri; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/06649aaf429d76e50721c2ad.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Amiri; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/1313bcd0bcb23aa414a601c4.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: Amiri; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/d93796e7620a6d4c895ade94.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Amiri; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/25feffc5815d323a2eb4daef.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Amiri Fallback"; src: local("Times New Roman"); ascent-override: 112.47%; descent-override: 63.44%; line-gap-override: 0%; size-adjust: 99.94%; }
+.amiri_88fbb997-module___mxkJG__className { font-family: Amiri, "Amiri Fallback"; font-style: normal; }
+.amiri_88fbb997-module___mxkJG__variable { --ff-amiri: "Amiri", "Amiri Fallback"; }
+@font-face { font-family: "Great Vibes"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/bad8bd8b77395c78e79cf5dd.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Great Vibes"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/7d8e55f33a5a625f5a6b8e39.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Great Vibes"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/258135d94cae32ef5544db62.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+@font-face { font-family: "Great Vibes"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/93e47792ff812a0776ac0b3c.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Great Vibes"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/9db6e80f3c2cda14250c3ee4.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Great Vibes"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/0237c8316409c1e4c267156a.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Great Vibes Fallback"; src: local("Arial"); ascent-override: 124.79%; descent-override: 58.8%; line-gap-override: 0%; size-adjust: 68.19%; }
+.great_vibes_5c51d748-module__JNT5Qa__className { font-family: "Great Vibes", "Great Vibes Fallback"; font-style: normal; font-weight: 400; }
+@font-face { font-family: "Amiri Quran"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/9b208435b7ed5f5000b3b173.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: "Amiri Quran"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/1a014fa9368c5419754e5a11.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Amiri Quran Fallback"; src: local("Times New Roman"); ascent-override: 181.61%; descent-override: 63.44%; line-gap-override: 0%; size-adjust: 99.94%; }
+.amiri_quran_215e08ed-module__OoD7qq__className { font-family: "Amiri Quran", "Amiri Quran Fallback"; font-style: normal; font-weight: 400; }
+.amiri_quran_215e08ed-module__OoD7qq__variable { --ff-amiri-quran: "Amiri Quran", "Amiri Quran Fallback"; }
+@font-face { font-family: Mirza; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/f793d7a1cdea1e5cd2f77599.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: Mirza; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/1045d8322a26e937d14a29d5.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Mirza; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/fd312240ed7c6a3ad59076fd.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Mirza; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/3d0a74fa8e4209a71f65943c.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: Mirza; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/5e6500e2f7743ef2c210c8f6.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Mirza; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/ba1553ad7cb288dab1f56beb.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mirza Fallback"; src: local("Times New Roman"); ascent-override: 55.97%; descent-override: 46.36%; line-gap-override: 20.47%; size-adjust: 97.72%; }
+.mirza_4df26e4e-module__g8inQG__className { font-family: Mirza, "Mirza Fallback"; font-style: normal; }
+.mirza_4df26e4e-module__g8inQG__variable { --ff-mirza: "Mirza", "Mirza Fallback"; }
+@font-face { font-family: "Noto Naskh Arabic"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/bb07eddbc50a85b3357b1eb0.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: "Noto Naskh Arabic"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/8a3bd890b655ecd1f1d5537d.woff2") format("woff2"); unicode-range: U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C, U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9, U+3B1-3C9, U+3D1, U+3D5-3D6, U+3F0-3F1, U+3F4-3F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF; }
+@font-face { font-family: "Noto Naskh Arabic"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/5c24a6872f9ba4a8ef58ef50.woff2") format("woff2"); unicode-range: U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF; }
+@font-face { font-family: "Noto Naskh Arabic"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/1649aa4aa11185e89eddbec7.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Noto Naskh Arabic"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/55cc6294c78bf25f17951de6.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Noto Naskh Arabic Fallback"; src: local("Times New Roman"); ascent-override: 91.43%; descent-override: 54.22%; line-gap-override: 0%; size-adjust: 116.92%; }
+.noto_naskh_arabic_5ff4b27-module__9mZ1NG__className { font-family: "Noto Naskh Arabic", "Noto Naskh Arabic Fallback"; font-style: normal; }
+.noto_naskh_arabic_5ff4b27-module__9mZ1NG__variable { --ff-noto-naskh: "Noto Naskh Arabic", "Noto Naskh Arabic Fallback"; }
+@font-face { font-family: Lateef; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/b83a1b6299f8ddf7782eba83.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: Lateef; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/b2d5e50398e431ec46a4dd42.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Lateef; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/9c4cc716a4cd25d29a3f958d.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Lateef; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/d370c15de570096287f805d2.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: Lateef; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/7ab81ac8f673ff173621e51b.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Lateef; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/976774f54157965d93b2dca6.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Lateef Fallback"; src: local("Times New Roman"); ascent-override: 117.27%; descent-override: 62%; line-gap-override: 0%; size-adjust: 80.65%; }
+.lateef_61fa8c60-module__jwU8lq__className { font-family: Lateef, "Lateef Fallback"; font-style: normal; }
+.lateef_61fa8c60-module__jwU8lq__variable { --ff-lateef: "Lateef", "Lateef Fallback"; }
+@font-face { font-family: "Scheherazade New"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/b344c349d55712493f3ed173.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: "Scheherazade New"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/393f91e0beed16a1745828d3.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Scheherazade New"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/cc4abcfa9d5d7477fb16adc3.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Scheherazade New"; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/8fa3c746805c27aa2f3bce8a.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: "Scheherazade New"; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/dec5c60d4f82da7fbb3152e8.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Scheherazade New"; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/4be03104d6454d1269191892.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Scheherazade New Fallback"; src: local("Times New Roman"); ascent-override: 145.09%; descent-override: 75.29%; line-gap-override: 0%; size-adjust: 92.55%; }
+.scheherazade_new_87481557-module__XNWCyW__className { font-family: "Scheherazade New", "Scheherazade New Fallback"; font-style: normal; }
+.scheherazade_new_87481557-module__XNWCyW__variable { --ff-scheherazade: "Scheherazade New", "Scheherazade New Fallback"; }
+@font-face { font-family: Tajawal; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/4969197a00e95b22413373f0.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: Tajawal; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/3f7d7e374e3f470df3c34e26.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Tajawal; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/33d0ac88246960c05e487caa.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: Tajawal; font-style: normal; font-weight: 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/0a39a43c719fe4dfef860dbd.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Tajawal Fallback"; src: local("Arial"); ascent-override: 67.93%; descent-override: 37.71%; line-gap-override: 21.13%; size-adjust: 94.66%; }
+.tajawal_2f7b6c57-module__mcFhxW__className { font-family: Tajawal, "Tajawal Fallback"; font-style: normal; }
+.tajawal_2f7b6c57-module__mcFhxW__variable { --ff-tajawal: "Tajawal", "Tajawal Fallback"; }
+@font-face { font-family: Cairo; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("/templates/cinematic/istudio/assets/f8c2790bba35c6ff34816a2b.woff2") format("woff2"); unicode-range: U+600-6FF, U+750-77F, U+870-891, U+897-8E1, U+8E3-8FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: Cairo; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("/templates/cinematic/istudio/assets/0db86946b44d9fa7a88071c7.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Cairo; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("/templates/cinematic/istudio/assets/ff64b48b1b800fb2ced52df3.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cairo Fallback"; src: local("Arial"); ascent-override: 137.65%; descent-override: 60.32%; line-gap-override: 0%; size-adjust: 94.66%; }
+.cairo_db8e53b0-module__jMjWra__className { font-family: Cairo, "Cairo Fallback"; font-style: normal; }
+.cairo_db8e53b0-module__jMjWra__variable { --ff-cairo: "Cairo", "Cairo Fallback"; }
+@font-face { font-family: diwaniLetter; src: url("/templates/cinematic/istudio/assets/b03535047b091408f9378a91.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "diwaniLetter Fallback"; src: local("Arial"); ascent-override: 152.44%; descent-override: 49.8%; line-gap-override: 0%; size-adjust: 100%; }
+.diwaniletter_26ad1e52-module__zpww6G__className { font-family: diwaniLetter, "diwaniLetter Fallback"; font-weight: 400; }
+.diwaniletter_26ad1e52-module__zpww6G__variable { --ff-diwani: "diwaniLetter", "diwaniLetter Fallback"; }
+@font-face { font-family: jamilNory; src: url("/templates/cinematic/istudio/assets/0ce5b8bf90e6a2315a71788a.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "jamilNory Fallback"; src: local("Arial"); ascent-override: 128.59%; descent-override: 58.57%; line-gap-override: 0%; size-adjust: 75.03%; }
+.jamilnory_328169d8-module__5kFhha__className { font-family: jamilNory, "jamilNory Fallback"; font-weight: 400; }
+.jamilnory_328169d8-module__5kFhha__variable { --ff-jamil-nory: "jamilNory", "jamilNory Fallback"; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/d04439363ec805132dc6c6e6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/d81372bae1f872f1418c0b7e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/826f73ca737feec0eb100480.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/9dc38267bdee93a653200ef3.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/5d618c462b7a5b74f442e154.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond Fallback"; src: local("Times New Roman"); ascent-override: 95.27%; descent-override: 29.59%; line-gap-override: 0%; size-adjust: 96.98%; }
+.cormorant_garamond_d0068e82-module__nUWe3a__className { font-family: "Cormorant Garamond", "Cormorant Garamond Fallback"; font-style: normal; }
+@font-face { font-family: mushym; src: url("/templates/cinematic/istudio/assets/ed725746886f2e5e1ae8a5fd.woff2") format("woff2"); font-display: swap; font-weight: 400; }
+@font-face { font-family: "mushym Fallback"; src: local("Arial"); ascent-override: 101.66%; descent-override: 67.78%; line-gap-override: 0%; size-adjust: 103.28%; }
+.mushym_b0c6d88b-module__mdSxSW__className { font-family: mushym, "mushym Fallback"; font-weight: 400; }
+.mushym_b0c6d88b-module__mdSxSW__variable { --ff-mushym: "mushym", "mushym Fallback"; }
+@font-face { font-family: "Dancing Script"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/b6f8b8655969d8172b0e570b.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Dancing Script"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/168c0bce5858be810c5b524e.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Dancing Script"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/ee95af0ab393b275ca20842a.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Dancing Script Fallback"; src: local("Arial"); ascent-override: 112.99%; descent-override: 34.39%; line-gap-override: 0%; size-adjust: 81.43%; }
+.dancing_script_9bb99394-module__Dk5vyG__className { font-family: "Dancing Script", "Dancing Script Fallback"; font-style: normal; font-weight: 500; }
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/71db21efa3e6bd3282964058.woff2") format("woff2"); unicode-range: U+900-97F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/4f82b3c84c1a7d4caf868254.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/185588347e6b85745970ebd6.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Tiro Devanagari Sanskrit Fallback"; src: local("Times New Roman"); ascent-override: 67.12%; descent-override: 21.78%; line-gap-override: 29.34%; size-adjust: 112.49%; }
+.tiro_devanagari_sanskrit_becc1116-module__9ZvY3a__className { font-family: "Tiro Devanagari Sanskrit", "Tiro Devanagari Sanskrit Fallback"; font-style: normal; font-weight: 400; }
+.tiro_devanagari_sanskrit_becc1116-module__9ZvY3a__variable { --ff-tiro-sanskrit-rr3: "Tiro Devanagari Sanskrit", "Tiro Devanagari Sanskrit Fallback"; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/919a7720ae1671f06ebdd4f6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/3170a883f1968a2d1135259e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/3512ad3b4ddd21fa75ab4429.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/06bc9a8c179afaf7dd5d3b49.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/e6d6d1d73858aa9b66f3a353.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/919a7720ae1671f06ebdd4f6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/3170a883f1968a2d1135259e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/3512ad3b4ddd21fa75ab4429.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/06bc9a8c179afaf7dd5d3b49.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/e6d6d1d73858aa9b66f3a353.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/919a7720ae1671f06ebdd4f6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/3170a883f1968a2d1135259e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/3512ad3b4ddd21fa75ab4429.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/06bc9a8c179afaf7dd5d3b49.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/e6d6d1d73858aa9b66f3a353.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/d04439363ec805132dc6c6e6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/d81372bae1f872f1418c0b7e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/826f73ca737feec0eb100480.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/9dc38267bdee93a653200ef3.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/5d618c462b7a5b74f442e154.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/d04439363ec805132dc6c6e6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/d81372bae1f872f1418c0b7e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/826f73ca737feec0eb100480.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/9dc38267bdee93a653200ef3.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/5d618c462b7a5b74f442e154.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/d04439363ec805132dc6c6e6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/d81372bae1f872f1418c0b7e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/826f73ca737feec0eb100480.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/9dc38267bdee93a653200ef3.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/5d618c462b7a5b74f442e154.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond Fallback"; src: local("Times New Roman"); ascent-override: 95.27%; descent-override: 29.59%; line-gap-override: 0%; size-adjust: 96.98%; }
+.cormorant_garamond_3bc83f1a-module__h33IfG__className { font-family: "Cormorant Garamond", "Cormorant Garamond Fallback"; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/d04439363ec805132dc6c6e6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/d81372bae1f872f1418c0b7e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/826f73ca737feec0eb100480.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/9dc38267bdee93a653200ef3.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/5d618c462b7a5b74f442e154.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond Fallback"; src: local("Times New Roman"); ascent-override: 95.27%; descent-override: 29.59%; line-gap-override: 0%; size-adjust: 96.98%; }
+.cormorant_garamond_89c0e91a-module__hsMr5W__className { font-family: "Cormorant Garamond", "Cormorant Garamond Fallback"; font-style: normal; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/919a7720ae1671f06ebdd4f6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/3170a883f1968a2d1135259e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/3512ad3b4ddd21fa75ab4429.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/06bc9a8c179afaf7dd5d3b49.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/e6d6d1d73858aa9b66f3a353.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/d04439363ec805132dc6c6e6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/d81372bae1f872f1418c0b7e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/826f73ca737feec0eb100480.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/9dc38267bdee93a653200ef3.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/templates/cinematic/istudio/assets/5d618c462b7a5b74f442e154.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond Fallback"; src: local("Times New Roman"); ascent-override: 95.27%; descent-override: 29.59%; line-gap-override: 0%; size-adjust: 96.98%; }
+.cormorant_garamond_70118413-module__UcPCZq__className { font-family: "Cormorant Garamond", "Cormorant Garamond Fallback"; }
+@font-face { font-family: "Dancing Script"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/b6f8b8655969d8172b0e570b.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Dancing Script"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/168c0bce5858be810c5b524e.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Dancing Script"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/ee95af0ab393b275ca20842a.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Dancing Script Fallback"; src: local("Arial"); ascent-override: 112.99%; descent-override: 34.39%; line-gap-override: 0%; size-adjust: 81.43%; }
+.dancing_script_eb4128f0-module__49oMaa__className { font-family: "Dancing Script", "Dancing Script Fallback"; font-style: normal; font-weight: 500; }
+.dancing_script_eb4128f0-module__49oMaa__variable { --ff-dancing-rr5: "Dancing Script", "Dancing Script Fallback"; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/a04fc7ed18a8037149ce0bfd.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/6ee678c33f388dd7ba59700e.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Serif Fallback"; src: local("Times New Roman"); ascent-override: 117.94%; descent-override: 36.93%; line-gap-override: 0%; size-adjust: 83.94%; }
+.instrument_serif_7d58387c-module__JZqjIG__className { font-family: "Instrument Serif", "Instrument Serif Fallback"; font-style: italic; font-weight: 400; }
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/71db21efa3e6bd3282964058.woff2") format("woff2"); unicode-range: U+900-97F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/4f82b3c84c1a7d4caf868254.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/185588347e6b85745970ebd6.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Tiro Devanagari Sanskrit Fallback"; src: local("Times New Roman"); ascent-override: 67.12%; descent-override: 21.78%; line-gap-override: 29.34%; size-adjust: 112.49%; }
+.tiro_devanagari_sanskrit_280b704c-module__5ZCrBa__className { font-family: "Tiro Devanagari Sanskrit", "Tiro Devanagari Sanskrit Fallback"; font-style: normal; font-weight: 400; }
+.tiro_devanagari_sanskrit_280b704c-module__5ZCrBa__variable { --ff-tiro-sanskrit-rr4: "Tiro Devanagari Sanskrit", "Tiro Devanagari Sanskrit Fallback"; }
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/71db21efa3e6bd3282964058.woff2") format("woff2"); unicode-range: U+900-97F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/4f82b3c84c1a7d4caf868254.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/185588347e6b85745970ebd6.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Tiro Devanagari Sanskrit Fallback"; src: local("Times New Roman"); ascent-override: 67.12%; descent-override: 21.78%; line-gap-override: 29.34%; size-adjust: 112.49%; }
+.tiro_devanagari_sanskrit_7a622916-module__48I6wW__className { font-family: "Tiro Devanagari Sanskrit", "Tiro Devanagari Sanskrit Fallback"; font-style: normal; font-weight: 400; }
+.tiro_devanagari_sanskrit_7a622916-module__48I6wW__variable { --ff-tiro-sanskrit-rr2: "Tiro Devanagari Sanskrit", "Tiro Devanagari Sanskrit Fallback"; }
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/71db21efa3e6bd3282964058.woff2") format("woff2"); unicode-range: U+900-97F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A; }
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/4f82b3c84c1a7d4caf868254.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Tiro Devanagari Sanskrit"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/185588347e6b85745970ebd6.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Tiro Devanagari Sanskrit Fallback"; src: local("Times New Roman"); ascent-override: 67.12%; descent-override: 21.78%; line-gap-override: 29.34%; size-adjust: 112.49%; }
+.tiro_devanagari_sanskrit_aa9ee7a3-module__Qiw99a__className { font-family: "Tiro Devanagari Sanskrit", "Tiro Devanagari Sanskrit Fallback"; font-style: normal; font-weight: 400; }
+.tiro_devanagari_sanskrit_aa9ee7a3-module__Qiw99a__variable { --ff-tiro-sanskrit: "Tiro Devanagari Sanskrit", "Tiro Devanagari Sanskrit Fallback"; }
+@font-face { unicode-range: U+26; size-adjust: 76.92%; font-family: brachettoAmpersand; src: url("/templates/cinematic/istudio/assets/5d4c9e1ce4fd0c563dd1570d.ttf") format("truetype"); font-display: block; font-weight: 400; }
+.brachettoampersand_d470e073-module__9aM-xa__className { font-family: brachettoAmpersand; font-weight: 400; }
+@font-face { unicode-range: U+26; size-adjust: 75%; font-family: heroAmpersand; src: url("/templates/cinematic/istudio/assets/340f7abd062c95988fb9d309.otf") format("opentype"); font-display: swap; font-weight: 400; }
+.heroampersand_1e54753a-module__a4u0WW__className { font-family: heroAmpersand; font-weight: 400; }
+.heroampersand_1e54753a-module__a4u0WW__variable { --ff-ws-hero-amp: "heroAmpersand"; }
+
+.t054 {
+    --t054-page:   #ede0d7;
+    /* Same colour as --t054-page, as channels, so gradients can fade it out
+       with rgb(... / a). Keep the two in sync. */
+    --t054-page-rgb: 237 224 215;
+    --t054-card:   #FAF5EA;
+    --t054-rule:   #D8C49A;
+
+    /*
+     * Surfaces, and the furniture standing on them.
+     *
+     * Tokens rather than literals because the grounds are the one thing an
+     * order cannot fix from the outside: a couple whose film and ornaments are
+     * dark green reads as a mistake on a cream page, and every button, field
+     * and hairline has to move with it or the panel breaks apart. Each default
+     * below is the value the design was drawn with, so an invitation that sets
+     * none of them is byte-for-byte what it always was.
+     *
+     * See content.theme.surface for the order-side of this. (No backticks in
+     * this sheet: it is a template literal, and one would close it.)
+     */
+    /** The solid gold of the pills and the reply button, and the text on it. */
+    --t054-accent:       #C0A163;
+    --t054-on-accent:    #FDFAF5;
+    /** The reply form's fields. */
+    --t054-field-bg:     rgba(255, 255, 255, 0.30);
+    --t054-field-text:   #5F4E2A;
+    --t054-field-border: #E7DCC6;
+    --t054-field-focus:  #ffffff;
+    /*
+     * A field's border under the pointer, and the border of an unchosen reply
+     * pill. Both are the page's hairline by default, which is what they were
+     * written as before they were named.
+     *
+     * They are named because a field border darkened past that hairline
+     * inverts its own hover — the resting border ends up darker than the
+     * colour hover moves it to, and pointing at a field lightens it. An order
+     * that darkens the form has to be able to carry these with it, and the
+     * page's rules and card frames must not come along: --t054-rule draws
+     * those too.
+     */
+    --t054-field-border-hover: var(--t054-rule);
+    --t054-option-border:      var(--t054-rule);
+    /** The segmented control: its track, its ✓/✕ marks, its hover. */
+    --t054-track:        #F3EDE1;
+    --t054-mark:         #B9A87E;
+    --t054-row-hover:    rgba(255, 253, 249, 0.6);
+    /** The floating music chip, which rides over the film as well as the page. */
+    --t054-chip:         rgba(250, 245, 234, 0.75);
+    --t054-chip-border:  rgba(216, 196, 154, 0.70);
+    /** A failed reply. The one red in the design. */
+    --t054-error:        #A3564B;
+
+    /*
+     * The card frame: two hairlines with a gap between them. The rules
+     * themselves are the gradients below; these are the rest of the drawing.
+     */
+    --t054-frame-inner:  rgba(216, 196, 154, 0.45);
+    --t054-frame-inset:  5px;
+    --t054-frame-width:  1px;
+
+    /** Behind the cover film, for the moment before it paints. */
+    --t054-cover-ground:   #F1E7D4;
+
+    /*
+     * The gap under the hero's flourish, between the couple's names and their
+     * date. A percentage of the plaque's width, so it holds its proportion as
+     * the frame scales — which is also why it is worth moving per order: a
+     * client's own plaque has its own inner margins, and the design's 5.5%
+     * was measured against the design's oval.
+     */
+    --t054-ornament-gap:   5.5%;
+
+    /*
+     * The copy's insets inside the plaque: the space between the frame and the
+     * names, flourish and date it holds. Percentages of the plaque's own width,
+     * so they hold their proportion as the frame scales.
+     *
+     * Two sets, because the plaque is drawn two ways — see Hero. Under md the
+     * box is sized by the copy and the artwork is stretched behind it, so the
+     * bottom inset is carrying the frame's whole lower band and is much the
+     * largest number here. From md up the copy is absolutely positioned over
+     * artwork that sets its own height, and the insets are even.
+     *
+     * The breakpoint is the plaque's own md (768px), not the 640px the type
+     * scale splits at: what changes there is how the frame is drawn, which is
+     * what these numbers are measured against.
+     *
+     * Per order for the same reason the flourish gap is: every value was
+     * measured against the design's oval, and a client's own frame has its own
+     * inner margins.
+     */
+    --t054-plaque-pad-x:      0%;
+    --t054-plaque-pad-top:    13%;
+    --t054-plaque-pad-bottom: 24%;
+    --t054-plaque-pad-x-wide: 15%;
+    --t054-plaque-pad-y-wide: 8%;
+
+    /*
+     * The scroll chevron, where an order asks for one. It sits inside the
+     * plaque, over that artwork rather than over the page, so it is its own
+     * token: what it has to read against is a client's own frame. Defaults to
+     * the small-caps label colour, which is where it started.
+     */
+    --t054-cue:            var(--t054-label);
+    /*
+     * The design's own palette and type scale — and the whole of what an
+     * order may change. Both are declared here rather than written into the
+     * sections, so a client who wants their invitation darker or larger gets
+     * it from their order file (content.theme) as inline values on this
+     * element, and no other couple on this design is touched.
+     */
+    --t054-script: #A98A52;
+    --t054-body:   #8C7343;
+    --t054-label:  #7E6537;
+    /* The RSVP's floating field labels, a step lighter than the body. */
+    --t054-field:  #A2895A;
+    /*
+     * The reply's Send button, at rest and under the pointer.
+     *
+     * Indirections rather than the colours themselves, defaulting to what this
+     * button has always been: the design draws the page's one primary action
+     * in the script gold, deepening to the body gold, which is a shade darker
+     * than the gold of the map and theme pills. An order that wants the reply
+     * to match those pills instead sets surface.submit and these two point
+     * somewhere else; every order that does not is untouched, because the
+     * defaults resolve to exactly the values that were written here before.
+     *
+     * No backticks in this file: every rule here lives inside a template
+     * literal, and one would end it.
+     */
+    --t054-submit:       var(--t054-script);
+    --t054-submit-hover: var(--t054-body);
+    /*
+     * Multiplies every type size in the design. 1 is the design as drawn.
+     *
+     * Resolved here rather than set directly, so an order can ask for one
+     * scale on a phone and another on a laptop: it sets the two inputs as
+     * inline values on this element, and the media query below decides which
+     * is in force. An inline style cannot carry a media query itself, which is
+     * why the choice lives in the stylesheet and only the numbers come from
+     * the order.
+     */
+    /*
+     * What every type size multiplies by, chosen from the two numbers an
+     * order may set (see .t054-scope below, which resolves them the same way
+     * for a single section).
+     */
+    --t054-scale:  var(--t054-scale-narrow, 1);
+
+    /*
+     * Aged rules. The line swells and fades along its length instead of
+     * holding one flat value, so the frames read as worn letterpress rather
+     * than a drawn box. The soft variant runs the opposite diagonal so the
+     * inner hairline never thins in the same places as the outer one.
+     */
+    --t054-rule-grad: linear-gradient(
+        135deg,
+        rgba(169, 138, 82, 0.90) 0%,
+        rgba(216, 196, 154, 0.42) 15%,
+        rgba(169, 138, 82, 0.82) 32%,
+        rgba(216, 196, 154, 0.28) 50%,
+        rgba(169, 138, 82, 0.86) 68%,
+        rgba(216, 196, 154, 0.38) 85%,
+        rgba(169, 138, 82, 0.90) 100%
+    );
+    --t054-rule-grad-soft: linear-gradient(
+        315deg,
+        rgba(169, 138, 82, 0.55) 0%,
+        rgba(216, 196, 154, 0.18) 22%,
+        rgba(169, 138, 82, 0.48) 44%,
+        rgba(216, 196, 154, 0.14) 62%,
+        rgba(169, 138, 82, 0.52) 82%,
+        rgba(216, 196, 154, 0.22) 100%
+    );
+
+    background-color: var(--t054-page);
+    color: var(--t054-body);
+}
+.t054 *, .t054 *::before, .t054 *::after { box-sizing: border-box; }
+
+/*
+ * One section running larger or smaller than the rest of the invitation.
+ *
+ * It resolves the same pair of numbers as .t054 does, rather than multiplying
+ * the inherited page scale: the numbers arrive already multiplied, so nothing
+ * here depends on a second variable resolving correctly. A missing value falls
+ * back to the design's 1 instead of quietly invalidating the declaration.
+ */
+.t054-scope { --t054-scale: var(--t054-scale-narrow, 1); }
+
+/*
+ * One line running larger or smaller than the section around it.
+ *
+ * It resolves the same pair of numbers as .t054-scope does and then multiplies
+ * by the line's own factor, so a line stays relative to whatever the page and
+ * the section already decided rather than standing outside them. The factor is
+ * the only number the element carries inline; a line that names none resolves
+ * through the 1 below and is left exactly as the section set it.
+ */
+.t054-line { --t054-scale: calc(var(--t054-scale-narrow, 1) * var(--t054-line-scale, 1)); }
+
+/* From sm up — Tailwind's 640px, the width this design's side-by-side
+   layouts begin at. Falls back to the narrow scale, so an order that names
+   only one number gets it at every width. */
+@media (min-width: 640px) {
+    .t054,
+    .t054-scope { --t054-scale: var(--t054-scale-wide, var(--t054-scale-narrow, 1)); }
+    .t054-line {
+        --t054-scale: calc(
+            var(--t054-scale-wide, var(--t054-scale-narrow, 1)) * var(--t054-line-scale, 1)
+        );
+    }
+}
+
+/* ── Framed cream card ─────────────────────────────────────────────────── */
+/*
+ * Outer border plus an inset hairline, matching the double rule in the design.
+ * border-image forfeits border-radius, which is fine — these frames are square.
+ * The rounded RSVP rows keep their flat border for exactly that reason.
+ *
+ * Every part of it is a token (see theme.surface.frame). The solid border
+ * under each border-image is not a fallback nobody sees: an order that sets a
+ * gradient to "none" falls back to exactly that colour, which is how a flat
+ * frame is asked for without a second code path.
+ */
+.t054-card {
+    position: relative;
+    border: var(--t054-frame-width) solid var(--t054-rule);
+    border-image: var(--t054-rule-grad) 1;
+}
+.t054-card::after {
+    content: "";
+    position: absolute;
+    inset: var(--t054-frame-inset);
+    border: var(--t054-frame-width) solid var(--t054-frame-inner);
+    border-image: var(--t054-rule-grad-soft) 1;
+    pointer-events: none;
+}
+
+/* Opt-out modifier for a section that should carry no frame at all.
+   Equal specificity to .t054-card, so it has to stay below it to win. */
+.t054-card-borderless {
+    border: 0;
+    border-image: none;
+}
+.t054-card-borderless::after { content: none; }
+
+/* ── Divider ornament ──────────────────────────────────────────────────── */
+/* Vertical separator between celebration columns (desktop only). */
+.t054-vrule {
+    width: 1px;
+    align-self: stretch;
+    background: linear-gradient(to bottom, transparent, var(--t054-rule), transparent);
+    position: relative;
+}
+.t054-vrule::before {
+    content: "◆";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 6px;
+    color: var(--t054-rule);
+    background: var(--t054-card);
+    padding: 3px 0;
+}
+
+/* ── Plaque → page handoff ─────────────────────────────────────────────── */
+/*
+ * The plaque dissolving into the page over its own last band, so the frame
+ * does not cut a hard edge across the top of the invitation copy that follows
+ * it. Masked rather than faded with opacity: the page has to show through the
+ * fade, and opacity would take the whole frame down with it — including the
+ * part the couple's names sit inside.
+ *
+ * Only the artwork carries this. The copy is a sibling, so the names, the
+ * flourish and the date stay at full strength over the dissolving frame.
+ *
+ * The stop is a variable because where a frame should start letting go
+ * depends on the artwork: the design's own oval closes near its foot, and a
+ * client's plaque may run to the edge of the file. See hero.fadeIntoPage.
+ *
+ * It ends 5rem short of the artwork's own bottom, not at it. The plaque hangs
+ * that far below the hero (-bottom-20), and the section clips its overflow —
+ * so 5rem up is where the frame is actually cut off, and a fade that only
+ * finished at the foot of the file would still be half-opaque at the cut. The
+ * hard line this exists to remove would survive it. On lg the plaque hangs one
+ * rem less; ending at the larger of the two costs nothing, because what it
+ * clips there is already transparent.
+ */
+.t054-plaque-fade {
+    -webkit-mask-image: linear-gradient(to bottom, #000 var(--t054-plaque-fade, 58%), transparent calc(100% - 5rem));
+    mask-image: linear-gradient(to bottom, #000 var(--t054-plaque-fade, 58%), transparent calc(100% - 5rem));
+}
+
+/* ── Hero → page handoff ───────────────────────────────────────────────── */
+/*
+ * The footage has to arrive at exactly the page colour, at full opacity,
+ * before the section's bottom edge — otherwise the video is still showing
+ * when the section ends and you see a hard seam against the ground below.
+ * Both stops are driven by --t054-page-rgb so they can never drift from the
+ * page background.
+ */
+.t054-hero-wash {
+    background: linear-gradient(
+        to bottom,
+        rgb(var(--t054-page-rgb) / 0.10) 0%,
+        rgb(var(--t054-page-rgb) / 0) 28%,
+        rgb(var(--t054-page-rgb) / 0.30) 62%,
+        rgb(var(--t054-page-rgb) / 0.72) 84%,
+        rgb(var(--t054-page-rgb) / 0.95) 95%,
+        rgb(var(--t054-page-rgb) / 1) 100%
+    );
+}
+
+/*
+ * A progressive defocus over the same band. Masked so the blur itself fades
+ * in, which stops the frosted layer from announcing its own top edge.
+ */
+.t054-hero-blur {
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 55%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 55%, #000 100%);
+}
+
+/* ── Countdown laurel unit ─────────────────────────────────────────────── */
+.t054-laurel {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Paper grain over the whole page ───────────────────────────────────── */
+.t054-grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+}
+
+/* ── Cover tap hint ────────────────────────────────────────────────────── */
+@keyframes t054-breathe {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50%      { opacity: 1;    transform: scale(1.06); }
+}
+.t054-breathe { animation: t054-breathe 2.6s ease-in-out infinite; }
+
+/* ── RSVP ──────────────────────────────────────────────────────────────── */
+/*
+ * A modern form, kept in the page's palette: soft rounded fields, a
+ * segmented control for the reply, and a solid accent button.
+ */
+.t054-rsvp input[type="text"],
+.t054-rsvp input[type="number"] {
+    color: var(--t054-field-text);
+    border: 1px solid var(--t054-field-border);
+    border-radius: 12px;
+    background: transparent;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.t054-rsvp input:hover { border-color: var(--t054-field-border-hover); }
+.t054-rsvp input:focus {
+    background: var(--t054-field-focus);
+    border-color: var(--t054-script);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(169, 138, 82, 0.14);
+}
+
+/* Solid accent action, with a soft lift that grows on hover. */
+.t054-rsvp button[type="submit"] {
+    color: var(--t054-on-accent);
+    background: var(--t054-submit);
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(126, 101, 55, 0.20);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.t054-rsvp button[type="submit"]:hover {
+    background: var(--t054-submit-hover);
+    box-shadow: 0 8px 22px rgba(126, 101, 55, 0.28);
+    transform: translateY(-1px);
+}
+.t054-rsvp button[type="submit"]:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(126, 101, 55, 0.22);
+}
+.t054-rsvp button[type="submit"]:disabled {
+    opacity: 0.6;
+    transform: none;
+    box-shadow: 0 3px 10px rgba(126, 101, 55, 0.16);
+}
+
+/* The segmented reply control: two equal rows in a rounded track. */
+.t054-rsvp-track {
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    background: var(--t054-track);
+    border: 1px solid var(--t054-field-border);
+    border-radius: 14px;
+}
+.t054-radio-row {
+    position: relative;
+    /* Equal halves of the row at every width — flex-basis 0 so the longer
+       label ("Declines") cannot claim more space than the shorter one. */
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 10px;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.t054-radio-row::before {
+    font-size: 13px;
+    line-height: 1;
+    color: var(--t054-mark);
+    flex: none;
+    transition: color 0.25s ease;
+}
+.t054-radio-row[data-choice="yes"]::before { content: "\2713"; }
+.t054-radio-row[data-choice="no"]::before  { content: "\2715"; }
+
+.t054-radio-row input[type="radio"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.t054-radio-row:hover { background-color: var(--t054-row-hover); }
+/* The selected segment lifts out of the track as a solid accent pill. */
+.t054-radio-row:has(input:checked) {
+    background-color: var(--t054-script);
+    box-shadow: 0 2px 8px rgba(126, 101, 55, 0.22);
+}
+.t054-radio-row:has(input:checked)::before,
+.t054-radio-row:has(input:checked) label {
+    color: var(--t054-on-accent);
+}
+.t054-radio-row:has(input:focus-visible) {
+    outline: 2px solid var(--t054-script);
+    outline-offset: 2px;
+}
+.t054-radio-row label { cursor: pointer; pointer-events: none; }
+
+/* ── Shimmer sweep ─────────────────────────────────────────────────────── */
+/*
+ * A light sheen that crosses the button and then rests. The pause is most of
+ * the cycle on purpose — a constant sweep reads as a loading state, whereas
+ * an occasional pass reads as polish. Runs on its own rather than on hover,
+ * so it is visible on touch devices too.
+ */
+@keyframes t054-shimmer {
+    0%   { transform: translateX(-140%) skewX(-20deg); }
+    55%  { transform: translateX(320%) skewX(-20deg); }
+    100% { transform: translateX(320%) skewX(-20deg); }
+}
+.t054-shimmer {
+    position: relative;
+    overflow: hidden;
+}
+.t054-shimmer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 38%;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.42) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: translateX(-140%) skewX(-20deg);
+    animation: t054-shimmer 4s ease-in-out infinite;
+}
+.t054-shimmer:hover::after { animation-duration: 1.6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .t054-breathe { animation: none; opacity: 0.85; }
+  .t054-shimmer::after { animation: none; opacity: 0; }
+}

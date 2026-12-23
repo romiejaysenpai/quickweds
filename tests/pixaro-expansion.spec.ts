@@ -125,7 +125,7 @@ test('catalog separates invitations and both announcement formats', async ({ pag
   await expect(page.locator('article')).toHaveCount(CINEMATIC_INVITATIONS.length);
   const invitations = CINEMATIC_INVITATIONS.filter(design => !design.format || design.format === 'invitation');
   const announcements = CINEMATIC_INVITATIONS.filter(design => design.format === 'save-the-date' && design.renderer !== 'canva');
-  const stationery = CINEMATIC_INVITATIONS.filter(design => design.renderer === 'canva');
+  const stationery = CINEMATIC_INVITATIONS.filter(design => design.renderer === 'canva' && design.format === 'save-the-date');
   for(const [label,designs] of [['Wedding invitations',invitations],['Cinematic save the dates',announcements],['Stationery save the dates',stationery]] as const){
     await page.getByRole('button',{name:label,exact:true}).click();
     await expect(page.locator('article')).toHaveCount(designs.length);

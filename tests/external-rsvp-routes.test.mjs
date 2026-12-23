@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
 import ts from 'typescript';
 
-const require = createRequire(import.meta.url);
 // Never inherit production email credentials or load a live Supabase client.
 const testProcess = { env: { RSVP_ACCESS_SECRET: 'external-rsvp-synthetic-secret', NEXT_PUBLIC_APP_URL: 'https://example.test' } };
 function load(file, mocks) {
+    const require = createRequire(resolve(file));
     const source = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
         compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
     }).outputText;

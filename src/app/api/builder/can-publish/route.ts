@@ -1,4 +1,4 @@
-import { getMonetization, getWeddingPlanStatus } from '@/lib/monetization-server';
+import { getMonetization, getWeddingFeatureAccess } from '@/lib/monetization-server';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
                 return NextResponse.json({ allowed: true, requiresPro: false, reason: 'wedding_pro' });
             }
 
-            const status = await getWeddingPlanStatus(db, editId);
+            const status = await getWeddingFeatureAccess(db, editId, { feature: 'publish', style: templateStyle });
             if (status.hasPro) return NextResponse.json({ allowed: true, requiresPro: false, reason: 'owner_pro' });
             const legacy = status.legacyTemplate;
             if (legacy?.published && legacy.template === template && (legacy.template_style || 'default') === (templateStyle || 'default')) {

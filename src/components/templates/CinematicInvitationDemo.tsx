@@ -1,14 +1,42 @@
 'use client';
 
+import dynamic from 'next/dynamic';
+import { Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { hasSupplementalLayout, signatureLayout } from '@/lib/signature-layout';
 import PublicTemplatePreview from './PublicTemplatePreview';
 import WeddingFontProvider from '@/components/WeddingFontProvider';
 import { CINEMATIC_INVITATIONS } from '@/lib/cinematic-invitations';
+import { serializeDressCodeValue } from '@/lib/dress-code';
 import { makeTemplateReviewWedding } from '@/lib/template-review';
 import type { Wedding } from '@/types/wedding';
 import { renderWeddingTemplate } from './TemplateRenderer';
 
+const InvitationsStudio = dynamic(() => import('./InvitationsStudioTemplate'), { ssr: false });
 const portraits = ['/templates/cinematic/assets/f90fba07163e0ff8.jpg', '/templates/cinematic/assets/f702e35787cb30f5.jpg', '/templates/cinematic/assets/428a47815ea493be.jpg'];
 const emeraldPhotos = ['/templates/cinematic/assets/97a23e33d3e033ee.jpg', '/templates/cinematic/assets/7d863d2902445627.jpg', '/templates/cinematic/assets/2fa877d8cae6d65d.jpg'];
+
+// Match the original sample palettes in the shared QuickWeds attire cards.
+// These examples are only used on catalog routes, never for saved weddings.
+const signatureAttire: Record<string, [string, string, ...string[]]> = {
+  'istudio-lustre': ['Black tie optional', '#BDBFC6', '#E4C7CF', '#C3CFE0', '#E4E3E5', '#D8C9C4'],
+  'istudio-verona': ['Elegant attire', '#E8D6BE', '#D3B896', '#A6ADA1', '#5E6A5C'],
+  'istudio-cygne': ['Evening attire', '#F4F1EA', '#C6D8EA', '#9FB8D0', '#B9C2C9', '#3A5878'],
+  'istudio-lago': ['Formal attire', '#D9C3A5', '#C09A5E', '#7E93A8', '#D6D6D2'],
+  'istudio-sienna': ['Soft neutrals', '#EBE6DD', '#F7EAEB', '#E6CECE', '#A4B1B8', '#CDD5D5'],
+  'istudio-peony': ['Black and beige', '#E6DAC8', '#191817'],
+  'istudio-rideau-save-the-date': ['Black tie', '#321423', '#771E29', '#C9A263', '#FFF1D1'],
+  'istudio-dentelle-save-the-date': ['Formal attire', '#D3AEB0', '#BDC4CC', '#ECD8D7', '#AAB6A0'],
+};
+
+function signatureDemoDressCode(slug: string) {
+  if (!signatureAttire[slug]) return '';
+  const [attire, ...colors] = signatureAttire[slug];
+  return serializeDressCodeValue({
+    sponsors: { attire: 'Formal wear', color: colors[0], colors: [colors[0]] },
+    guests: { attire, color: colors[1], colors: colors.slice(1) },
+  });
+}
 
 export function cinematicDemoWedding(slug: string): Wedding {
   const design = CINEMATIC_INVITATIONS.find(item => item.slug === slug)!;
@@ -26,7 +54,8 @@ export function cinematicDemoWedding(slug: string): Wedding {
     reception_maps_link: 'https://www.google.com/maps/search/?api=1&query=Bellagio+Italy',
     story: 'A summer evening by the sea became a conversation neither of us wanted to end.\nThrough shared adventures and ordinary afternoons, we found a home in each other.\nNow we look forward to celebrating our next chapter with the people we love.',
     quote: 'Together is our favourite place to be.',
-    dress_code: JSON.stringify({ v: 3, sponsors: attire, guests: attire, bridesmaids: { ...attire, attire: 'Long or midi dress' }, groomsmen: { ...attire, attire: 'Suit, tie optional' } }),
+    dress_code: design.renderer === 'istudio' ? signatureDemoDressCode(slug)
+      : JSON.stringify({ v: 3, sponsors: attire, guests: attire, bridesmaids: { ...attire, attire: 'Long or midi dress' }, groomsmen: { ...attire, attire: 'Suit, tie optional' } }),
     program_timeline: '4:00 PM - Guests arrive | Welcome drinks in the garden\n5:00 PM - Ceremony | Together with our families\n6:30 PM - Aperitivo | Drinks and conversation\n8:00 PM - Dinner | An evening around the table\n10:30 PM - Dancing | Our first dance and yours',
     gift_bank: 'Sample bank', gift_account_name: `${data.bride_name} & ${data.groom_name}`, gift_account_number: 'DEMO · NOT A REAL ACCOUNT',
     contact_person: 'Sophie · Sample wedding coordinator', rsvp_search_guest_list: false,
@@ -49,10 +78,29 @@ export function cinematicDemoWedding(slug: string): Wedding {
 }
 
 export default function CinematicInvitationDemo({ slug }: { slug: string }) {
+  if (hasSupplementalLayout('cinematic-' + slug)) return <Suspense><SupplementalDemo slug={slug} /></Suspense>;
+  return <InvitationDemo slug={slug} />;
+}
+
+function SupplementalDemo({ slug }: { slug: string }) {
+  const params = useSearchParams();
+  return <InvitationDemo slug={slug} supplemental={params?.get('layout') === 'full'} />;
+}
+
+function InvitationDemo({ slug, supplemental = false }: { slug: string; supplemental?: boolean }) {
   const wedding = cinematicDemoWedding(slug);
   const design = CINEMATIC_INVITATIONS.find(item => item.slug === slug);
   if (!design) return null;
-  return <PublicTemplatePreview templateId={design.templateId} style={design.id} name={design.name}>
-    <WeddingFontProvider fontStyle={wedding.font_style}><div className="wedding-page">{renderWeddingTemplate({ wedding, gallery: wedding.gallery_images as string[], isExpired: false })}</div></WeddingFontProvider>
+  const layout = design.renderer === 'istudio' ? signatureLayout(design) : undefined;
+  const switchLayout = layout?.short && (layout.compact && !supplemental
+    ? { href: layout.sample, label: 'Full invitation →' }
+    : { href: '/preview/cinematic/' + layout.short.slug, label: 'Save the date →' });
+  return <PublicTemplatePreview templateId={design.templateId} style={design.id} name={supplemental ? design.name.replace(/ Save the Date$/, '') : design.name}
+    fullBleed={design.renderer === 'istudio'} switchLayout={switchLayout} supplemental={supplemental}>
+    <WeddingFontProvider fontStyle={wedding.font_style}><div className="wedding-page">
+      {design.renderer === 'istudio'
+        ? <InvitationsStudio key={slug + supplemental} wedding={wedding} gallery={[]} isExpired={false} sample fullSample={supplemental} />
+        : renderWeddingTemplate({ wedding, gallery: wedding.gallery_images as string[], isExpired: false })}
+    </div></WeddingFontProvider>
   </PublicTemplatePreview>;
 }

@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
 
     try {
         const db = getSupabaseAdminClient() as any;
-        const weddingSelect = 'external_website_url, id, user_id, public_slug, bride_name, groom_name, wedding_date, wedding_time, venue_name, venue_address, maps_link, couple_email, contact_person, custom_domain, notify_on_rsvp, rsvp_deadline, rsvp_events, rsvp_allow_plus_ones, rsvp_allow_children, hero_image, couple_photo, gallery_images, invitation_image, reception_venue_photos';
+        const weddingSelect = 'external_website_url, id, user_id, public_slug, bride_name, groom_name, wedding_date, wedding_time, venue_name, venue_address, maps_link, couple_email, contact_person, custom_domain, notify_on_rsvp, seat_finder_enabled, rsvp_deadline, rsvp_events, rsvp_allow_plus_ones, rsvp_allow_children, hero_image, couple_photo, gallery_images, invitation_image, reception_venue_photos';
         const { wedding, error: weddingError } = await resolveRsvpWeddingById(db, weddingId, weddingSelect);
 
         if (weddingError) throw weddingError;
@@ -223,8 +223,8 @@ export async function POST(req: NextRequest) {
             songRequest: typeof insertData.song_request === 'string' ? insertData.song_request : '',
             plusOneNames: isDeclined ? '' : plusOneNames,
             childrenCount: resolvedChildrenCount,
-            guestCode: typeof insertData.guest_code === 'string' ? insertData.guest_code : '',
-            seatLookupToken: typeof insertData.seat_lookup_token === 'string' ? insertData.seat_lookup_token : '',
+            guestCode: typeof activePayload.guest_code === 'string' ? activePayload.guest_code : '',
+            seatLookupToken: typeof activePayload.seat_lookup_token === 'string' ? activePayload.seat_lookup_token : '',
         });
 
         const guestNotificationResult = Array.isArray((notifications as any)?.results)

@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { Wedding, WeddingPartyMember } from '@/types/wedding';
 import { getInvitationContentContract, invitationNotes, isInvitationContentNote } from '@/lib/invitation-content';
-import { getWeddingVenues } from '@/lib/wedding-venues';
+import { getWeddingVenues, venueNoteRaw } from '@/lib/wedding-venues';
 import { toSafeHttpUrl } from '@/lib/url-safety';
 import { getSectionTitleStyle } from '@/lib/theme-engine';
 import { parseDressCodeValue } from '@/lib/dress-code';
@@ -15,18 +15,23 @@ import PostWeddingMemories from '@/components/wedding/PostWeddingMemories';
 import GuestBook from '@/components/wedding/GuestBook';
 import './InvitationContentSections.css';
 
-type Props = { wedding: Wedding; gallery: string[]; designId: string; native?: boolean };
+type Props = { wedding: Wedding; gallery: string[]; designId: string; native?: boolean; separateGiftAndGuestBook?: boolean; compactMode?: boolean; completeAttire?: boolean; completeGiftNote?: boolean;
+  presented?: { fields: ReadonlySet<string>; photos: ReadonlySet<string> };
+  fullInvitation?: boolean;
+  attireGuidancePresented?: boolean;
+};
 const lines = (value = '') => value.split('\n').map(line => line.trim()).filter(Boolean);
 function list(value: unknown): unknown[] {
   try { const parsed: unknown = typeof value === 'string' ? JSON.parse(value) : value; return Array.isArray(parsed) ? parsed : []; } catch { return []; }
 }
 
 /** Configured public content that has no complete slot in a source presentation. No reference facts or planner data. */
-export default function InvitationContentSections({ wedding, gallery, designId, native = false }: Props) {
+export default function InvitationContentSections({ wedding, gallery, designId, native = false, separateGiftAndGuestBook = false, compactMode = false, completeAttire = false, completeGiftNote = false, presented, fullInvitation, attireGuidancePresented = false }: Props) {
   const contract = getInvitationContentContract(designId);
-  const compact = contract?.format === 'save-the-date';
+  const compact = compactMode || (contract?.format === 'save-the-date' && !(fullInvitation && contract.renderer === 'istudio' && !wedding.is_save_the_date));
   const world = contract?.renderer === 'world';
   const bindings = new Set(native ? [] : contract?.bindings || []);
+  presented?.fields.forEach(field => bindings.add(field));
   const sections = new Set(native ? [] : contract?.sections || []);
   const notes = invitationNotes(wedding);
   const covered = (binding: string) => bindings.has(binding) && (contract?.bindingScopes?.[binding] || [[]]).some(scope => scope.every(section => {
@@ -68,11 +73,11 @@ export default function InvitationContentSections({ wedding, gallery, designId, 
       // These notes can coexist with an event invitation and must not mask one another.
       prose('recovery day', 'The day after', notes['recovery day'] || notes['day-after event']);
       if (notes.traditions && (!sections.has('traditions') || lines(notes.traditions).length > 4)) rows('traditions', 'Our traditions', notes.traditions);
-      prose('attire guidance', 'Attire guidance', notes['attire guidance']);
-      if (wedding.dress_code && !native && !(world && sections.has('attire'))) {
+      prose('attire guidance', 'Attire guidance', notes['attire guidance'], attireGuidancePresented);
+      if (wedding.dress_code && !native && !completeAttire && !(world && sections.has('attire'))) {
         const attire = parseDressCodeValue(wedding.dress_code, wedding.motif_color);
         const portraits = bindings.has('slot.attire-portrait') || designId === 'cinematic-emerald-lace';
-        const hasNativeAttire = sections.has('attire');
+        const hasNativeAttire = sections.has('attire') || presented?.fields.has('attire');
         const groups = (['sponsors', 'guests', 'bridesmaids', 'groomsmen'] as const).filter(key => {
           if (!attire[key]) return false;
           if (!hasNativeAttire) return true;
@@ -85,8 +90,8 @@ export default function InvitationContentSections({ wedding, gallery, designId, 
           return <article key={key} data-invitation-attire={key}><h3>{{ sponsors: 'Principal sponsors', guests: 'Guests', bridesmaids: 'Bridesmaids', groomsmen: 'Groomsmen' }[key]}</h3>{(key === 'sponsors' || key === 'guests' && portraits || (key === 'bridesmaids' || key === 'groomsmen') && !portraits) && <AttireIllustration variant={key} color={group.dressColor || group.color} suitColor={group.suitColor} artwork={group.artwork} />}<p>{group.attire}</p>{group.notes && <p>{group.notes}</p>}</article>;
         })}</div>);
       }
-      prose('gift note', 'Gifts', notes['gift note'], bindings.has('giftNote') && Boolean(wedding.gift_account_number));
-      prose('gift_bank', 'Bank', wedding.gift_bank, native || world || bindings.has('bank') || bindings.has('bankLabel'));
+      prose('gift note', 'Gifts', notes['gift note'], completeGiftNote || bindings.has('giftNote') && Boolean(wedding.gift_account_number));
+      prose('gift_bank', 'Bank', wedding.gift_bank, native || separateGiftAndGuestBook || world || bindings.has('bank') || bindings.has('bankLabel'));
       prose('bank code', 'Bank BIC / SWIFT', notes['bank code'], bindings.has('bankCode') && Boolean(wedding.gift_account_number));
       if (!native && wedding.include_entourage_section !== false) {
         const members = list(wedding.wedding_party).flatMap(item => {
@@ -101,16 +106,20 @@ export default function InvitationContentSections({ wedding, gallery, designId, 
         return [{ question: item.question, answer: item.answer }];
       });
       if (!native && contract?.renderer !== 'original' && !sections.has('faq') && publicFaqs.length) chapter('faq_items', 'Good to know', <div className="qw-content-faq">{publicFaqs.map((item, i) => <details key={i}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>);
-      if (!native && !sections.has('wishes')) chapters.push(<GuestBook key="guestbook" weddingId={wedding.id} wedding={{ ...wedding, template: 'classic', background_style: 'paper' }} />);
+      if (!native && !separateGiftAndGuestBook && !sections.has('wishes')) chapters.push(<GuestBook key="guestbook" weddingId={wedding.id} wedding={{ ...wedding, template: 'classic', background_style: 'paper' }} />);
       prose('contact_person', 'Contact', wedding.contact_person, bindings.has('contact') || native);
       prose('public phone', 'Contact telephone', notes['public phone']);
       if (notes['guest group']) { const groupUrl = toSafeHttpUrl(notes['guest group']); chapter('guest group', 'Stay in touch', groupUrl ? <a href={groupUrl} target="_blank" rel="noopener noreferrer">Join our guest group</a> : <p>{notes['guest group']}</p>); }
-      prose('hashtag', 'Share the celebration', wedding.hashtag, native || world && covered('hashtag'));
+      prose('hashtag', 'Share the celebration', wedding.hashtag, native || (world || contract?.renderer === 'source') && covered('hashtag'));
       if (!native && toSafeHttpUrl(wedding.spotify_playlist_url)) chapter('spotify_playlist_url', 'Our playlist', <a href={toSafeHttpUrl(wedding.spotify_playlist_url)!} target="_blank" rel="noopener noreferrer">Listen to our wedding playlist</a>);
     }
-    const primaryPhotos = [...new Set([wedding.hero_image, wedding.couple_photo].filter((url): url is string => Boolean(url) && !gallery.includes(url!)))];
-    const photos = [...primaryPhotos, ...gallery];
-    const captions = lines(notes['photo captions']);
+    const primaryPhotos = [...new Set([wedding.hero_image, wedding.couple_photo].filter((url): url is string => Boolean(url) && !gallery.includes(url!)))]
+      .filter(url => contract?.renderer !== 'istudio' || !presented?.photos.has(toSafeHttpUrl(url) || url));
+    // A blank line leaves that upload uncaptioned, including the first one.
+    const captions = contract?.renderer === 'istudio' && notes['photo captions']
+      ? venueNoteRaw(wedding.faq_items, 'Photo captions').split(/\r?\n/).map(line => line.trim())
+      : lines(notes['photo captions']);
+    const photos = [...primaryPhotos, ...gallery].filter(url => captions.length || !presented?.photos.has(toSafeHttpUrl(url) || url));
     const galleryCovered = !compact && sections.has('gallery') && !captions.length && photos.length <= Math.max(contract?.photoSlots || 0, 6);
     if ((!native || compact || captions.length) && photos.length && !galleryCovered && !(world && sections.has('gallery'))) chapter('gallery_images', compact ? 'A moment together' : 'Our memories', <div className="qw-content-photos" data-gallery-layout={wedding.gallery_layout}>{photos.map((src, i) => { const caption = i >= primaryPhotos.length ? captions[i - primaryPhotos.length] || '' : ''; return <figure key={`${src}-${i}`}><SafeWeddingImage src={src} alt={caption || `Our memory ${i + 1}`} loading="lazy" />{caption && <figcaption>{caption}</figcaption>}</figure>; })}</div>);
     if (!native && wedding.teaser_video) chapters.push(<VideoSection key="video" wedding={wedding} id="invitation-video" video={wedding.teaser_video} poster={wedding.hero_image} />);

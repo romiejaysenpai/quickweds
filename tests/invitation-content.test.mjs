@@ -9,12 +9,12 @@ vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/invitation-conten
 const content = mod.exports;
 const walk = (n, visit) => { if (!n || typeof n !== 'object') return; visit(n); n.children?.forEach(child => walk(child, visit)); };
 
-test('all 129 styles have a unique typed content contract and declared presentation format', () => {
-  assert.equal(content.INVITATION_CONTENT_CONTRACTS.length,129);
+test('all 151 styles have a unique typed content contract and declared presentation format', () => {
+  assert.equal(content.INVITATION_CONTENT_CONTRACTS.length,151);
   assert.equal(content.getInvitationContentContract('cinematic-bordeaux-jewel','classic'),undefined);
   assert.equal(content.getInvitationContentContract('cinematic-emerald-lace').format,'invitation');
-  assert.equal(contracts.length, 129); assert.equal(new Set(contracts.map(row => row.id)).size, 129);
-  assert.equal(contracts.filter(row => row.format === 'save-the-date').length, 30);
+  assert.equal(contracts.length, 151); assert.equal(new Set(contracts.map(row => row.id)).size, 151);
+  assert.equal(contracts.filter(row => row.format === 'save-the-date').length, 37);
   for (const row of contracts) { assert.ok(['invitation','save-the-date'].includes(row.format)); assert.ok(row.bindings.every(value => typeof value === 'string')); }
 });
 test('content notes handle serialized and array records without leaking internal notes into FAQs', () => {

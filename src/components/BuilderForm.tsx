@@ -19,6 +19,8 @@ import UpgradeModal from './UpgradeModal';
 import BrandingControl from '@/components/BrandingControl';
 import { usePlanConfig, usePlanStatus } from '@/hooks/usePlanConfig';
 import LivePreview from './LivePreview';
+import SignatureLayoutControls, { type SignaturePreviewAction } from './SignatureLayoutControls';
+import { consumeSignatureSelection, setSignatureLayout, signatureLayout } from '@/lib/signature-layout';
 import { REFERENCE_INVITATIONS } from '@/lib/reference-invitations';
 import { CANVA_WEDDING_DESIGNS, getCanvaWeddingDesign } from '@/lib/canva-wedding-designs';
 import { CINEMATIC_INVITATIONS, getCinematicInvitation } from '@/lib/cinematic-invitations';
@@ -408,6 +410,7 @@ const INITIAL_FORM_DATA = {
     backgroundStyle: 'gradient',
     template: 'classic',
     templateStyle: DEFAULT_TEMPLATE_STYLE,
+    signatureFullChoice: '',
     galleryLayout: 'auto',
     dressCode: '',
     dressCodeColor: '#000000',
@@ -579,6 +582,7 @@ export default function BuilderForm() {
     const userId = user?.id || null;
     const [currentStep, setCurrentStep] = useState(0);
     const [loadedEditId, setLoadedEditId] = useState<string | null>(null);
+    const [legacyAnnouncement, setLegacyAnnouncement] = useState<{ id: string; key: string } | null>(null);
     const [editLoadError, setEditLoadError] = useState<string | null>(null);
     const [editLoadAttempt, setEditLoadAttempt] = useState(0);
     const appliedTemplateRef = useRef<string | null>(null);
@@ -650,11 +654,50 @@ export default function BuilderForm() {
         clear: initializeFormData,
     } = useLocalUndoRedo(INITIAL_FORM_DATA, 50);
 
+    const [signatureAction, setSignatureAction] = useState<SignaturePreviewAction | null>(null);
+    const signatureDesign = getCinematicInvitation({ template: formData.template, template_style: formData.templateStyle });
+    // Only an explicit choice made after loading this exact edit can lift an
+    // existing announcement-only restriction. Draft restores cannot opt in.
+    const legacy = editId && legacyAnnouncement?.id === editId ? legacyAnnouncement : null;
+    const convertLegacy = Boolean(legacy?.key && signatureDesign?.renderer === 'istudio' && !formData.isThankYouMode &&
+        formData.signatureFullChoice === legacy.key + ':' + signatureDesign.id &&
+        !signatureLayout(signatureDesign, formData.faqItems).compact);
+    // Revoke the one-time confirmation as soon as any selection path leaves
+    // this exact style. Re-selecting it, including via undo, cannot revive it.
+    if (legacy?.key && !convertLegacy) setLegacyAnnouncement({ id: legacy.id, key: '' });
+    const announcementOnly = Boolean(legacy && !convertLegacy);
+    const signatureName = signatureDesign?.renderer === 'istudio' && !announcementOnly && !signatureLayout(signatureDesign, formData.faqItems).compact
+        ? signatureDesign.name.replace(/ Save the Date$/, '') : undefined;
+    const signatureControls = (toolbar: boolean) => {
+        if (signatureDesign?.renderer !== 'istudio' || formData.isThankYouMode) return null;
+        const preview = (action: SignaturePreviewAction) => {
+            setSignatureAction(action);
+            if (!isDesktopPreview) setIsPreviewModalOpen(true);
+        };
+        return <SignatureLayoutControls design={signatureDesign} notes={formData.faqItems} toolbar={toolbar} legacy={!!legacy} announcementOnly={announcementOnly} onPreview={preview} onLayout={full => {
+            const options = signatureLayout(signatureDesign, formData.faqItems);
+            const target = full ? options.full : options.short || (legacy && signatureDesign);
+            if (!target) return;
+            if ((options.compact || announcementOnly) === full) {
+                const key = full && legacy ? uuidv4() : '';
+                if (legacy) setLegacyAnnouncement({ id: legacy.id, key });
+                setFormData((previous: typeof formData) => {
+                    const selection = selectBuilderReference(previous, target);
+                    return { ...selection, faqItems: setSignatureLayout(previous.faqItems, target.id, full),
+                        signatureFullChoice: key ? key + ':' + target.id : '' };
+                });
+            }
+            preview({ type: full ? 'SHOW_SIGNATURE_SECTIONS' : 'REPLAY_ENTRANCE', styleId: target.id, compact: !full });
+        }} />;
+    };
+    const previewControls = signatureControls(true);
+
     useEffect(() => {
         if (editId || !requestedTemplate || !TEMPLATES.some((template) => template.id === requestedTemplate)) return;
         const selectionKey = `${requestedTemplate}:${requestedStyle || ''}`;
         if (appliedTemplateRef.current === selectionKey) return;
         appliedTemplateRef.current = selectionKey;
+        const showFull = isTemplateUseSelection && consumeSignatureSelection(requestedStyle);
 
         setFormData((previous: any) => {
             const nextStyle = requestedStyle && isTemplateStyleAvailable(requestedTemplate, requestedStyle)
@@ -669,10 +712,11 @@ export default function BuilderForm() {
                 ...previous,
                 template: requestedTemplate,
                 templateStyle: nextStyle,
+                ...(showFull ? { faqItems: setSignatureLayout(previous.faqItems, nextStyle, true) } : {}),
                 ...(styleVariant?.accent ? { motifColor: styleVariant.accent } : {}),
             };
         });
-    }, [editId, requestedTemplate, requestedStyle, setFormData]);
+    }, [editId, requestedTemplate, requestedStyle, isTemplateUseSelection, setFormData]);
 
     // Keyboard shortcuts for undo/redo
     useEffect(() => {
@@ -773,7 +817,7 @@ export default function BuilderForm() {
     const draftFingerprint = JSON.stringify({ formData, previews, files: Object.entries(mediaFiles).sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => [key, (Array.isArray(value) ? value : value ? [value] : []).map(file => [file.name, file.size, file.lastModified])]) });
     const restoreDraft = useCallback((draft: BuilderDraftSnapshot) => {
         importedLegacyRef.current = Boolean(draft.legacyImport);
-        initializeFormData({ ...INITIAL_FORM_DATA, ...draft.formData, designCustomization: readBuilderDesignCustomization(draft.formData.designCustomization) });
+        initializeFormData({ ...INITIAL_FORM_DATA, ...draft.formData, signatureFullChoice: '', designCustomization: readBuilderDesignCustomization(draft.formData.designCustomization) });
         setCurrentStep(draft.currentStep);
         setMediaFiles(previous => ({ ...previous, ...draft.mediaFiles } as typeof mediaFiles));
         const restored = { ...draft.previews };
@@ -1039,10 +1083,12 @@ export default function BuilderForm() {
                         setWeddingIsPro(true);
                     }
                     setWeddingOwnerId(data.user_id || userId);
+                    setLegacyAnnouncement(data.is_save_the_date === true ? { id: editId, key: '' } : null);
                     setExistingPublicSlug(typeof data.public_slug === 'string' ? data.public_slug : '');
                     const dressCodeSettings = parseDressCodeValue(data.dress_code, data.motif_color);
 
                     initializeFormData({
+                        signatureFullChoice: '',
                         designCustomization: { ...PRESERVED_DESIGN },
                         brideName: data.bride_name || '',
                         groomName: data.groom_name || '',
@@ -1752,6 +1798,7 @@ export default function BuilderForm() {
                 background_style: formData.backgroundStyle,
                 template: formData.template,
                 template_style: formData.templateStyle || DEFAULT_TEMPLATE_STYLE,
+                ...(convertLegacy && legacy?.id === weddingId ? { is_save_the_date: false } : {}),
                 gallery_layout: formData.galleryLayout || 'auto',
                 dress_code: serializeDressCodeValue({
                     sponsors: {
@@ -1959,6 +2006,9 @@ export default function BuilderForm() {
             }
 
             if (submitError) throw submitError;
+            if (submitPayload.is_save_the_date === false && legacy) {
+                setLegacyAnnouncement(current => current?.id === legacy.id && current.key === legacy.key ? null : current);
+            }
             if (submitPayload.public_slug) setExistingPublicSlug(submitPayload.public_slug);
 
             try {
@@ -2332,6 +2382,7 @@ export default function BuilderForm() {
                             <select id="cinematic-invitation" value={selectedCinematicDesign?.id || ''} onChange={event => {
                                 const design = CINEMATIC_INVITATIONS.find(item => item.id === event.target.value);
                                 if (!design) return;
+                                setSignatureAction(null);
                                 setFormData((previous: typeof formData) => selectBuilderReference(previous, design));
                             }} className="mt-3 min-h-12 w-full rounded-xl border border-border bg-neutral px-3 text-sm">
                                 <option value="">Browse cinematic invitations</option>
@@ -2341,12 +2392,13 @@ export default function BuilderForm() {
                                     { label: 'Cinematic save the dates', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer !== 'world' && design.renderer !== 'canva' && design.format === 'save-the-date') },
                                     { label: 'Stationery save the dates', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'canva') },
                                     { label: 'Illustrated & seasonal invitations', designs: CINEMATIC_INVITATIONS.filter(design => design.renderer === 'world') },
-                                ].map(group => <optgroup key={group.label} label={group.label}>{group.designs.map(design => { const locked = !(accountIsPro || weddingIsPro || isAdmin) && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} >{design.name}{locked ? ' · Premium' : ''}</option>; })}</optgroup>)}
+                                ].map(group => <optgroup key={group.label} label={group.label}>{group.designs.map(design => { const locked = !(accountIsPro || weddingIsPro || isAdmin) && !FREE_TEMPLATE_IDS.includes(design.templateId as typeof FREE_TEMPLATE_IDS[number]); return <option key={design.id} value={design.id} >{signatureName && design.id === signatureDesign?.id ? signatureName : design.name}{locked ? ' · Premium' : ''}</option>; })}</optgroup>)}
                             </select>
+                            {signatureControls(false)}
                             <a href="/templates/cinematic" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Browse sample cinematic invitations</a>
                             <button type="button" onClick={() => setIsPreviewModalOpen(true)} className="mt-2 min-h-11 rounded-xl border border-primary/25 px-4 text-sm font-bold text-primary lg:hidden">Preview selected design with my details</button>
                             <p className="hidden text-xs leading-5 text-text-secondary lg:block">Select a design to see your names, photos and wedding details in the live preview.</p>
-                            {(selectedCinematicDesign || selectedCanvaDesign) && <CinematicInvitationFields slug={selectedCinematicDesign?.slug || selectedCanvaDesign!.id} notes={formData.faqItems || []} onChange={(question, answer) => setFormData((previous: typeof formData) => {
+                            {(selectedCinematicDesign || selectedCanvaDesign) && <CinematicInvitationFields announcementOnly={announcementOnly} slug={selectedCinematicDesign?.slug || selectedCanvaDesign!.id} notes={formData.faqItems || []} onChange={(question, answer) => setFormData((previous: typeof formData) => {
                                 const found = previous.faqItems.some((item: { question: string }) => item.question.trim().toLowerCase() === question.toLowerCase());
                                 return { ...previous, faqItems: found ? previous.faqItems.map((item: { question: string; answer: string }) => item.question.trim().toLowerCase() === question.toLowerCase() ? { ...item, answer } : item) : [...previous.faqItems, { question, answer }] };
                             })} />}
@@ -4372,7 +4424,7 @@ return (
         </AnimatePresence>
 
         <div className="qw-builder-layout w-full max-w-7xl mx-auto grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start">
-            <div className="qw-builder min-w-0 w-full bg-white/80 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-8 soft-shadow border border-primary/10">
+            <div className="qw-builder min-w-0 w-full lg:mt-16 bg-white/80 backdrop-blur-md rounded-2xl sm:rounded-3xl p-4 sm:p-8 soft-shadow border border-primary/10">
                 <nav aria-label="Builder steps" className="qw-builder-steps mb-4 lg:mb-6">
                     <div className="lg:mb-3 flex items-baseline justify-between gap-2">
                         <h2 className="sr-only lg:not-sr-only lg:text-xl lg:font-serif lg:font-bold lg:text-foreground">{STEPS[currentStep].title}</h2>
@@ -4456,7 +4508,7 @@ return (
 
                 {templateUseIntent && (
                     <p className="mb-3 rounded-xl border border-primary/20 bg-primary/5 p-3 text-sm text-foreground">
-                        Starting a new wedding with <strong>{templateUseIntent.name}</strong>. Your other websites and drafts are kept separately.
+                        Starting a new wedding with <strong>{signatureName && signatureDesign?.id === templateUseIntent.style ? signatureName : templateUseIntent.name}</strong>. Your other websites and drafts are kept separately.
                     </p>
                 )}
                 <p role="status" className="mb-3 text-xs text-text-secondary">{draftStatus}</p>
@@ -4586,8 +4638,8 @@ return (
 
             {/* Desktop Preview */}
             {isDesktopPreview && (
-                <div className="hidden lg:block min-w-0 w-full sticky top-8">
-                    <LivePreview formData={formData} previews={previews} hasMonogramPro={hasMonogramPro} />
+                <div className="hidden lg:block min-w-0 w-full sticky top-3 h-[calc(100dvh-1.5rem)] max-h-[58rem]">
+                    <LivePreview formData={formData} previews={previews} hasMonogramPro={hasMonogramPro} signatureControls={previewControls} signatureAction={signatureAction} signatureName={signatureName} announcementOnly={announcementOnly} />
                 </div>
             )}
 
@@ -4626,7 +4678,7 @@ return (
                                 </button>
                             </div>
                             <div className="flex-1 min-h-0 w-full overflow-hidden bg-white">
-                                <LivePreview formData={formData} previews={previews} isMobileView hasMonogramPro={hasMonogramPro} />
+                                <LivePreview formData={formData} previews={previews} isMobileView hasMonogramPro={hasMonogramPro} signatureControls={previewControls} signatureAction={signatureAction} announcementOnly={announcementOnly} />
                             </div>
                         </motion.div>
                     )}

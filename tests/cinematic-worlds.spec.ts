@@ -1,13 +1,14 @@
 import { test, expect } from '@playwright/test';
 import designs from '../src/lib/cinematic-world-designs.json';
 import { getCinematicWorld } from '../src/lib/cinematic-worlds';
+import { CINEMATIC_INVITATIONS } from '../src/lib/cinematic-invitations';
 import { weddingForTemplate } from './fixtures/wedding-preview';
 
 test.use({ serviceWorkers: 'block' });
 test('the catalog exposes all twelve designs with working preview images', async ({ page }) => {
   await page.goto('/templates/cinematic');
   const catalog = page.locator('section[aria-labelledby="cinematic-catalog-title"]');
-  await expect(catalog.locator('article')).toHaveCount(60);
+  await expect(catalog.locator('article')).toHaveCount(CINEMATIC_INVITATIONS.length);
   await expect(catalog.locator('article').first().getByRole('heading')).toHaveText('Wisteria');
   const names = await catalog.locator('article h3').allTextContents();
   expect(names.slice(-designs.length)).toEqual(designs.map(design => design.name));

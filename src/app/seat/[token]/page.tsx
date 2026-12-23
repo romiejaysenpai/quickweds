@@ -3,38 +3,44 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
+import { QRCodeSVG } from 'qrcode.react';
 import { CheckCircle2, Loader2, MapPin, Search, Users } from 'lucide-react';
 
 type SeatResponse = {
     wedding: { name: string; weddingDate?: string | null };
-    guest: { name: string; partySize: number; guestCode: string; checkedInAt?: string | null };
+    guest: { name: string; partySize: number; guestCode?: string | null; checkedInAt?: string | null };
     seat: { assigned: boolean; tableName?: string | null; seatLabel?: string | null };
 };
 
 export default function GuestSeatPage() {
     const params = useParams<{ token: string }>();
     const token = params?.token;
+    return token ? <GuestSeatPass key={token} token={token} /> : null;
+}
+
+function GuestSeatPass({ token }: { token: string }) {
     const [data, setData] = useState<SeatResponse | null>(null);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        if (!token) return;
+        const controller = new AbortController();
         const loadSeat = async () => {
             setLoading(true);
             setError('');
             try {
-                const response = await fetch(`/api/seating/guest-seat?token=${encodeURIComponent(token)}`, { cache: 'no-store' });
+                const response = await fetch(`/api/seating/guest-seat?token=${encodeURIComponent(token)}`, { cache: 'no-store', signal: controller.signal });
                 const result = await response.json().catch(() => ({}));
-                if (!response.ok) throw new Error(result.error || 'Unable to load your seat.');
-                setData(result);
+                if (!response.ok || !result.guest || !result.wedding || !result.seat) throw new Error(result.error || 'Unable to load your seat.');
+                if (!controller.signal.aborted) setData(result);
             } catch (err) {
-                setError(err instanceof Error ? err.message : 'Unable to load your seat.');
+                if (!controller.signal.aborted) setError(err instanceof Error ? err.message : 'Unable to load your seat.');
             } finally {
-                setLoading(false);
+                if (!controller.signal.aborted) setLoading(false);
             }
         };
         void loadSeat();
+        return () => controller.abort();
     }, [token]);
 
     return (
@@ -75,6 +81,15 @@ export default function GuestSeatPage() {
                             )}
                         </div>
 
+                        {data.guest.guestCode?.trim() && (
+                            <div className="mt-6 text-center">
+                                <p className="text-sm font-bold">Show this QR code at check-in</p>
+                                <QRCodeSVG value={data.guest.guestCode.trim()} size={216} level="M" marginSize={4}
+                                    bgColor="#ffffff" fgColor="#000000" className="mx-auto h-auto max-w-full"
+                                    role="img" aria-label="Guest check-in QR code" />
+                            </div>
+                        )}
+
                         <div className="mt-6 grid gap-3 sm:grid-cols-2">
                             <div className="rounded-2xl border border-border bg-neutral/40 p-4">
                                 <Users className="h-5 w-5 text-primary" />
@@ -84,7 +99,7 @@ export default function GuestSeatPage() {
                             <div className="rounded-2xl border border-border bg-neutral/40 p-4">
                                 <CheckCircle2 className="h-5 w-5 text-primary" />
                                 <p className="mt-2 text-xs font-bold text-text-secondary">Guest Code</p>
-                                <p className="font-serif text-2xl font-bold">{data.guest.guestCode}</p>
+                                <p className="break-words font-serif text-2xl font-bold">{data.guest.guestCode || 'Unavailable'}</p>
                             </div>
                         </div>
 

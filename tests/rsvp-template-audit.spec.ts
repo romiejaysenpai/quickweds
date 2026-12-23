@@ -26,7 +26,7 @@ const designs = [
     id: t.id,
     templateId: t.templateId,
     style: t.id,
-    cinematic: t.renderer !== "canva",
+    cinematic: t.renderer !== "canva" && t.slug !== "istudio-amara",
     canva: t.renderer === "canva",
     compact: t.format === "save-the-date",
   })),
@@ -121,7 +121,7 @@ for (const width of [390, 1440])
         .fill("Synthetic Household");
       await form.locator("select").selectOption("Other (see message)");
       await form
-        .getByPlaceholder("Please describe your dietary requirements")
+        .getByPlaceholder(/food allergies or dietary notes/i)
         .fill("Synthetic nut allergy");
       await form
         .getByPlaceholder("e.g. 'Dancing Queen' by ABBA")

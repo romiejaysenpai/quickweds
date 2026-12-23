@@ -43,6 +43,26 @@ async function fixture() {
  await db.exec(`INSERT INTO user_app_profiles(user_id)VALUES('${newcomer}');INSERT INTO weddings(id,user_id)VALUES('new','${newcomer}');GRANT ALL ON weddings,rsvps,seating_tables,wedding_day_settings TO authenticated;SET ROLE service_role;`);
  return db;
 }
+test('iStudio migration is repeatable and protects every premium style without blocking draft edits', async () => {
+ const db = await fixture();
+ try {
+  const sql = fs.readFileSync('supabase/migrations/20261222201528_istudio_invitation_styles.sql', 'utf8');
+  const designs = JSON.parse(fs.readFileSync('src/lib/istudio-designs.json', 'utf8'));
+  await db.exec('RESET ROLE');
+  await db.exec(sql);
+  await db.exec(sql);
+  const rows = await db.query("SELECT style FROM quickweds_private.premium_template_styles WHERE style LIKE 'cinematic-istudio-%'");
+  assert.deepEqual(rows.rows.map(row => row.style).sort(), designs.map(item => item.id).sort());
+  await db.exec(`SELECT set_config('test.uid','${newcomer}',false); SET ROLE authenticated`);
+  await assert.rejects(db.query('SELECT * FROM quickweds_private.premium_template_styles'), /permission denied/);
+  for (const { id } of designs) {
+   await db.query("UPDATE weddings SET is_published=false,template='classic',template_style=$1 WHERE id='new'", [id]);
+   await assert.rejects(db.exec("UPDATE weddings SET is_published=true WHERE id='new'"), /premium_template_required/);
+  }
+  await db.exec(`SET ROLE service_role; UPDATE user_app_profiles SET is_pro=true WHERE user_id='${newcomer}'; SET ROLE authenticated`);
+  await db.exec("UPDATE weddings SET is_published=true WHERE id='new'");
+ } finally { await db.close(); }
+});
 test('Free guest quota counts households; existing RSVP updates and public submissions remain safe',async()=>{
  const db=await fixture();try {
  await db.exec("INSERT INTO rsvps(wedding_id,invited_guest_count,manual_entry)VALUES('new',49,true);");

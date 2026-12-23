@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 import { createRequire } from 'node:module';
-const require = createRequire(import.meta.url);
+import { resolve } from 'node:path';
 function load(file, mocks = {}) {
- const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+ const require = createRequire(resolve(file));
+ const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText;
  const m = { exports: {} };
  vm.runInNewContext(code, { exports: m.exports, module: m, URL, Response, console, process, require: name => name in mocks ? mocks[name] : name === 'server-only' ? {} : name.startsWith('@/') ? load(`src/${name.slice(2)}.ts`, mocks) : require(name) });
  return m.exports;

@@ -32,6 +32,7 @@ async function buildSeatResponse(db: any, guest: any, source: 'personal_qr' | 'p
             .from('seating_tables')
             .select('table_name')
             .eq('id', assignment.table_id)
+            .eq('wedding_id', guest.wedding_id)
             .maybeSingle();
         if (tableError) throw tableError;
         tableName = table?.table_name || tableName;
@@ -81,7 +82,7 @@ export async function GET(req: NextRequest) {
         const db = getSupabaseAdminClient() as any;
         const { data: guest, error } = await db
             .from('rsvps')
-            .select('id, wedding_id, guest_name, guest_email, attendance, rsvp_status, num_guests, table_assignment, plus_one_allowed, plus_one_name, plus_one_rsvp_status, guest_code, checked_in_at')
+            .select('id, wedding_id, guest_name, attendance, rsvp_status, num_guests, table_assignment, plus_one_allowed, plus_one_name, plus_one_rsvp_status, guest_code, checked_in_at')
             .eq('seat_lookup_token', token)
             .maybeSingle();
 

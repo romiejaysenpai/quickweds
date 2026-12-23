@@ -1,0 +1,131 @@
+@font-face { font-family: "Luxurious Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/e3b06e0e5437d6d6a6077641.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Luxurious Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/e01d351d0e20f61106f92330.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Luxurious Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/e937d166f1158da31a3e9004.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Luxurious Script Fallback"; src: local("Arial"); ascent-override: 149.19%; descent-override: 61.43%; line-gap-override: 0%; size-adjust: 56.98%; }
+.luxurious_script_3ba8a308-module__sZeT1q__className { font-family: "Luxurious Script", "Luxurious Script Fallback"; font-style: normal; font-weight: 400; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/d04439363ec805132dc6c6e6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/d81372bae1f872f1418c0b7e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/826f73ca737feec0eb100480.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/9dc38267bdee93a653200ef3.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/5d618c462b7a5b74f442e154.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/d04439363ec805132dc6c6e6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/d81372bae1f872f1418c0b7e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/826f73ca737feec0eb100480.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/9dc38267bdee93a653200ef3.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/5d618c462b7a5b74f442e154.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/d04439363ec805132dc6c6e6.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/d81372bae1f872f1418c0b7e.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/826f73ca737feec0eb100480.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/9dc38267bdee93a653200ef3.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/templates/cinematic/istudio/assets/5d618c462b7a5b74f442e154.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond Fallback"; src: local("Times New Roman"); ascent-override: 95.27%; descent-override: 29.59%; line-gap-override: 0%; size-adjust: 96.98%; }
+.cormorant_garamond_47291a5a-module__xRZgIG__className { font-family: "Cormorant Garamond", "Cormorant Garamond Fallback"; font-style: normal; }
+
+.t063 {
+    background-color: #2A060B;
+    color: #4A0E16;
+}
+.t063-script { font-family: 'Luxurious Script', 'Luxurious Script Fallback'; font-weight: 400; }
+.t063-serif  { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback'; font-weight: 500; }
+.t063-caps   { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback'; font-weight: 600; font-variant-numeric: lining-nums; }
+
+/* Lighter lettering for the calendar button. */
+.t063-soft { font-weight: 500; }
+/* The date: Cormorant Garamond Regular, with its own old-style numerals. */
+.t063-regular { font-weight: 400; font-variant-numeric: normal; }
+
+/* ── The column ───────────────────────────────────────────────────────
+   Phones: full width. From tablet width up, exactly as wide as a 9:16
+   picture at full height. */
+.t063-column {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (min-width: 640px) {
+    .t063-column { max-width: max(360px, calc(100vh * 9 / 16)); }
+    @supports (height: 100svh) {
+        .t063-column { max-width: max(360px, calc(100svh * 9 / 16)); }
+    }
+}
+
+/* The scene, blurred and dimmed, around the column — wide screens only. */
+.t063-backdrop { display: none; }
+@media (min-width: 640px) {
+    .t063-backdrop {
+        display: block;
+        filter: blur(22px) brightness(0.55);
+        transform: scale(1.08);
+    }
+}
+
+.t063-page { background: #2A060B; }
+@media (min-width: 640px) {
+    .t063-page { box-shadow: 0 0 80px rgba(12, 1, 3, 0.6); }
+}
+
+.t063-hero {
+    height: 100vh;
+    height: 100svh;
+}
+
+/* Until the card is up the page is one screen tall and clipped, so there is
+   nothing below it to scroll to. */
+.t063-closed {
+    min-height: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow-y: clip;
+}
+
+.t063-shade {
+    background: radial-gradient(75% 24% at 50% 45%, rgba(24, 3, 6, 0.62), rgba(24, 3, 6, 0) 100%);
+}
+
+.t063-glow {
+    background: radial-gradient(50% 50% at 50% 50%, rgba(251, 233, 207, 0.72) 0%, rgba(251, 233, 207, 0.42) 50%, rgba(251, 233, 207, 0) 100%);
+}
+
+.t063-floor {
+    background: radial-gradient(60% 55% at 50% 58%, rgba(24, 3, 6, 0.68), rgba(24, 3, 6, 0) 100%);
+}
+
+/* The calendar chooser: the lower middle of the closed curtain, its gold hem
+   along the foot (the sheet's bottom padding keeps the words above it), dimmed
+   a little under them. --t063-curtain is set by Template063 from the art. */
+.t063-velvet {
+    background:
+        linear-gradient(180deg, rgba(24, 3, 6, 0.3) 0%, rgba(24, 3, 6, 0.3) 72%, rgba(24, 3, 6, 0) 86%),
+        var(--t063-curtain) 50% 83% / 152% auto no-repeat,
+        #5A0F19;
+}
+
+/* "Tap to open": a slow glow in and out. */
+@keyframes t063-breathe {
+    0%, 100% { opacity: 0.75; }
+    50%      { opacity: 1; }
+}
+.t063-breathe { animation: t063-breathe 3.6s ease-in-out infinite; font-weight: 500; }
+
+/* And a band of gold light crossing it, then a rest before the next. */
+@keyframes t063-shimmer {
+    0%        { transform: translateX(-100%) skewX(-18deg); }
+    45%, 100% { transform: translateX(260%) skewX(-18deg); }
+}
+.t063-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 45%;
+    background: linear-gradient(90deg, rgba(255, 240, 205, 0), rgba(255, 240, 205, 0.55), rgba(255, 240, 205, 0));
+    transform: translateX(-100%) skewX(-18deg);
+    animation: t063-shimmer 3.4s ease-in-out 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .t063-breathe { animation: none; }
+    .t063-shimmer::after { display: none; }
+}
+
+:root { --t063-curtain: url("/templates/cinematic/istudio/assets/f01db3317d1826495c1d98d3.webp"); }
+[data-qw-fx="theatre"]>*{will-change:opacity,transform}

@@ -1,0 +1,329 @@
+@font-face { font-family: "Pinyon Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/4f985a9fcea66c140f4766cb.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Pinyon Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/193f7fbbc9a177570cbbba70.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Pinyon Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/4bf65668f8b1772d7cecbef8.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Pinyon Script Fallback"; src: local("Arial"); ascent-override: 107.82%; descent-override: 48%; line-gap-override: 0%; size-adjust: 80.07%; }
+.pinyon_script_9275b1f6-module__k00S9W__className { font-family: "Pinyon Script", "Pinyon Script Fallback"; font-style: normal; font-weight: 400; }
+@font-face { font-family: "Alex Brush"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/5add4c58def73433659951d3.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Alex Brush"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/8248988df5482b7102efe232.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Alex Brush"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/1f2590dfb10170089bf7c3b0.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Alex Brush Fallback"; src: local("Arial"); ascent-override: 107.86%; descent-override: 55.56%; line-gap-override: 0%; size-adjust: 76.49%; }
+.alex_brush_69a7c3c9-module__U7IMwa__className { font-family: "Alex Brush", "Alex Brush Fallback"; font-style: normal; font-weight: 400; }
+@font-face { font-family: "Imperial Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/d58d2ca78f7fff8c6545b964.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Imperial Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/45d34161d8bc26b43b83a1a7.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Imperial Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/64f30bd0d9f24fb1a80f511c.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Imperial Script Fallback"; src: local("Arial"); ascent-override: 132.54%; descent-override: 49.7%; line-gap-override: 0%; size-adjust: 66.4%; }
+.imperial_script_d654cfce-module__LY41aG__className { font-family: "Imperial Script", "Imperial Script Fallback"; font-style: normal; font-weight: 400; }
+@font-face { font-family: Cinzel; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/bd11c74f54739723a68677a0.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Cinzel; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/ef95296c778719c3d658a828.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Cinzel; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/bd11c74f54739723a68677a0.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Cinzel; font-style: normal; font-weight: 500; font-display: swap; src: url("/templates/cinematic/istudio/assets/ef95296c778719c3d658a828.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cinzel Fallback"; src: local("Times New Roman"); ascent-override: 71.31%; descent-override: 27.18%; line-gap-override: 0%; size-adjust: 136.86%; }
+.cinzel_613ffb03-module__1GmBaa__className { font-family: Cinzel, "Cinzel Fallback"; font-style: normal; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/2f40f754cf7dd1a58efae62c.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/146e434a788515292ebaaa51.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/c2cb6a2a94fe18decdeb8201.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/550e19a8a021b89c7c279d1b.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/c80b489f34b4bb27a716682b.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/fbc0241ad194260b8903c339.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/c78038b0250df27142b96909.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/56fb7f131c519aebd2a171e6.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/d665c6081f3cded5179106c8.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("/templates/cinematic/istudio/assets/982538ce965491bddd0cd96f.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond Fallback"; src: local("Times New Roman"); ascent-override: 95.27%; descent-override: 29.59%; line-gap-override: 0%; size-adjust: 96.98%; }
+.cormorant_garamond_84b41e77-module__EHmFCW__className { font-family: "Cormorant Garamond", "Cormorant Garamond Fallback"; font-weight: 400; }
+@font-face { font-family: "Bodoni Moda"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("/templates/cinematic/istudio/assets/c1e90fb6a22d5c34252c045a.woff2") format("woff2"); unicode-range: U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C, U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9, U+3B1-3C9, U+3D1, U+3D5-3D6, U+3F0-3F1, U+3F4-3F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF; }
+@font-face { font-family: "Bodoni Moda"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("/templates/cinematic/istudio/assets/2d89db9ce24a5d5481e3dda1.woff2") format("woff2"); unicode-range: U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF; }
+@font-face { font-family: "Bodoni Moda"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("/templates/cinematic/istudio/assets/41d1b533b696aad7e4f6ac45.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Bodoni Moda"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("/templates/cinematic/istudio/assets/c1de3473cec36815a9cfb203.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Bodoni Moda Fallback"; src: local("Times New Roman"); ascent-override: 98.5%; descent-override: 35.02%; line-gap-override: 0%; size-adjust: 114.22%; }
+.bodoni_moda_9ab3bcee-module__M-g1Hq__className { font-family: "Bodoni Moda", "Bodoni Moda Fallback"; font-style: normal; }
+@font-face { font-family: cinzel; src: url("/templates/cinematic/istudio/assets/f0a80008112e36673e9be295.woff2") format("woff2"); font-display: swap; font-weight: 400 500; }
+@font-face { font-family: "cinzel Fallback"; src: local("Arial"); ascent-override: 77.71%; descent-override: 29.62%; line-gap-override: 0%; size-adjust: 125.6%; }
+.cinzel_25a02a7d-module__OAzzWG__className { font-family: cinzel, "cinzel Fallback"; }
+@font-face { font-family: newIconScript; src: url("/templates/cinematic/istudio/assets/340f7abd062c95988fb9d309.otf") format("opentype"); font-display: swap; font-weight: 400; }
+.newiconscript_e4e8ecd7-module__5Djs5a__className { font-family: newIconScript; font-weight: 400; }
+
+.t061 {
+    background-color: #EEE4E3;
+    color: #6B5551;
+}
+.t061-script { font-family: 'Pinyon Script', 'Pinyon Script Fallback'; font-weight: 400; }
+.t061-serif  { font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback'; font-weight: 400; }
+.t061-caps   { font-family: 'Bodoni Moda', 'Bodoni Moda Fallback'; font-weight: 400; }
+.t061-num    { font-family: 'cinzel', 'cinzel Fallback'; font-weight: 400; }
+.t061-amp    { font-family: 'newIconScript'; font-weight: 400; }
+
+/* ── The column and the frame ─────────────────────────────────────────
+   Phones: both full width. From tablet width up, both are exactly as wide
+   as a 9:16 picture at full height. */
+.t061-column,
+.t061-frame {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (min-width: 640px) {
+    .t061-column, .t061-frame { max-width: max(360px, calc(100vh * 9 / 16)); }
+    @supports (height: 100svh) {
+        .t061-column, .t061-frame { max-width: max(360px, calc(100svh * 9 / 16)); }
+    }
+}
+
+/* The lace, blurred and paled, around the column — wide screens only. */
+.t061-backdrop { display: none; }
+@media (min-width: 640px) {
+    .t061-backdrop {
+        display: block;
+        filter: blur(18px) saturate(0.9);
+        transform: scale(1.08);
+        opacity: 0.75;
+    }
+}
+
+.t061-page { background: #EEE4E3; }
+@media (min-width: 640px) {
+    .t061-page { box-shadow: 0 0 70px rgba(90, 69, 66, 0.18); }
+}
+
+.t061-hero {
+    height: 100vh;
+    height: 100svh;
+}
+
+/* The page, before the envelope is tapped: still mounted (so the lace is
+   decoded in time), but nothing of it can be seen, and it is one screen
+   tall and clipped, so there is nothing below the cover to scroll to. */
+.t061-sealed {
+    opacity: 0;
+    visibility: hidden;
+}
+.t061-sealed-page {
+    min-height: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow-y: clip;
+}
+
+/* ── Hero → paper merge ───────────────────────────────────────────────
+   Colours sampled from the paintings' edges:
+     hero last row   #E8DEDD (centre; #E5DAD8 at the sides)
+     paper first row #F2E7E6 (last row #F1E5E4)
+   The hero fades into its own last colour; the paper below starts on that
+   colour (its first layer) and eases into the paper. No edge anywhere
+   meets a different colour. */
+.t061-hero-base { background-color: #E8DEDD; }
+
+/* ── The paper ────────────────────────────────────────────────────────
+   One sheet behind every section after the hero, at full width, repeated
+   down the page (each repeat is 1705/922 of the width tall). Over it, top
+   to bottom of the stack:
+     1. the hero merge — the hero's last colour, easing into the paper's
+        over the first fifth of the first repeat;
+     2. at the top of every repeat, a short fade from the paper's colour,
+        so the sprigs touching its top corners rise out of the paper
+        instead of being cut off by the joint. */
+.t061-paper {
+    --t061-tile: calc(100cqw * 1705 / 922);
+    background-color: #F2E7E6;
+    background-image:
+        linear-gradient(to bottom, #E8DEDD 0%, rgba(235, 226, 225, 0.75) 6%, rgba(239, 229, 228, 0.35) 13%, rgba(242, 231, 230, 0) 21%),
+        linear-gradient(to bottom, #F2E7E6 0%, rgba(242, 231, 230, 0.6) 1.6%, rgba(242, 231, 230, 0) 4%),
+        url("/templates/cinematic/istudio/assets/ad40f607a59a7a2d1a0d53da.webp");
+    background-size: 100% var(--t061-tile), 100% var(--t061-tile), 100% var(--t061-tile);
+    background-repeat: no-repeat, repeat-y, repeat-y;
+    background-position: 0 0, 0 0, 0 0;
+}
+
+/* ── RSVP form ────────────────────────────────────────────────────────
+   Fields: no box, just a fine rose line beneath, the words centred on it. */
+.t061-rsvp input[type="text"] {
+    color: #5A4542;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(180, 154, 148, 0.4);
+    border-radius: 0;
+    box-shadow: none;
+    transition: border-color 0.4s ease;
+}
+.t061-rsvp input[type="text"]:hover { border-bottom-color: rgba(180, 154, 148, 0.65); }
+.t061-rsvp input[type="text"]:focus { border-bottom-color: #A2857F; }
+
+/* Send: the map's cartouche, only dimmed while sending. */
+.t061-rsvp button[type="submit"]:disabled { opacity: 0.6; }
+
+/* The buttons: the pearl cartouche, filling the button's box (which keeps
+   its proportions), with a soft white glow over its plain middle, behind
+   the words. */
+.t061-btn-frame {
+    background:
+        radial-gradient(ellipse 36% 24% at 50% 54%, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(255, 255, 255, 0) 100%),
+        url("/templates/cinematic/istudio/assets/4f62039e86d794569c857ccd.webp") center / 100% 100% no-repeat;
+    border: 0;
+    box-shadow: none;
+}
+
+/* The reply: two slim pills, one under the other, each with a fine circle;
+   the chosen one takes a soft blush wash and a dot in its circle. */
+.t061-radio-row { position: relative; display: flex; }
+.t061-radio-row input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+.t061-radio-row label {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 9px 16px;
+    cursor: pointer;
+    color: #6B5551;
+    border: 1px solid rgba(162, 133, 127, 0.35);
+    border-radius: 9999px;
+    background: rgba(251, 246, 245, 0.35);
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+.t061-radio-row label:hover { border-color: rgba(162, 133, 127, 0.7); }
+.t061-radio-row input:checked + label {
+    color: #5A4542;
+    border-color: #A2857F;
+    background: rgba(162, 133, 127, 0.13);
+}
+.t061-radio-row label::before {
+    content: "";
+    flex: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 9999px;
+    border: 1px solid #A2857F;
+    background: transparent;
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.t061-radio-row input:checked + label::before {
+    background: #A2857F;
+    box-shadow: inset 0 0 0 2.5px #F6EEED;
+}
+.t061-radio-row input:focus-visible + label {
+    outline: 1px solid #A2857F;
+    outline-offset: 4px;
+}
+
+/* The chandelier under the hero: its top eases in from nothing, so it
+   seems to hang from above rather than start at a line. */
+.t061-fade-top {
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 6%, rgba(0, 0, 0, 0.8) 13%, #000 20%, #000 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 6%, rgba(0, 0, 0, 0.8) 13%, #000 20%, #000 100%);
+}
+
+/* The ceremony scene: a light fade at the top, and a long, eased fade over
+   its lowest third, so the cut-off figures dissolve into the paper. */
+.t061-fade-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.8) 4%, #000 9%, #000 64%, rgba(0, 0, 0, 0.82) 74%, rgba(0, 0, 0, 0.5) 84%, rgba(0, 0, 0, 0.18) 93%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.8) 4%, #000 9%, #000 64%, rgba(0, 0, 0, 0.82) 74%, rgba(0, 0, 0, 0.5) 84%, rgba(0, 0, 0, 0.18) 93%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* The hero's foot melts into its own last colour: only the last few
+   percent, below the crest's lowest crystals (~97%), on an eased curve. */
+.t061-merge-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 95.5%, rgba(0, 0, 0, 0.7) 97.5%, rgba(0, 0, 0, 0.25) 99%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 95.5%, rgba(0, 0, 0, 0.7) 97.5%, rgba(0, 0, 0, 0.25) 99%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Chandeliers and pendants sway from their tops, a degree each way. */
+@keyframes t061-sway {
+    0%, 100% { transform: rotate(-1.1deg); }
+    50%      { transform: rotate(1.1deg); }
+}
+.t061-sway {
+    transform-origin: 50% 0;
+    animation: t061-sway 7s ease-in-out infinite;
+    will-change: transform;
+}
+
+/* The names: a soft band of light passes over them now and then. A copy
+   of the name (data-text) lies on top, filled only by the moving band, so
+   the name itself keeps its ink and halo. Padded for the script's swashes. */
+.t061-shimmer {
+    position: relative;
+    padding-inline: 0.2em;
+}
+.t061-shimmer::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    padding-inline: 0.2em;
+    pointer-events: none;
+    color: transparent;
+    text-shadow: none;
+    background-image: linear-gradient(105deg, transparent 38%, rgba(255, 253, 252, 0.95) 50%, transparent 62%);
+    background-size: 260% 100%;
+    background-repeat: no-repeat;
+    background-position: 130% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: t061-shimmer 6.5s ease-in-out infinite;
+    animation-delay: var(--t061-shimmer-delay, 0s);
+}
+@keyframes t061-shimmer {
+    0% { background-position: 130% 0; }
+    32%, 100% { background-position: -30% 0; }
+}
+
+/* The timeline's pictures (coupes, place setting): a slow, tiny float. */
+@keyframes t061-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+.t061-float { animation: t061-float 6.4s ease-in-out infinite; }
+
+/* The scroll arrow: a slow nudge downward, then rest. */
+@keyframes t061-nudge {
+    0%, 55%, 100% { transform: translateY(0); opacity: 0.75; }
+    25% { transform: translateY(6px); opacity: 1; }
+}
+.t061-nudge { animation: t061-nudge 2.6s ease-in-out infinite; }
+
+/* "Tap to open": a slow, soft glow in and out — no movement. */
+@keyframes t061-breathe {
+    0%, 100% { opacity: 0.72; }
+    50%      { opacity: 1; }
+}
+.t061-breathe { animation: t061-breathe 4.2s ease-in-out infinite; }
+
+/* Crystal glints: each rests unseen for most of its cycle, then softly
+   swells, turns a little and fades. Delays and cycle lengths are set per
+   crystal, so only one or two shine at a time. */
+.t061-sparkles { container-type: size; }
+.t061-sparkle {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 1.5px rgba(162, 133, 127, 0.45));
+    animation-name: t061-sparkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    will-change: transform, opacity;
+}
+.t061-sparkle::before {
+    content: "";
+    position: absolute;
+    inset: -60%;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 60%);
+}
+@keyframes t061-sparkle {
+    0%, 38%   { opacity: 0;    transform: translate(-50%, -50%) scale(0.3) rotate(0deg); }
+    50%       { opacity: 0.95; transform: translate(-50%, -50%) scale(1)   rotate(22deg); }
+    62%, 100% { opacity: 0;    transform: translate(-50%, -50%) scale(0.3) rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .t061-breathe,
+    .t061-sway,
+    .t061-nudge,
+    .t061-float { animation: none; }
+    .t061-sparkle { animation: none; opacity: 0; }
+    .t061-shimmer::after { animation: none; display: none; }
+}
