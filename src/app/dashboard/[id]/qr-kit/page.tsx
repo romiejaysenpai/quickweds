@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, Loader2, Printer, QrCode, RefreshCw } from 'lucide-react';
@@ -9,6 +9,7 @@ import { getCachedSession } from '@/lib/session-cache';
 import { getWeddingPublicUrl } from '@/lib/wedding-slugs';
 import { normalizeExternalWebsiteUrl } from '@/lib/url-safety';
 import { getWeddingGuestUrl } from '@/lib/guest-links';
+import { screenPath } from '@/lib/reception-screen';
 import QrCodeActions from '@/components/dashboard/QrCodeActions';
 
 type QrType = {
@@ -29,6 +30,7 @@ type WeddingSummary = {
     public_seat_finder_token?: string | null;
     seat_finder_enabled?: boolean | null;
     photo_upload_enabled?: boolean | null;
+    wallUploadCode?: string | null;
 };
 
 const QR_TYPES: QrType[] = [
@@ -57,6 +59,7 @@ export default function QrKitPage() {
     const [refreshing, setRefreshing] = useState(false);
     const [error, setError] = useState('');
     const [qrStatus, setQrStatus] = useState('');
+    const request = useRef<AbortController | null>(null);
     const openedFrom = searchParams?.get('from');
     const backHref = openedFrom === 'planner'
         ? `/dashboard/${weddingId}/planner`
@@ -70,9 +73,9 @@ export default function QrKitPage() {
             : 'Wedding Day';
 
     const loadWedding = useCallback(async (showSpinner = true) => {
-        const token = await getToken();
-        if (!token) return router.push('/login');
-
+        request.current?.abort();
+        const controller = new AbortController();
+        request.current = controller;
         if (showSpinner) {
             setLoading(true);
         } else {
@@ -80,19 +83,28 @@ export default function QrKitPage() {
         }
         setError('');
         try {
+            const token = await getToken();
+            if (controller.signal.aborted) return;
+            if (!token) {
+                setWedding(null);
+                return router.push('/login');
+            }
             const response = await fetch(`/api/wedding-day/settings?weddingId=${encodeURIComponent(weddingId)}&summaryOnly=1`, {
                 headers: { Authorization: `Bearer ${token}` },
                 cache: 'no-store',
+                signal: controller.signal,
             });
             const data = await response.json().catch(() => ({}));
+            if (controller.signal.aborted) return;
             if (!response.ok) throw new Error(data.error || 'Unable to load wedding.');
             setWedding(data.wedding || null);
         } catch (err) {
+            if (controller.signal.aborted) return;
+            setWedding(null);
             setError(err instanceof Error ? err.message : 'Unable to load QR kit.');
         } finally {
-            if (showSpinner) {
+            if (!controller.signal.aborted) {
                 setLoading(false);
-            } else {
                 setRefreshing(false);
             }
         }
@@ -103,7 +115,14 @@ export default function QrKitPage() {
             router.push('/login');
             return;
         }
-        if (user && weddingId) void loadWedding(true);
+        if (!user || !weddingId) return;
+        void loadWedding(true);
+        const onVisible = () => { if (!document.hidden) void loadWedding(false); };
+        document.addEventListener('visibilitychange', onVisible);
+        return () => {
+            document.removeEventListener('visibilitychange', onVisible);
+            request.current?.abort();
+        };
     }, [authLoading, user, weddingId, router, loadWedding]);
 
     const qrCards = useMemo(() => {
@@ -130,8 +149,20 @@ export default function QrKitPage() {
         }
         const publicUrl = getWeddingPublicUrl(window.location.origin, wedding).replace(/\/+$/, '');
         const staffCheckInUrl = `${window.location.origin}/dashboard/${weddingId}/check-in`;
-        return QR_TYPES.map((type) => {
+        const enabled = QR_TYPES.filter(type => {
+            if (type.id === 'photo_upload') return wedding.photo_upload_enabled !== false;
+            if (type.id === 'seat_finder') return wedding.seat_finder_enabled !== false && !!wedding.public_seat_finder_token;
+            return true;
+        });
+        return enabled.map((type) => {
             let fullPath = type.path;
+            if (type.id === 'photo_upload' && wedding.wallUploadCode) {
+                return {
+                    ...type,
+                    description: 'Live wall guest upload. This QR includes the sharing code.',
+                    url: window.location.origin + screenPath('photos', weddingId, wedding.wallUploadCode),
+                };
+            }
             if (type.id === 'seat_finder' && wedding.public_seat_finder_token) {
                 fullPath = `${type.path}?token=${encodeURIComponent(wedding.public_seat_finder_token)}`;
             }
@@ -168,7 +199,7 @@ export default function QrKitPage() {
                         <button type="button" onClick={() => void loadWedding(false)} disabled={refreshing} className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-border bg-white px-4 text-sm font-bold text-text-secondary disabled:opacity-60">
                             <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} /> Refresh
                         </button>
-                        <button type="button" onClick={printPage} className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-white">
+                        <button type="button" onClick={printPage} disabled={refreshing || !wedding} className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-white disabled:opacity-60">
                             <Printer className="h-4 w-4" /> Print
                         </button>
                     </div>
@@ -179,6 +210,13 @@ export default function QrKitPage() {
                     <h1 className="mt-2 font-serif text-3xl font-bold sm:text-4xl">Event QR Codes</h1>
                     <p className="mt-2 max-w-2xl text-sm leading-6 text-text-secondary">Download individual PNGs or print this page for signage. Staff check-in stays behind login.</p>
                     {error && <div className="mt-5 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-semibold text-rose-700">{error}</div>}
+                    {wedding && !wedding.planner_only && (
+                        <p className="mt-3 text-sm text-text-secondary print:hidden">
+                            {wedding.photo_upload_enabled === false
+                                ? <>Photo uploads are off. <Link className="font-bold underline" href={`/dashboard/${weddingId}/wedding-day`}>Open Wedding Day settings</Link></>
+                                : <Link className="font-bold underline" href={`/dashboard/${weddingId}/live-photo-wall`}>Open Live Photo Wall</Link>}
+                        </p>
+                    )}
                     {wedding?.planner_only && <p className="mt-4 text-sm leading-6 text-text-secondary">Only enabled guest links are shown. <Link href={`/dashboard/${weddingId}/connection`} className="font-bold text-primary underline">Manage your Canva website and RSVP connection</Link>.</p>}
                     {qrStatus && <div className="mt-5 rounded-2xl border border-primary/15 bg-primary/5 p-4 text-sm font-semibold text-primary print:hidden">{qrStatus}</div>}
                 </section>

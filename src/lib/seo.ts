@@ -33,6 +33,11 @@ export const HOME_FAQS = [
       'Yes. Free workspaces include 1 partner collaborator. Planner Pro unlocks coordinators and more helpers for managing budgets, vendors, tasks, seating, reminders, guest photos, and post-wedding details.',
   },
   {
+    question: 'How do we show guest photos on a projector at our reception?',
+    answer:
+      'Try the free Live Photo Wall rehearsal with sample photos. With Planner Pro, start the wall in Wedding Day Mode and pair a laptop connected to your projector or TV. Guests scan your upload QR and opt in per photo. You choose which photos appear, and the venue laptop needs no QuickWeds login.',
+  },
+  {
     question: 'Do I need technical skills to launch my site?',
     answer:
       'No. Choose a design, add your details and photos, then share your wedding link. QuickWeds handles the polished layout and mobile experience for you.',
@@ -48,6 +53,14 @@ export const HOME_FAQS = [
       'Yes. Wedding businesses can create a supplier profile, submit it for review, and appear in the public supplier directory once approved. Couples can browse suppliers and save directory listings into their planner.',
   },
 ] as const;
+
+export const LIVE_PHOTO_WALL_GUIDE = {
+  title: 'Live Photo Wall',
+  path: '/user-guide/live-photo-wall',
+  category: 'Photos & Memories',
+  description: 'Pair a laptop with your projector, share the guest upload QR and choose which photos, wishes and games appear at your reception.',
+  datePublished: '2026-12-23',
+};
 
 export const TIPS_GUIDES = [
   {

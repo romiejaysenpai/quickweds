@@ -8,7 +8,7 @@ import { isIosAppShell, isNativeAppShell } from '@/lib/capacitor';
 import { getClientAccountProfile, getRoleAwareRedirect } from '@/lib/account';
 import { getCachedSession } from '@/lib/session-cache';
 
-const PUBLIC_PREFIXES = ['/w/', '/seat/', '/entourage/', '/rsvp/', '/offline', '/payment/', '/privacy', '/terms', '/cookies', '/support'];
+const PUBLIC_PREFIXES = ['/w/', '/seat/', '/entourage/', '/rsvp/', '/offline', '/payment/', '/privacy', '/terms', '/cookies', '/support', '/live-photo-wall/screen'];
 const AUTH_PATHS = ['/login', '/signup', '/forgot-password', '/reset-password', '/auth/callback', '/onboarding/account-type'];
 
 function shouldShowNativeTabs(pathname: string) {

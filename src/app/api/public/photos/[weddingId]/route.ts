@@ -4,6 +4,7 @@ import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { createRateLimitMiddleware, getClientIP } from '@/lib/rate-limit';
 import { resolvePublicWeddingByIdentifier } from '@/lib/public-wedding-lookup';
 import { getPhotoPortalSettings, isGalleryHiddenByReveal } from '@/lib/photo-portal';
+import { getActivePhotoWall } from '@/lib/photo-upload-access';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,7 +20,8 @@ function isMissingWeddingDaySettingsError(error: unknown) {
 export async function GET(req: NextRequest, { params }: { params: Promise<{ weddingId: string }> }) {
     const { weddingId: rawWeddingId } = await params;
 
-    const rateLimit = createRateLimitMiddleware('WEDDING_READ');
+    const statusOnly = req.nextUrl.searchParams.get('wall') === '1';
+    const rateLimit = createRateLimitMiddleware(statusOnly ? 'PHOTO_WALL_STATUS' : 'PHOTO_GALLERY');
     const limited = await rateLimit.check(`${getClientIP(req)}:${rawWeddingId}:photos`);
     if (limited.limited) return limited.response;
 
@@ -31,13 +33,14 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ wedd
         if (!weddingRes.identifier || !weddingRes.wedding) return NextResponse.json({ error: 'Wedding not found.' }, { status: 404 });
 
         const weddingId = weddingRes.wedding.id;
-        const [settings, weddingDayRes] = await Promise.all([
+        const [settings, weddingDayRes, wall] = await Promise.all([
             getPhotoPortalSettings(db, weddingId),
             db
                 .from('wedding_day_settings')
                 .select('photo_upload_enabled')
                 .eq('wedding_id', weddingId)
                 .maybeSingle(),
+            getActivePhotoWall(db, weddingId),
         ]);
 
         if (weddingDayRes.error && !isMissingWeddingDaySettingsError(weddingDayRes.error)) {
@@ -46,6 +49,18 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ wedd
 
         const photoUploadEnabled = weddingDayRes.data?.photo_upload_enabled !== false;
         const galleryHidden = isGalleryHiddenByReveal(settings);
+        const wallActive = photoUploadEnabled && !galleryHidden && !!wall;
+        const availability = {
+            wallActive,
+            wallVersion: wallActive ? wall?.version : null,
+            wallPaused: wallActive && wall?.paused === true,
+            prompt: wallActive && !wall?.paused ? wall?.prompt : 'none',
+        };
+        const headers = { ...limited.headers, 'Cache-Control': 'no-store' };
+        // Guests may have opened this page before the host started the wall.
+        if (statusOnly) {
+            return NextResponse.json(availability, { headers });
+        }
         const photosRes = galleryHidden
             ? { data: [], error: null }
             : await db.from('wedding_photos')
@@ -64,8 +79,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ wedd
                 settings: { ...settings, photo_upload_enabled: photoUploadEnabled },
                 photoUploadEnabled,
                 galleryHidden,
+                ...availability,
             },
-            { headers: { ...limited.headers, 'Cache-Control': 'no-store' } }
+            { headers }
         );
     } catch (error) {
         const message = error instanceof Error ? error.message : 'Unable to load photos.';

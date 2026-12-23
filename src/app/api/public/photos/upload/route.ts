@@ -4,8 +4,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { createRateLimitMiddleware, getClientIP, sanitizeInput } from '@/lib/rate-limit';
 import { resolvePublicWeddingByIdentifier } from '@/lib/public-wedding-lookup';
-import { getPhotoPortalSettings } from '@/lib/photo-portal';
-import { photoCookieName, readPhotoPrincipal } from '@/lib/photo-upload-access';
+import { getPhotoPortalSettings, isGalleryHiddenByReveal } from '@/lib/photo-portal';
+import { getActivePhotoWall, hasVerifiedPhotoCookie, photoCookieName, readPhotoPrincipal } from '@/lib/photo-upload-access';
 import { invalidateDashboardCounters } from '@/lib/dashboard-counters';
 
 export const dynamic = 'force-dynamic';
@@ -65,7 +65,6 @@ function isMissingWeddingDaySettingsError(error: unknown) {
 }
 
 export async function POST(req: NextRequest) {
-    const rateLimit = createRateLimitMiddleware('PHOTO_UPLOAD');
     const clientIP = getClientIP(req);
 
     // Reject oversized bodies and abusive IPs BEFORE buffering multipart formData in memory
@@ -74,8 +73,13 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'Photo must be 10 MB or smaller.' }, { status: 413 });
     }
 
-    const preLimited = await rateLimit.check(`ip:${clientIP}`);
+    // Guests sharing venue Wi-Fi get the higher ceiling only after code validation.
+    // The exact principal is authorized and throttled independently below.
+    const signedSession = hasVerifiedPhotoCookie(req.cookies.getAll());
+    const preLimited = await createRateLimitMiddleware(signedSession ? 'PHOTO_VENUE_UPLOAD' : 'PHOTO_UPLOAD')
+        .check(`ip:${clientIP}`);
     if (preLimited.limited) return preLimited.response;
+    if (!signedSession) return NextResponse.json({ error: 'Please validate your sharing code before uploading.' }, { status: 403 });
 
     try {
         const form = await req.formData();
@@ -93,9 +97,6 @@ export async function POST(req: NextRequest) {
         if (!weddingIdentifier || !code || !(file instanceof File)) {
             return NextResponse.json({ error: 'Wedding, sharing code, and photo are required.' }, { status: 400 });
         }
-
-        const limited = await rateLimit.check(`${clientIP}:${weddingIdentifier}:${code || 'no-code'}`);
-        if (limited.limited) return limited.response;
 
         if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
             return NextResponse.json({ error: 'Only JPEG, PNG, WebP, or GIF images can be uploaded.' }, { status: 400 });
@@ -161,6 +162,14 @@ export async function POST(req: NextRequest) {
         const principal = readPhotoPrincipal(req.cookies.get(photoCookieName(weddingId, sharingCode.id))?.value || '', weddingId, sharingCode.id);
         if (!principal) return NextResponse.json({ error: 'Please validate your sharing code before uploading.' }, { status: 403 });
         const guestIdentifier = principal.principal;
+        const limited = await createRateLimitMiddleware('PHOTO_UPLOAD').check(`${weddingId}:${guestIdentifier}`);
+        if (limited.limited) return limited.response;
+        const wall = form.get('wallConsent') === 'true' && !isGalleryHiddenByReveal(settings)
+            ? await getActivePhotoWall(db, weddingId)
+            : null;
+        const consent = wall && form.get('wallVersion') === wall.version
+            ? { wall_id: wall.id, wall_consent: true, wall_consent_at: new Date().toISOString() }
+            : null;
         const perGuestLimit = Math.max(1, settings.photo_limit_per_guest || MAX_UPLOADS_PER_SHARING_CODE);
         const autoApprove = settings.disposable_camera_enabled ? !settings.require_approval : false;
         const status = autoApprove ? 'approved' : 'pending';
@@ -187,6 +196,7 @@ export async function POST(req: NextRequest) {
                 file_type: sniffedMimeType,
                 file_size: buffer.length,
                 edits: editMetadata,
+                ...consent,
             },
         };
         const args = {
@@ -204,14 +214,14 @@ export async function POST(req: NextRequest) {
         if (reservationError) throw reservationError;
         if (reservation.state === 'busy' && reservation.id) {
             const recovered = await recoverPhotoReservation(db, weddingId, reservation.id);
-            if (recovered.state === 'complete') return NextResponse.json({ success: true, photoId: recovered.photoId }, { headers: limited.headers });
+            if (recovered.state === 'complete') return NextResponse.json({ success: true, photoId: recovered.photoId, alreadySubmitted: true }, { headers: limited.headers });
             if (recovered.state === 'released') {
                 const retried = await db.rpc('quickweds_reserve_photo', args);
                 if (retried.error) throw retried.error;
                 reservation = retried.data;
             }
         }
-        if (reservation.state === 'complete') return NextResponse.json({ success: true, photoId: reservation.photo_id }, { headers: limited.headers });
+        if (reservation.state === 'complete') return NextResponse.json({ success: true, photoId: reservation.photo_id, alreadySubmitted: true }, { headers: limited.headers });
         if (reservation.state !== 'reserved') {
             return NextResponse.json(
                 {
@@ -249,7 +259,7 @@ export async function POST(req: NextRequest) {
         }
         await invalidateDashboardCounters(weddingId);
 
-        return NextResponse.json({ success: true, photoId }, { headers: limited.headers });
+        return NextResponse.json({ success: true, photoId, wallConsentSaved: !!consent }, { headers: limited.headers });
     } catch (error) {
         if (String((error as { message?: string })?.message || '').includes('guest_photo_limit_reached')) return NextResponse.json({ error: 'This wedding photo collection is full. Please let the couple know so they can make room for more memories.', code: 'guest_photo_limit_reached' }, { status: 403 });
         const message = error instanceof Error ? error.message : 'Unable to upload photo.';

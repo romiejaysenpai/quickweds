@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Download, Bell, X } from 'lucide-react';
 import { isNativeCapacitorApp } from '@/lib/capacitor';
 
-const GUEST_EXPERIENCE_PREFIXES = ['/w/', '/preview', '/seat/', '/entourage/'];
+const GUEST_EXPERIENCE_PREFIXES = ['/w/', '/preview', '/seat/', '/entourage/', '/live-photo-wall/screen'];
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;

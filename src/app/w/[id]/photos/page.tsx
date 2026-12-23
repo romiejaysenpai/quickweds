@@ -1,10 +1,19 @@
 'use client';
 
-import { Suspense, use, useEffect, useState, useRef } from 'react';
+import { Suspense, use, useCallback, useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Camera, Image as ImageIcon, Upload, X, Loader2, CheckCircle2, Maximize2, RotateCcw, Type } from 'lucide-react';
+import { wallPrompts, type WallPrompt } from '@/lib/photo-wall';
+import SwipePhoto from '@/components/photo-wall/SwipePhoto';
+import GuestWallChallenge from './GuestWallChallenge';
+
+function guestWall(data: { wallActive?: boolean; wallVersion?: string; wallPaused?: boolean; prompt?: WallPrompt; galleryHidden?: boolean }) {
+    if (!data.wallActive || !data.wallVersion || data.galleryHidden) return null;
+    const prompt = data.prompt && Object.hasOwn(wallPrompts, data.prompt) ? data.prompt : 'none';
+    return { version: data.wallVersion, paused: data.wallPaused === true, prompt };
+}
 
 type WeddingLite = {
     id: string;
@@ -35,6 +44,7 @@ type PortalSettings = {
 
 type CodeStatus = {
     valid: boolean;
+    validatedCode?: string;
     remainingUploads: number;
     maxUploads: number;
     currentUploads: number;
@@ -72,9 +82,17 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
     const [settings, setSettings] = useState<PortalSettings | null>(null);
     const [photoUploadEnabled, setPhotoUploadEnabled] = useState(true);
     const [galleryHidden, setGalleryHidden] = useState(false);
+    const [wall, setWall] = useState<ReturnType<typeof guestWall>>(null);
+    const wallCheck = useRef<AbortController | null>(null);
+    const [checkingWall, setCheckingWall] = useState(false);
+    const wallVersion = wall?.version;
+    const [wallConsentVersion, setWallConsentVersion] = useState<string | null>(null);
+    const [wallReceipt, setWallReceipt] = useState('');
     
     // Upload State
     const [submitting, setSubmitting] = useState(false);
+    const uploadInFlight = useRef(false);
+    const uploadForm = useRef<HTMLFormElement>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -110,11 +128,55 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                     setPhotoUploadEnabled(data.photoUploadEnabled);
                 }
                 setGalleryHidden(Boolean(data.galleryHidden));
+                setWall(guestWall(data));
             }
             setLoading(false);
         };
         void load();
     }, [weddingId]);
+
+    // A guest may have scanned the QR before the host opened the wall.
+    // Only refresh availability, never re-download the gallery for each selection.
+    const refreshWall = useCallback(async () => {
+        if (document.hidden || galleryHidden || !photoUploadEnabled) return;
+        wallCheck.current?.abort();
+        const controller = new AbortController();
+        wallCheck.current = controller;
+        setCheckingWall(true);
+        try {
+            const response = await fetch(`/api/public/photos/${encodeURIComponent(weddingId)}?wall=1`, {
+                signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]),
+            });
+            const data = await response.json();
+            if (!controller.signal.aborted) setWall(response.ok ? guestWall(data) : null);
+        } catch {
+            if (!controller.signal.aborted) setWall(null);
+        } finally {
+            if (!controller.signal.aborted) setCheckingWall(false);
+        }
+    }, [galleryHidden, photoUploadEnabled, weddingId]);
+
+    useEffect(() => {
+        if (selectedFile) void refreshWall();
+    }, [selectedFile, refreshWall]);
+
+    useEffect(() => {
+        // The QR check can insert the challenge above the preview while the camera flash is visible.
+        if (!selectedFile || showCaptureFlash) return;
+        const element = uploadForm.current;
+        if (element && element.getBoundingClientRect().top > 48) {
+            element.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+    }, [selectedFile, showCaptureFlash]);
+
+    // Guests often switch to the camera while a host changes challenges.
+    useEffect(() => {
+        document.addEventListener('visibilitychange', refreshWall);
+        return () => {
+            wallCheck.current?.abort();
+            document.removeEventListener('visibilitychange', refreshWall);
+        };
+    }, [refreshWall]);
 
     useEffect(() => {
         const code = searchParams?.get('code');
@@ -134,6 +196,7 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
         const normalizedCode = form.code.trim().toUpperCase();
         if (!normalizedCode || normalizedCode.length < 4 || !photoUploadEnabled) {
             setCodeStatus(null);
+            setCodeChecking(false);
             return;
         }
 
@@ -166,6 +229,7 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
 
                 setCodeStatus({
                     valid: true,
+                    validatedCode: normalizedCode,
                     remainingUploads: data.remainingUploads,
                     maxUploads: data.maxUploads,
                     currentUploads: data.currentUploads,
@@ -212,6 +276,7 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                 return;
             }
             setSelectedFile(file);
+            setWallConsentVersion(null);
             setSelectedFilter('none');
             setOverlayText('');
             setShowCaptureFlash(true);
@@ -227,6 +292,7 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
 
     const clearSelection = () => {
         setSelectedFile(null);
+        setWallConsentVersion(null);
         setPreviewUrl((prev) => {
             if (prev) URL.revokeObjectURL(prev);
             return null;
@@ -302,21 +368,20 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
 
     async function submitPhoto(e: React.FormEvent) {
         e.preventDefault();
-        if (!selectedFile) return alert('Please select a photo first.');
-        
-        const normalizedCode = form.code.trim().toUpperCase();
-        if (!normalizedCode) return alert('A sharing code is required to upload.');
-        if (codeStatus?.valid === false) return alert(codeStatus.message || 'Please enter a valid sharing code.');
-        if (codeStatus?.remainingUploads === 0) return alert(codeStatus.message || 'This browser or sharing code has reached its upload limit.');
-
+        if (!canSubmit || !selectedFile || !verifiedCode || uploadInFlight.current) return;
+        uploadInFlight.current = true;
         setSubmitting(true);
         try {
             const uploadFile = await buildEditedImageFile(selectedFile);
             const formData = new FormData();
             formData.set('weddingId', weddingId);
-            formData.set('code', normalizedCode);
+            formData.set('code', verifiedCode);
             formData.set('uploaderName', form.uploader_name);
             formData.set('caption', form.caption || '');
+            if (wallVersion && wallConsentVersion === wallVersion && !galleryHidden) {
+                formData.set('wallConsent', 'true');
+                formData.set('wallVersion', wallVersion);
+            }
             formData.set('file', uploadFile);
             const fingerprint = JSON.stringify([selectedFile.name, selectedFile.size, selectedFile.lastModified, selectedFilter, overlayText]);
             if (uploadAttemptRef.current?.fingerprint !== fingerprint) uploadAttemptRef.current = { fingerprint, id: crypto.randomUUID() };
@@ -342,6 +407,15 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
             }
 
             uploadAttemptRef.current = null;
+            setWallReceipt(
+                result.alreadySubmitted
+                    ? 'Your original submission was received. Its sharing choice is unchanged.'
+                    : result.wallConsentSaved
+                        ? 'The host will review your photo before it can appear on the reception screen.'
+                        : wallConsentVersion
+                            ? 'The live wall is unavailable. Your photo was sent for the gallery only.'
+                            : ''
+            );
             // Success state
             const nextCurrentUploads = codeStatus?.valid ? codeStatus.currentUploads + 1 : null;
             const maxUploads = codeStatus?.valid ? codeStatus.maxUploads : settings?.photo_limit_per_guest || 3;
@@ -374,6 +448,7 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
         } catch (error: unknown) {
             alert(error instanceof Error ? error.message : 'Failed to upload photo.');
         } finally {
+            uploadInFlight.current = false;
             setSubmitting(false);
         }
     }
@@ -398,6 +473,17 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
     const availableFilters = PHOTO_FILTERS.filter((filter) => enabledFilterIds.includes(filter.id));
     const rollCurrent = codeStatus?.valid ? codeStatus.currentUploads : 0;
     const rollMax = codeStatus?.valid ? codeStatus.maxUploads : settings?.photo_limit_per_guest || 3;
+    const verifiedCode = codeStatus?.validatedCode === form.code.trim().toUpperCase() && !codeChecking
+        ? codeStatus.validatedCode
+        : null;
+
+    const nameRequired = settings?.guest_name_required || (disposableMode && settings?.allow_anonymous_uploads === false);
+    const blocked = codeChecking ? 'Checking sharing code…'
+        : !verifiedCode ? 'Enter a valid sharing code below'
+        : !codeStatus?.remainingUploads ? 'Photo limit reached'
+        : nameRequired && !form.uploader_name.trim() ? 'Add your name below to send'
+        : undefined;
+    const canSubmit = photoUploadEnabled && !!selectedFile && !blocked && !submitting && !submissionSuccess;
 
     return (
         <div className={`min-h-screen px-3 py-4 pb-24 sm:px-4 sm:py-12 ${nostalgicUi ? 'bg-[#f6f1e8]' : 'bg-[#fafafa]'}`}>
@@ -434,6 +520,27 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                     )}
                 </motion.div>
 
+                {wall && verifiedCode && photoUploadEnabled && !galleryHidden && (
+                    <div>
+                        {wall.paused ? (
+                            <p className="text-center text-sm text-text-secondary">The screen is paused. You can still share photos.</p>
+                        ) : (
+                            <GuestWallChallenge
+                                key={wall.version}
+                                weddingId={weddingId}
+                                code={verifiedCode}
+                                wallVersion={wall.version}
+                                prompt={wall.prompt}
+                            />
+                        )}
+                        <button type="button" onClick={() => void refreshWall()} disabled={checkingWall}
+                            className="mx-auto flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-text-secondary">
+                            <RotateCcw size={15} className={checkingWall ? 'animate-spin' : ''} />
+                            {checkingWall ? 'Checking…' : 'Check for a new challenge'}
+                        </button>
+                    </div>
+                )}
+
                 {/* Upload Form Area */}
                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className={`relative overflow-hidden rounded-2xl border border-border bg-white p-4 soft-shadow sm:rounded-[2rem] sm:p-10 ${nostalgicUi ? 'border-stone-300 bg-[#fffdf7]' : ''}`}>
                     {!photoUploadEnabled ? (
@@ -457,6 +564,7 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                                 <CheckCircle2 className="w-20 h-20 text-emerald-400 mb-6 drop-shadow-md" />
                                 <h2 className="text-3xl font-serif font-bold text-foreground mb-2">{disposableMode ? 'Memory added to the roll!' : 'Beautiful shot!'}</h2>
                                 <p className="text-text-secondary">{disposableMode ? 'The couple will see it when the photo roll is developed.' : 'Your photo was sent directly to the couple.'}</p>
+                                {wallReceipt && <p role="status" className="mt-3 max-w-sm text-sm leading-6 text-text-secondary">{wallReceipt}</p>}
                                 {disposableMode && lastRollCount && (
                                     <div className="mt-6 w-full max-w-sm rounded-2xl border border-border bg-neutral/40 p-4">
                                         <div className="flex items-center justify-between text-xs font-bold text-text-secondary">
@@ -476,8 +584,9 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                             <motion.form 
                                 key="form"
                                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                                onSubmit={submitPhoto} 
-                                className="space-y-5 sm:space-y-6"
+                                ref={uploadForm}
+                                onSubmit={submitPhoto}
+                                className="scroll-mt-6 space-y-5 sm:space-y-6"
                             >
                                 <h2 className="text-xl font-serif font-bold text-foreground mb-2 flex items-center gap-2">
                                     <Upload className="w-5 h-5 text-primary" /> {disposableMode ? 'Capture a Memory' : 'Share a Memory'}
@@ -488,6 +597,7 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                                     type="file" 
                                     accept="image/*"
                                     ref={fileInputRef}
+                                    disabled={submitting}
                                     className="hidden"
                                     onChange={handleFileSelect}
                                 />
@@ -526,45 +636,71 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                                     </div>
                                 ) : (
                                     <div className="space-y-4">
-                                        <div className={`group relative flex max-h-[520px] w-full items-center justify-center overflow-hidden rounded-2xl border border-border bg-neutral shadow-inner ${filmFrame ? 'border-[10px] border-white p-2 shadow-xl' : ''}`}>
-                                            <img
-                                                src={previewUrl!}
-                                                alt="Preview"
-                                                style={{ filter: getFilterCss(selectedFilter) }}
-                                                className="max-h-[520px] w-auto max-w-full object-contain"
-                                            />
-                                            {overlayText.trim() && (
-                                                <div className="pointer-events-none absolute bottom-[8%] left-4 right-4 text-center text-2xl font-black leading-tight text-white drop-shadow-[0_2px_7px_rgba(0,0,0,0.75)] sm:text-4xl">
-                                                    {overlayText.trim().slice(0, 48)}
-                                                </div>
+                                        <div className="space-y-3">
+                                            <p className="text-sm leading-5 text-text-secondary">
+                                                Anyone with the wedding link may see approved gallery photos, names and captions{galleryHidden ? ' after the reveal' : ''}.
+                                            </p>
+                                            {wallVersion && !galleryHidden && (
+                                                <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-primary/20 bg-primary/5 p-4">
+                                                    <input
+                                                        type="checkbox"
+                                                        className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
+                                                        checked={wallConsentVersion === wallVersion}
+                                                        disabled={submitting}
+                                                        onChange={(event) => setWallConsentVersion(event.target.checked ? wallVersion : null)}
+                                                    />
+                                                    <span className="text-sm leading-5">
+                                                        <span className="block font-bold text-foreground">Also allow this photo on the reception screen</span>
+                                                        <span className="mt-1 block text-text-secondary">Optional. The host reviews each photo before showing it to the room.</span>
+                                                    </span>
+                                                </label>
                                             )}
-                                            
-                                            <div className="absolute right-4 top-4 z-10">
-                                                <button 
+                                        </div>
+                                        <SwipePhoto
+                                            key={`${previewUrl}-${wallVersion}-${wallConsentVersion}`}
+                                            blocked={blocked}
+                                            sending={submitting}
+                                            roll={disposableMode}
+                                            onSend={() => uploadForm.current?.requestSubmit()}
+                                        >
+                                            <div className={`relative flex min-h-36 items-center justify-center overflow-hidden rounded-xl bg-neutral ${filmFrame ? 'border-[10px] border-white p-2 shadow-inner' : ''}`}>
+                                                <img
+                                                    src={previewUrl!}
+                                                    alt="Preview"
+                                                    draggable={false}
+                                                    style={{ filter: getFilterCss(selectedFilter) }}
+                                                    className="max-h-[min(44svh,520px)] w-auto max-w-full object-contain"
+                                                />
+                                                {overlayText.trim() && (
+                                                    <div className="pointer-events-none absolute bottom-[max(8%,1.5rem)] left-4 right-4 text-center text-2xl font-black leading-tight wrap-anywhere text-white drop-shadow-[0_2px_7px_rgba(0,0,0,0.75)] sm:text-4xl">
+                                                        {overlayText.trim().slice(0, 48)}
+                                                    </div>
+                                                )}
+                                                <button
                                                     type="button"
+                                                    disabled={submitting}
                                                     onClick={clearSelection}
-                                                    className="p-2.5 bg-black/50 hover:bg-black/80 backdrop-blur-md text-white rounded-full shadow-lg transition-colors"
+                                                    className="absolute top-2 right-2 rounded-full bg-black/60 p-3 text-white shadow-lg backdrop-blur-md hover:bg-black/80"
                                                     aria-label="Remove selected photo"
                                                 >
-                                                    <X className="w-5 h-5" />
+                                                    <X className="size-5" />
                                                 </button>
                                             </div>
-
-                                            <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2">
-                                                <button 
-                                                    type="button"
-                                                    onClick={() => {
-                                                        if (fileInputRef.current) { fileInputRef.current.removeAttribute('capture'); fileInputRef.current.click(); }
-                                                    }}
-                                                    className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-white/90 px-4 py-2.5 text-sm font-bold text-foreground shadow-lg backdrop-blur-md transition-colors hover:bg-white sm:w-auto sm:rounded-full sm:px-6"
-                                                >
-                                                    <ImageIcon className="w-4 h-4" /> Pick Different Photo
-                                                </button>
-                                            </div>
-                                        </div>
+                                        </SwipePhoto>
+                                        <button
+                                            type="button"
+                                            disabled={submitting}
+                                            onClick={() => {
+                                                fileInputRef.current?.removeAttribute('capture');
+                                                fileInputRef.current?.click();
+                                            }}
+                                            className="mx-auto flex min-h-11 items-center justify-center gap-2 text-sm font-bold text-text-secondary hover:text-foreground"
+                                        >
+                                            <ImageIcon className="size-4" /> Pick Different Photo
+                                        </button>
 
                                         {disposableMode && (
-                                            <div className="rounded-2xl border border-border bg-neutral/30 p-3 sm:p-4">
+                                            <fieldset disabled={submitting} className="min-w-0 rounded-2xl border border-border bg-neutral/30 p-3 sm:p-4">
                                                 <div className="mb-3 flex items-center justify-between gap-3">
                                                     <div>
                                                         <p className="text-sm font-bold text-foreground">Edit your memory</p>
@@ -620,13 +756,13 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                                                         </label>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </fieldset>
                                         )}
                                     </div>
                                 )}
 
                                 {/* Step 2: Form Details (only shows strongly when a file is selected to keep cognitive load low initially) */}
-                                <div className={`origin-top space-y-4 transition-all duration-500 ${selectedFile ? 'mt-5 h-auto scale-y-100 opacity-100 sm:mt-6' : 'pointer-events-none h-0 scale-y-95 overflow-hidden opacity-40'}`}>
+                                <fieldset disabled={submitting || !selectedFile} className={`min-w-0 origin-top space-y-4 transition-all duration-500 ${selectedFile ? 'mt-5 h-auto scale-y-100 opacity-100 sm:mt-6' : 'pointer-events-none h-0 scale-y-95 overflow-hidden opacity-40'}`}>
                                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                         <div className="min-w-0">
                                             <label className="block text-[10px] font-black uppercase tracking-widest text-text-secondary mb-1.5 ml-2">Sharing Code *</label>
@@ -652,12 +788,12 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                                             </p>
                                         </div>
                                         <div className="min-w-0">
-                                            <label className="block text-[10px] font-black uppercase tracking-widest text-text-secondary mb-1.5 ml-2">Your Name{settings?.guest_name_required ? ' *' : ''}</label>
+                                            <label className="block text-[10px] font-black uppercase tracking-widest text-text-secondary mb-1.5 ml-2">Your Name{nameRequired ? ' *' : ''}</label>
                                             <input 
-                                                required={!!selectedFile && Boolean(settings?.guest_name_required)}
+                                                required={!!selectedFile && Boolean(nameRequired)}
                                                 value={form.uploader_name} 
                                                 onChange={(e) => setForm((prev) => ({ ...prev, uploader_name: e.target.value }))} 
-                                                placeholder={settings?.allow_anonymous_uploads ? 'Who are you? (optional)' : 'Who are you?'} 
+                                                placeholder={!nameRequired && settings?.allow_anonymous_uploads ? 'Who are you? (optional)' : 'Who are you?'}
                                                 className="min-h-[46px] w-full min-w-0 rounded-xl border border-border bg-neutral px-4 py-3.5 font-medium outline-none transition-all focus:border-primary focus:bg-white" 
                                             />
                                         </div>
@@ -672,9 +808,9 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                                         />
                                     </div>
 
-                                    <button 
-                                        type="submit" 
-                                        disabled={submitting || !selectedFile || !form.code.trim() || (settings?.guest_name_required && !form.uploader_name.trim()) || (codeStatus?.valid === false) || codeStatus?.remainingUploads === 0} 
+                                    <button
+                                        type="submit"
+                                        disabled={!canSubmit}
                                         className="mt-4 flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl bg-primary px-6 py-4 text-base font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 disabled:opacity-70 disabled:hover:translate-y-0 sm:text-lg"
                                     >
                                         {submitting ? (
@@ -683,7 +819,7 @@ function WeddingPhotoPortalContent({ weddingId }: { weddingId: string }) {
                                             <>{disposableMode ? 'Add to Roll' : 'Send to Couple'} <Upload className="w-5 h-5" /></>
                                         )}
                                     </button>
-                                </div>
+                                </fieldset>
                             </motion.form>
                         )}
                     </AnimatePresence>
@@ -800,7 +936,7 @@ export default function WeddingPhotoPortalPage({ params }: { params: Promise<{ i
                 </div>
             }
         >
-            <WeddingPhotoPortalContent weddingId={weddingId} />
+            <WeddingPhotoPortalContent key={weddingId} weddingId={weddingId} />
         </Suspense>
     );
 }

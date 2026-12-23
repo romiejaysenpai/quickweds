@@ -4,9 +4,11 @@ import { useProPricing } from '@/context/ProPricingContext';
 import ProCurrencySelector from '@/components/ProCurrencySelector';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import { HOME_FAQS, rsvpWordingPath } from '@/lib/seo';
+import { defaultWallDesign, wallPresets } from '@/lib/photo-wall';
 import {
   ArrowRight,
   Camera,
@@ -19,6 +21,7 @@ import {
   MailCheck,
   Menu,
   MessageCircle,
+  MonitorPlay,
   PartyPopper,
   Phone,
   QrCode,
@@ -232,8 +235,8 @@ const newFeatureCards = [
   {
     icon: PartyPopper,
     title: 'Wedding Day Mode',
-    body: 'Keep event-day toggles, QR links, photo reminders, coordinator notes, seating, and check-in tools ready for staff.',
-    meta: 'Event-day command center',
+    body: 'Check guests in, help them find their seats and choose which guest photos to share on the Live Photo Wall.',
+    meta: 'QR Kit, check-in and reception screens',
   },
   {
     icon: LayoutDashboard,
@@ -746,6 +749,54 @@ function CoreFeaturesSection() {
           {featureCards.map((feature, index) => (
             <AnimatedFeatureCard key={feature.title} feature={feature} index={index} />
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const WallPreview = dynamic(() => import('./live-photo-wall/WallFrame'));
+const previewDesigns = wallPresets.filter(preset => ['rose', 'coast', 'lilac'].includes(preset.theme));
+const previewPhotos = ['reception', 'city', 'meadow', 'heritage'].map(key => `/templates/canva-pages/previews/couple-${key}.webp`);
+
+function LivePhotoWallSection() {
+  const preview = useRef<HTMLDivElement>(null);
+  const nearby = useInView(preview, { once: true, margin: '300px 0px' });
+  const [design, setDesign] = useState(previewDesigns[0]);
+
+  return (
+    <section id="live-photo-wall" aria-labelledby="wall-title" className="scroll-mt-24 bg-neutral px-4 pb-16 sm:px-6 sm:pb-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 rounded-[1.75rem] border border-primary/15 bg-white p-5 shadow-[0_20px_60px_rgba(87,55,62,0.08)] sm:rounded-[2.5rem] sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:p-12">
+        <div>
+          <p className="mb-3 text-[11px] font-black uppercase tracking-[0.18em] text-primary sm:text-xs">Wedding Day · Planner Pro</p>
+          <h2 id="wall-title" className={`${landingSectionTitleClass} text-balance`} style={landingTitleStyle}>Live <Accent>Photo Wall</Accent></h2>
+          <p className="mt-5 text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
+            Guests scan a QR code, upload a photo and decide if it can go on the big screen. You or your coordinator pick what the room sees.
+          </p>
+          <p className="mt-3 text-sm leading-6 text-text-secondary sm:text-base">
+            Match your wedding website, welcome guests or switch to wishes and games between slides.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/live-photo-wall" prefetch={false} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-white hover:bg-primary-hover">
+              <MonitorPlay aria-hidden size={18} /> Try the free rehearsal
+            </Link>
+            <Link href="/user-guide/live-photo-wall" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-foreground hover:text-primary">
+              Read the setup guide <ArrowRight aria-hidden size={16} />
+            </Link>
+          </div>
+        </div>
+        <div ref={preview} className="min-w-0">
+          <div role="img" aria-label={`Sample reception screen in the ${design.name} design`} className="aspect-video overflow-hidden rounded-xl bg-[#40262e] shadow-xl sm:rounded-2xl">
+            {nearby && <WallPreview thumbnail title="Mia & Luis" images={previewPhotos} design={{ ...defaultWallDesign, ...design }} />}
+          </div>
+          <div role="group" aria-label="Preview a wall design" className="mt-5 flex flex-wrap justify-center gap-1 sm:gap-2">
+            {previewDesigns.map(preset => (
+              <button key={preset.name} type="button" aria-pressed={design === preset} onClick={() => setDesign(preset)}
+                className="min-h-11 rounded-full border border-border px-3 text-xs font-bold text-text-secondary hover:border-primary aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-white sm:px-5 sm:text-sm">
+                {preset.name}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -1526,6 +1577,7 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
 
         {templateShowcase}
         <CoreFeaturesSection />
+        <LivePhotoWallSection />
 
         <section className="relative isolate overflow-hidden bg-gradient-to-b from-primary/25 via-[#fbe4e8] to-white px-4 pb-8 pt-20 sm:px-6 sm:pb-16 sm:pt-28">
           <SectionTopClouds />
@@ -1827,6 +1879,7 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
                     'Unlimited guest emails',
                     'Full planner with tasks, budgets, suppliers, food, calendar, and honeymoon items',
                     'Wedding Day Mode, QR Kit, seating chart, QR Seat Finder, guest check-in, and seat-link emails',
+                    'Live Photo Wall with guest photos, wishes, games and projector controls',
                     'RSVP reminders, entourage proposals, and unlimited collaborators',
                     'Google Calendar sync, theme presets, custom domain, and CSV exports',
                     'Photo portal moderation, thank-you email/card builder, and advanced analytics',

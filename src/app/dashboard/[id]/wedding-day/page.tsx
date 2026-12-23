@@ -14,6 +14,7 @@ import {
     FileText,
     Loader2,
     Mail,
+    MonitorPlay,
     Plus,
     QrCode,
     RefreshCw,
@@ -203,15 +204,11 @@ export default function WeddingDayModePage() {
     }
 
     async function toggleWeddingDayMode() {
-        const next = { ...settings, is_enabled: !settings.is_enabled };
-        setSettings(next);
-        await saveSettings(next);
+        await saveSettings({ ...settings, is_enabled: !settings.is_enabled });
     }
 
     async function updateEventToggle(key: WeddingDayBooleanKey, checked: boolean) {
-        const next = { ...settings, [key]: checked };
-        setSettings(next);
-        await saveSettings(next);
+        await saveSettings({ ...settings, [key]: checked });
     }
 
     async function sendPhotoReminder() {
@@ -325,10 +322,11 @@ export default function WeddingDayModePage() {
                     </div>
                 </section>
 
-                <section className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                <section className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <ActionCard href={`/dashboard/${weddingId}/check-in`} icon={ClipboardCheck} label="Check-In" description="Search guests and mark arrivals." />
                     <ActionCard href={`/dashboard/${weddingId}/qr-kit?from=wedding-day`} icon={QrCode} label="QR Kit" description="Print and download event links." />
                     <ActionCard href={`/dashboard/${weddingId}/photo-uploads`} icon={Camera} label="Photo Uploads" description="Review guest photo submissions." />
+                    <ActionCard href={`/dashboard/${weddingId}/live-photo-wall`} icon={MonitorPlay} label="Live Photo Wall" description="Rehearse or run the reception slideshow." />
                     <ActionCard href={`/dashboard/${weddingId}/planner?tab=seating`} icon={Users} label="Seating" description="Open tables and assignments." />
                     <ActionCard href={`/dashboard/${weddingId}/wedding-day/coordinator-report`} icon={FileText} label="Handoff Report" description="Export or print the complete report." />
                 </section>

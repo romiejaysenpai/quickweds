@@ -20,6 +20,7 @@ interface GuestBookEntry {
 interface GuestBookProps {
     weddingId: string;
     wedding?: Wedding;
+    reception?: boolean;
     onEntryCreated?: () => void;
 }
 
@@ -32,7 +33,7 @@ function formatEntryDate(value?: string) {
     return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
-export default function GuestBook({ weddingId, wedding, onEntryCreated }: GuestBookProps) {
+export default function GuestBook({ weddingId, wedding, reception, onEntryCreated }: GuestBookProps) {
     const { registerSection, unregisterSection } = useSectionActions();
     const visual = getTemplateVisualProfile(wedding?.template || 'classic', wedding?.motif_color || '#D16C78', false, wedding?.card_style);
     const titleStyle = wedding ? getSectionTitleStyle(wedding, visual.headingClass) : { className: visual.headingClass, style: undefined };
@@ -47,6 +48,7 @@ export default function GuestBook({ weddingId, wedding, onEntryCreated }: GuestB
 
     const [entries, setEntries] = useState<GuestBookEntry[]>([]);
     const [loading, setLoading] = useState(true);
+    const [bookStatus, setBookStatus] = useState<'checking' | 'open' | 'closed'>('checking');
     const [shouldFetch, setShouldFetch] = useState(false);
     const [showAll, setShowAll] = useState(false);
     const [name, setName] = useState('');
@@ -86,13 +88,14 @@ export default function GuestBook({ weddingId, wedding, onEntryCreated }: GuestB
         const controller = new AbortController();
         const fetchEntries = async () => {
             try {
-                const response = await fetch(`/api/public/guest-book?weddingId=${encodeURIComponent(weddingId)}`, {
+                const response = await fetch(`/api/public/guest-book?weddingId=${encodeURIComponent(weddingId)}${reception ? '&reception=1' : ''}`, {
                     signal: controller.signal,
                 });
                 const data = await response.json().catch(() => ({}));
 
                 if (!controller.signal.aborted && response.ok && Array.isArray(data.entries)) {
                     setEntries(data.entries);
+                    if (reception) setBookStatus(data.disabled ? 'closed' : 'open');
                 }
             } catch (err) {
                 if ((err as Error)?.name !== 'AbortError') {
@@ -106,7 +109,7 @@ export default function GuestBook({ weddingId, wedding, onEntryCreated }: GuestB
         };
         void fetchEntries();
         return () => controller.abort();
-    }, [shouldFetch, weddingId]);
+    }, [shouldFetch, weddingId, reception]);
 
     useEffect(() => {
         return () => {
@@ -128,6 +131,7 @@ export default function GuestBook({ weddingId, wedding, onEntryCreated }: GuestB
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     weddingId,
+                    ...(reception ? { reception: true } : {}),
                     guestName: name.trim(),
                     message: message.trim(),
                 }),
@@ -168,15 +172,19 @@ export default function GuestBook({ weddingId, wedding, onEntryCreated }: GuestB
                         </span>
                     </div>
                     <h2 className={`mb-4 text-4xl md:text-5xl ${titleStyle.className}`} style={titleStyle.style}>Guest Book</h2>
-                    <p className={`mx-auto max-w-xl text-base leading-relaxed sm:text-lg ${visual.bodyClass}`}>
-                        Leave a blessing, memory, or piece of advice for our next chapter.
-                    </p>
+                    {(!reception || bookStatus === 'open') && <p className={`mx-auto max-w-xl text-base leading-relaxed sm:text-lg ${visual.bodyClass}`}>
+                        {reception ? 'Your name and note will appear in the public guest book. The host may ask to feature your wish on the reception screen.'
+                            : 'Leave a blessing, memory, or piece of advice for our next chapter.'}
+                    </p>}
                     <SectionTemplateElement wedding={wedding} isDark={visual.isDark} placement="divider" className="mt-6" />
                 </div>
 
                 {/* Submit Form */}
                 <div data-wedding-card="true" data-guestbook-paper="true" className={`p-5 sm:p-8 md:p-10 mb-8 ${visual.cardClass}`}>
-                    {submitted ? (
+                    {reception && bookStatus !== 'open' ? (
+                        <p role="status" className="text-center text-sm">{loading ? 'Opening the guest book…' :
+                            bookStatus === 'closed' ? 'The guest book is closed.' : 'The guest book is unavailable. Please refresh and try again.'}</p>
+                    ) : submitted ? (
                         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="py-8 text-center">
                             <CheckCircle2 data-wedding-status="success" className="mx-auto mb-4 h-10 w-10 text-primary" aria-hidden="true" />
                             <p className="font-serif text-2xl italic">With heartfelt thanks</p>
@@ -280,7 +288,7 @@ export default function GuestBook({ weddingId, wedding, onEntryCreated }: GuestB
                     </>
                 )}
 
-                {!loading && entries.length === 0 && (
+                {!loading && entries.length === 0 && (!reception || bookStatus === 'open') && (
                     <p className={`text-center font-serif text-base italic ${visual.bodyClass}`}>
                         Be the first to pen a note for the couple.
                     </p>

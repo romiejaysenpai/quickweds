@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   buildArticleJsonLd,
+  LIVE_PHOTO_WALL_GUIDE,
   buildBreadcrumbJsonLd,
   buildHowToJsonLd,
   publicPageMetadata,
@@ -21,6 +22,7 @@ import {
   History,
   LayoutDashboard,
   MailCheck,
+  MonitorPlay,
   Palette,
   PartyPopper,
   Plane,
@@ -301,16 +303,45 @@ const guides = {
       'Make sure signature cocktail ingredient lists are noted for bar supply purchasing.',
     ],
   },
+  'live-photo-wall': {
+    title: 'Live Photo Wall Guide',
+    description: LIVE_PHOTO_WALL_GUIDE.description,
+    icon: MonitorPlay,
+    overview: 'Guests share photos from their phones. You or your coordinator choose what the room sees. Try the free rehearsal with sample photos first. To run a real wall, you need Planner Pro, a QuickWeds wedding with a public photo portal and an internet connection at the venue.',
+    steps: [
+      'Open Wedding Day Mode in your dashboard. Turn on Photo Uploads and check the gallery reveal time. In Photo Uploads, choose New Code if you need a sharing code. Print the Private QR Upload Link for tables.',
+      'Open Live Photo Wall and choose Start wall before guests send photos. Keep the controls on your phone or on a private laptop display.',
+      'Connect your laptop to the projector or TV. Choose Extend in display settings, then Present on this laptop. Move the new tab to the venue display and select full screen.',
+      'Using a coordinator’s laptop instead? Choose Share with coordinator and send the one-time link privately. They can also open the pairing page and enter the code. No QuickWeds login is needed on the venue screen.',
+      'Open Wall studio. Pick a design or choose Match wedding website when available. Try an Instagram print frame and choose a scroll direction with Continuous under Slide duration. Select Apply to screen.',
+      'Show the Guest upload QR or use the table cards. Guests scan, pick a photo and tick “Also allow this photo on the reception screen” if they want to participate. Swipe the preview up or tap Send to Couple or Add to Roll.',
+      'Review Guest submissions. If a photo is pending, choose Approve for gallery to publish it to the guest gallery. Choose Show on screen separately. Use Feature photo to spotlight a favorite.',
+      'Open Reception screens for a welcome, a seating QR, selected wishes or a timed table selfie challenge. Choose Display reception screen. Use Back to photos when you’re ready for the slideshow.',
+      'Choose Pause wall during speeches or End wall when the reception finishes. Removing a slide from the wall keeps the gallery photo.',
+    ],
+    automated: [
+      'The Guest upload QR uses your active photo sharing code. While the wall is running, refresh Event QR Kit to get the same link under Photo Upload.',
+      'Only photos shared with screen permission for this session reach the wall queue. The queue refreshes automatically. Gallery approval alone never puts a photo on screen.',
+      'The paired display follows your selections. A new slide makes its entrance when the slideshow is playing. A reception screen stays up until you switch back.',
+      'The Wishes wall uses guestbook entries you select. Choose Refresh wishes to see new notes. Seat Finder needs an enabled public seating link.',
+      'A wall lasts up to 12 hours. Pausing the display leaves photo uploads open. Turn off Photo Uploads in Wedding Day to stop submissions.',
+    ],
+    tips: [
+      'Pairing expired? Choose New pairing code. A code or link works once within five minutes. Replacing it disconnects the previous screen.',
+      'Missing photos? Check that uploads are on and the code still works. A scheduled reveal blocks projection until the reveal time. Guests can keep any upload gallery-only.',
+      'Before guests arrive, test the QR from another phone and check the screen from the back of the room. Use the hosted site for a second device. A localhost link works only on the same computer.',
+    ],
+  },
   'photo-sharing': {
     title: 'Guest Photo Sharing Guide',
     description: 'Collect candid guest photos with sharing codes, moderation queues, and bulk ZIP export.',
     icon: Camera,
-    overview: 'Photo Sharing provides a private digital camera space for guests to upload candid memories during and after the wedding. Includes sharing codes, QR downloads, moderation queues, reveal schedules, and 1-click bulk ZIP downloads.',
+    overview: 'Guests use a sharing code to upload candid photos. Anyone with the wedding link can see approved gallery photos after the reveal. The Live Photo Wall has a separate choice for sharing photos on screen.',
     steps: [
-      'Open Planner and go to the Photos tab.',
-      'Configure photo portal settings: require sharing code, set guest upload limits, and select gallery reveal dates.',
-      'Download or display the Photo Sharing QR code on reception tables or projector screens.',
-      'Guests scan the QR, enter the sharing code if enabled, and upload photos with optional captions.',
+      'Open Wedding Day Mode and choose Photo Uploads.',
+      'Check guest upload limits, moderation and gallery reveal settings. Use New Code if you need an active sharing code.',
+      'Download the Private QR Upload Link for reception tables. Start the Live Photo Wall before collecting photos for the projector.',
+      'Guests scan the QR, select a photo and swipe up or use the send button. They can opt in to the reception screen for each photo.',
       'Review pending photos in the moderation queue from your dashboard or mobile phone.',
       'Approve photos to appear in the shared gallery, or download all approved originals as a bulk ZIP archive.',
     ],
@@ -401,6 +432,7 @@ const guides = {
       'Open your wedding dashboard and choose Wedding Day Mode.',
       'Review live counters: confirmed guests, seated guests, arrival check-in percentage, and photo uploads.',
       'Toggle public tools on or off (e.g., turn on Seat Finder when doors open, enable Photo Uploads during reception).',
+      'Open Live Photo Wall to rehearse, pair a venue screen and review guest submissions. Only photos with screen permission can join the slideshow.',
       'Add coordinator notes for vendor arrival windows, family VIP contacts, and transport schedules.',
       'Open or print the Coordinator Report for a complete run sheet with guest lists, table charts, and vendor contacts.',
       'Send a photo upload reminder email to attending guests during the reception.',
@@ -425,7 +457,7 @@ const guides = {
       'Review the available QR codes and their designated destinations.',
       'Download high-resolution image files for invitations, welcome signage, table cards, or menus.',
       'Use the Website and RSVP QR codes for pre-wedding invitations.',
-      'Use the Seat Finder and Photo Upload QR codes at the wedding venue.',
+      'Use the Seat Finder and Photo Upload QR codes at the venue. After starting Live Photo Wall, refresh the kit and check that Photo Upload includes the sharing code. Keep the screen pairing link private.',
       'Use the Thank You QR code for post-wedding favors or digital thank-you notes.',
     ],
     automated: [
@@ -555,6 +587,8 @@ const guides = {
 
 type GuideSlug = keyof typeof guides;
 
+const wallConnections = ['wedding-day-mode', 'photo-sharing', 'event-qr-kit', 'qr-codes-sharing'];
+
 export function generateStaticParams() {
   return Object.keys(guides).map((slug) => ({ slug }));
 }
@@ -580,6 +614,10 @@ export default async function FeatureGuidePage({
   if (!guide) notFound();
   const Icon = guide.icon;
   const path = `/user-guide/${slug}`;
+  const isWall = slug === 'live-photo-wall';
+  const connected = wallConnections.includes(slug);
+  const published = isWall ? LIVE_PHOTO_WALL_GUIDE.datePublished : '2026-10-31';
+  const modified = isWall || connected ? LIVE_PHOTO_WALL_GUIDE.datePublished : '2026-11-26';
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -587,8 +625,8 @@ export default async function FeatureGuidePage({
         path,
         headline: guide.title,
         description: guide.description,
-        datePublished: '2026-10-31',
-        dateModified: '2026-11-26',
+        datePublished: published,
+        dateModified: modified,
       }),
       buildHowToJsonLd({
         name: guide.title,
@@ -612,9 +650,9 @@ export default async function FeatureGuidePage({
             <ArrowLeft className="h-4 w-4" />
             User Guide Hub
           </Link>
-          <div className="flex gap-2">
-            <Link href="/builder" className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border bg-white px-4 py-2 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary">
-              Website Builder
+          <div className="flex flex-wrap gap-2">
+            <Link href={isWall ? '/live-photo-wall' : '/builder'} className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border bg-white px-4 py-2 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary">
+              {isWall ? 'Free rehearsal' : 'Website Builder'}
             </Link>
             <Link href="/dashboard" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-bold text-white transition hover:bg-primary-hover">
               Open Dashboard
@@ -634,6 +672,19 @@ export default async function FeatureGuidePage({
           <p className="mt-5 max-w-3xl text-base leading-7 text-text-secondary sm:text-lg">
             {guide.overview}
           </p>
+          {isWall && (
+            <nav aria-label="Reception setup" className="mt-4 flex flex-wrap gap-x-5 text-sm font-bold text-primary">
+              <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/live-photo-wall/screen" prefetch={false}>Open pairing page</Link>
+              <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/user-guide/photo-sharing">Guest Photo Sharing</Link>
+              <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/user-guide/event-qr-kit">Event QR Kit</Link>
+              <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/user-guide/wedding-day-mode">Wedding Day Mode</Link>
+            </nav>
+          )}
+          {connected && (
+            <Link href={LIVE_PHOTO_WALL_GUIDE.path} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-primary hover:underline">
+              Set up the Live Photo Wall <ArrowRight aria-hidden className="size-4 shrink-0" />
+            </Link>
+          )}
         </header>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -673,7 +724,7 @@ export default async function FeatureGuidePage({
         <section className="mt-6 rounded-[1.5rem] border border-primary/15 bg-white p-6 shadow-xl shadow-primary/10 sm:p-8">
           <div className="mb-5 flex items-center gap-3">
             <Sparkles className="h-6 w-6 text-primary" />
-            <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">Best Practice Tips</h2>
+            <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">{isWall ? 'Venue checks and troubleshooting' : 'Best Practice Tips'}</h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {guide.tips.map((tip) => (
@@ -690,7 +741,7 @@ export default async function FeatureGuidePage({
             <h3 className="font-serif text-lg font-bold text-foreground">Need more help?</h3>
             <p className="text-sm text-text-secondary">Explore all guides or contact our support team anytime.</p>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <Link href="/user-guide" className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-border px-4 py-2 text-sm font-bold text-foreground hover:border-primary hover:text-primary transition-colors">
               Browse All Guides
             </Link>

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { TIPS_GUIDES, siteOrigin, sitePreviewImage } from '@/lib/seo';
+import { LIVE_PHOTO_WALL_GUIDE, TIPS_GUIDES, siteOrigin, sitePreviewImage } from '@/lib/seo';
 import { landingTemplatePreviews } from '@/lib/landing-templates';
 import {
   filterSuppliersByLocation,
@@ -64,6 +64,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: STATIC_UPDATED_AT,
     ...(path === '/' ? { images: [sitePreviewImage] } : {}),
   }));
+
+  for (const path of ['/live-photo-wall', LIVE_PHOTO_WALL_GUIDE.path]) {
+    entries.push({ url: siteOrigin + path, lastModified: new Date(LIVE_PHOTO_WALL_GUIDE.datePublished) });
+  }
 
   for (const template of landingTemplatePreviews) {
     entries.push({

@@ -1,5 +1,7 @@
 import "server-only";
 import { createHash, createHmac, randomUUID, timingSafeEqual } from "crypto";
+import { isSchemaMissingError } from "@/lib/photo-portal";
+import type { SupabaseClient } from "@supabase/supabase-js";
 type PhotoPrincipal = {
   weddingId: string;
   codeId: string;
@@ -45,11 +47,7 @@ export function createPhotoPrincipal(
       body + "." + createHmac("sha256", key()).update(body).digest("base64url"),
   };
 }
-export function readPhotoPrincipal(
-  token: string,
-  weddingId: string,
-  codeId: string,
-): PhotoPrincipal | null {
+function verifyPhotoCookie(token: string): PhotoPrincipal | null {
   if (!token || token.length > 2048 || !/^[\w-]+\.[\w-]{43}$/.test(token))
     return null;
   try {
@@ -61,8 +59,8 @@ export function readPhotoPrincipal(
     const claims = JSON.parse(
       Buffer.from(body, "base64url").toString(),
     ) as PhotoPrincipal;
-    return claims.weddingId === weddingId &&
-      claims.codeId === codeId &&
+    return typeof claims.weddingId === "string" &&
+      typeof claims.codeId === "string" &&
       typeof claims.principal === "string" &&
       /^(browser|guest):[\w-]{1,100}$/.test(claims.principal) &&
       Number.isInteger(claims.expires) &&
@@ -71,6 +69,54 @@ export function readPhotoPrincipal(
       ? claims
       : null;
   } catch {
+    return null;
+  }
+}
+export function readPhotoPrincipal(
+  token: string,
+  weddingId: string,
+  codeId: string,
+) {
+  const claims = verifyPhotoCookie(token);
+  return claims?.weddingId === weddingId && claims.codeId === codeId
+    ? claims
+    : null;
+}
+
+/** Rate-limit hint only. Upload authorization still requires the exact wedding and code. */
+export function hasVerifiedPhotoCookie(cookies: { name: string; value: string }[]) {
+  return cookies.some(({ name, value }) => {
+    if (!name.startsWith("qw_photo_")) return false;
+    const claims = verifyPhotoCookie(value);
+    return !!claims && name === photoCookieName(claims.weddingId, claims.codeId);
+  });
+}
+
+/** An optional wall outage must never prevent a normal gallery submission. */
+export async function getActivePhotoWall(
+  db: SupabaseClient,
+  weddingId: string,
+) {
+  try {
+    const { data, error } = await db
+      .from("photo_walls")
+      .select("id,prompt,paused")
+      .eq("wedding_id", weddingId)
+      .gt("expires_at", new Date().toISOString())
+      .maybeSingle();
+    if (error) throw error;
+    if (!data?.id) return null;
+    // A stale upload form must not opt the guest into a replacement display.
+    const version = createHash("sha256").update(data.id).digest("hex");
+    return {
+      id: data.id as string,
+      version,
+      prompt: data.prompt ?? "none",
+      paused: data.paused === true,
+    };
+  } catch (error) {
+    if (!isSchemaMissingError(error))
+      console.error("Photo wall availability check failed. Keeping projection off.");
     return null;
   }
 }

@@ -1,10 +1,11 @@
-import { requireProFeature } from '@/lib/monetization-server';
+import { hasWeddingDayPro, weddingDaySeatToken } from '@/lib/wedding-day-access';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getRequestUser } from '@/lib/api-auth';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { sanitizeWeddingId } from '@/lib/rate-limit';
 import { getWeddingAccess } from '@/lib/wedding-access';
+import { activeUploadCode, activeWall } from '@/lib/photo-wall-server';
 
 export const dynamic = 'force-dynamic';
 
@@ -63,7 +64,7 @@ async function getContext(req: NextRequest, weddingId: string) {
 
     const db = getSupabaseAdminClient() as any;
     const access = await getWeddingAccess(db, user, weddingId, {
-        select: 'id, user_id, bride_name, groom_name, public_slug, custom_domain, public_seat_finder_token, planner_only, rsvp_page_enabled, external_website_url',
+        select: 'id, user_id, bride_name, groom_name, public_slug, custom_domain, public_seat_finder_token, seat_finder_enabled, planner_only, rsvp_page_enabled, external_website_url',
         collaboratorRoles: ['partner', 'coordinator'],
     });
 
@@ -108,7 +109,24 @@ export async function GET(req: NextRequest) {
         if ('response' in context) return context.response;
 
         if (req.nextUrl.searchParams.get('summaryOnly') === '1') {
-            return NextResponse.json({ wedding: context.wedding }, { headers: { 'Cache-Control': 'no-store' } });
+            const headers = { 'Cache-Control': 'private, no-store' };
+            if (context.wedding.planner_only) {
+                return NextResponse.json({ wedding: { ...context.wedding, wallUploadCode: null } }, { headers });
+            }
+            const [day, wall] = await Promise.all([
+                context.db.from('wedding_day_settings').select('photo_upload_enabled, is_enabled, seat_finder_enabled')
+                    .eq('wedding_id', weddingId).maybeSingle(),
+                activeWall(context.db, weddingId, true),
+            ]);
+            if (day.error && !['42P01', 'PGRST205'].includes(day.error.code)) throw day.error;
+            const uploads = day.data?.photo_upload_enabled !== false;
+            const code = wall && uploads ? await activeUploadCode(context.db, weddingId) : null;
+            return NextResponse.json({ wedding: {
+                ...context.wedding,
+                public_seat_finder_token: weddingDaySeatToken(context.wedding, day.data),
+                photo_upload_enabled: uploads,
+                wallUploadCode: code?.code ?? null,
+            } }, { headers });
         }
 
         const settings = await getOrCreateSettings(context.db, weddingId);
@@ -128,7 +146,7 @@ export async function PATCH(req: NextRequest) {
         const context = await getContext(req, weddingId);
         if ('response' in context) return context.response;
 
-        if (body.is_enabled === true && !(await requireProFeature(context.db, weddingId))) return NextResponse.json({ error: 'Bring your wedding-day details together with Pro. Preview the tools before activating them.', code: 'planner_pro_required' }, { status: 402 });
+        if (body.is_enabled === true && !(await hasWeddingDayPro(context.db, weddingId))) return NextResponse.json({ error: 'Bring your wedding-day details together with Pro. Preview the tools before activating them.', code: 'planner_pro_required' }, { status: 402 });
 
         const update: Record<string, unknown> = {
             wedding_id: weddingId,

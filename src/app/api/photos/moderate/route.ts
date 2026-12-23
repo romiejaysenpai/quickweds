@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-        const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+        const auth = await getAuthenticatedRequest(req, action === 'delete' ? 'AUTHENTICATED_DEFAULT' : 'PHOTO_WALL_HOST');
         if (auth.response) return auth.response;
         const { user } = auth;
 

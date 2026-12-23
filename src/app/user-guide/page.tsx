@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import {
+  LIVE_PHOTO_WALL_GUIDE,
   buildBreadcrumbJsonLd,
   publicPageMetadata,
   serializeJsonLd,
@@ -22,6 +23,7 @@ import {
   LayoutDashboard,
   Lock,
   MailCheck,
+  MonitorPlay,
   Palette,
   PartyPopper,
   Plane,
@@ -51,6 +53,13 @@ function Accent({ children }: { children: React.ReactNode }) {
 }
 
 const recentUpdates = [
+  {
+    badge: 'New',
+    title: 'Live Photo Wall & Reception Screens',
+    desc: LIVE_PHOTO_WALL_GUIDE.description,
+    href: LIVE_PHOTO_WALL_GUIDE.path,
+    icon: MonitorPlay,
+  },
   {
     badge: 'New',
     title: 'Post-Wedding Memories & Disposable Camera Recap',
@@ -287,6 +296,13 @@ const featureGuides = [
     icon: PartyPopper,
     text: 'Coordinator notes, live arrival counters, public toggles, and printable run sheets.',
     badge: 'Updated',
+  },
+  {
+    title: LIVE_PHOTO_WALL_GUIDE.title,
+    href: LIVE_PHOTO_WALL_GUIDE.path,
+    icon: MonitorPlay,
+    text: 'Rehearse for free, match your website and run a guest slideshow from your phone.',
+    badge: 'New',
   },
   {
     title: 'Event QR Kit',

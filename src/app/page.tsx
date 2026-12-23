@@ -75,6 +75,7 @@ export default async function HomePage() {
       'Wedding budget tracker',
       'Supplier and vendor planning',
       'Guest photo sharing portal',
+      'Live Photo Wall and reception screens',
       'Wedding day QR kit',
       'Thank-you email and card builder',
     ],

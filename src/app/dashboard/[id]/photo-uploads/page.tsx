@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
-import { ArrowLeft, Camera, Loader2 } from 'lucide-react';
+import { ArrowLeft, Camera, Loader2, MonitorPlay } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
 const PhotoSharingManager = dynamic(() => import('@/components/dashboard/PhotoSharingManager'), {
@@ -43,9 +43,12 @@ export default function PhotoUploadsPage() {
     return (
         <main className="min-h-screen bg-[#FFF8F9] px-4 py-6 text-foreground">
             <div className="mx-auto max-w-6xl">
-                <div className="mb-5">
+                <div className="mb-5 flex flex-wrap justify-between gap-3">
                     <Link href={`/dashboard/${weddingId}/wedding-day`} className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-border bg-white px-4 text-sm font-bold text-text-secondary">
                         <ArrowLeft className="h-4 w-4" /> Wedding Day
+                    </Link>
+                    <Link href={`/dashboard/${weddingId}/live-photo-wall`} className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-border bg-white px-4 text-sm font-bold text-text-secondary">
+                        <MonitorPlay className="h-4 w-4" /> Live Photo Wall
                     </Link>
                 </div>
 

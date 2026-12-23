@@ -125,7 +125,9 @@ export default function PhotoSharingManager({ weddingId, hasPlannerPro = true }:
     const [qrStatus, setQrStatus] = useState('');
 
     const uploadUrl = typeof window === 'undefined' ? '' : `${window.location.origin}/w/${weddingId}/photos`;
-    const activeCode = codes.find((code) => code.is_active) || codes[0] || null;
+    const activeCode = codes.find((code) => code.is_active
+        && (!code.expires_at || Date.parse(code.expires_at) > Date.now())
+        && (code.current_uploads ?? 0) < (code.max_uploads ?? 1000)) || null;
     const uploadUrlWithCode = activeCode ? `${uploadUrl}?code=${encodeURIComponent(activeCode.code)}` : uploadUrl;
 
     useEffect(() => {

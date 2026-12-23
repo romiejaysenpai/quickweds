@@ -28,8 +28,19 @@ export const RATE_LIMITS = {
     ENTOURAGE_INVITE: { maxRequests: 20, windowMs: 60 * 60 * 1000 },  // 20 per hour
     ENTOURAGE_RESPONSE: { maxRequests: 30, windowMs: 15 * 60 * 1000 }, // 30 per 15 minutes
     GUEST_BOOK: { maxRequests: 12, windowMs: 60 * 60 * 1000 },       // 12 per hour
+    // Live wishes share venue Wi-Fi. Each signed browser still has its own GUEST_BOOK quota.
+    RECEPTION_WISH_READ: { maxRequests: 600, windowMs: 15 * 60 * 1000 },
+    RECEPTION_WISH_WRITE: { maxRequests: 300, windowMs: 60 * 60 * 1000 },
     PHOTO_UPLOAD: { maxRequests: 20, windowMs: 60 * 60 * 1000 },     // 20 per hour
-    PHOTO_CODE_VALIDATE: { maxRequests: 120, windowMs: 15 * 60 * 1000 }, // 120 per 15 minutes (venue Wi-Fi NAT safe)
+    // Shared venue IP ceilings are separate from per-guest quotas and display traffic.
+    PHOTO_CODE_VALIDATE: { maxRequests: 360, windowMs: 15 * 60 * 1000 },
+    PHOTO_VENUE_UPLOAD: { maxRequests: 600, windowMs: 60 * 60 * 1000 },
+    PHOTO_GALLERY: { maxRequests: 600, windowMs: 15 * 60 * 1000 },
+    PHOTO_WALL_STATUS: { maxRequests: 1500, windowMs: 15 * 60 * 1000 },
+    PHOTO_WALL_HOST: { maxRequests: 600, windowMs: 15 * 60 * 1000 },
+    PHOTO_WALL_PAIR: { maxRequests: 12, windowMs: 5 * 60 * 1000 },
+    PHOTO_WALL_SCREEN: { maxRequests: 1500, windowMs: 15 * 60 * 1000 },
+    PHOTO_HEART: { maxRequests: 1, windowMs: 5000 },
     SEAT_LOOKUP: { maxRequests: 300, windowMs: 15 * 60 * 1000 },     // 300 per 15 minutes (venue Wi-Fi NAT safe)
     SEAT_CHECKIN: { maxRequests: 500, windowMs: 60 * 60 * 1000 },    // 500 per hour per staff/wedding
     SEAT_MUTATION: { maxRequests: 60, windowMs: 60 * 60 * 1000 },    // 60 per hour (bulk link generation)

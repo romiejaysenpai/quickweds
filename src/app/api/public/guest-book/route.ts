@@ -1,21 +1,25 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { createRateLimitMiddleware, getClientIP, sanitizeInput, sanitizeWeddingId } from '@/lib/rate-limit';
 import { resolvePublicWeddingByIdentifier } from '@/lib/public-wedding-lookup';
+import { activeWall, wallDigest } from '@/lib/photo-wall-server';
+import { createPhotoPrincipal, readPhotoPrincipal } from '@/lib/photo-upload-access';
 
 const GUEST_BOOK_COLUMNS = 'id, guest_name, message, photo_url, created_at';
+const wishCookie = (id: string) => 'qw_wishes_' + id;
+// A signed browser ID is only a rate-limit hint. This scope can never match a photo code UUID.
+const wishScope = (wallId: string) => 'reception-wishes:' + wallDigest(wallId);
 
-async function isGuestbookPausedByWeddingDayMode(db: any, weddingId: string): Promise<boolean> {
-    try {
-        const { data } = await db
-            .from('wedding_day_settings')
-            .select('is_enabled, guestbook_enabled')
-            .eq('wedding_id', weddingId)
-            .maybeSingle();
-        return Boolean(data?.is_enabled && data?.guestbook_enabled === false);
-    } catch {
-        return false;
-    }
+async function isGuestbookPausedByWeddingDayMode(db: SupabaseClient, weddingId: string): Promise<boolean> {
+    const { data, error } = await db
+        .from('wedding_day_settings')
+        .select('is_enabled, guestbook_enabled')
+        .eq('wedding_id', weddingId)
+        .maybeSingle();
+    // Older installations can lack Wedding Day Mode. A failed read must not reopen a closed book.
+    if (error && !['42P01', 'PGRST205'].includes(error.code)) throw error;
+    return Boolean(data?.is_enabled && data?.guestbook_enabled === false);
 }
 
 export async function GET(req: NextRequest) {
@@ -28,12 +32,13 @@ export async function GET(req: NextRequest) {
     const rawOffset = Number(req.nextUrl.searchParams.get('offset') || 0);
     const offset = Number.isFinite(rawOffset) ? Math.max(Math.floor(rawOffset), 0) : 0;
 
-    const rateLimit = createRateLimitMiddleware('WEDDING_READ');
-    const limited = await rateLimit.check(`${getClientIP(req)}:${weddingId}:guest-book`);
+    const reception = req.nextUrl.searchParams.get('reception') === '1';
+    const key = `${getClientIP(req)}:${weddingId}:guest-book`;
+    const limited = await createRateLimitMiddleware(reception ? 'RECEPTION_WISH_READ' : 'WEDDING_READ').check(key);
     if (limited.limited) return limited.response;
 
     try {
-        const db = getSupabaseAdminClient() as any;
+        const db: SupabaseClient = getSupabaseAdminClient();
         const { wedding, error: weddingError } = await resolvePublicWeddingByIdentifier(
             db,
             weddingId,
@@ -52,6 +57,14 @@ export async function GET(req: NextRequest) {
             );
         }
 
+        // Issue the separate venue allowance only while the host is showing a wishes QR.
+        const wall = reception && wedding.id === weddingId ? await activeWall(db, wedding.id, true) : null;
+        const showing = wall?.screen_hash && !wall.paused && wall.screen_card?.qr === 'wishes'
+            && !(wall.invite_code_id && Date.parse(wall.invite_until) > Date.now());
+        if (reception && !showing) {
+            const ordinary = await createRateLimitMiddleware('WEDDING_READ').check(key);
+            if (ordinary.limited) return ordinary.response;
+        }
         const { data, error } = await db
             .from('guest_book')
             .select(GUEST_BOOK_COLUMNS)
@@ -63,10 +76,21 @@ export async function GET(req: NextRequest) {
         const rows = data || [];
         const hasMore = rows.length > limit;
         const entries = hasMore ? rows.slice(0, limit) : rows;
-        return NextResponse.json(
+        const response = NextResponse.json(
             { entries, hasMore, nextOffset: hasMore ? offset + limit : null },
             { headers: { ...limited.headers, 'Cache-Control': 'no-store' } }
         );
+        if (showing) {
+            const name = wishCookie(wedding.id);
+            const scope = wishScope(wall.id);
+            if (!readPhotoPrincipal(req.cookies.get(name)?.value || '', wedding.id, scope)) {
+                response.cookies.set(name, createPhotoPrincipal(wedding.id, scope).token, {
+                    path: '/api/public/guest-book', httpOnly: true, sameSite: 'strict',
+                    secure: process.env.NODE_ENV === 'production', expires: new Date(wall.expires_at),
+                });
+            }
+        }
+        return response;
     } catch (error) {
         const message = error instanceof Error ? error.message : 'Unable to load guest book.';
         console.error('Guest book load failed:', message);
@@ -84,12 +108,21 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'Wedding ID, name, and message are required.' }, { status: 400 });
     }
 
-    const rateLimit = createRateLimitMiddleware('GUEST_BOOK');
-    const limited = await rateLimit.check(`${getClientIP(req)}:${weddingId}`);
-    if (limited.limited) return limited.response;
-
+    const key = `${getClientIP(req)}:${weddingId}`;
+    const token = body.reception === true && req.cookies.get(wishCookie(weddingId))?.value;
     try {
-        const db = getSupabaseAdminClient() as any;
+        const db: SupabaseClient = getSupabaseAdminClient();
+        let quotaKey = key;
+        if (token) {
+            const venue = await createRateLimitMiddleware('RECEPTION_WISH_WRITE').check(key);
+            if (venue.limited) return venue.response;
+            // Guests can finish typing after the host returns to photos. Ending the wall revokes the allowance.
+            const wall = await activeWall(db, weddingId, true);
+            const browser = wall && readPhotoPrincipal(token, weddingId, wishScope(wall.id));
+            if (browser) quotaKey = `wishes:${weddingId}:${browser.principal}`;
+        }
+        const limited = await createRateLimitMiddleware('GUEST_BOOK').check(quotaKey);
+        if (limited.limited) return limited.response;
         const { wedding, error: weddingError } = await resolvePublicWeddingByIdentifier(
             db,
             weddingId,
