@@ -16,6 +16,7 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { getCachedSession } from '@/lib/session-cache';
 import { getCurrencySymbol } from '@/lib/currency';
+import { paymentRows } from '@/lib/planner-budget';
 import { guestPartySize, isGuestAttending } from '@/lib/guest-counts';
 
 function formatWeddingDateSafely(dateValue?: string | null) {
@@ -91,6 +92,7 @@ type SeatingAssignment = {
 };
 
 type Vendor = {
+    payment?: { remaining: number; paid: number };
     id: string;
     role: string;
     name: string;
@@ -103,6 +105,7 @@ type Vendor = {
 };
 
 type Budget = {
+    payment?: { remaining: number; paid: number };
     id: string;
     category: string;
     item_name: string;
@@ -153,6 +156,7 @@ export default function CoordinatorReportPage() {
     const [showVipNotes, setShowVipNotes] = useState(true);
     const [showAllergies, setShowAllergies] = useState(true);
     const [showVendors, setShowVendors] = useState(true);
+    const [canShowBalances, setCanShowBalances] = useState(false);
     const [showUnpaidBalances, setShowUnpaidBalances] = useState(true);
 
     // Styling configuration
@@ -181,8 +185,9 @@ export default function CoordinatorReportPage() {
             setRsvps(data.rsvps || []);
             setSeatingTables(data.seatingTables || []);
             setSeatingAssignments(data.seatingAssignments || []);
-            setVendors(data.vendors || []);
-            setBudgets(data.budgets || []);
+            setCanShowBalances(data.canManageFinances === true && Array.isArray(data.milestones));
+            setVendors(paymentRows('vendor', data.vendors || [], data.milestones || []));
+            setBudgets(paymentRows('budget', data.budgets || [], data.milestones || []));
             setEvents(data.events || []);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Unable to load report data.');
@@ -295,8 +300,8 @@ export default function CoordinatorReportPage() {
         const outstandingVendors = vendors.map((vendor) => {
             const amount = Number(vendor.amount ?? 0) || 0;
             const isPaid = vendor.payment_status?.toLowerCase() === 'paid';
-            const paidAmount = isPaid ? amount : 0;
-            const balance = Math.max(0, amount - paidAmount);
+            const paidAmount = vendor.payment?.paid ?? (isPaid ? amount : 0);
+            const balance = vendor.payment?.remaining ?? Math.max(0, amount - paidAmount);
 
             return {
                 ...vendor,
@@ -310,7 +315,7 @@ export default function CoordinatorReportPage() {
         const budgetOwedAmount = (b: Budget) => {
             const actual = Number(b.actual_cost ?? 0) || 0;
             const estimated = Number(b.estimated_cost ?? 0) || 0;
-            return actual > 0 ? actual : estimated;
+            return b.payment?.remaining ?? (actual > 0 ? actual : estimated);
         };
         const outstandingBudgets = budgets.filter((b) => !b.is_paid && budgetOwedAmount(b) > 0);
 
@@ -408,7 +413,7 @@ export default function CoordinatorReportPage() {
                         <SectionToggle label="VIP Notes" active={showVipNotes} onClick={() => setShowVipNotes(!showVipNotes)} />
                         <SectionToggle label="Allergies" active={showAllergies} onClick={() => setShowAllergies(!showAllergies)} />
                         <SectionToggle label="Suppliers" active={showVendors} onClick={() => setShowVendors(!showVendors)} />
-                        <SectionToggle label="Outstanding Balances" active={showUnpaidBalances} onClick={() => setShowUnpaidBalances(!showUnpaidBalances)} />
+                        {canShowBalances && <SectionToggle label="Outstanding Balances" active={showUnpaidBalances} onClick={() => setShowUnpaidBalances(!showUnpaidBalances)} />}
                     </div>
                 </div>
             </div>
@@ -722,7 +727,7 @@ export default function CoordinatorReportPage() {
                                                     <h4 className="font-bold text-sm text-foreground print:text-black">{vendor.name}</h4>
                                                     <p className={`text-[10px] font-black uppercase tracking-wider ${printTheme === 'monochrome' ? 'text-black' : 'text-primary'}`}>{vendor.role}</p>
                                                 </div>
-                                                <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-lg border ${
+                                                {canShowBalances && <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-lg border ${
                                                     vendor.payment_status === 'paid'
                                                         ? 'bg-emerald-50 border-emerald-100 text-emerald-700 print:text-black print:border-black'
                                                         : vendor.payment_status === 'pending'
@@ -730,7 +735,7 @@ export default function CoordinatorReportPage() {
                                                             : 'bg-neutral border-border text-text-secondary print:text-black print:border-black'
                                                 }`}>
                                                     {vendor.payment_status}
-                                                </span>
+                                                </span>}
                                             </div>
                                             <div className="space-y-1.5 text-xs text-text-secondary print:text-black leading-relaxed">
                                                 {vendor.phone && <p><strong>Phone:</strong> {vendor.phone}</p>}
@@ -748,7 +753,7 @@ export default function CoordinatorReportPage() {
                     )}
 
                     {/* OUTSTANDING BALANCES */}
-                    {showUnpaidBalances && (
+                    {canShowBalances && showUnpaidBalances && (
                         <section className="mb-6 break-inside-avoid">
                             <SectionHeading title="Outstanding Supplier Balances" printTheme={printTheme} />
                             {budgetSummary.outstandingVendors.length > 0 || budgetSummary.outstandingBudgets.length > 0 ? (
@@ -781,9 +786,9 @@ export default function CoordinatorReportPage() {
                                                     <tr key={budget.id} className="border-b border-border/60 print:border-black">
                                                         <td className="py-3 pr-4 font-bold text-foreground print:text-black">{budget.item_name}</td>
                                                         <td className="py-3 pr-4 text-text-secondary print:text-black capitalize">{budget.category}</td>
-                                                        <td className="py-3 pr-4 text-text-secondary print:text-black">Unpaid</td>
-                                                        <td className="py-3 pr-4 text-text-secondary print:text-black">{currencySymbol}{formatMoney(budget.estimated_cost)}</td>
-                                                        <td className="py-3 font-bold text-rose-700 print:text-black">{currencySymbol}{formatMoney(budget.actual_cost)}</td>
+                                                        <td className="py-3 pr-4 text-text-secondary print:text-black">{budget.payment?.paid ? 'Partial' : 'Unpaid'}</td>
+                                                        <td className="py-3 pr-4 text-text-secondary print:text-black">{currencySymbol}{formatMoney(Number(budget.actual_cost) || budget.estimated_cost)}</td>
+                                                        <td className="py-3 font-bold text-rose-700 print:text-black">{currencySymbol}{formatMoney(budget.payment?.remaining ?? budget.actual_cost)}</td>
                                                     </tr>
                                                 ))}
                                             </tbody>

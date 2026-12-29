@@ -1,5 +1,6 @@
 'use client';
 
+import { calculatePlannerBudget } from '@/lib/planner-budget';
 import { isRsvpDeadlineExpired } from '@/lib/rsvp-deadline';
 
 import { useSearchParams } from 'next/navigation';
@@ -132,8 +133,8 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
     const [wedding, setWedding] = useState<any>(null);
     const [accountIsPro, setAccountIsPro] = useState(false);
     const [rsvps, setRsvps] = useState<EnhancedRSVP[]>([]);
-    const [vendors, setVendors] = useState<any[]>([]);
-    const [budgets, setBudgets] = useState<any[]>([]);
+    const [canManageFinances, setCanManageFinances] = useState(false);
+    const [committedBudget, setCommittedBudget] = useState(0);
     const [loading, setLoading] = useState(true);
     const [accessRole, setAccessRole] = useState<'owner' | 'partner' | 'coordinator' | 'pending' | 'denied'>('denied');
     const [accessDebug, setAccessDebug] = useState<string>('');
@@ -248,14 +249,16 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
 
                 setAccessRole(role);
                 setWedding(weddingData);
+                setCanManageFinances(role !== 'coordinator' || workspaceResult.canManageFinances === true);
+                setCommittedBudget(calculatePlannerBudget(
+                    workspaceResult.budgets || [], workspaceResult.vendors || [], workspaceResult.foodDrinks || []
+                ).committed);
                 setAccountIsPro(hasAccountPro(workspaceResult.accountProfile));
                 setPlanUsage(workspaceResult.planUsage || EMPTY_PLANNER_USAGE);
                 setLoading(false);
 
-                const [rsvpsRes, vendorsRes, budgetsRes, countersRes] = await Promise.all([
+                const [rsvpsRes, countersRes] = await Promise.all([
                     supabase.from('rsvps').select('*').eq('wedding_id', id).order('created_at', { ascending: false }),
-                    supabase.from('planner_vendors').select('*').eq('wedding_id', id),
-                    supabase.from('planner_budgets').select('*').eq('wedding_id', id),
                     fetch(`/api/dashboard/counters?weddingId=${encodeURIComponent(id)}`, {
                         headers: { Authorization: `Bearer ${token}` },
                     }).then((response) => response.ok ? response.json() : null).catch(() => null),
@@ -263,8 +266,6 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
 
                 if (!active) return;
                 if (rsvpsRes.data) setRsvps(rsvpsRes.data);
-                if (vendorsRes.data) setVendors(vendorsRes.data);
-                if (budgetsRes.data) setBudgets(budgetsRes.data);
                 if (countersRes?.counters) setCachedCounters(countersRes.counters);
             } catch (err) {
                 if (!active) return;
@@ -311,12 +312,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
 
         // Budget stats
         const totalBudget = parseFloat(wedding?.total_budget) || 0;
-        const totalEst = budgets.reduce((acc, b) => acc + (parseFloat(b.estimated_cost) || 0), 0);
-        const totalSpentFromVendors = vendors
-            .filter(v => v.payment_status?.toLowerCase() === 'paid')
-            .reduce((acc, v) => acc + (parseFloat(v.amount) || 0), 0);
-
-        const totalCommitted = totalEst + totalSpentFromVendors;
+        const totalCommitted = committedBudget;
         const remainingBudget = totalBudget - totalCommitted;
         const budgetPercent = totalBudget > 0 ? Math.min(100, Math.round((totalCommitted / totalBudget) * 100)) : 0;
 
@@ -337,10 +333,8 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
             totalSpent: totalCommitted, // Using Committed as "Spent" for the dashboard overview
             remainingBudget,
             budgetPercent,
-            totalEst,
-            totalSpentFromVendors
         };
-    }, [rsvps, vendors, wedding, budgets, cachedCounters]);
+    }, [rsvps, wedding, committedBudget, cachedCounters]);
 
     // Filtered list
     const filteredRsvps = useMemo(() => {
@@ -709,7 +703,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
     const pendingPct = stats.total > 0 ? (stats.pending / stats.total) * 100 : 0;
 
     const budgetData = [
-        { name: 'Spent', value: stats.totalSpent },
+        { name: 'Committed', value: stats.totalSpent },
         { name: 'Remaining', value: Math.max(0, stats.remainingBudget) }
     ];
     const COLORS = ['#D16C78', '#E5E7EB'];
@@ -1120,11 +1114,11 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                     <p className="text-2xl font-serif font-bold text-primary">{stats.confirmed}</p>
                                     <p className="text-[7px] font-bold text-text-secondary/40 uppercase tracking-widest">Confirmed</p>
                                 </div>
-                                <div className="p-4 rounded-3xl bg-white border border-border soft-shadow text-center">
+                                {canManageFinances && <div className="p-4 rounded-3xl bg-white border border-border soft-shadow text-center">
                                     <p className="text-[7px] uppercase font-black tracking-widest text-text-secondary/50 mb-0.5">Budget</p>
                                     <p className="text-2xl font-serif font-bold text-secondary">{stats.budgetPercent}%</p>
                                     <p className="text-[7px] font-bold text-text-secondary/40 uppercase tracking-widest">Utilized</p>
-                                </div>
+                                </div>}
                             </div>
                         )}
 
@@ -1163,7 +1157,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                         )}
 
                         {/* Budget Visualization - Mobile: Analytics only, Desktop: All */}
-                        {(activeTab === 'analytics' || activeTab === 'home') && (
+                        {canManageFinances && (activeTab === 'analytics' || activeTab === 'home') && (
                             <div className={`${activeTab === 'home' ? 'hidden sm:block' : 'block'} p-6 sm:p-10 rounded-3xl bg-white border border-border soft-shadow animate-in fade-in`}>
                                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
                                     <div>
@@ -1190,7 +1184,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                             tooltipRadius={16}
                                         />
                                         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                            <span className="text-[10px] uppercase font-black tracking-widest text-text-secondary/40">Spent</span>
+                                            <span className="text-[10px] uppercase font-black tracking-widest text-text-secondary/40">Committed</span>
                                             <span className="text-lg font-black font-mono text-primary">{currencySymbol}{stats.totalSpent.toLocaleString()}</span>
                                         </div>
                                     </div>
@@ -1557,6 +1551,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                             <div className={`${activeTab === 'home' ? 'hidden sm:block' : 'block'} animate-in fade-in`}>
                                 <CollaboratorsPanel
                                     weddingId={id}
+                                    isOwner={Boolean(user?.id && wedding?.user_id === user.id)}
                                     currentUserId={user?.id}
                                     currentUserEmail={user?.email}
                                     canManage={canManageWorkspace}

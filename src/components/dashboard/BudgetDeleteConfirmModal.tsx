@@ -47,6 +47,7 @@ export default function BudgetDeleteConfirmModal({
                     </p>
                     <div className="mt-3 rounded-xl border border-border bg-neutral/40 p-3">
                         <p className="font-bold text-foreground">{item.item_name}</p>
+                        {item.payment?.rows?.length > 0 && <p className="mt-2 text-sm text-red-700">This will also delete linked installments, including paid records.</p>}
                         <div className="mt-1 flex items-center justify-between text-xs text-text-secondary">
                             <span>{item.category}</span>
                             <span className="font-mono font-bold text-foreground">

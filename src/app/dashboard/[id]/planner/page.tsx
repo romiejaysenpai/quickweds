@@ -4,7 +4,8 @@ import { useState, useEffect, use, useRef, useCallback, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { supabase } from '@/lib/supabase';
 import { emailOperationId, completeEmailOperation } from '@/lib/email-operation';
-import { calculatePlannerBudget } from '@/lib/planner-budget';
+import PaymentSchedule from '@/components/dashboard/PaymentSchedule';
+import { calculatePlannerBudget, paymentRows, type Installment } from '@/lib/planner-budget';
 import { csvCell } from '@/lib/planner-progress';
 import { CheckCircle2, Circle, Plus, Trash2, ListTodo, Wallet, Users, LayoutDashboard, ArrowLeft, Loader2, PieChart as PieChartIcon, TrendingDown, DollarSign, Layout, Camera, Mail, LockKeyhole, Sparkles, Search, Home, ChevronDown, CalendarDays, Utensils, Clock, Image as ImageIcon, Download, Plane, MapPin, RefreshCw, Link as LinkIcon, Edit2, Save, X, Send, UserCheck, ClipboardCheck, QrCode, Filter, ArrowUpDown, Calendar, Check } from 'lucide-react';
 import Link from 'next/link';
@@ -290,6 +291,9 @@ async function deletePlannerItem(weddingId: string, type: string, id: string) {
         errors.push(err instanceof Error ? err.message : 'Server delete failed.');
     }
 
+    // Financial access is decided by the server. Never retry a denial in the browser.
+    if (type === 'budget' || type === 'vendor') throw new Error(errors.join(' '));
+
     try {
         const { error } = await supabase
             .from(table)
@@ -381,6 +385,8 @@ export default function PlannerPage({ params }: { params: Promise<{ id: string }
     // Data States
     const [wedding, setWedding] = useState<any>(null);
     const [tasks, setTasks] = useState<any[]>([]);
+    const [canManageFinances, setCanManageFinances] = useState(false);
+    const [milestones, setMilestones] = useState<Installment[] | null>([]);
     const [budgets, setBudgets] = useState<any[]>([]);
     const [vendors, setVendors] = useState<any[]>([]);
     const [events, setEvents] = useState<any[]>([]);
@@ -518,6 +524,8 @@ export default function PlannerPage({ params }: { params: Promise<{ id: string }
                 }
 
                 setTasks((data.tasks || []).map(decodePlannerTask));
+                setCanManageFinances(data.accessRole !== 'coordinator' || data.canManageFinances === true);
+                setMilestones(data.milestones === null ? null : data.milestones || []);
                 setBudgets(data.budgets || []);
                 setVendors(data.vendors || []);
                 setEvents(data.events || []);
@@ -670,13 +678,29 @@ export default function PlannerPage({ params }: { params: Promise<{ id: string }
                 {/* Main Content Area */}
                 <div className="flex-1 min-w-0 overflow-x-hidden">
                     <PlanUsagePrompt weddingId={weddingId} /><PlannerLiteUsageBanner activeTab={activeTab} hasPlannerPro={hasPlannerPro} usage={planUsage} weddingId={weddingId} />
-                    <RetainedPlannerTab key={`overview:${weddingId}:${user?.id}`} active={activeTab === 'overview'}><PlannerOverview weddingId={weddingId} /></RetainedPlannerTab>
+                    <RetainedPlannerTab key={`overview:${weddingId}:${user?.id}`} active={activeTab === 'overview'}><PlannerOverview weddingId={weddingId} onPaymentSaved={refreshPlannerData} /></RetainedPlannerTab>
                     {activeTab === 'checklist' && <PlannerChecklists weddingId={weddingId} initialTasks={tasks} setTasks={setTasks} vendors={vendors} wedding={wedding} reload={refreshPlannerData} onRequirePro={openProUpgrade} />}
                     {activeTab === 'entourage' && <EntourageProposalPlanner weddingId={weddingId} wedding={wedding} invitations={entourageInvitations} setInvitations={setEntourageInvitations} reload={refreshPlannerData} />}
                     {activeTab === 'calendar' && <PlannerCalendar weddingId={weddingId} events={events} setEvents={setEvents} tasks={tasks} wedding={wedding} googleCalendar={googleCalendar} reload={refreshPlannerData} hasPlannerPro={hasPlannerPro} onRequirePro={openProUpgrade} />}
-                    {activeTab === 'budget' && <PlannerBudgets weddingId={weddingId} initialBudgets={budgets} setBudgets={setBudgets} setWedding={setWedding} wedding={wedding} vendors={vendors} foodDrinks={foodDrinks} reload={refreshPlannerData} updateVendorStatus={updateVendorStatus} onRequirePro={openProUpgrade} />}
+                    {(activeTab === 'budget' || activeTab === 'vendors') && !canManageFinances && (
+                        <section className="space-y-3 rounded-xl border border-border bg-white p-5">
+                            <p>The wedding owner has kept the budget, vendor prices and payments private.</p>
+                            {activeTab === 'vendors' && <>
+                                <h2 className="text-xl font-serif">Vendor contacts</h2>
+                                {vendors.length === 0 && <p>No contacts yet.</p>}
+                                {vendors.map(vendor => <div key={vendor.id} className="break-words border-t border-border py-3">
+                                    <strong>{vendor.name} · {vendor.role}</strong>
+                                    <p>{vendor.phone} {vendor.email}</p>
+                                </div>)}
+                            </>}
+                        </section>
+                    )}
+                    {(activeTab === 'budget' || activeTab === 'vendors') && canManageFinances && milestones === null && (
+                        <p role="alert">Couldn’t load all installments. <button className="underline" onClick={refreshPlannerData}>Retry</button></p>
+                    )}
+                    {activeTab === 'budget' && canManageFinances && milestones && <PlannerBudgets canEditSettings={accessRole !== 'coordinator'} weddingId={weddingId} initialBudgets={paymentRows('budget', budgets, milestones)} setBudgets={setBudgets} setWedding={setWedding} wedding={wedding} vendors={paymentRows('vendor', vendors, milestones)} foodDrinks={foodDrinks} reload={refreshPlannerData} updateVendorStatus={updateVendorStatus} onRequirePro={openProUpgrade} />}
                     {activeTab === 'food' && <FoodDrinksPlanner weddingId={weddingId} foodDrinks={foodDrinks} setFoodDrinks={setFoodDrinks} vendors={vendors} currency={wedding?.currency || 'USD'} reload={refreshPlannerData} onRequirePro={openProUpgrade} />}
-                    {activeTab === 'vendors' && <PlannerVendors weddingId={weddingId} initialVendors={vendors} setVendors={setVendors} currency={wedding?.currency || 'USD'} reload={refreshPlannerData} updateVendorStatus={updateVendorStatus} onRequirePro={openProUpgrade} />}
+                    {activeTab === 'vendors' && canManageFinances && milestones && <PlannerVendors weddingId={weddingId} initialVendors={paymentRows('vendor', vendors, milestones)} setVendors={setVendors} currency={wedding?.currency || 'USD'} reload={refreshPlannerData} updateVendorStatus={updateVendorStatus} onRequirePro={openProUpgrade} />}
                     <RetainedPlannerTab key={`seating:${weddingId}:${user?.id}`} active={activeTab === 'seating'}>
                         <SeatingChartBuilder
                             weddingId={weddingId}
@@ -1718,7 +1742,7 @@ function PlannerCalendar({ weddingId, events = [], setEvents, tasks = [], weddin
     );
 }
 
-function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wedding, vendors = [], foodDrinks = [], reload, updateVendorStatus, onRequirePro }: any) {
+function PlannerBudgets({ canEditSettings, weddingId, initialBudgets, setBudgets, setWedding, wedding, vendors = [], foodDrinks = [], reload, updateVendorStatus, onRequirePro }: any) {
     const [publishing, setPublishing] = useState(false);
     const [newItem, setNewItem] = useState({ category: 'Venue', item_name: '', estimated_cost: '', due_date: '' });
     const [savingBudgetItemId, setSavingBudgetItemId] = useState<string | null>(null);
@@ -1965,17 +1989,10 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
         return acc + (actual > 0 ? actual : estimated);
     }, 0);
     const projectedVariance = projectedBudgetItemTotal - budgetEstimateTotal;
-    const paidBudgetItemTotal = initialBudgets
-        .filter((item: any) => Boolean(item.is_paid))
-        .reduce((acc: number, item: any) => acc + ((parseFloat(item.actual_cost) || 0) || (parseFloat(item.estimated_cost) || 0)), 0);
+    const paidBudgetItemTotal = initialBudgets.reduce((sum: number, item: any) => sum + item.payment.paid, 0);
     const totalEst = projectedBudgetItemTotal + foodDrinkBudgetTotal;
-    const totalSpentFromVendors = vendors
-        .filter((v: any) => v.payment_status?.toLowerCase() === 'paid')
-        .reduce((acc: number, v: any) => acc + (parseFloat(v.amount) || 0), 0);
-    const outstandingVendorTotal = vendors
-        .filter((v: any) => v.payment_status?.toLowerCase() !== 'paid')
-        .reduce((acc: number, v: any) => acc + (parseFloat(v.amount) || 0), 0);
-    
+    const totalSpentFromVendors = vendors.reduce((sum: number, vendor: any) => sum + vendor.payment.paid, 0);
+    const outstandingVendorTotal = vendors.reduce((sum: number, vendor: any) => sum + vendor.payment.remaining, 0);
     const totalCommitted = calculatePlannerBudget(initialBudgets, vendors, foodDrinks).committed;
     const totalBudgetValue = parseFloat(String(localBudget)) || 0;
     const guestTargetValue = parseInt(String(localGuestLimit), 10) || 0;
@@ -1984,7 +2001,7 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
     const hasBudgetActivity = totalBudgetValue > 0 || totalCommitted > 0;
     const perGuestBudget = guestTargetValue > 0 && totalBudgetValue > 0 ? totalBudgetValue / guestTargetValue : 0;
     const trackedPerGuest = guestTargetValue > 0 && totalCommitted > 0 ? totalCommitted / guestTargetValue : 0;
-    const money = (amount: number) => amount.toLocaleString(undefined, { maximumFractionDigits: 0 });
+    const money = (amount: number) => amount.toLocaleString(undefined, { maximumFractionDigits: 2 });
     const getItemPayableAmount = (item: any) => (parseFloat(item.actual_cost) || 0) || (parseFloat(item.estimated_cost) || 0);
     const getBudgetDueDate = (item: any) => {
         if (!item?.due_date) return null;
@@ -1995,7 +2012,15 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
     today.setHours(0, 0, 0, 0);
     const thirtyDaysFromNow = new Date(today);
     thirtyDaysFromNow.setDate(thirtyDaysFromNow.getDate() + 30);
-    const unpaidBudgetItems = initialBudgets.filter((item: any) => !item.is_paid);
+    const unpaidBudgetItems = [
+        ...initialBudgets.filter((item: any) => item.payment.available > 0)
+            .map((item: any) => ({ ...item, actual_cost: item.payment.available })),
+        ...[...initialBudgets, ...vendors].flatMap(item => item.payment.complete ? [] :
+            item.payment.rows.filter((row: Installment) => !row.paid_at).map((row: Installment) => ({
+                id: row.id, item_name: (item.item_name || item.name) + ' · ' + row.title,
+                due_date: row.due_date, actual_cost: row.amount,
+            }))),
+    ];
     const overdueBudgetItems = unpaidBudgetItems
         .filter((item: any) => {
             const dueDate = getBudgetDueDate(item);
@@ -2227,7 +2252,7 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                     <p className="font-serif text-sm font-bold text-foreground break-words">{item.item_name}</p>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5">
                         <span className={`inline-flex rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-widest ${item.is_paid ? 'bg-emerald-50 text-emerald-700' : isOverdue ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700'}`}>
-                            {item.is_paid ? 'Paid' : isOverdue ? 'Overdue' : 'Unpaid'}
+                            {item.is_paid ? 'Paid' : isOverdue ? 'Overdue' : item.payment.paid ? 'Partial' : 'Unpaid'}
                         </span>
                         {item.category && (
                             <span className="rounded bg-neutral/60 px-1.5 py-0.5 text-[9px] font-bold text-text-secondary">
@@ -2284,6 +2309,7 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                         <input
                             type="checkbox"
                             checked={Boolean(item.is_paid)}
+                            disabled={item.payment.rows.length > 0 && !item.payment.markedPaid}
                             onChange={(e) => updateBudgetItem(item.id, { is_paid: e.target.checked })}
                             className="h-4 w-4 accent-primary"
                         />
@@ -2299,6 +2325,7 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                         {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                     </button>
                 </div>
+                <PaymentSchedule kind="budget" weddingId={weddingId} source={item} symbol={currencySymbol} reload={reload} />
             </div>
         );
     };
@@ -2306,7 +2333,7 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
     // Chart Data
     const chartData = [
         { name: 'Allocated (Budget + Food)', value: totalEst },
-        { name: 'Paid Vendors', value: totalSpentFromVendors },
+        { name: 'Vendor costs', value: totalSpentFromVendors + outstandingVendorTotal },
         { name: 'Remaining', value: Math.max(0, budgetRemaining) }
     ];
     const COLORS = ['#D16C78', '#CBB26A', '#3A2A2D'];
@@ -2322,7 +2349,7 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
     };
     const downloadBudgetCsv = () => {
         const rows = [
-            ['Type', 'Category/Role', 'Item', 'Estimated', 'Actual/Paid', 'Variance', 'Status', 'Due date'],
+            ['Type', 'Category/Role', 'Item', 'Estimated', 'Actual', 'Variance', 'Status', 'Due date', 'Paid', 'Remaining'],
             ...initialBudgets.map((item: any) => {
                 const estimated = parseFloat(item.estimated_cost) || 0;
                 const actual = parseFloat(item.actual_cost) || 0;
@@ -2333,8 +2360,9 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                     estimated,
                     actual,
                     actual > 0 ? actual - estimated : '',
-                    item.is_paid ? 'Paid' : 'Unpaid',
+                    item.is_paid ? 'Paid' : item.payment.paid ? 'Partial' : 'Unpaid',
                     item.due_date ? String(item.due_date).slice(0, 10) : '',
+                    item.payment.paid, item.payment.remaining,
                 ];
             }),
             ...foodDrinks.filter((item: any) => !item.planner_vendor_id).map((item: any) => [
@@ -2345,17 +2373,17 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                 '',
                 '',
                 'Included in budget',
-                '',
+                '', '', '',
             ]),
             ...vendors.map((vendor: any) => [
                 'Supplier',
                 vendor.role || '',
                 vendor.name || '',
                 parseFloat(vendor.amount) || 0,
-                vendor.payment_status?.toLowerCase() === 'paid' ? (parseFloat(vendor.amount) || 0) : '',
+                parseFloat(vendor.amount) || 0,
                 '',
                 vendor.payment_status || 'not paid',
-                '',
+                '', vendor.payment.paid, vendor.payment.remaining,
             ]),
         ];
         const csv = rows.map((row) => row.map(csvCell).join(',')).join('\n');
@@ -2377,13 +2405,13 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                 <div className="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
                     <div className="min-w-0">
                         <h2 className="font-serif text-2xl font-bold text-foreground md:text-3xl">Budget Tracker</h2>
-                        <p className="mt-1 text-sm text-text-secondary">Set the whole wedding budget, then compare estimates, food costs, and paid vendors.</p>
+                        <p className="mt-1 text-sm text-text-secondary">{canEditSettings ? 'Compare estimates, food costs and vendor payments with your budget.' : 'You can manage cost items and payments. The couple controls the overall budget, currency and guest target.'}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                        <button type="button" onClick={() => setStarterModalOpen(true)} className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-primary transition hover:bg-primary hover:text-white">
+                        {canEditSettings && <button type="button" onClick={() => setStarterModalOpen(true)} className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-primary transition hover:bg-primary hover:text-white">
                             <Sparkles className="h-4 w-4" />
                             Starter Budget
-                        </button>
+                        </button>}
                         <button type="button" onClick={downloadBudgetCsv} className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-primary/20 bg-white px-4 py-2 text-[10px] font-black uppercase tracking-widest text-primary transition hover:bg-primary hover:text-white">
                             <Download className="h-4 w-4" />
                             CSV
@@ -2406,6 +2434,7 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                             <div className="relative min-w-0">
                                 <button
                                     ref={currencyButtonRef}
+                                    disabled={!canEditSettings}
                                     type="button"
                                     aria-haspopup="listbox"
                                     aria-expanded={currencyMenuOpen}
@@ -2440,6 +2469,7 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                                     min="0"
                                     step="0.01"
                                     placeholder="0"
+                                    disabled={!canEditSettings}
                                     value={localBudget}
                                     onChange={e => setLocalBudget(e.target.value)}
                                     onBlur={e => {
@@ -2518,6 +2548,7 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                                     min="0"
                                     step="1"
                                     placeholder="0"
+                                    disabled={!canEditSettings}
                                     value={localGuestLimit}
                                     onChange={e => setLocalGuestLimit(e.target.value)}
                                     onBlur={e => {
@@ -2650,7 +2681,7 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                             <TrendingDown className="w-5 h-5 text-emerald-500" />
                         </div>
                         <div>
-                            <p className="text-[8px] sm:text-[10px] uppercase font-black tracking-widest text-text-secondary">Remaining Cash</p>
+                            <p className="text-[8px] sm:text-[10px] uppercase font-black tracking-widest text-text-secondary">Unallocated budget</p>
                             <p className="text-base sm:text-lg md:text-xl font-mono font-bold text-emerald-600">{currencySymbol}{money(Math.max(0, budgetRemaining))}</p>
                         </div>
                     </div>
@@ -2706,14 +2737,14 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h3 className="font-serif text-lg font-bold text-foreground">Payment Schedule</h3>
-                            <p className="text-xs text-text-secondary">Unpaid line items due now or in the next 30 days.</p>
+                            <p className="text-xs text-text-secondary">Overdue payments and installments due in the next 30 days.</p>
                         </div>
                         <p className="font-mono text-sm font-black text-primary">{currencySymbol}{money(upcomingPaymentTotal)}</p>
                     </div>
                     <div className="mt-4 space-y-2">
                         {upcomingPayments.length === 0 ? (
                             <div className="rounded-xl border border-dashed border-primary/20 bg-neutral/30 p-4 text-sm text-text-secondary">
-                                No unpaid budget items are due in the next 30 days.
+                                No overdue or upcoming payments in the next 30 days.
                             </div>
                         ) : upcomingPayments.slice(0, 5).map((item: any) => {
                             const dueDate = getBudgetDueDate(item);
@@ -2912,7 +2943,9 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                         </h3>
                     </div>
 
-                    {initialBudgets.length === 0 ? (
+                    {initialBudgets.length === 0 && !canEditSettings ? (
+                        <p className="text-sm text-text-secondary">No budget items yet.</p>
+                    ) : initialBudgets.length === 0 ? (
                         <div className="rounded-2xl border border-dashed border-primary/30 bg-primary/[0.02] p-8 text-center">
                             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                                 <Sparkles className="h-7 w-7" />
@@ -3143,12 +3176,14 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                                                 {currencySymbol}{money(Number(vendor.amount || 0))}
                                             </td>
                                             <td className="px-3 sm:px-4 py-2 text-center">
-                                                <VendorPaymentStatusSelect
+                                                {vendor.payment.rows.length && !vendor.payment.markedPaid ? (
+                                                    <span className="text-xs font-bold">Paid {currencySymbol}{money(vendor.payment.paid)}<br />Remaining {currencySymbol}{money(vendor.payment.remaining)}</span>
+                                                ) : <VendorPaymentStatusSelect
                                                     value={vendor.payment_status}
                                                     onChange={(status) => updateVendorStatus(vendor.id, status)}
                                                     compact
                                                     className="mx-auto w-[118px] sm:w-[136px]"
-                                                />
+                                                />}
                                             </td>
                                         </tr>
                                     ))
@@ -3214,7 +3249,7 @@ function PlannerBudgets({ weddingId, initialBudgets, setBudgets, setWedding, wed
                                     <td className="py-1.5 text-right font-mono">{act > 0 ? `${currencySymbol}${money(act)}` : '-'}</td>
                                     <td className="py-1.5 text-right font-mono">{v !== 0 ? `${v > 0 ? '+' : ''}${currencySymbol}${money(v)}` : '-'}</td>
                                     <td className="py-1.5 text-center">{b.due_date ? String(b.due_date).slice(0, 10) : '-'}</td>
-                                    <td className="py-1.5 text-center font-bold">{b.is_paid ? 'PAID' : 'UNPAID'}</td>
+                                    <td className="py-1.5 text-center font-bold">{b.is_paid ? 'PAID' : b.payment.paid ? 'PARTIAL' : 'UNPAID'}</td>
                                 </tr>
                             );
                         })}
@@ -3677,7 +3712,8 @@ function PlannerVendors({ weddingId, initialVendors, setVendors, currency, reloa
     // updateVendorStatus moved to parent
 
     async function deleteItem(id: string) {
-        if (!confirm("Delete this supplier/vendor?")) return;
+        const hasSchedule = initialVendors.find((vendor: any) => vendor.id === id)?.payment.rows.length;
+        if (!confirm(hasSchedule ? "Delete this supplier and all linked installments, including paid records?" : "Delete this supplier/vendor?")) return;
         try {
             await deletePlannerItem(weddingId, 'vendor', id);
             if (setVendors) setVendors((current: any[]) => current.filter((vendor: any) => vendor.id !== id));
@@ -3799,13 +3835,16 @@ function PlannerVendors({ weddingId, initialVendors, setVendors, currency, reloa
                             <p className="text-xs sm:text-sm font-mono text-text-secondary mb-3 sm:mb-4 truncate">{vendor.phone || vendor.email || 'No contact'}</p>
                             
                             <div className="flex items-center gap-2 pt-2 sm:pt-3 border-t border-border/50">
-                                <VendorPaymentStatusSelect
+                                {vendor.payment.rows.length && !vendor.payment.markedPaid ? (
+                                    <span className="text-xs font-bold">{vendor.payment.complete ? 'Paid in full' : vendor.payment.paid ? 'Partially paid' : 'Scheduled'}</span>
+                                ) : <VendorPaymentStatusSelect
                                     value={vendor.payment_status}
                                     onChange={(status) => updateVendorStatus(vendor.id, status)}
                                     compact
                                     className="min-w-0 flex-1"
-                                />
+                                />}
                             </div>
+                            <PaymentSchedule kind="vendor" weddingId={weddingId} source={vendor} symbol={currencySymbol} reload={reload} />
 
                             <button type="button" onClick={() => deleteItem(vendor.id)} className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-red-100 bg-white text-red-500 shadow-sm transition-colors hover:bg-red-50" aria-label="Delete supplier or vendor">
                                 <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />

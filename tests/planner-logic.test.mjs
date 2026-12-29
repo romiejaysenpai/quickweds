@@ -146,3 +146,107 @@ test('planner progress GET tolerates missing planner_only column and optional pr
  assert.deepEqual(Array.from(res.body.planner_gifts),[]);
  assert.deepEqual(Array.from(res.body.planner_activity),[]);
 });
+
+test('installments use cents, distinguish identical IDs and never add a payment twice', () => {
+  const { paymentRows } = load('src/lib/planner-budget.ts');
+  const rows = [
+    { planner_vendor_id: 'a', paid_at: 'today', amount: '0.10' },
+    { planner_vendor_id: 'a', paid_at: null, amount: '0.20' },
+    { planner_budget_id: 'a', paid_at: 'today', amount: '35.75' },
+  ];
+  const vendor = { id: 'a', amount: 0.30 };
+  const [partial] = paymentRows('vendor', [vendor], rows);
+  assert.equal(partial.payment_status, 'partial');
+  assert.equal(partial.payment.remaining, 0.20);
+  assert.equal(partial.payment.available, 0);
+  rows[1].paid_at = 'today';
+  assert.equal(paymentRows('vendor', [vendor], rows)[0].payment_status, 'paid');
+  const expense = { id: 'a', estimated_cost: 110, actual_cost: 90 };
+  assert.equal(paymentRows('budget', [expense], rows)[0].payment.remaining, 54.25);
+  assert.equal(paymentRows('budget', [{ ...expense, is_paid: true }], rows)[0].payment.paid, 90);
+  assert.equal(paymentRows('budget', [{ ...expense, actual_cost: 0 }], rows)[0].payment.available, 74.25);
+});
+
+function financeFixture(role, coordinatorFinance) {
+  const user = { id: role, email: role + '@example.test', email_confirmed_at: '2026-01-01' };
+  const access = { wedding: { id: 'w1', user_id: 'owner', total_budget: 500 }, role, coordinatorFinance, canManage: true };
+  const queries = [];
+  const db = { from(table) {
+    const entry = { table, filters: {} };
+    queries.push(entry);
+    const chain = {
+      select(columns) { entry.columns = columns; return chain; },
+      eq(key, value) { entry.filters[key] = value; return chain; },
+      update(values) { entry.values = values; return chain; },
+      order() { return chain; },
+      limit() { return Promise.resolve({ data: [], error: null }); },
+      maybeSingle() { return Promise.resolve({ data: entry.values || { id: 'w1' }, error: null }); },
+    };
+    return chain;
+  } };
+  const mocks = {
+    'next/server': { NextResponse: { json: (body, init) => ({ status: init?.status || 200, body }) } },
+    '@/lib/api-rate-limit': { getAuthenticatedRequest: async () => ({ user }) },
+    '@/lib/api-auth': { getRequestUser: async () => ({ user }) },
+    '@/lib/admin': {}, '@/lib/url-safety': {}, '@/lib/monetization-server': {}, '@/lib/planner-limits': {},
+    '@/lib/rate-limit': { sanitizeWeddingId: value => value, createRateLimitMiddleware: () => ({ check: async () => ({ limited: false }) }) },
+    '@/lib/supabase-admin': { getSupabaseAdminClient: () => db },
+    '@/lib/wedding-access': { getWeddingAccess: async () => access },
+  };
+  const id = '11111111-1111-4111-8111-111111111111';
+  const req = (method, values = {}) => ({
+    method, url: 'https://example.test/?weddingId=w1', nextUrl: new URL('https://example.test/?weddingId=w1'),
+    json: async () => ({ weddingId: 'w1', id, ...values }),
+  });
+  return { queries, req, id, route: path => load('src/app/api/' + path + '/route.ts', mocks) };
+}
+
+test('private coordinators cannot write financial rows, including POST delete fallback', async () => {
+  const { queries, req, route } = financeFixture('coordinator', false);
+  const items = route('planner/items');
+  const progress = route('planner/progress');
+  for (const method of ['POST', 'PATCH', 'DELETE']) {
+    for (const type of ['vendor', 'budget']) {
+      assert.equal((await items[method](req(method, { type }))).status, 403);
+      assert.equal((await items.POST(req('POST', { type, action: 'delete' }))).status, 403);
+    }
+    assert.equal((await progress[method](req(method, { type: 'milestone', complete: true }))).status, 403);
+  }
+  assert.equal(queries.length, 0);
+});
+
+test('private coordinators see contacts only through overview and coordinator report', async () => {
+  for (const path of ['planner/progress', 'wedding-day/coordinator-report']) {
+    const { queries, req, route } = financeFixture('coordinator', false);
+    const response = await route(path).GET(req('GET'));
+    assert.equal(response.status, 200);
+    assert.equal(response.body.wedding.total_budget, undefined);
+    assert.equal(queries.find(q => q.table === 'planner_vendors').columns, 'id, role, name, email, phone');
+    assert.ok(!queries.some(q => ['planner_budgets', 'planner_payment_milestones'].includes(q.table)));
+  }
+});
+
+test('only the owner can grant or revoke, scoped to an accepted coordinator in this wedding', async () => {
+  for (const role of ['owner', 'partner', 'admin', 'coordinator']) {
+    const { req, route, id, queries } = financeFixture(role, true);
+    const permissions = route('collaborators/list');
+    for (const enabled of [true, false]) {
+      const result = await permissions.PATCH(req('PATCH', { collaboratorId: id, enabled }));
+      assert.equal(result.status, role === 'owner' ? 200 : 403);
+      if (role === 'owner') {
+        assert.deepEqual(queries.at(-1).filters, { wedding_id: 'w1', id, role: 'coordinator', status: 'accepted' });
+        assert.equal(queries.at(-1).values.can_manage_finances, enabled);
+      } else assert.equal(queries.length, 0);
+    }
+  }
+});
+
+test('coordinator permission allows scoped payment updates but never gift edits', async () => {
+  const { queries, req, route, id } = financeFixture('coordinator', true);
+  const progress = route('planner/progress');
+  assert.equal((await progress.PATCH(req('PATCH', { type: 'gift', complete: true }))).status, 403);
+  assert.equal((await progress.PATCH(req('PATCH', { type: 'milestone', complete: true }))).status, 200);
+  assert.equal(queries.length, 1);
+  assert.equal(queries[0].table, 'planner_payment_milestones');
+  assert.deepEqual(queries[0].filters, { id, wedding_id: 'w1' });
+});

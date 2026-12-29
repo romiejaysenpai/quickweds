@@ -20,6 +20,7 @@ interface CollaboratorsPanelProps {
     currentUserId?: string;
     currentUserEmail?: string | null;
     canManage: boolean;
+    isOwner?: boolean;
     hasPlannerPro?: boolean;
 }
 
@@ -38,6 +39,7 @@ export default function CollaboratorsPanel({
     currentUserId,
     currentUserEmail,
     canManage,
+    isOwner = false,
     hasPlannerPro = false,
 }: CollaboratorsPanelProps) {
     const FREE_PLAN_LIMITS = usePlanConfig().free;
@@ -117,6 +119,28 @@ export default function CollaboratorsPanel({
             alert(error instanceof Error ? error.message : 'Failed to accept invite');
         }
     };
+
+    const [savingFinance, setSavingFinance] = useState(false);
+    async function setFinanceAccess(collaboratorId: string, enabled: boolean) {
+        setSavingFinance(true);
+        try {
+            const token = (await getCachedSession()).data.session?.access_token;
+            if (!token) throw new Error('Please sign in again.');
+            const response = await fetch('/api/collaborators/list', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+                body: JSON.stringify({ weddingId, collaboratorId, enabled }),
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Unable to save permission.');
+            setCollaborators(rows => rows.map(row => row.id === collaboratorId ? { ...row, can_manage_finances: enabled } : row));
+            setNotice({ type: 'success', message: enabled ? 'Coordinator can now manage vendor payments and budget items.' : 'Coordinator access to vendor payments and budget items removed.' });
+        } catch (error) {
+            setNotice({ type: 'error', message: error instanceof Error ? error.message : 'Unable to save permission.' });
+        } finally {
+            setSavingFinance(false);
+        }
+    }
 
     const removeInvite = async (collaboratorId: string, email: string) => {
         if (!window.confirm(`Remove ${email} from this wedding workspace?`)) return;
@@ -213,6 +237,14 @@ export default function CollaboratorsPanel({
                                     <p className="text-[10px] uppercase tracking-widest font-black text-text-secondary/60">
                                         {ROLE_COPY[collaborator.role]} · {STATUS_COPY[collaborator.status]}
                                     </p>
+                                    {isOwner && collaborator.role === 'coordinator' && collaborator.status === 'accepted' && (
+                                        <label className="mt-2 flex min-h-11 items-center gap-2 text-xs leading-relaxed">
+                                            <input type="checkbox" className="h-4 w-4 shrink-0 accent-primary" disabled={savingFinance}
+                                                checked={collaborator.can_manage_finances === true}
+                                                onChange={event => setFinanceAccess(collaborator.id, event.target.checked)} />
+                                            Allow this coordinator to view, edit and delete vendors, prices, budget items and installments. When off, only vendor contacts are shared from these tools.
+                                        </label>
+                                    )}
                                 </div>
                                 <div className="flex min-w-0 items-center justify-start gap-2 md:justify-end">
                                     {collaborator.status === 'pending' && isOwnInvite && (

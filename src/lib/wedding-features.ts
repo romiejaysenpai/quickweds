@@ -11,6 +11,7 @@ export interface WeddingCollaborator {
     email: string;
     role: CollaboratorRole;
     status: CollaboratorStatus;
+    can_manage_finances?: boolean;
     invited_by_user_id?: string;
     created_at?: string;
 }
