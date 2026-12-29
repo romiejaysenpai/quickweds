@@ -13,6 +13,8 @@ import {
 
 type Row = Record<string, any>;
 type Progress = {
+  canManageFinances?: boolean;
+  canManageGifts?: boolean;
   wedding: Row;
   planner_payment_milestones: Row[];
   planner_gifts: Row[];
@@ -32,7 +34,10 @@ function download(name: string, text: string, type = "text/plain") {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export default function PlannerOverview({ weddingId }: { weddingId: string }) {
+export default function PlannerOverview({ weddingId, onPaymentSaved }: {
+  weddingId: string;
+  onPaymentSaved?: () => Promise<void>;
+}) {
   const [data, setData] = useState<Progress | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -97,7 +102,7 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
         setDate("");
       }
       try {
-        await reload();
+        await Promise.all([reload(), body.type === "milestone" && onPaymentSaved?.()]);
       } catch {
         setError(
           "Your change was saved. Refresh the overview to see it; do not submit it again.",
@@ -146,9 +151,15 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
   today.setHours(0, 0, 0, 0);
   const horizon = new Date(today);
   horizon.setDate(horizon.getDate() + 14);
+  const showPayments = data.canManageFinances !== false;
+  const showGifts = data.canManageGifts !== false;
+  const settledVendors = new Set(data.planner_vendors.filter(row => row.payment_status?.toLowerCase() === "paid").map(row => row.id));
+  const settledBudgets = new Set(data.planner_budgets.filter(row => row.is_paid).map(row => row.id));
+  const activePayments = data.planner_payment_milestones.filter(row =>
+    !settledVendors.has(row.planner_vendor_id) && !settledBudgets.has(row.planner_budget_id));
   const deadlines = [
     ...incomplete.map((row) => ({ id: `task-${row.id}`, title: String(row.title || 'Planning task'), date: String(row.due_date || ''), kind: 'Task' })),
-    ...data.planner_payment_milestones.filter((row) => !row.paid_at).map((row) => ({ id: `payment-${row.id}`, title: String(row.title || 'Payment'), date: String(row.due_date || ''), kind: 'Payment' })),
+    ...activePayments.filter((row) => !row.paid_at).map((row) => ({ id: `payment-${row.id}`, title: String(row.title || 'Payment'), date: String(row.due_date || ''), kind: 'Payment' })),
   ].map((row) => ({ ...row, parsed: new Date(`${row.date.slice(0, 10)}T00:00:00`) }))
     .filter((row) => Number.isFinite(row.parsed.getTime()) && row.parsed <= horizon)
     .sort((a, b) => a.parsed.getTime() - b.parsed.getTime());
@@ -170,7 +181,7 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
     0,
     totals.committed - totals.paid - installmentPaid,
   );
-  const pendingPayments = data.planner_payment_milestones
+  const pendingPayments = activePayments
     .filter((row) => !row.paid_at)
     .sort((a, b) => String(a.due_date).localeCompare(String(b.due_date)));
   const money = (value: number) =>
@@ -198,7 +209,7 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
           {[
             [`${incomplete.length} open tasks`, `${overdue.length} overdue`],
             [`${unseated} people unseated`, "Confirmed guests only"],
-            [money(outstanding), "Outstanding recorded costs"],
+            ...(showPayments ? [[money(outstanding), "Outstanding recorded costs"]] : []),
             [
               String(
                 data.planner_gifts.filter((row) => !row.thank_you_completed_at)
@@ -319,7 +330,7 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
         {deadlines.length > 8 && <p className="text-sm">{deadlines.length - 8} more deadlines in your checklist and installments.</p>}
         <Link className="inline-flex min-h-[44px] items-center text-sm font-bold underline" href={`/dashboard/${weddingId}/planner`}>Open planning checklist</Link>
       </section>
-      <section className={box}>
+      {showPayments && <section className={box}>
         <h2 className="text-xl font-serif">Deposits and installments</h2>
         <p className="text-sm">
           Link installments to an existing supplier or budget item. They divide
@@ -329,7 +340,7 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
           <p>No upcoming payment dates recorded.</p>
         )}
         <ul className="space-y-3">
-          {data.planner_payment_milestones.map((row) => (
+          {activePayments.map((row) => (
             <li
               key={row.id}
               className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3"
@@ -363,7 +374,7 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
       <section className={box}>
         <h2 className="text-xl font-serif">Gifts and thank-you completion</h2>
         {data.planner_gifts.length === 0 && <p>No gifts recorded yet.</p>}
@@ -377,7 +388,7 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
                 {row.from_name} · {row.description}
                 {row.thank_you_completed_at ? " · Thanked" : ""}
               </span>
-              <button
+              {showGifts && <><button
                 disabled={busy}
                 className="underline min-h-[44px]"
                 onClick={() =>
@@ -404,7 +415,7 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
                 }}
               >
                 Remove gift
-              </button>
+              </button></>}
             </li>
           ))}
         </ul>
@@ -415,7 +426,7 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
           Compose thank-you notes
         </Link>
       </section>
-      <form
+      {showPayments && <form
         className={box}
         onSubmit={(e) => {
           e.preventDefault();
@@ -457,7 +468,7 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
             }}
           >
             <option value="milestone">Payment installment</option>
-            <option value="gift">Gift received</option>
+            {showGifts && <option value="gift">Gift received</option>}
           </select>
         </label>
         <label className="block">
@@ -487,12 +498,12 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
               ))
             ) : (
               <>
-                {data.planner_vendors.map((row) => (
+                {data.planner_vendors.filter(row => !settledVendors.has(row.id)).map((row) => (
                   <option key={row.id} value={`vendor:${row.id}`}>
                     Supplier: {row.name}
                   </option>
                 ))}
-                {data.planner_budgets.map((row) => (
+                {data.planner_budgets.filter(row => !settledBudgets.has(row.id)).map((row) => (
                   <option key={row.id} value={`budget:${row.id}`}>
                     Budget: {row.item_name}
                   </option>
@@ -545,7 +556,7 @@ export default function PlannerOverview({ weddingId }: { weddingId: string }) {
         >
           {busy ? "Saving…" : "Save record"}
         </button>
-      </form>
+      </form>}
       <section className={box}>
         <h2 className="text-xl font-serif">Recent planning activity</h2>
         <p className="text-sm text-text-secondary">

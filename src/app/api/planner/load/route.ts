@@ -237,6 +237,7 @@ export async function GET(req: NextRequest) {
 
         const resolvedWeddingId = wedding.id;
         const isAdmin = Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email));
+        let coordinatorFinance = false;
         let accessRole: PlannerAccessRole = 'denied';
 
         if (wedding.user_id === user.id || isAdmin) {
@@ -244,12 +245,13 @@ export async function GET(req: NextRequest) {
         } else if (user.email_confirmed_at && user.email) {
             const { data: collaborator } = await db
                 .from('wedding_collaborators')
-                .select('status, role')
+                .select('*')
                 .eq('wedding_id', resolvedWeddingId)
                 .eq('email', user.email.trim().toLowerCase())
                 .maybeSingle();
 
             if (collaborator) {
+                coordinatorFinance = collaborator.can_manage_finances === true;
                 accessRole = collaborator.status === 'accepted' ? collaborator.role : 'pending';
             }
         }
@@ -258,6 +260,7 @@ export async function GET(req: NextRequest) {
             return NextResponse.json({ accessRole }, { status: 403 });
         }
 
+        const canManageFinances = accessRole !== 'coordinator' || coordinatorFinance;
         // Strip sensitive owner-only billing/token fields for non-owner collaborators
         const safeWedding = accessRole === 'owner'
             ? wedding
@@ -267,12 +270,13 @@ export async function GET(req: NextRequest) {
                 delete copy.stripe_checkout_session_id;
                 delete copy.payment_amount;
                 delete copy.planner_calendar_token;
+                if (!canManageFinances) delete copy.total_budget;
                 return copy;
             })();
 
         const profileUserId = wedding.user_id || user.id;
         // These reads depend on access above, but not on each other's results.
-        const [accountProfile, entourageInvitationsForAccess, plannerLists, planUsage] = await Promise.all([
+        const [accountProfile, entourageInvitationsForAccess, plannerLists, planUsage, payments] = await Promise.all([
             safePlannerMaybeSingle(
                 db
                     .from('user_app_profiles')
@@ -308,8 +312,8 @@ export async function GET(req: NextRequest) {
 
             Promise.all([
                 safePlannerList(db.from('planner_tasks').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'checklist tasks'),
-                safePlannerList(db.from('planner_budgets').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'budgets'),
-                safePlannerList(db.from('planner_vendors').select('*').eq('wedding_id', resolvedWeddingId).limit(1000), 'vendors'),
+                canManageFinances ? safePlannerList(db.from('planner_budgets').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'budgets') : [],
+                safePlannerList(db.from('planner_vendors').select(canManageFinances ? '*' : 'id, role, name, email, phone').eq('wedding_id', resolvedWeddingId).limit(1000), 'vendors'),
                 safePlannerList(db.from('planner_events').select('*').eq('wedding_id', resolvedWeddingId).order('starts_at', { ascending: true }).limit(1000), 'calendar events'),
                 safePlannerList(db.from('planner_food_drinks').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'food and drinks'),
                 safePlannerMaybeSingle(db.from('planner_google_calendar_connections').select('connected_at, last_synced_at, google_calendar_id, revoked_at').eq('wedding_id', resolvedWeddingId).eq('user_id', user.id).is('revoked_at', null).maybeSingle(), 'Google calendar connection'),
@@ -317,6 +321,9 @@ export async function GET(req: NextRequest) {
                 safePlannerList(db.from('rsvps').select('num_guests, rsvp_status, attendance').eq('wedding_id', resolvedWeddingId).limit(5000), 'RSVPs'),
             ]),
             getPlannerUsage(db, resolvedWeddingId),
+            canManageFinances ? db.from('planner_payment_milestones')
+                .select('id, title, amount, due_date, paid_at, planner_vendor_id, planner_budget_id', { count: 'exact' })
+                .eq('wedding_id', resolvedWeddingId).order('due_date').limit(5000) : null,
         ]);
         const [tasks, budgets, vendors, events, foodDrinks, googleCalendarConnection, honeymoonItems, rsvps] = plannerLists;
 
@@ -332,6 +339,8 @@ export async function GET(req: NextRequest) {
             requestedWeddingId: weddingId,
             resolvedWeddingId,
             tasks,
+            canManageFinances,
+            milestones: payments?.error || (payments?.count ?? 0) > (payments?.data?.length ?? 0) ? null : payments?.data || [],
             budgets,
             vendors,
             events,

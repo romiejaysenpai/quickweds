@@ -43,6 +43,7 @@ export async function GET(req: NextRequest) {
         }
 
         const resolvedWeddingId = access.wedding.id;
+        const canManageFinances = access.role !== 'coordinator' || access.coordinatorFinance === true;
 
         // Fetch settings, guests, seating tables/assignments, vendors, budget items, timeline events in parallel
         // Use explicit non-secret column selections (excludes seat_lookup_token / guest_code / private tokens)
@@ -53,7 +54,7 @@ export async function GET(req: NextRequest) {
             seatingAssignments,
             vendors,
             budgets,
-            events
+            events, payments
         ] = await Promise.all([
             db.from('wedding_day_settings').select('emergency_contacts, coordinator_notes, check_in_enabled, photo_upload_enabled').eq('wedding_id', resolvedWeddingId).maybeSingle(),
             safeQueryList(
@@ -85,13 +86,13 @@ export async function GET(req: NextRequest) {
             safeQueryList(
                 db
                     .from('planner_vendors')
-                    .select('id, role, name, email, phone, notes, amount, payment_status, payment_method')
+                    .select(canManageFinances ? 'id, role, name, email, phone, notes, amount, payment_status, payment_method' : 'id, role, name, email, phone')
                     .eq('wedding_id', resolvedWeddingId)
                     .order('name', { ascending: true })
                     .limit(500),
                 'vendors'
             ),
-            safeQueryList(
+            canManageFinances ? safeQueryList(
                 db
                     .from('planner_budgets')
                     .select('id, category, item_name, estimated_cost, actual_cost, is_paid')
@@ -99,7 +100,7 @@ export async function GET(req: NextRequest) {
                     .order('item_name', { ascending: true })
                     .limit(1000),
                 'budgets'
-            ),
+            ) : [],
             safeQueryList(
                 db
                     .from('planner_events')
@@ -109,12 +110,15 @@ export async function GET(req: NextRequest) {
                     .limit(500),
                 'events'
             ),
+            canManageFinances ? db.from('planner_payment_milestones')
+                .select('planner_budget_id, planner_vendor_id, amount, paid_at', { count: 'exact' })
+                .eq('wedding_id', resolvedWeddingId).limit(5000) : null,
         ]);
 
         const settings = settingsResult.error ? null : (settingsResult.data || { emergency_contacts: [], coordinator_notes: '' });
 
         return NextResponse.json({
-            wedding: access.wedding,
+            wedding: canManageFinances ? access.wedding : { ...access.wedding, total_budget: undefined },
             settings,
             rsvps,
             seatingTables,
@@ -122,6 +126,8 @@ export async function GET(req: NextRequest) {
             vendors,
             budgets,
             events,
+            canManageFinances,
+            milestones: payments?.error || (payments?.count ?? 0) > (payments?.data?.length ?? 0) ? null : payments?.data || [],
             accessRole: access.role
         }, { headers: { 'Cache-Control': 'no-store' } });
 

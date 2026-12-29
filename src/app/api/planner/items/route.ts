@@ -322,7 +322,7 @@ function getTaskUpdateFallbackPayload(values: Record<string, any>) {
     return payload;
 }
 
-async function getAuthorizedPlannerContext(req: NextRequest, weddingId: string) {
+async function getAuthorizedPlannerContext(req: NextRequest, weddingId: string, type: string) {
     const { user, error } = await getRequestUser(req);
     if (!user) {
         return { response: NextResponse.json({ error }, { status: 401 }) };
@@ -345,6 +345,9 @@ async function getAuthorizedPlannerContext(req: NextRequest, weddingId: string) 
     }
     if (!access.canManage) {
         return { response: NextResponse.json({ error: 'You do not have permission to manage this planner.' }, { status: 403 }) };
+    }
+    if (access.role === 'coordinator' && !access.coordinatorFinance && (type === 'budget' || type === 'vendor')) {
+        return { response: NextResponse.json({ error: 'The owner has kept vendor and budget changes private.' }, { status: 403 }) };
     }
     const wedding = access.wedding;
 
@@ -383,7 +386,7 @@ async function handleDeletePlannerItem(req: NextRequest, parsedBody?: Record<str
     }
 
     try {
-        const context = await getAuthorizedPlannerContext(req, weddingId);
+        const context = await getAuthorizedPlannerContext(req, weddingId, type);
         if (context.response) return context.response;
         const { db, wedding } = context;
 
@@ -429,7 +432,7 @@ async function handleCreatePlannerItem(req: NextRequest, parsedBody?: Record<str
     }
 
     try {
-        const context = await getAuthorizedPlannerContext(req, weddingId);
+        const context = await getAuthorizedPlannerContext(req, weddingId, type);
         if (context.response) return context.response;
         const { db, hasPlannerPro } = context;
         const payload = getCreatePayload(type, weddingId, values);
@@ -536,7 +539,7 @@ export async function PATCH(req: NextRequest) {
     }
 
     try {
-        const context = await getAuthorizedPlannerContext(req, weddingId);
+        const context = await getAuthorizedPlannerContext(req, weddingId, type);
         if (context.response) return context.response;
         const { db } = context;
 
@@ -612,6 +615,9 @@ export async function PATCH(req: NextRequest) {
             throw fallback.error;
         }
 
+        if (result.error.code === 'P0001' && result.error.message?.includes('Adjust the installments')) {
+            return NextResponse.json({ error: 'Adjust the installments before reducing this cost.' }, { status: 400 });
+        }
         throw result.error;
     } catch (err) {
         console.error('Error in PATCH planner item:', err);

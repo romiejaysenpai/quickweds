@@ -89,6 +89,7 @@ async function handle(req: NextRequest) {
         { error: "Planner access required." },
         { status: 403 },
       );
+    const canManageFinances = access.role !== "coordinator" || access.coordinatorFinance === true;
     if (req.method === "GET") {
       const tables = [
         "planner_payment_milestones",
@@ -103,12 +104,17 @@ async function handle(req: NextRequest) {
       ];
       const results = await Promise.all(
         tables.map((table) =>
-          db
+          !canManageFinances && ["planner_budgets", "planner_payment_milestones"].includes(table)
+            ? { data: [], error: null }
+            : db
             .from(table)
             .select(
-              table === "rsvps"
+              table === "planner_vendors" && !canManageFinances
+                ? "id, role, name, email, phone"
+                : table === "rsvps"
                 ? "id,guest_name,attendance,rsvp_status,num_guests,plus_one_allowed,plus_one_name,plus_one_rsvp_status,meal_preference,dietary_details,children_count,event_responses"
                 : "*",
+              table === "planner_payment_milestones" ? { count: "exact" } : undefined,
             )
             .eq("wedding_id", weddingId)
             .order(table === "planner_activity" ? "created_at" : "id", {
@@ -117,7 +123,11 @@ async function handle(req: NextRequest) {
             .limit(table === "planner_activity" ? 100 : 5001),
         ),
       );
-      const data: Record<string, unknown> = { wedding: access.wedding };
+      const data: Record<string, unknown> = {
+        wedding: canManageFinances ? access.wedding : { ...access.wedding, total_budget: undefined },
+        canManageFinances,
+        canManageGifts: access.role !== "coordinator",
+      };
       for (let i = 0; i < tables.length; i++) {
         if (results[i].error) {
           if (
@@ -133,7 +143,7 @@ async function handle(req: NextRequest) {
           }
           throw results[i].error;
         }
-        if (results[i].data?.length > 5000)
+        if (results[i].data?.length > 5000 || (results[i].count ?? 0) > (results[i].data?.length ?? 0))
           return NextResponse.json(
             {
               error:
@@ -147,9 +157,9 @@ async function handle(req: NextRequest) {
         headers: { "Cache-Control": "no-store" },
       });
     }
-    if (access.role === "coordinator")
+    if (access.role === "coordinator" && (!canManageFinances || body?.type !== "milestone"))
       return NextResponse.json(
-        { error: "Only the couple can update payments or gifts." },
+        { error: "You don’t have permission to update this record." },
         { status: 403 },
       );
     if (req.method === "POST") {
@@ -224,6 +234,9 @@ async function handle(req: NextRequest) {
         .from(table)
         .insert({ ...values, wedding_id: weddingId });
       if (error) {
+        if (error.code === "P0001" && type === "milestone") {
+          return NextResponse.json({ error: "Check the linked cost and its remaining unscheduled amount." }, { status: 400 });
+        }
         if (error.code === "23505") {
           return NextResponse.json(
             { error: "Invalid request." },

@@ -13,7 +13,7 @@ const wedding = {
   payment_amount: 123, planner_calendar_token: 'synthetic-calendar-token',
 };
 const listTables = [
-  'planner_tasks', 'planner_budgets', 'planner_vendors', 'planner_events',
+  'planner_payment_milestones', 'planner_tasks', 'planner_budgets', 'planner_vendors', 'planner_events',
   'planner_food_drinks', 'planner_google_calendar_connections', 'planner_honeymoon_items', 'rsvps',
 ];
 const privateReads = ['user_app_profiles', 'entourage_invitations', ...listTables, 'usage'];
@@ -221,4 +221,25 @@ test('database and usage failures keep the existing safe 500 response', async ()
     });
     assert.equal(f.logs.length, 1);
   }
+});
+
+test('coordinator finance grants control projections, budget and installment reads', async () => {
+  for (const enabled of [undefined, false, true]) {
+    const f = fixture({
+      user: { ...owner, id: 'coordinator' },
+      collaborator: { status: 'accepted', role: 'coordinator', can_manage_finances: enabled },
+    });
+    const body = await (await f.GET(request)).json();
+    assert.equal(body.canManageFinances, enabled === true);
+    assert.equal(f.queries.find(q => q.table === 'planner_vendors').columns, enabled ? '*' : 'id, role, name, email, phone');
+    assert.equal(f.queries.some(q => q.table === 'planner_budgets'), enabled === true);
+    assert.equal(f.queries.some(q => q.table === 'planner_payment_milestones'), enabled === true);
+    assert.equal(body.milestones.length, enabled ? 1 : 0);
+    assert.equal(body.budgets.length, enabled ? 1 : 0);
+  }
+});
+
+test('a truncated installment result cannot be mistaken for a complete balance', async () => {
+  const f = fixture({ resultFor: q => q.table === 'planner_payment_milestones' ? { data: [], count: 2 } : null });
+  assert.equal((await (await f.GET(request)).json()).milestones, null);
 });

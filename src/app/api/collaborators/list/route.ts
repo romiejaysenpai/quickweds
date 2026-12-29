@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
 
         const { data, error: collaboratorError } = await (supabase as any)
             .from('wedding_collaborators')
-            .select('id, email, role, status, created_at')
+            .select('*')
             .eq('wedding_id', weddingId)
             .order('created_at', { ascending: true });
 
@@ -55,13 +55,45 @@ export async function GET(req: NextRequest) {
             return NextResponse.json({ error: 'Unable to load collaborators', collaborators: [] }, { status: 500 });
         }
 
-        return NextResponse.json({ collaborators: data || [] });
+        return NextResponse.json({ collaborators: (data || []).map((row: Record<string, unknown>) => ({
+            id: row.id, email: row.email, role: row.role, status: row.status, created_at: row.created_at,
+            can_manage_finances: row.can_manage_finances === true,
+        })) });
     } catch (err) {
         console.error('Collaborator list error:', err);
         return NextResponse.json({
             error: 'Unable to load collaborators',
             collaborators: [],
         }, { status: 500 });
+    }
+}
+
+export async function PATCH(req: NextRequest) {
+    const auth = await getAuthenticatedRequest(req, 'AUTHENTICATED_DEFAULT');
+    if (auth.response) return auth.response;
+    const parsed = removeSchema.extend({ enabled: z.boolean() }).safeParse(await req.json().catch(() => null));
+    if (!parsed.success) return NextResponse.json({ error: 'Invalid permission request.' }, { status: 400 });
+
+    const { weddingId, collaboratorId, enabled } = parsed.data;
+    try {
+        const db = getSupabaseAdminClient() as any;
+        const access = await getWeddingAccess(db, auth.user, weddingId, { collaboratorRoles: [] });
+        if (!access.wedding || access.wedding.user_id !== auth.user.id) {
+            return NextResponse.json({ error: 'Only the wedding owner can change this permission.' }, { status: 403 });
+        }
+        const { data, error } = await db.from('wedding_collaborators')
+            .update({ can_manage_finances: enabled })
+            .eq('wedding_id', weddingId).eq('id', collaboratorId)
+            .eq('role', 'coordinator').eq('status', 'accepted')
+            .select('can_manage_finances').maybeSingle();
+        if (error) throw error;
+        if (!data || data.can_manage_finances !== enabled) {
+            return NextResponse.json({ error: 'Accepted coordinator not found.' }, { status: 404 });
+        }
+        return NextResponse.json({ success: true });
+    } catch (error) {
+        console.error('Coordinator permission update failed', error);
+        return NextResponse.json({ error: 'Unable to change coordinator permissions.' }, { status: 500 });
     }
 }
 

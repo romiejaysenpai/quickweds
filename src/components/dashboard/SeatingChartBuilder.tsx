@@ -1813,17 +1813,17 @@ export default function SeatingChartBuilder({
                     </div>
 
                     <div className="space-y-6">
-                        <div className="bg-white rounded-2xl sm:rounded-[2.5rem] border border-border shadow-sm overflow-hidden flex flex-col h-full max-h-[700px]">
-                            <div className="p-4 sm:p-6 border-b border-border bg-neutral/30">
+                        <div className="bg-white rounded-2xl sm:rounded-[2.5rem] border border-border shadow-sm overflow-y-auto flex flex-col h-full max-h-[700px]">
+                            <div className="shrink-0 p-4 sm:p-6 border-b border-border bg-neutral/30">
                                 <h3 className="font-serif font-bold text-xl flex items-center gap-2 mb-4">
                                     <Users className="w-5 h-5 text-primary" />
                                     Guest Assignment
                                 </h3>
                                 {selectedTableData ? (
                                     <div className="mb-4 rounded-2xl border border-primary/15 bg-primary/5 p-4">
-                                        <p className="font-bold text-foreground">{selectedTableData.table_name}</p>
+                                        <p className="font-bold text-foreground wrap-anywhere">{selectedTableData.table_name}</p>
                                         <p className="mt-1 text-xs text-text-secondary">{getSeatsUsed(selectedTableData.id)} of {selectedTableData.capacity} seats used</p>
-                                        <div className="mt-3 space-y-2">
+                                        <div key={selectedTableData.id} role="region" aria-label="Assigned guests" className="mt-3 max-h-40 overflow-y-auto space-y-2">
                                             {selectedTableAssignments.length === 0 ? (
                                                 <p className="text-xs italic text-text-secondary">No guests assigned yet.</p>
                                             ) : selectedTableAssignments.map((assignment) => {
@@ -1834,7 +1834,7 @@ export default function SeatingChartBuilder({
                                                             <span className="block truncate font-bold text-foreground">{assignment.guest_name}</span>
                                                             <span className="block text-[10px] font-semibold text-text-secondary">{getSeatLabel(assignment)} - party of {getPartySize(guest)}</span>
                                                         </span>
-                                                        <button type="button" onClick={() => void removeAssignment(assignment)} className="text-red-500 hover:underline">Remove</button>
+                                                        <button type="button" onClick={() => void removeAssignment(assignment)} className="min-h-11 shrink-0 text-red-600 hover:underline">Remove</button>
                                                     </div>
                                                 );
                                             })}
@@ -1863,7 +1863,7 @@ export default function SeatingChartBuilder({
                                     <span className="bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold">{unassignedGuests.length}</span>
                                 </div>
                             </div>
-                            <div className="flex-1 overflow-y-auto p-4 space-y-2 relative">
+                            <div role="region" aria-label="Unassigned guests" className="min-h-40 flex-1 overflow-y-auto p-4 space-y-2 relative">
                                 <AnimatePresence>
                                     {unassignedGuests.length === 0 ? (
                                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-10">
@@ -1877,7 +1877,7 @@ export default function SeatingChartBuilder({
                                                     <p className="text-[11px] text-text-secondary mt-0.5">Party of {getPartySize(guest)} - {getGuestGroupLabel(guest.guest_group)}</p>
                                                     {guest.plus_one_allowed && <p className="text-[10px] text-secondary/70 mt-1">Plus-one {guest.plus_one_name ? `for ${guest.plus_one_name}` : 'enabled'}</p>}
                                                 </div>
-                                                <button disabled={!selectedTable} onClick={() => selectedTable && void assignGuest(guest, selectedTable)} className={`p-2.5 rounded-xl transition-all shrink-0 ${selectedTable ? 'bg-primary/10 text-primary hover:bg-primary hover:text-white hover:scale-105 active:scale-95' : 'bg-neutral text-border cursor-not-allowed'}`} title={selectedTable ? 'Assign to selected table' : 'Select a table first'}>
+                                                <button disabled={!selectedTable} onClick={() => selectedTable && void assignGuest(guest, selectedTable)} className={`min-h-11 min-w-11 inline-flex items-center justify-center rounded-xl transition-all shrink-0 ${selectedTable ? 'bg-primary/10 text-primary hover:bg-primary hover:text-white hover:scale-105 active:scale-95' : 'bg-neutral text-border cursor-not-allowed'}`} title={selectedTable ? 'Assign to selected table' : 'Select a table first'}>
                                                     <UserPlus className="w-4 h-4" />
                                                 </button>
                                             </motion.div>

@@ -61,15 +61,16 @@ export async function POST(req: NextRequest) {
         const isAdmin = Boolean(user.email_confirmed_at && isKnownAdminEmail(user.email));
         let canManage = isAdmin || wedding.user_id === user.id;
 
-        if (!canManage && user.email) {
+        if (!canManage && user.email_confirmed_at && user.email) {
             const { data: collaborator } = await db
                 .from('wedding_collaborators')
-                .select('status, role')
+                .select('*')
                 .eq('wedding_id', wedding.id)
                 .eq('email', user.email.toLowerCase())
                 .maybeSingle();
 
-            canManage = collaborator?.status === 'accepted';
+            canManage = collaborator?.status === 'accepted' && (collaborator.role === 'partner'
+                || (collaborator.role === 'coordinator' && collaborator.can_manage_finances === true));
         }
 
         if (!canManage) {

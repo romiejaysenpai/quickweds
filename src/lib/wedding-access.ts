@@ -47,7 +47,8 @@ export async function getWeddingAccess(
 
     const { data: collaborator, error: collaboratorError } = await db
         .from('wedding_collaborators')
-        .select('id, role, status')
+        // Keep access compatible with pre-migration databases. Never return the raw invitation.
+        .select('*')
         .eq('wedding_id', weddingId)
         .eq('email', userEmail)
         .eq('status', 'accepted')
@@ -60,5 +61,6 @@ export async function getWeddingAccess(
         wedding,
         role: collaborator?.role || null,
         canManage: Boolean(collaborator),
+        ...(collaborator?.role === 'coordinator' ? { coordinatorFinance: collaborator.can_manage_finances === true } : {}),
     };
 }
