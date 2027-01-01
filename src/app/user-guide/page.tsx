@@ -1,5 +1,4 @@
 import { PlanningLinks } from '@/components/resources/PlanningLinks';
-import { LIVE_PHOTO_WALL_GUIDE } from '@/lib/planning-guides';
 import Link from 'next/link';
 import {
   LIVE_PHOTO_WALL_GUIDE,

@@ -7,7 +7,7 @@ import ts from 'typescript';
 import { PGlite } from '@electric-sql/pglite';
 
 const designs = JSON.parse(fs.readFileSync('src/lib/istudio-designs.json', 'utf8'));
-const additionalSql = fs.readFileSync('supabase/migrations/20270101193400_invitation_style_access.sql', 'utf8');
+const additionalSql = fs.readFileSync('supabase/migrations/20270101193829_invitation_style_access.sql', 'utf8');
 const additionalStyles = Array.from(additionalSql.matchAll(/'([a-z0-9-]+)'/g), match => match[1]);
 function serverModule(name, mocks) {
     const file = new URL('../src/lib/' + name + '.ts', import.meta.url);

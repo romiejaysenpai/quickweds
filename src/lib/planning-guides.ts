@@ -23,13 +23,7 @@ export type PlanningGuide = {
 export const GUIDE_UPDATED = '2026-12-18';
 export const PLANNING_GUIDES: PlanningGuide[] = guides;
 
-export const LIVE_PHOTO_WALL_GUIDE = {
-  title: 'Live Photo Wall',
-  path: '/user-guide/live-photo-wall',
-  category: 'Photos & Memories',
-  description: 'Pair a laptop with your projector, share the guest upload QR and choose which photos, wishes and games appear at your reception.',
-  datePublished: '2026-12-23',
-};
+export { LIVE_PHOTO_WALL_GUIDE } from './seo';
 
 // Keep full articles out of the client-side search component.
 export const GUIDE_INDEX = [

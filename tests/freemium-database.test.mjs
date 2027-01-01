@@ -156,7 +156,7 @@ test('Config writes are optimistic and audited; snapshots/config/report deny bro
 test('celebration styles allow drafts and require Pro for publication even on a free base template', async () => {
  const db = await fixture();
  try {
-  const sql = fs.readFileSync('supabase/migrations/20270101193400_invitation_style_access.sql', 'utf8');
+  const sql = fs.readFileSync('supabase/migrations/20270101193829_invitation_style_access.sql', 'utf8');
   const styles = ['forever-on-vinyl', 'lucky-in-love', 'paws-and-promises', 'ever-after-national-park', 'a-perfect-match',
    'groovy-ever-after', 'library-of-us', 'casa-amor', 'golden-heritage', 'double-happiness'];
   await db.exec('RESET ROLE');
