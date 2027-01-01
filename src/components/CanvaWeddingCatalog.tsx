@@ -3,20 +3,21 @@
 import Link from 'next/link';
 import UseTemplateButton from '@/components/UseTemplateButton';
 import { useState } from 'react';
-import { CANVA_WEDDING_DESIGNS, type CanvaWeddingDesign } from '@/lib/canva-wedding-designs';
+import { CANVA_WEDDING_DESIGNS, hasCanvaEnvelope, type CanvaWeddingDesign } from '@/lib/canva-wedding-designs';
 import { catalogWeddingDesigns } from '@/lib/featured-wedding-designs';
 
-type FilterId = 'all' | 'botanical' | 'luxury' | 'destination' | 'editorial';
+type FilterId = 'all' | 'celebration' | 'botanical' | 'luxury' | 'destination' | 'editorial';
 
 const FILTERS: { id: FilterId; label: string }[] = [
     { id: 'all', label: 'All designs' },
+    { id: 'celebration', label: 'New designs' },
     { id: 'botanical', label: 'Botanical & Floral' },
     { id: 'luxury', label: 'Luxury & Evening' },
     { id: 'destination', label: 'Destination & Coastal' },
     { id: 'editorial', label: 'Editorial & Classic' },
 ];
 
-function categoryForDesign(design: CanvaWeddingDesign): Exclude<FilterId, 'all'> {
+function categoryForDesign(design: CanvaWeddingDesign): Exclude<FilterId, 'all' | 'celebration'> {
     if (['garden', 'botanical-arch', 'romantic', 'wildflower', 'sakura', 'rustic'].includes(design.templateId)) {
         return 'botanical';
     }
@@ -29,18 +30,15 @@ function categoryForDesign(design: CanvaWeddingDesign): Exclude<FilterId, 'all'>
     return 'editorial';
 }
 
-const WITHOUT_ENVELOPE = new Set([
-  'secret-garden-postcards', 'retro-checkered',
-    'sofia-sand', 'beach', 'sofia-gold',
-    'pearls-and-pears', 'tropical-aloha', 'italian-burgundy', 'garden-green-botanical',
-    'beige-editorial-neutral', 'colorful-bloom-summer', 'western-desert-romance', 'lavender-sage-floral',
-]);
+function designsForFilter(filter: FilterId) {
+    if (filter === 'all') return catalogWeddingDesigns;
+    if (filter === 'celebration') return catalogWeddingDesigns.filter(design => 'collection' in design && design.collection === filter);
+    return catalogWeddingDesigns.filter(design => categoryForDesign(design) === filter);
+}
 
 export default function CanvaWeddingCatalog() {
     const [activeFilter, setActiveFilter] = useState<FilterId>('all');
-    const visibleDesigns = activeFilter === 'all'
-        ? catalogWeddingDesigns
-        : catalogWeddingDesigns.filter(design => categoryForDesign(design) === activeFilter);
+    const visibleDesigns = designsForFilter(activeFilter);
 
     return <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20">
         <Link href="/templates" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">All template collections</Link>
@@ -54,9 +52,7 @@ export default function CanvaWeddingCatalog() {
 
         <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter Canva-style wedding designs">
             {FILTERS.map(filter => {
-                const count = filter.id === 'all'
-                    ? CANVA_WEDDING_DESIGNS.length
-                    : CANVA_WEDDING_DESIGNS.filter(design => categoryForDesign(design) === filter.id).length;
+                const count = designsForFilter(filter.id).length;
                 const selected = activeFilter === filter.id;
                 return (
                     <button
@@ -75,7 +71,7 @@ export default function CanvaWeddingCatalog() {
 
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">{visibleDesigns.map(design => {
             const invitationHref = design.id === 'sofia-sand' ? '/preview/sofia-sand' : `/preview/canva/${design.id}#invitation`;
-            const hasEnvelope = !WITHOUT_ENVELOPE.has(design.id);
+            const hasEnvelope = hasCanvaEnvelope(design.id);
             return <article key={design.id} className="overflow-hidden rounded-2xl border border-border bg-white">
                 <Link href={invitationHref} aria-label={`Preview ${design.name}`} className="group block">
                     <div className="aspect-[4/5] overflow-hidden" style={{ backgroundColor: design.paper }}>

@@ -1,5 +1,6 @@
 'use client';
 
+import PendingTool from '@/components/resources/PendingTool';
 import { useEffect, useState, useCallback } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
@@ -945,6 +946,7 @@ export default function DashboardRedirect() {
 
             <main className="qw-dashboard max-w-6xl mx-auto px-3 sm:px-6 pt-6 sm:pt-12">
                 <LocalDraftBanner />
+                {user && <PendingTool key={user.id} userId={user.id} />}
                 <DashboardWelcomeHero
                     user={user}
                     weddings={weddings}

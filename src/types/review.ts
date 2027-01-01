@@ -16,6 +16,7 @@ export interface AppReview {
 }
 
 export interface SubmitReviewInput {
+  publicationPermission: boolean;
   couple_names: string;
   wedding_role?: string;
   detail?: string;

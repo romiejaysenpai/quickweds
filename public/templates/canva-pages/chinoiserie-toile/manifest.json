@@ -2,6 +2,8 @@
   "id": "chinoiserie-toile",
   "assets": [
     "/templates/canva-pages/chinoiserie-toile/envelope.webp",
-    "/templates/canva-pages/chinoiserie-toile/invitation-frame.webp"
+    "/templates/canva-pages/chinoiserie-toile/invitation-frame.webp",
+    "/templates/canva-pages/chinoiserie-toile/cover.webp",
+    "/templates/canva-pages/chinoiserie-toile/card.webp"
   ]
 }

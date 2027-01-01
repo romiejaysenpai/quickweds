@@ -141,12 +141,16 @@ test('An empty Peony override loads while a missing required stylesheet exits pr
   await expect(page.locator('[data-cinematic-open]')).toHaveCount(0);
 });
 
-test('Builder fits the complete phone and accessible toolbar from the first screen through the last field', async ({ page }) => {
+test('Builder keeps the whole phone visible with only Desktop View above it', async ({ page }) => {
   test.setTimeout(60000);
   await page.setViewportSize({ width: 1024, height: 600 });
   const { selector, writes } = await editSample(page, 'istudio-noisette-save-the-date');
   const panel = page.locator('[data-preview-panel]');
   const live = panel.frameLocator('iframe[title="Live Preview"]');
+  const desktop = panel.getByRole('link', { name: 'Desktop View' });
+  await expect(desktop).toHaveAttribute('href', /\/preview\?preview=desktop-/);
+  await expect(panel.locator('button, [data-signature-layout]')).toHaveCount(0);
+  await expect(page.locator('[data-signature-layout]')).toHaveCount(1);
   await expect(live.locator('[data-cinematic-open]')).toBeVisible();
   async function checkFit(width: number, height: number) {
     await page.setViewportSize({ width, height });
@@ -159,13 +163,18 @@ test('Builder fits the complete phone and accessible toolbar from the first scre
         const frame = device.querySelector('iframe')!;
         const phone = device.getBoundingClientRect();
         const box = card.getBoundingClientRect();
+        const screen = frame.getBoundingClientRect();
+        const status = frame.previousElementSibling!.getBoundingClientRect();
+        const home = frame.nextElementSibling!.getBoundingClientRect();
         const controls = [...card.querySelectorAll<HTMLElement>('button, a')].filter(el => el.offsetWidth);
         return {
           logicalSize: [frame.clientWidth, frame.clientHeight],
           fits: box.top >= 0 && box.bottom <= innerHeight + 1 && phone.top >= box.top &&
             phone.left >= box.left && phone.right <= box.right && phone.bottom <= box.bottom &&
-            phone.height >= 320 && Math.abs(phone.width / phone.height - 360 / 640) < .001,
-          reachable: controls.length >= 2 && controls.every(el => {
+            phone.height >= 400 && screen.width >= 180 && Math.abs(phone.width / phone.height - 416 / 846) < .001,
+          unobstructed: status.bottom <= screen.top + 1 && home.top >= screen.bottom - 1 &&
+            [screen.top + 2, screen.bottom - 2].every(y => document.elementFromPoint(screen.left + screen.width / 2, y) === frame),
+          reachable: controls.length === 1 && controls.every(el => {
             const rect = el.getBoundingClientRect();
             return rect.top >= 0 && rect.bottom <= phone.top + 1 && rect.left >= 0 && rect.right <= innerWidth &&
               el.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2));
@@ -173,17 +182,21 @@ test('Builder fits the complete phone and accessible toolbar from the first scre
           noOverflow: document.documentElement.scrollWidth <= innerWidth,
         };
       }), { message: width + '×' + height + ' at scroll fraction ' + fraction })
-        .toEqual({ logicalSize: [338, 618], fits: true, reachable: true, noOverflow: true });
+        .toEqual({ logicalSize: [390, 736], fits: true, unobstructed: true, reachable: true, noOverflow: true });
     }
   }
   await checkFit(1024, 600);
   await checkFit(1280, 540);
-  await panel.getByRole('button', { name: 'Full invitation' }).click();
+  await page.locator('[data-signature-layout]').getByRole('button', { name: 'Full invitation' }).click();
   await expect(live.locator('#rsvp form')).toBeAttached();
   await checkFit(1280, 720);
   await checkFit(1920, 1080);
   await selector.selectOption('cinematic-wisteria');
-  await expect(panel.locator('[data-signature-layout]')).toHaveCount(0);
+  await expect(panel.locator('button, [data-signature-layout]')).toHaveCount(0);
+  await live.locator('[data-cinematic-invitation="wisteria"] [data-cinematic-open]').first().click();
+  await expect(live.locator('[data-cinematic-phase="open"]')).toBeVisible();
+  await page.getByRole('button', { name: 'Opening Card' }).click();
+  await expect(live.locator('[data-cinematic-phase="closed"]')).toBeVisible();
   await checkFit(1024, 600);
   await checkFit(1440, 900);
   await page.setViewportSize({ width: 390, height: 844 });
@@ -201,7 +214,7 @@ for (const cover of ['rideau', 'dentelle']) {
     const slug = 'istudio-' + cover + '-save-the-date';
     const { selector, writes, wedding } = await editSample(page, slug);
     const preview = page.frameLocator('iframe[title="Live Preview"]');
-    const controls = page.locator('[data-signature-layout]').first();
+    const controls = page.locator('[data-signature-layout]');
     await expect(controls).toContainText('Announcement only');
     await expect(controls.getByRole('link', { name: /Full sample/ })).toHaveAttribute('href', '/preview/cinematic/' + slug + '?layout=full');
     await controls.getByRole('button', { name: 'Full invitation' }).click();
@@ -217,12 +230,12 @@ for (const cover of ['rideau', 'dentelle']) {
     expect(JSON.stringify(writes[0].faq_items)).toContain('Signature invitation layout');
     expect(writes[0].story).toBe(wedding.story);
     await page.reload();
-    const toolbar = page.locator('[data-signature-layout]').last();
-    await expect(toolbar.getByRole('button', { name: 'Full invitation' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'Layout', exact: true }).click();
+    await expect(controls.getByRole('button', { name: 'Full invitation' })).toHaveAttribute('aria-pressed', 'true');
     await expect(preview.locator('[data-cinematic-open]')).not.toHaveAttribute('aria-label', /Save the Date/);
-    await toolbar.getByRole('button', { name: 'View sections' }).click();
+    await controls.getByRole('button', { name: 'View sections' }).click();
     await expect(preview.locator('#rsvp form')).toHaveCount(1);
-    await toolbar.getByRole('button', { name: 'Save the date' }).click();
+    await controls.getByRole('button', { name: 'Save the date' }).click();
     await preview.locator('[data-cinematic-open]').click();
     await expect(preview.locator('[data-studio-details]')).toBeVisible();
     await expect(preview.locator('#rsvp')).toHaveCount(0);
@@ -245,9 +258,10 @@ test('Full sample carries only the chosen layout into a new builder session', as
   await expect(use).toHaveAttribute('href', /cinematic-istudio-dentelle-save-the-date/);
   await use.click();
   await expect(page).toHaveURL(/\/builder\?.*intent=use-template/);
-  const toolbar = page.locator('[data-signature-layout]').last();
-  await expect(toolbar.getByRole('button', { name: 'Full invitation' })).toHaveAttribute('aria-pressed', 'true');
-  await toolbar.getByRole('button', { name: 'View sections' }).click();
+  await page.getByRole('button', { name: 'Layout', exact: true }).click();
+  const controls = page.locator('[data-signature-layout]');
+  await expect(controls.getByRole('button', { name: 'Full invitation' })).toHaveAttribute('aria-pressed', 'true');
+  await controls.getByRole('button', { name: 'View sections' }).click();
   const preview = page.frameLocator('iframe[title="Live Preview"]');
   await expect(preview.locator('#rsvp form')).toHaveCount(1);
   await expect(preview.locator('[data-studio-details]')).not.toContainText(wedding.story);
@@ -262,7 +276,7 @@ test('View sections keeps the welcome chapter at the top as the live frame finis
     await selector.selectOption('cinematic-' + slug);
     const invitation = preview.locator(`[data-cinematic-invitation="${slug}"]`);
     await expect(invitation.locator('[data-cinematic-open]')).toBeVisible();
-    await page.locator('[data-signature-layout]').last().getByRole('button', { name: 'View sections' }).click();
+    await page.locator('[data-signature-layout]').getByRole('button', { name: 'View sections' }).click();
     const scene = invitation.locator('iframe[data-studio-main]');
     await expect(scene.contentFrame().locator('[data-chapter="welcome"]')).toBeAttached();
     await expect.poll(() => scene.evaluate(async el => {
@@ -280,31 +294,43 @@ for (const width of [390, 1440]) {
     test.setTimeout(90000);
     await page.setViewportSize({ width, height: 900 });
     const { selector, writes, wedding } = await editSample(page, 'istudio-noisette-save-the-date');
-    const panel = page.locator('[data-signature-layout]').first();
-    await expect(panel).toContainText('Announcement only');
+    const controls = page.locator('[data-signature-layout]');
+    await expect(controls).toContainText('Announcement only');
+    const preview = page.frameLocator('iframe[title="Live Preview"]');
+    const returnToEditor = async () => {
+      if (width >= 1024) return;
+      const close = page.getByRole('button', { name: 'Close mobile preview' });
+      await expect(close).toBeInViewport();
+      await expect(controls).toHaveCount(1);
+      await expect(page.locator('[data-preview-device]')).toHaveCount(0);
+      await expect.poll(() => page.locator('iframe[title="Live Preview"]').evaluate(frame =>
+        frame.clientWidth === innerWidth && frame.clientHeight > innerHeight - 100)).toBe(true);
+      await close.click();
+      await expect(page.locator('iframe[title="Live Preview"]')).toHaveCount(0);
+    };
     if (width < 1024) {
       await page.getByRole('button', { name: 'Open mobile preview' }).click();
-      await expect(page.getByRole('button', { name: 'Close mobile preview' })).toBeInViewport();
-      await expect(page.locator('[data-signature-layout]')).toHaveCount(2);
+      await returnToEditor();
     }
-    const preview = page.frameLocator('iframe[title="Live Preview"]');
-    const toolbar = page.locator('[data-signature-layout]').last();
     const families = width === 390 ? ['noisette'] : ['noisette', 'vesper', 'verona', 'lago', 'cygne'];
     for (const family of families) {
       const style = 'cinematic-istudio-' + family;
       if (family !== 'noisette') await selector.selectOption(style + '-save-the-date');
-      await expect(toolbar.getByRole('link', { name: /Full sample/ })).toHaveAttribute('href', '/preview/cinematic/istudio-' + family);
-      await toolbar.getByRole('button', { name: 'Full invitation' }).click();
+      await expect(controls.getByRole('link', { name: /Full sample/ })).toHaveAttribute('href', '/preview/cinematic/istudio-' + family);
+      await controls.getByRole('button', { name: 'Full invitation' }).click();
       await expect(selector).toHaveValue(style);
       await expect(preview.locator('[data-cinematic-phase="open"]')).toHaveAttribute('data-cinematic-invitation', 'istudio-' + family);
       await expect(preview.locator('#rsvp form')).toHaveCount(1);
       await expect(preview.locator('[data-studio-details]')).toContainText(wedding.story);
       await expect.poll(() => preview.locator('html').evaluate(el => el.ownerDocument.defaultView!.scrollY)).toBeGreaterThan(100);
-      await toolbar.getByRole('button', { name: 'Opening Card' }).click();
+      await returnToEditor();
+      await controls.getByRole('button', { name: 'Opening Card' }).click();
       await expect(preview.locator('[data-cinematic-open]')).toBeVisible();
-      await toolbar.getByRole('button', { name: 'View sections' }).click();
+      await returnToEditor();
+      await controls.getByRole('button', { name: 'View sections' }).click();
       await expect(preview.locator('#rsvp form')).toHaveCount(1);
-      await toolbar.getByRole('button', { name: 'Save the date' }).click();
+      await returnToEditor();
+      await controls.getByRole('button', { name: 'Save the date' }).click();
       await expect(selector).toHaveValue(style + '-save-the-date');
       await expect(preview.locator('[data-cinematic-invitation]')).toHaveAttribute('data-cinematic-invitation', 'istudio-' + family + '-save-the-date');
       await preview.locator('[data-cinematic-open]').click();
@@ -318,7 +344,7 @@ for (const width of [390, 1440]) {
 for (const revert of [false, true]) {
   test('Legacy announcement stays restricted except on explicit conversion, revert=' + revert, async ({ page }) => {
     const { writes } = await editSample(page, 'istudio-noisette-save-the-date', true);
-    const controls = page.locator('[data-signature-layout]').first();
+    const controls = page.locator('[data-signature-layout]');
     const preview = page.frameLocator('iframe[title="Live Preview"]');
     await expect(controls).toContainText('Announcement only');
     await controls.getByRole('button', { name: 'Full invitation' }).click();
@@ -337,7 +363,7 @@ for (const revert of [false, true]) {
 
 test('Leaving and re-selecting a legacy conversion does not authorize an ordinary save', async ({ page }) => {
   const { selector, writes } = await editSample(page, 'istudio-noisette-save-the-date', true);
-  const controls = page.locator('[data-signature-layout]').first();
+  const controls = page.locator('[data-signature-layout]');
   await controls.getByRole('button', { name: 'Full invitation' }).click();
   await expect(selector).toHaveValue('cinematic-istudio-noisette');
   await selector.selectOption('cinematic-istudio-verona');

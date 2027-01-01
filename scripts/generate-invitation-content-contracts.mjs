@@ -38,5 +38,13 @@ for (const design of JSON.parse(fs.readFileSync('src/lib/cinematic-world-designs
     sections: ['attire', 'countdown', 'date', 'gallery', 'rsvp', 'story', 'timeline', 'venue', 'wishes'],
     bindings: ['names', 'date', 'invitation', 'welcome', 'venueNote', 'repeat.timeline', 'repeat.story', 'quote', 'hashtag'], photoSlots: 1 });
 }
-fs.writeFileSync('src/lib/invitation-content-contracts.json', JSON.stringify(contracts, null, 2) + '\n');
+// The audit plan predates the editorial, immersive and studio imports.
+// Retain their separately authored contracts when regenerating audited rows.
+const output = 'src/lib/invitation-content-contracts.json';
+const generatedIds = new Set(contracts.map(row => row.id));
+if (fs.existsSync(output)) {
+  const existing = JSON.parse(fs.readFileSync(output, 'utf8'));
+  contracts.push(...existing.filter(row => !generatedIds.has(row.id)));
+}
+fs.writeFileSync(output, JSON.stringify(contracts, null, 2) + '\n');
 console.log(`Generated ${contracts.length} invitation content contracts.`);

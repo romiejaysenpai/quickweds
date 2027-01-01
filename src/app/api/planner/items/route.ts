@@ -482,6 +482,8 @@ async function handleCreatePlannerItem(req: NextRequest, parsedBody?: Record<str
         let retryCount = 0;
         while (result.error && isSchemaMissingError(result.error) && retryCount < 5) {
             const missingColumn = getMissingColumnName(result.error);
+            // Legacy tasks keep notes in the existing category metadata fallback.
+            if (type === 'task' && missingColumn === 'notes' && cleanString(values.notes)) break;
             if (missingColumn && missingColumn in currentPayload) {
                 console.warn(`[Supabase Schema Fallback] Stripping missing column '${missingColumn}' and retrying insert...`);
                 delete (currentPayload as any)[missingColumn];
@@ -503,6 +505,7 @@ async function handleCreatePlannerItem(req: NextRequest, parsedBody?: Record<str
             let fbRetryCount = 0;
             while (fallback.error && isSchemaMissingError(fallback.error) && fbRetryCount < 5) {
                 const missingColumn = getMissingColumnName(fallback.error);
+                if (missingColumn === 'category' && cleanString(values.notes)) break;
                 if (missingColumn && missingColumn in fallbackPayload) {
                     console.warn(`[Supabase Fallback Schema Fallback] Stripping missing column '${missingColumn}' and retrying fallback insert...`);
                     delete (fallbackPayload as any)[missingColumn];

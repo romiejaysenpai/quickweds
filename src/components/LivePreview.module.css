@@ -1,0 +1,102 @@
+.phone {
+    /* Keep the simulated viewport stable while the whole device scales to fit. */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 416px;
+    height: 846px;
+    border-radius: 61px;
+    background: linear-gradient(135deg, #858589, #e8e8e9 6%, #55555a 14%, #939398 42%, #454549 70%, #dadadc 91%, #68686d);
+    box-shadow: inset 0 0 0 1px #38383c, inset 0 0 0 2px #ffffff65,
+        0 5px 9px #211b1d26, 0 17px 34px -13px #211b1d61;
+}
+
+.phone::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 57px;
+    background: #09090b;
+    box-shadow: inset 0 0 0 1px #000, inset 0 0 0 2px #29292c, 0 0 1px 1px #0006;
+}
+
+.keys,
+.keys::before,
+.keys::after {
+    position: absolute;
+    width: 4px;
+    border-radius: 2px;
+    background: linear-gradient(#48484c, #c5c5c7 5%, #67676b 15%, #444449 88%, #a8a8aa 96%, #38383c);
+    pointer-events: none;
+}
+
+.keys {
+    top: 167px;
+    left: -3px;
+    height: 34px;
+}
+
+.keys::before {
+    content: "";
+    top: 68px;
+    height: 65px;
+    box-shadow: 0 80px #616165;
+}
+
+.keys::after {
+    content: "";
+    top: 116px;
+    left: 418px;
+    height: 102px;
+}
+
+/* Reserve screen space for the hardware so the invitation stays fully interactive. */
+.screen {
+    position: absolute;
+    inset: 13px;
+    display: grid;
+    grid-template-rows: 52px minmax(0, 1fr) 32px;
+    border-radius: 48px;
+    overflow: hidden;
+    background: #faf9f7;
+    color: #151517;
+}
+
+.status {
+    display: grid;
+    grid-template-columns: 1fr 120px 1fr;
+    place-items: center;
+    font: 600 16px/1 system-ui, sans-serif;
+    letter-spacing: -0.035em;
+    pointer-events: none;
+    user-select: none;
+}
+
+.island {
+    position: relative;
+    width: 100%;
+    height: 34px;
+    background: #070709;
+    border-radius: 18px;
+}
+
+.island::after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 55% 40%, #586694, #202643 18%, #0a0a12 50%, #19191d 66%, #050509 74%);
+}
+
+.home {
+    place-self: end center;
+    width: 130px;
+    height: 5px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    background: currentColor;
+    pointer-events: none;
+}

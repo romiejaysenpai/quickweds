@@ -19,9 +19,9 @@ const venueContent = load('src/lib/wedding-venues.ts', { './url-safety': load('s
 const invitationContent = load('src/lib/invitation-content.ts', { './invitation-content-contracts.json': { default: JSON.parse(fs.readFileSync('src/lib/invitation-content-contracts.json', 'utf8')) } });
 const reference = load('src/lib/canva-reference-content.ts', { './invitation-content': invitationContent, './dress-code': dressCode, './wedding-venues': venueContent });
 
-test('all 60 collection designs are distinct saved styles within existing template families', () => {
-    assert.equal(collection.CANVA_WEDDING_DESIGNS.length, 60);
-    assert.equal(new Set(collection.CANVA_WEDDING_DESIGNS.map(d => d.id)).size, 60);
+test('all 70 collection designs are distinct saved styles within existing template families', () => {
+    assert.equal(collection.CANVA_WEDDING_DESIGNS.length, 70);
+    assert.equal(new Set(collection.CANVA_WEDDING_DESIGNS.map(d => d.id)).size, 70);
     assert.equal(catalog.TEMPLATES.length, 60);
     for (const design of collection.CANVA_WEDDING_DESIGNS) {
         assert.ok(fs.existsSync(`public${design.preview}`), `${design.id}: catalog preview`);
@@ -53,7 +53,7 @@ test('responsive design definitions have local artwork, safe masks and dynamic w
                 for (const layer of region.layers) {
                     for (const key of ['x', 'y', 'w', 'h']) assert.ok(Number.isFinite(layer[key]), `${design.id}:${key}`);
                     if (layer.binding) fields.push(layer.binding);
-                    assert.ok(!layer.href || /^#(?:envelope|invitation|story|(?:page-)?details|(?:page-)?rsvp|gift|travel|gallery|faq|reference-[\w-]+)$/.test(layer.href));
+                    assert.ok(!layer.href || /^#(?:envelope|invitation|story|(?:page-)?details|(?:page-)?rsvp|gift|travel|gallery|faq|stay|venue|music|casa-page-[012456]|reference-[\w-]+)$/.test(layer.href));
                     assert.doesNotMatch(layer.text || '', /Amanda|Robert|St\. Augustine|Villa Aurelia|WEDDING2027|2026|2027/i);
                     for (const src of [layer.src, layer.maskSrc].filter(Boolean)) {
                         assert.ok(src.startsWith('/templates/canva-pages/'));
@@ -92,12 +92,12 @@ test('measured reference layouts retain distinct artwork and editable source con
         }
         assert.ok(scene.variants.desktop.some(page => page.view === 'invitation'));
         for (const variant of ['desktop', 'mobile']) {
-            const opening = scene.variants[variant].find(page => page.view === 'invitation').sections.find(region => region.kind === 'scene');
-            assert.ok(opening.layers.some(layer => ['brideFirst', 'groomFirst', 'firstNames', 'names'].includes(layer.binding)), `${design.id}: opening names`);
+            const opening = scene.variants[variant].find(page => page.view === 'invitation').sections[design.id === 'casa-amor' ? 1 : 0];
+            assert.ok(opening.layers.some(layer => ['brideFirst', 'groomFirst', 'firstNames', 'names'].includes(layer.binding) || (['bride', 'brideAmpSuffix'].includes(layer.binding) && opening.layers.some(other => other.binding === 'groom'))), `${design.id}: opening names`);
         }
         assert.ok(fs.readFileSync(`public${scene.fonts}`, 'utf8').includes('@font-face'));
     }
-    assert.equal(checked, 26);
+    assert.equal(checked, 34);
 });
 
 test('reference copy uses saved story, itinerary, contact and attire without exposing notification email', () => {

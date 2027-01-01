@@ -1,6 +1,9 @@
+import CopyText from '@/components/resources/CopyText';
+import { GuideByline } from '@/components/resources/GuideByline';
+import { GUIDE_UPDATED } from '@/lib/planning-guides';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { publicPageMetadata, rsvpWordingPath, serializeJsonLd, siteOrigin } from '@/lib/seo';
+import { buildArticleJsonLd, buildBreadcrumbJsonLd, publicPageMetadata, rsvpWordingPath, serializeJsonLd } from '@/lib/seo';
 
 const title = 'Wedding RSVP Wording: English & Tagalog Examples';
 const description = 'Find wedding RSVP wording for invitations, Messenger, and Viber. Copy English and Tagalog examples for reply deadlines, reserved seats, and reminders.';
@@ -26,34 +29,33 @@ const examples = [
     text: 'We’ve reserved [number] seat(s) for [guest names]. As our venue has limited seating, we can only accommodate the guests named on this invitation. Please reply by [date] at [link].',
   },
   {
+    title: 'How do we say we reserved two seats in Tagalog?',
+    text: 'Tita at Tito, dalawang upuan po ang inilaan namin para sa inyo. Dahil limitado po ang mga upuan sa venue, ang mga nakapangalan lang po sa imbitasyon ang maaari naming tanggapin. Pakikumpirma po sa [link] bago ang [petsa]. Maraming salamat po!',
+    language: 'tl',
+  },
+  {
+    title: 'Friendly follow-up in Tagalog',
+    text: 'Hi [pangalan]! Malapit na naming ibigay sa caterer ang bilang ng mga bisita. Makakadalo ka ba sa kasal namin? Pakisagot sana itong [link] bago ang [petsa], kahit hindi ka makakapunta. Salamat!',
+    language: 'tl',
+  },
+  {
     title: 'Gentle reminder',
     text: 'Hi [name], we’re confirming our wedding headcount soon and wanted to check in. Could you let us know either way by [date]? You can reply here: [link]. Thank you!',
   },
 ];
 
 export default function WeddingRsvpWordingPage() {
-  const url = `${siteOrigin}${rsvpWordingPath}`;
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Article',
-        headline: title,
-        description,
-        url,
-        mainEntityOfPage: url,
-        inLanguage: 'en',
-        author: { '@type': 'Organization', name: 'QuickWeds', url: `${siteOrigin}/` },
-        publisher: { '@id': `${siteOrigin}/#organization` },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'QuickWeds', item: `${siteOrigin}/` },
-          { '@type': 'ListItem', position: 2, name: 'Wedding Planning Tips', item: `${siteOrigin}/tips` },
-          { '@type': 'ListItem', position: 3, name: 'Wedding RSVP Wording', item: url },
-        ],
-      },
+      buildArticleJsonLd({
+        path: rsvpWordingPath, headline: title, description,
+        datePublished: '2026-11-09', dateModified: GUIDE_UPDATED,
+      }),
+      buildBreadcrumbJsonLd([
+        { name: 'QuickWeds', path: '/' }, { name: 'Wedding guides', path: '/tips' },
+        { name: 'Wedding RSVP Wording', path: rsvpWordingPath },
+      ]),
     ],
   };
 
@@ -67,12 +69,17 @@ export default function WeddingRsvpWordingPage() {
         <h1 className="mt-5 font-serif text-4xl font-bold leading-tight sm:text-6xl">
           {title}
         </h1>
+        <GuideByline />
         <p className="mt-5 text-lg leading-8 text-text-secondary">
           A wedding RSVP message should say who’s invited, when to reply, and how to accept or decline. Start with:
           {' '}“Please let us know by [date] whether you can join us. Reply at [link].” If you’re sending the message by
           itself, include the couple’s names and wedding date so guests know which event it’s for.
         </p>
 
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 text-sm font-bold text-[#933f56]">
+          <Link href="/tools/rsvp-wording-generator" className="inline-flex min-h-11 items-center underline">Personalize an RSVP message</Link>
+          <Link href="/templates/classic" className="inline-flex min-h-11 items-center gap-1">Create a free RSVP site <ArrowRight aria-hidden size={16} /></Link>
+        </div>
         <section aria-labelledby="rsvp-examples" className="mt-10">
           <h2 id="rsvp-examples" className="font-serif text-3xl font-bold">RSVP messages you can copy</h2>
           <p className="mt-3 leading-7 text-text-secondary">
@@ -86,6 +93,7 @@ export default function WeddingRsvpWordingPage() {
                 <blockquote lang={example.language} className="mt-2 border-l-2 border-primary/40 pl-4 leading-7 text-text-secondary">
                   {example.text}
                 </blockquote>
+                <CopyText text={example.text} />
               </section>
             ))}
           </div>

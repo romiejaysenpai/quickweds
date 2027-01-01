@@ -1,5 +1,6 @@
 'use client';
 
+import { trackAcquisition } from '@/lib/acquisition';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
@@ -98,6 +99,7 @@ export default function SignUpPage() {
             const token = data.session?.access_token;
             const isExistingAccount = Array.isArray(data.user?.identities) && data.user.identities.length === 0;
             if (!isExistingAccount) {
+                if (data.user?.id) trackAcquisition('sign_up');
                 void fetch('/api/admin/notify-signup', {
                     method: 'POST',
                     headers: {

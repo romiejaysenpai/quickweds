@@ -12,6 +12,9 @@ export default function CanvaWeddingDemo({ designId }: { designId: string }) {
         logo_initials: '', logo_shape: 'minimal', reception_venue_name: 'The Glasshouse', reception_venue_address: 'Sample reception · Manila, Philippines',
         faq_items: [{ question: 'Flights', answer: 'The couple can add airport and arrival information here.' }, { question: 'Accommodation', answer: 'The couple can add hotel recommendations and booking details here.' }, { question: 'Is this a real wedding?', answer: 'This is a sample invitation. Forms are for preview only.' }],
     };
+    if (designId === 'vintage-photobooth') {
+        wedding.gallery_images = ['reception', 'meadow'].map(name => `/templates/canva-pages/previews/couple-${name}.webp`);
+    }
     const { className, ...attributes } = getWeddingThemeAttributes(wedding);
     return <PublicTemplatePreview templateId={design.templateId} style={design.id} name={design.name}><WeddingFontProvider fontStyle={wedding.font_style}><div className={`wedding-page ${className}`} {...attributes} style={getWeddingPageStyle(wedding)} onSubmitCapture={event => { event.preventDefault(); event.stopPropagation(); }}>
 

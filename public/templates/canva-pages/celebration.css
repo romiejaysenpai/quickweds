@@ -1,0 +1,78 @@
+/* Keep effects on image slots so dates, names and controls stay sharp. */
+[data-canva-wedding="forever-on-vinyl"] [data-canva-photo],
+[data-canva-wedding="a-perfect-match"] [data-canva-page="envelope"] [data-canva-photo] {
+    filter: grayscale(1) contrast(1.08);
+}
+[data-canva-wedding="paws-and-promises"] [data-canva-page="envelope"] [data-canva-photo] {
+    filter: blur(6px) sepia(.42);
+    scale: 1.08;
+}
+[data-canva-wedding="library-of-us"] [data-canva-region="scene"] [data-canva-photo] {
+    filter: sepia(.38) brightness(.78);
+}
+[data-canva-wedding="groovy-ever-after"] [data-canva-text="names"] {
+    text-shadow: 0 0 3px #fff, 0 0 8px #fff;
+}
+[data-canva-wedding="a-perfect-match"] [data-canva-page="envelope"] [data-canva-text],
+[data-canva-wedding="forever-on-vinyl"] [data-canva-text="brideAmpSuffix"],
+[data-canva-wedding="forever-on-vinyl"] [data-canva-text="groom"] {
+    text-shadow: 0 1px 8px #0009;
+}
+[data-canva-wedding="a-perfect-match"] [data-canva-page="envelope"] {
+    --builder-ink: #120f0c;
+    --builder-paper: #fff9f4;
+}
+[data-canva-wedding="golden-heritage"] [data-canva-region="details"] {
+    border-block: 8px solid transparent;
+    border-image: url('./golden-heritage/border.svg') 8 0 repeat;
+}
+[data-canva-wedding="lucky-in-love"] [data-canva-region="story"],
+[data-canva-wedding="lucky-in-love"] [data-canva-region="details"] {
+    border-block: 2px dotted #bd2430;
+    margin-inline: 5%;
+}
+[data-canva-wedding="double-happiness"] [data-canva-region="story"] {
+    border-block: 5px double #be914f;
+}
+[data-canva-wedding="library-of-us"] [data-canva-region="story"] {
+    border-block: 8px solid #491e25;
+}
+@media (prefers-reduced-motion: no-preference) {
+    [data-canva-wedding="forever-on-vinyl"] img[src$="/vinyl.svg"] {
+        animation: qw-record-turn 24s linear infinite;
+    }
+    @keyframes qw-record-turn { to { rotate: 360deg; } }
+}
+
+/* Repeat the invitation's own motif on the guest pages. */
+[data-canva-wedding="forever-on-vinyl"] { --suite-mark: url('./forever-on-vinyl/vinyl.svg'); }
+[data-canva-wedding="lucky-in-love"] { --suite-mark: url('./lucky-in-love/dice.svg'); }
+[data-canva-wedding="paws-and-promises"] { --suite-mark: url('./paws-and-promises/garden.svg'); }
+[data-canva-wedding="ever-after-national-park"] { --suite-mark: url('./ever-after-national-park/summit.svg'); }
+[data-canva-wedding="a-perfect-match"] { --suite-mark: url('./a-perfect-match/matchbook.svg'); }
+[data-canva-wedding="groovy-ever-after"] { --suite-mark: url('./groovy-ever-after/lace.svg'); }
+[data-canva-wedding="library-of-us"] { --suite-mark: url('./library-of-us/stacks.svg'); }
+[data-canva-wedding="casa-amor"] { --suite-mark: url('./casa-amor/courtyard.svg'); }
+[data-canva-wedding="golden-heritage"] { --suite-mark: url('./golden-heritage/bouquet.svg'); }
+[data-canva-wedding="double-happiness"] { --suite-mark: url('./double-happiness/blessing.svg'); }
+[data-canva-collection="celebration"] :is(#bio, #details, #rsvp)::before {
+    content: '';
+    display: block;
+    width: min(125px, 40%);
+    height: 78px;
+    margin: 0 auto 22px;
+    background: var(--suite-mark) center / contain no-repeat;
+    pointer-events: none;
+}
+[data-canva-collection="celebration"] [data-canva-hotspot] {
+    border-block: 1px solid color-mix(in srgb, var(--canva-accent) 42%, transparent);
+}
+[data-canva-collection="celebration"] [data-canva-hotspot="rsvp"] {
+    background: color-mix(in srgb, var(--canva-accent) 10%, transparent);
+}
+[data-canva-wedding="groovy-ever-after"] [data-canva-source-region="groovy-ever-after-invitation"]:not(:has([data-canva-photo])) [data-canva-layer]:has(img[src$="/lace.svg"]) {
+    background: radial-gradient(ellipse at center, #a38299 0%, #f4e5d3 55%, transparent 56%);
+}
+[data-canva-wedding="golden-heritage"] [data-canva-page="envelope"]:not(:has([data-canva-photo])) [data-canva-region="scene"] {
+    background: url('./golden-heritage/bouquet.svg') no-repeat center 75% / auto 29%;
+}

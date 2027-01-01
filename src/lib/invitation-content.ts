@@ -1,8 +1,8 @@
 import type { Wedding } from '@/types/wedding';
 import contracts from './invitation-content-contracts.json';
 
+export const INVITATION_CONTENT_REVISION = '2026-12-18-stationery-4';
 export const SIGNATURE_LAYOUT_NOTE = 'Signature invitation layout';
-export const INVITATION_CONTENT_REVISION = '2026-12-04-visible-content-2';
 
 /** Personal photo slots never fall back to reference portraits or template artwork. */
 export function getInvitationCouplePhoto(wedding: Pick<Wedding, 'couple_photo' | 'hero_image' | 'is_thank_you_mode' | 'show_photos_in_thank_you_mode'>, gallery: readonly string[] = []): string | undefined {

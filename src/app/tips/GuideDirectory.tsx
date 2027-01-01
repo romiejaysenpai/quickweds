@@ -17,7 +17,7 @@ export default function GuideDirectory({ guides }: { guides: GuideSummary[] }) {
   return (
     <section aria-labelledby="library" className="my-12">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
-        <h2 id="library" className="font-serif text-3xl font-bold">More Wedding Planning Guides</h2>
+        <h2 id="library" className="font-serif text-3xl font-bold">Browse guides</h2>
         <div role="search" className="[@media(scripting:none)]:hidden flex w-full flex-wrap gap-3 md:w-auto">
           <label className="flex min-h-12 min-w-0 flex-auto items-center gap-2 rounded-xl border border-border bg-white px-4 focus-within:ring-2 focus-within:ring-[#933f56]">
             <span className="sr-only">Search guides</span>
@@ -34,7 +34,7 @@ export default function GuideDirectory({ guides }: { guides: GuideSummary[] }) {
         <p role="status">{matches.length} {matches.length === 1 ? 'guide' : 'guides'}{!matches.length && '. Try a shorter search or a different topic.'}</p>
         {(query || topic) && <button type="button" className="min-h-11 shrink-0 font-bold text-[#933f56] underline" onClick={() => { setQuery(''); setTopic(''); }}>Clear filters</button>}
       </div>
-      <ul className="grid gap-4 sm:grid-cols-2">
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {matches.map(guide => (
           <li key={guide.path}>
             <Link href={guide.path} prefetch={false} className="group block h-full rounded-2xl border border-border bg-white p-6 transition hover:border-[#933f56] focus-visible:outline-[#933f56]">

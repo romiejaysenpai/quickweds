@@ -268,3 +268,43 @@ test('guest confirmation status stays successful when only the organizer email f
  const db=database(wedding,guest);const res=await route(db,{'@/lib/rsvp-notifications':{sendRsvpNotifications:async()=>({success:false,results:[{type:'couple_notification',success:false},{type:'guest_confirmation',success:true}]})}}).POST(request({...base,accessToken:token()}));
  assert.equal(res.status,200);assert.equal((await res.json()).notifications.success,true);
 });
+
+test('legacy RSVP columns are omitted individually and confirmations use only saved credentials', async () => {
+ const db = database(wedding, null);
+ const original = db.from;
+ const missing = ['seat_lookup_token', 'guest_code', 'plus_one_names'];
+ db.from = table => {
+  const query = original(table);
+  const save = query.single;
+  query.single = async () => missing.length
+   ? {error: {code:'PGRST204', message: `Could not find the '${missing.shift()}' column of 'rsvps' in the schema cache`}}
+   : save();
+  return query;
+ };
+ let confirmation;
+ const res = await route(db, {'@/lib/rsvp-notifications': {sendRsvpNotifications: async (_, data) => {
+  confirmation = data;
+  return {success:true};
+ }}}).POST(request({...base, rsvpId:undefined, numGuests:2, plusOneNames:'Jordan'}));
+ assert.equal(res.status, 200);
+ assert.equal(db.writes[0].payload.plus_one_name, 'Jordan');
+ assert.equal(confirmation.seatLookupToken, '');
+ assert.equal(confirmation.guestCode, '');
+});
+
+test('RSVP constraint failures never retry with fields removed', async () => {
+ const db = database(wedding, null);
+ const original = db.from;
+ let attempts = 0;
+ db.from = table => {
+  const query = original(table);
+  query.single = async () => {
+   attempts++;
+   return {error:{code:'23514', message:'check failed for children_count'}};
+  };
+  return query;
+ };
+ const res = await route(db).POST(request({...base, rsvpId:undefined}));
+ assert.equal(res.status, 500);
+ assert.equal(attempts, 1);
+});

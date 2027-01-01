@@ -1,3 +1,5 @@
+import { GuideByline } from '@/components/resources/GuideByline';
+import { GUIDE_UPDATED } from '@/lib/planning-guides';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
@@ -44,7 +46,7 @@ export default function WeddingSeatingChartGuidePage() {
         headline: title,
         description,
         datePublished: '2026-11-26',
-        dateModified: '2026-11-26',
+        dateModified: GUIDE_UPDATED,
       }),
       buildFaqJsonLd(faqs),
       buildBreadcrumbJsonLd([
@@ -64,6 +66,7 @@ export default function WeddingSeatingChartGuidePage() {
         </Link>
         <p className="mt-5 text-xs font-black uppercase tracking-[0.2em] text-primary">Seating &amp; Reception</p>
         <h1 className="mt-2 font-serif text-4xl font-bold leading-tight sm:text-5xl">{title}</h1>
+        <GuideByline />
         <p className="mt-5 text-lg leading-8 text-text-secondary">
           A thoughtful wedding seating chart prevents awkward gaps, keeps elderly relatives comfortable, and stops entrance bottlenecks when dinner starts. Group guests by shared context—immediate family, principal sponsors, college friends, workmates—and keep tables near the front for VIPs.
         </p>
@@ -88,7 +91,7 @@ export default function WeddingSeatingChartGuidePage() {
           <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
             <h2 className="font-serif text-2xl font-bold">3. Skip Entrance Queues with a QR Seat Finder</h2>
             <p className="mt-3 leading-7 text-text-secondary">
-              Traditional printed boards create long queues right before the program begins—and break if someone cancels the morning of the wedding. With QuickWeds, you can email personal seat links beforehand and display one reception QR code that updates live if you swap seats on the wedding day.
+              Traditional printed boards create long queues right before the program begins—and break if someone cancels the morning of the wedding. With QuickWeds Pro, you can email personal seat links beforehand and display one reception QR code that updates live if you swap seats on the wedding day.
             </p>
           </div>
         </section>
@@ -105,11 +108,12 @@ export default function WeddingSeatingChartGuidePage() {
           </div>
         </section>
 
+        <Link href="/tools/guest-list-calculator" className="mt-6 inline-flex min-h-11 items-center font-bold text-[#933f56] underline">Calculate your guest count</Link>
         <aside className="mt-12 rounded-2xl border border-primary/20 bg-white p-6 shadow-sm sm:p-8">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-primary">Visual Table Planner</p>
           <h2 className="mt-2 font-serif text-2xl font-bold text-foreground">Drag-and-drop your floor plan &amp; generate seat QRs</h2>
           <p className="mt-2 text-sm leading-7 text-text-secondary">
-            Pull confirmed RSVP guests straight onto tables, generate venue QR signage, and run fast arrival check-in on wedding day.
+            Start by arranging your guests at tables. Planner Pro adds the QR Seat Finder and wedding day check-in.
           </p>
           <div className="mt-5 flex flex-wrap gap-4 text-sm font-bold text-primary">
             <Link href="/wedding-seating-chart" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-white hover:bg-primary-hover">

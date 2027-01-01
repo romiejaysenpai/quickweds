@@ -198,6 +198,10 @@ export default function WeddingPlannerPhilippinesPage() {
             <h2 className="mt-2 font-serif text-3xl font-bold text-foreground">Helpful resources for Filipino couples</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {[
+                { label: 'Free planning calculators and generators', href: '/tools' },
+                { label: 'Wedding invitations for Filipino couples', href: '/invitations/collections/filipino' },
+                { label: 'All wedding planning guides', href: '/tips' },
+                { label: 'How to compare supplier quotes', href: '/tips/wedding-supplier-shortlist' },
                 { label: 'Philippines Wedding Budget Breakdown (₱150k to ₱1M)', href: '/tips/philippines-wedding-budget-breakdown' },
                 { label: '12-Month Church & Civil Wedding Checklist', href: '/tips/12-month-wedding-checklist-philippines' },
                 { label: 'Wedding RSVP Wording (English & Tagalog)', href: '/tips/wedding-rsvp-wording' },

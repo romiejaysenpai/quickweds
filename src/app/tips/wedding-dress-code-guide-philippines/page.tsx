@@ -1,3 +1,5 @@
+import { GuideByline } from '@/components/resources/GuideByline';
+import { GUIDE_UPDATED } from '@/lib/planning-guides';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {
@@ -53,7 +55,7 @@ export default function WeddingDressCodeGuidePage() {
         headline: title,
         description,
         datePublished: '2026-11-26',
-        dateModified: '2026-11-26',
+        dateModified: GUIDE_UPDATED,
       }),
       buildBreadcrumbJsonLd([
         { name: 'QuickWeds', path: '/' },
@@ -72,6 +74,7 @@ export default function WeddingDressCodeGuidePage() {
         </Link>
         <p className="mt-5 text-xs font-black uppercase tracking-[0.2em] text-primary">Attire &amp; Styling</p>
         <h1 className="mt-2 font-serif text-4xl font-bold leading-tight sm:text-5xl">{title}</h1>
+        <GuideByline />
         <p className="mt-5 text-lg leading-8 text-text-secondary">
           Guests almost always ask two things after receiving a wedding invite: <strong>what to wear</strong> and <strong>which colors to follow or avoid</strong>. Adding visual color swatches and footwear tips on your wedding website removes guesswork and keeps photos cohesive.
         </p>
@@ -95,6 +98,7 @@ export default function WeddingDressCodeGuidePage() {
           </ul>
         </section>
 
+        <Link href="/tools/wedding-color-palette" className="mt-6 inline-flex min-h-11 items-center font-bold text-[#933f56] underline">Create a wedding color palette for guests</Link>
         <aside className="mt-12 rounded-2xl border border-primary/20 bg-white p-6 shadow-sm sm:p-8">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-primary">Built-In Visual Attire Guide</p>
           <h2 className="mt-2 font-serif text-2xl font-bold text-foreground">Show attire silhouettes &amp; color swatches on your website</h2>

@@ -89,7 +89,7 @@ test('garden film pauses for reduced motion, hidden pages and off-screen section
 
 test('new suites appear before the original QuickWeds stationery collection', async ({ page }) => {
     await page.goto('/templates/canva-style');
-    await expect(page.locator('article')).toHaveCount(60);
+    await expect(page.locator('article')).toHaveCount(70);
     const headings = await page.locator('article h2, article h3').allTextContents();
     const original = headings.findIndex(heading => heading.includes('Amalfi Limoni'));
     for (const design of references) expect(headings.findIndex(heading => heading === design.name)).toBeLessThan(original);

@@ -328,6 +328,11 @@ export default function FeatureLandingPage({ feature }: { feature: FeatureKey })
       <section id="demo" className="bg-white px-4 py-20 sm:px-6 sm:py-28"><div className="mx-auto max-w-6xl"><SectionHeading eyebrow={content.demoLabel} title={content.demoTitle} body={content.demoDescription} /><div className="mt-12"><ProductDemo feature={feature} /></div></div></section>
       <nav aria-label="Wedding planning resources" className="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-3 px-4 py-6 text-sm font-bold text-primary sm:px-6">
         <Link href="/templates" className="underline">Browse wedding website templates</Link>
+        {feature === 'rsvp' && <Link href="/tools/rsvp-wording-generator" className="underline">Write an RSVP message</Link>}
+        {feature === 'budget' && <Link href="/tools/wedding-budget-calculator" className="underline">Calculate a wedding budget in pesos</Link>}
+        {feature === 'checklist' && <Link href="/tools/wedding-timeline-generator" className="underline">Build a wedding timeline</Link>}
+        {feature === 'seating' && <Link href="/tools/guest-list-calculator" className="underline">Calculate guests and tables</Link>}
+        {feature === 'website' && <Link href="/invitations" className="underline">Explore digital invitations</Link>}
         {(feature === 'rsvp' || feature === 'website') && (
           <Link href={rsvpWordingPath} className="underline">Wedding RSVP wording and deadline guide</Link>
         )}

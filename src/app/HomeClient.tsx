@@ -38,15 +38,15 @@ import {
 } from 'lucide-react';
 import { motion, useInView, useReducedMotion, useScroll, useTransform, type MotionStyle, type MotionValue } from 'framer-motion';
 import { useRouter } from 'next/navigation';
-import DemoSection from '@/components/DemoSection';
 import AppDemoVideo from '@/components/AppDemoVideo';
+import TutorialLink from '@/components/TutorialLink';
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
 import UpgradeButton from '@/components/UpgradeButton';
 import { submitInquiry } from '@/app/actions/support';
 import { ReviewModal } from '@/components/reviews/ReviewModal';
 import { ReviewCard } from '@/components/reviews/ReviewCard';
-import { DEFAULT_TESTIMONIALS, fetchApprovedReviews } from '@/lib/reviews';
+import { calculateReviewStats } from '@/lib/reviews';
 import type { AppReview } from '@/types/review';
 import { PenLine } from 'lucide-react';
 
@@ -273,7 +273,6 @@ const solutionFeatureCards = [
   },
 ];
 
-const testimonials = DEFAULT_TESTIMONIALS;
 
 const faqs = HOME_FAQS;
 
@@ -718,8 +717,14 @@ function HomepageDemoSection() {
 
         <div className="relative z-20 mx-auto mt-6 w-full max-w-4xl px-2 sm:mt-10 sm:px-4 lg:max-w-5xl">
           <div className="relative overflow-hidden rounded-[1.6rem] border border-[#d9c9bf] bg-white p-2 sm:rounded-[2.25rem] sm:p-3.5 shadow-[0_20px_50px_rgba(82,40,50,0.12)]">
-            <AppDemoVideo className="w-full" autoPlay />
+            <AppDemoVideo
+              className="w-full"
+              autoPlay
+              playWithSound
+              floatingAudioControl
+            />
           </div>
+          <TutorialLink />
         </div>
 
       </div>
@@ -1233,23 +1238,23 @@ function LandingHero() {
             <Sparkles className="h-3.5 w-3.5" />
             <span className="truncate">Complete wedding planning system</span>
           </div>
-          <h1 className={`${landingHeroTitleClass} mx-auto max-w-[12.5ch] text-center text-white drop-shadow-[0_3px_14px_rgba(122,90,97,0.22)] sm:max-w-3xl lg:mx-0 lg:text-left lg:text-[4.65rem]`} style={landingTitleStyle}>
-            Plan your wedding in one <span className="text-primary">Smart system.</span>
+          <h1 className={`${landingHeroTitleClass} mx-auto max-w-[12.5ch] text-center text-foreground drop-shadow-[0_3px_14px_rgba(122,90,97,0.22)] sm:max-w-3xl lg:mx-0 lg:text-left lg:text-[4.65rem]`} style={landingTitleStyle}>
+            Your free wedding website <span className="text-[#8c334c]">with RSVP.</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-[20rem] text-center text-[14px] font-bold leading-6 text-white/90 drop-shadow-[0_2px_10px_rgba(122,90,97,0.16)] min-[390px]:max-w-[21rem] sm:mt-6 sm:max-w-[28rem] sm:text-xl sm:leading-8 lg:mx-0 lg:mt-4 lg:text-left lg:text-lg lg:leading-7">
-            Create a free wedding website, collect RSVPs online, and keep your guest list, seating, and budget in one place.
+          <p className="mx-auto mt-4 max-w-[20rem] text-center text-[14px] font-bold leading-6 text-[#572d3d] drop-shadow-[0_2px_10px_rgba(122,90,97,0.16)] min-[390px]:max-w-[21rem] sm:mt-6 sm:max-w-[28rem] sm:text-xl sm:leading-8 lg:mx-0 lg:mt-4 lg:text-left lg:text-lg lg:leading-7">
+            Share a digital invitation, collect replies online, and plan your guest list, seating and budget together.
           </p>
           <div className="mt-5 hidden items-center justify-start gap-2 lg:flex">
             <Link
               href="/builder"
-              className="group inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full bg-primary px-5 py-1.5 text-center text-xs font-black text-white shadow-xl shadow-primary/25 transition duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-primary-hover hover:shadow-2xl hover:shadow-primary/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              className="group inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[#933f56] px-5 py-1.5 text-center text-xs font-black text-white shadow-xl shadow-primary/25 transition duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-[#783347] hover:shadow-2xl hover:shadow-primary/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
             >
               Create Your Free Wedding Site
               <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
             </Link>
             <Link
               href="/templates"
-              className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-white/75 bg-white/30 px-5 py-1.5 text-xs font-black text-white shadow-lg shadow-primary/10 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-white hover:bg-white/45 hover:shadow-xl hover:shadow-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/75 bg-white/65 px-5 py-1.5 text-xs font-black text-[#783347] shadow-lg shadow-primary/10 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-white hover:bg-white/45 hover:shadow-xl hover:shadow-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
             >
               Templates
             </Link>
@@ -1262,14 +1267,14 @@ function LandingHero() {
           <div className="mx-auto mb-4 flex w-full max-w-[21rem] flex-col items-center justify-center gap-2 sm:mb-5 sm:w-auto sm:max-w-none sm:flex-row lg:hidden">
             <Link
               href="/builder"
-              className="group inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2 text-center text-xs font-black text-white shadow-xl shadow-primary/25 transition duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-primary-hover hover:shadow-2xl hover:shadow-primary/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:w-auto sm:px-6 sm:text-sm"
+              className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#933f56] px-5 py-2 text-center text-xs font-black text-white shadow-xl shadow-primary/25 transition duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-[#783347] hover:shadow-2xl hover:shadow-primary/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:w-auto sm:px-6 sm:text-sm"
             >
               Create Your Free Wedding Site
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </Link>
             <Link
               href="/templates"
-              className="inline-flex min-h-[40px] w-full items-center justify-center rounded-full border border-white/75 bg-white/30 px-5 py-2 text-xs font-black text-white shadow-lg shadow-primary/10 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-white hover:bg-white/45 hover:shadow-xl hover:shadow-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:w-auto sm:px-6 sm:text-sm"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/75 bg-white/65 px-5 py-2 text-xs font-black text-[#783347] shadow-lg shadow-primary/10 backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-white hover:bg-white/45 hover:shadow-xl hover:shadow-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:w-auto sm:px-6 sm:text-sm"
             >
               Templates
             </Link>
@@ -1299,29 +1304,17 @@ function LandingHero() {
 
 export default function Home({ initialReviews, templateShowcase }: { initialReviews?: AppReview[]; templateShowcase: ReactNode }) {
   const { price: plannerProDisplayPrice } = useProPricing();
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hasWeddingSite, setHasWeddingSite] = useState(false);
   const [coupleReviews, setCoupleReviews] = useState<AppReview[]>(
-    initialReviews && initialReviews.length > 0 ? initialReviews : DEFAULT_TESTIMONIALS,
+    initialReviews ?? [],
   );
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const { user, isAdmin, logout } = useAuth();
   const router = useRouter();
   const showDashboardLink = Boolean(user && hasWeddingSite);
 
-  useEffect(() => {
-    if (initialReviews && initialReviews.length > 0) return;
-    let isMounted = true;
-    fetchApprovedReviews(6).then((data) => {
-      if (isMounted && data && data.length > 0) {
-        setCoupleReviews(data);
-      }
-    });
-    return () => {
-      isMounted = false;
-    };
-  }, [initialReviews]);
+  const stats = calculateReviewStats(coupleReviews);
 
   const handleReviewSubmitted = (newReview: AppReview) => {
     if (newReview.status === 'approved') {
@@ -1374,10 +1367,6 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
     const clearance = window.matchMedia('(min-width: 640px)').matches ? 104 : 88;
     window.scrollTo({ top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - clearance), behavior: 'instant' });
   };
-  const openDemo = () => {
-    setIsDemoOpen(true);
-    closeMobileMenu();
-  };
 
   return (
     <div className="min-h-screen overflow-x-clip bg-neutral text-foreground">
@@ -1387,11 +1376,12 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
             <Image src="/logo.png" alt="QuickWeds" width={180} height={64} className="h-7 w-auto max-w-[128px] object-contain min-[390px]:h-8 min-[390px]:max-w-[150px] sm:h-11 sm:max-w-none" priority />
           </Link>
 
-          <div className="hidden items-center gap-7 lg:flex">
+          <div className="hidden items-center gap-4 lg:flex xl:gap-7">
             <a href="#features" onClick={(event) => navigateToSection(event, 'features')} className={navItemClass}>Features</a>
             <a href="#templates" onClick={(event) => navigateToSection(event, 'templates')} className={navItemClass}>Templates</a>
+            <Link href="/tips" className={navItemClass}>Guides</Link>
             <Link href="/suppliers" className={navItemClass}>Directory</Link>
-            <button type="button" onClick={openDemo} className={navItemClass}>Demo</button>
+            <Link href="/demo" className={navItemClass}>Demo</Link>
             <a href="#pricing" onClick={(event) => navigateToSection(event, 'pricing')} className={navItemClass}>Pricing</a>
             <a href="#contact" onClick={(event) => navigateToSection(event, 'contact')} className={navItemClass}>Contact</a>
           </div>
@@ -1471,14 +1461,17 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
                 Directory
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <button
-                type="button"
-                onClick={openDemo}
+              <Link
+                href="/demo"
+                onClick={closeMobileMenu}
                 className="flex min-h-[48px] items-center justify-between rounded-2xl bg-neutral px-4 text-left text-sm font-bold text-text-secondary transition hover:bg-primary/10 hover:text-primary"
               >
                 Demo
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </Link>
+              <Link href="/tips" onClick={closeMobileMenu} className="flex min-h-12 items-center justify-between rounded-2xl bg-neutral px-4 text-sm font-bold text-text-secondary">
+                Guides &amp; free tools <ArrowRight className="size-4" aria-hidden />
+              </Link>
               <Link
                 href="/user-guide"
                 onClick={closeMobileMenu}
@@ -1753,13 +1746,9 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
             {/* Reviews Header Action Bar */}
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/60 bg-white/70 px-4 py-3 backdrop-blur-md shadow-sm sm:px-6 sm:py-3.5">
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-0.5 text-secondary">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} className="h-4 w-4 fill-current text-[#eab308]" />
-                  ))}
-                </div>
-                <span className="text-xs sm:text-sm font-bold text-foreground">
-                  5.0 Rating • Loved by real couples
+                {stats.totalCount > 0 && <Star aria-hidden className="size-4 fill-current text-[#b57a00]" />}
+                <span className="text-xs font-bold text-foreground sm:text-sm">
+                  {stats.totalCount > 0 ? `${stats.averageRating} / 5 from ${stats.totalCount} featured and recent reviews` : 'How did QuickWeds work for your wedding?'}
                 </span>
               </div>
 
@@ -1776,24 +1765,26 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
                   href="/reviews"
                   className="flex items-center gap-1 rounded-xl border border-border/80 bg-white px-3.5 py-2 text-xs font-bold text-foreground hover:bg-neutral/30 hover:text-primary transition-colors"
                 >
-                  View All ({coupleReviews.length})
+                  View reviews
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>
 
-            <div className="rounded-[1.75rem] border border-primary/10 bg-gradient-to-br from-primary/5 via-white to-secondary/10 p-3 shadow-[0_24px_70px_rgba(87,55,62,0.07)] sm:rounded-[2.5rem] sm:p-6 lg:p-8">
-              <div className="grid gap-4 md:grid-cols-3">
-                {coupleReviews.slice(0, 3).map((review, index) => (
-                  <ReviewCard
-                    key={review.id}
-                    review={review}
-                    index={index}
-                    featured={index === 1 || review.is_featured}
-                  />
-                ))}
+            {coupleReviews.length > 0 && (
+              <div className="rounded-[1.75rem] border border-primary/10 bg-gradient-to-br from-primary/5 via-white to-secondary/10 p-3 shadow-[0_24px_70px_rgba(87,55,62,0.07)] sm:rounded-[2.5rem] sm:p-6 lg:p-8">
+                <div className="grid gap-4 md:grid-cols-3">
+                  {coupleReviews.slice(0, 3).map((review, index) => (
+                    <ReviewCard
+                      key={review.id}
+                      review={review}
+                      index={index}
+                      featured={index === 1 || review.is_featured}
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
           <HeroBottomClouds sectionDivider />
         </section>
@@ -1829,7 +1820,7 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
               title="Build free. Unlock"
               accent="Planner Pro"
               afterAccent=" once."
-              body="Start with every template and the full wedding website builder free. Upgrade only when you want the complete planning workspace."
+              body="Publish a classic website for free. Cinematic and Canva-style designs are free to build and preview. Publishing them requires Pro."
             />
             <div className="grid overflow-hidden rounded-[1.75rem] border border-primary/15 bg-white shadow-[0_28px_80px_rgba(87,55,62,0.1)] sm:rounded-[2.5rem] md:grid-cols-[0.9fr_1.1fr]">
               <div className="bg-neutral/70 p-5 sm:p-8 lg:p-10">
@@ -1846,7 +1837,7 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
                 </div>
                 <div className="mt-8 grid gap-2.5">
                   {[
-                    'Wedding website and all templates',
+                    'Wedding website with free-to-publish classic templates',
                     'RSVP tracking and basic guest list',
                     'QR sharing for invitations',
                     '50 guest emails per wedding',
@@ -1876,6 +1867,7 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
                 <p className="mt-3 text-text-secondary">Built for finalizing the real wedding plan when guests, suppliers, seating, and reminders matter.</p>
                 <div className="mt-8 grid gap-2.5">
                   {[
+                    'Publish Cinematic and Canva-style invitations',
                     'Unlimited guest emails',
                     'Full planner with tasks, budgets, suppliers, food, calendar, and honeymoon items',
                     'Wedding Day Mode, QR Kit, seating chart, QR Seat Finder, guest check-in, and seat-link emails',
@@ -1989,7 +1981,9 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
             <div>
               <h3 className="mb-3 text-xs font-black uppercase tracking-widest text-foreground sm:mb-6 sm:text-sm">Resources</h3>
               <ul className="space-y-0.5 sm:space-y-4">
-                <li><Link href="/tips" className="inline-flex min-h-9 items-center text-[13px] font-bold leading-tight text-text-secondary transition-colors hover:text-primary sm:min-h-11 sm:text-sm">Wedding Planning Tips</Link></li>
+                <li><Link href="/tips" className="inline-flex min-h-9 items-center text-[13px] font-bold leading-tight text-text-secondary transition-colors hover:text-primary sm:min-h-11 sm:text-sm">Wedding Planning Guides</Link></li>
+                <li><Link href="/tools" className="inline-flex min-h-9 items-center text-[13px] font-bold leading-tight text-text-secondary transition-colors hover:text-primary sm:min-h-11 sm:text-sm">Free Wedding Tools</Link></li>
+                <li><Link href="/invitations" className="inline-flex min-h-9 items-center text-[13px] font-bold leading-tight text-text-secondary transition-colors hover:text-primary sm:min-h-11 sm:text-sm">Wedding Invitation Ideas</Link></li>
                 <li><Link href={rsvpWordingPath} className="inline-flex min-h-9 items-center text-[13px] font-bold leading-tight text-text-secondary transition-colors hover:text-primary sm:min-h-11 sm:text-sm">Wedding RSVP Wording</Link></li>
                 <li><Link href="/user-guide" className="inline-flex min-h-9 items-center text-[13px] font-bold leading-tight text-text-secondary transition-colors hover:text-primary sm:min-h-11 sm:text-sm">User Guide</Link></li>
                 <li><Link href="/reviews" className="inline-flex min-h-9 items-center text-[13px] font-bold leading-tight text-text-secondary transition-colors hover:text-primary sm:min-h-11 sm:text-sm">Couple Reviews</Link></li>
@@ -2042,8 +2036,6 @@ export default function Home({ initialReviews, templateShowcase }: { initialRevi
           <ChevronDown className="h-6 w-6 rotate-180" />
         </button>
       </div>
-
-      <DemoSection isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
 
       <ReviewModal
         isOpen={isReviewModalOpen}

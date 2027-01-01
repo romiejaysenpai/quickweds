@@ -1,17 +1,16 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, CalendarCheck, Video } from 'lucide-react';
-import AppDemoVideo from '@/components/AppDemoVideo';
+import { ArrowLeft, ArrowRight, Video } from 'lucide-react';
+import TutorialPlayer from './TutorialPlayer';
 import {
   buildBreadcrumbJsonLd,
   publicPageMetadata,
   serializeJsonLd,
   siteOrigin,
-  sitePreviewImage,
 } from '@/lib/seo';
 
 export const metadata = publicPageMetadata(
   '/demo',
-  'Interactive Demo — Wedding Website Builder & RSVP Planner',
+  'Video Tutorial — Wedding Website Builder & RSVP Planner',
   'Watch how QuickWeds helps couples create wedding websites, collect online RSVPs, manage guests, track budgets, and plan seating in one workspace.',
 );
 
@@ -34,9 +33,10 @@ export default function DemoPage() {
         name: 'QuickWeds Wedding Website & Planner Walkthrough',
         description:
           'Step-by-step product walkthrough showing how to build a wedding website, collect online RSVPs, organize seating, and manage your wedding budget with QuickWeds.',
-        thumbnailUrl: [sitePreviewImage],
-        contentUrl: `${siteOrigin}/demo/quickweds-app-demo.mp4`,
-        uploadDate: '2026-10-31T00:00:00Z',
+        thumbnailUrl: [`${siteOrigin}/demo/quickweds-tutorial.jpg`],
+        contentUrl: `${siteOrigin}/demo/quickweds-tutorial.mp4`,
+        duration: 'PT9M23S',
+        uploadDate: '2026-12-18T00:35:00+09:00',
         publisher: { '@id': `${siteOrigin}/#organization` },
       },
       buildBreadcrumbJsonLd([
@@ -61,56 +61,37 @@ export default function DemoPage() {
           Back to Home
         </Link>
 
-        <section className="overflow-hidden rounded-[1.5rem] border border-border bg-white shadow-2xl shadow-primary/10 sm:rounded-[2rem]">
-          <div className="grid gap-0 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="relative flex min-h-[360px] items-center bg-[linear-gradient(135deg,#3A2A2D_0%,#7A5A61_55%,#D16C78_100%)] p-5 text-white sm:min-h-[480px] sm:p-8">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_22%_18%,rgba(255,255,255,0.22),transparent_30%),radial-gradient(circle_at_85%_80%,rgba(214,184,124,0.3),transparent_28%)]" />
-              <AppDemoVideo className="relative w-full" />
-            </div>
+        <header className="mb-6">
+          <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-text-secondary">
+            <Video aria-hidden="true" className="size-4 text-primary" />
+            Full tutorial · 9:23
+          </p>
+          <h1 className="font-serif text-4xl font-bold leading-tight sm:text-5xl">
+            How to use QuickWeds
+          </h1>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-text-secondary sm:text-base">
+            Follow Isabella and Julian’s sample wedding from choosing a template to checking in guests.
+            The walkthrough includes Planner Pro features.
+          </p>
+        </header>
 
-            <div className="p-6 text-center sm:p-8 lg:p-10 lg:text-left">
-              <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary/10 px-3 py-2 text-[10px] font-black uppercase tracking-[0.22em] text-primary sm:text-xs sm:tracking-[0.28em]">
-                <Video className="h-3.5 w-3.5" />
-                Product Walkthrough
-              </span>
-              <h1 className="font-serif text-4xl font-bold leading-tight text-foreground sm:text-5xl">
-                See how QuickWeds simplifies the whole wedding.
-              </h1>
-              <p className="mt-4 text-sm leading-7 text-text-secondary sm:text-base">
-                Watch the QuickWeds app walkthrough, then start building instantly or explore our collection of wedding website templates.
-              </p>
+        <TutorialPlayer />
 
-              <div className="mt-6 grid gap-3 text-left">
-                {[
-                  'Create a wedding website and online RSVP flow in minutes',
-                  'Track guests, budgets, vendors, checklists, and seating charts',
-                  'Send automated RSVP emails, notifications, and guest reminders',
-                ].map((item) => (
-                  <p key={item} className="flex gap-3 rounded-2xl bg-neutral p-3 text-sm font-semibold leading-6 text-foreground">
-                    <CalendarCheck className="mt-0.5 h-5 w-5 flex-none text-primary" />
-                    {item}
-                  </p>
-                ))}
-              </div>
-
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:justify-start">
-                <Link
-                  href="/builder"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-xl shadow-primary/25 transition hover:bg-primary-hover"
-                >
-                  Start Free
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/templates"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-border bg-white px-5 py-3 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary"
-                >
-                  Browse Templates
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/builder"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white shadow-xl shadow-primary/25 transition hover:bg-primary-hover"
+          >
+            Start Free
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+          <Link
+            href="/templates"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-white px-5 py-3 text-sm font-bold text-foreground transition hover:border-primary hover:text-primary"
+          >
+            Browse Templates
+          </Link>
+        </div>
       </div>
     </main>
   );

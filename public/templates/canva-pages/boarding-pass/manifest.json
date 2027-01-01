@@ -2,6 +2,7 @@
   "id": "boarding-pass",
   "assets": [
     "/templates/canva-pages/boarding-pass/envelope.webp",
-    "/templates/canva-pages/boarding-pass/invitation-frame.webp"
+    "/templates/canva-pages/boarding-pass/invitation-frame.webp",
+    "/templates/canva-pages/boarding-pass/cover.webp"
   ]
 }

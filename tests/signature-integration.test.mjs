@@ -7,6 +7,8 @@ import ts from 'typescript';
 import { PGlite } from '@electric-sql/pglite';
 
 const designs = JSON.parse(fs.readFileSync('src/lib/istudio-designs.json', 'utf8'));
+const additionalSql = fs.readFileSync('supabase/migrations/20270101193400_invitation_style_access.sql', 'utf8');
+const additionalStyles = Array.from(additionalSql.matchAll(/'([a-z0-9-]+)'/g), match => match[1]);
 function serverModule(name, mocks) {
     const file = new URL('../src/lib/' + name + '.ts', import.meta.url);
     const source = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
@@ -58,6 +60,11 @@ test('Only a missing plan RPC permits stored Signature purchases for edits and c
         { code: '42883', message: 'function public.quickweds_plan_status(text) does not exist' },
     ]) {
         const paid = planDb(err, {}, { is_pro: true });
+        assert.equal(new Set(additionalStyles).size, 21);
+        for (const style of additionalStyles) {
+            assert.equal((await getWeddingFeatureAccess(paid, 'site', { ...publish, style })).hasPro, true);
+            assert.equal((await getWeddingFeatureAccess(planDb(err), 'site', { ...publish, style })).hasPro, false);
+        }
         assert.equal((await getWeddingFeatureAccess(paid, 'site', publish)).hasPro, true);
         assert.equal(await requireProFeature(paid, 'site', 'check-in'), true);
         assert.equal(await requireProFeature(planDb(err, { payment_status: 'paid' }), 'site', 'check-in'), true);
@@ -110,7 +117,9 @@ test('Legacy Signature guard protects public styles, including transfers, and le
         const sql = fs.readFileSync('supabase/migrations/20261222201528_istudio_invitation_styles.sql', 'utf8');
         await db.exec(sql);
         await db.exec(sql);
-        for (const { id } of designs) {
+        await db.exec(additionalSql);
+        await db.exec(additionalSql);
+        for (const id of [...designs.map(design => design.id), ...additionalStyles]) {
             await assert.rejects(db.query("UPDATE weddings SET template_style=$1,is_premium=true WHERE id='draft'", [id]), /premium_template_required/);
         }
         await db.query("UPDATE weddings SET template_style=$1,planner_only=true WHERE id='draft'", [designs[0].id]);

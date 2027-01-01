@@ -1,3 +1,6 @@
+import CopyText from '@/components/resources/CopyText';
+import { GuideByline } from '@/components/resources/GuideByline';
+import { GUIDE_UPDATED } from '@/lib/planning-guides';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {
@@ -54,7 +57,7 @@ export default function EntourageProposalWordingPage() {
         headline: title,
         description,
         datePublished: '2026-11-26',
-        dateModified: '2026-11-26',
+        dateModified: GUIDE_UPDATED,
       }),
       buildBreadcrumbJsonLd([
         { name: 'QuickWeds', path: '/' },
@@ -73,6 +76,7 @@ export default function EntourageProposalWordingPage() {
         </Link>
         <p className="mt-5 text-xs font-black uppercase tracking-[0.2em] text-primary">Entourage &amp; Family</p>
         <h1 className="mt-2 font-serif text-4xl font-bold leading-tight sm:text-5xl">{title}</h1>
+        <GuideByline />
         <p className="mt-5 text-lg leading-8 text-text-secondary">
           Ask your Principal Sponsors (Ninong &amp; Ninang) and wedding party <strong>6 to 9 months before the wedding</strong> so they have time to arrange attire, leave, and travel. Keep the message personal, mention the wedding date and city, and clearly state the role you are inviting them to take.
         </p>
@@ -85,6 +89,7 @@ export default function EntourageProposalWordingPage() {
               <blockquote lang={item.language} className="mt-2 border-l-2 border-primary/40 pl-4 leading-7 text-text-secondary">
                 {item.text}
               </blockquote>
+                <CopyText text={item.text} />
             </section>
           ))}
         </section>
@@ -93,7 +98,7 @@ export default function EntourageProposalWordingPage() {
           <p className="text-xs font-black uppercase tracking-[0.2em] text-primary">Digital Proposals</p>
           <h2 className="mt-2 font-serif text-2xl font-bold text-foreground">Send entourage proposals &amp; track who accepted</h2>
           <p className="mt-2 text-sm leading-7 text-text-secondary">
-            QuickWeds lets you send styled email proposals to sponsors and wedding party members with 1-tap accept/decline tracking inside your Planner.
+            QuickWeds Planner Pro lets you send styled email proposals to sponsors and wedding party members with 1-tap accept/decline tracking inside your Planner.
           </p>
           <div className="mt-5 flex flex-wrap gap-4 text-sm font-bold text-primary">
             <Link href="/user-guide/entourage-proposals" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-white hover:bg-primary-hover">

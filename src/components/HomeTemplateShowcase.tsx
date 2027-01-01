@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { CANVA_WEDDING_DESIGNS } from '@/lib/canva-wedding-designs';
+import { CINEMATIC_INVITATIONS } from '@/lib/cinematic-invitations';
 import { featuredWeddingDesigns } from '@/lib/featured-wedding-designs';
 import { landingTemplatePreviews } from '@/lib/landing-templates';
 
@@ -10,15 +11,26 @@ const invitationDesigns = [
   ...CANVA_WEDDING_DESIGNS.filter(design => ['coastal-shell-lace', 'disco-floral'].includes(design.id)),
 ];
 
+const featuredCinematicSlugs = ['wisteria', 'siena-script'] as const;
+
+const cinematicShowcaseDesigns = featuredCinematicSlugs
+  .map(slug => CINEMATIC_INVITATIONS.find(design => design.slug === slug))
+  .filter((design): design is (typeof CINEMATIC_INVITATIONS)[number] => Boolean(design))
+  .map(design => ({
+    id: design.id,
+    name: design.name,
+    image: design.preview || `/templates/cinematic/previews/${design.slug}.webp`,
+    paper: design.paper,
+    category: design.renderer === 'editorial' ? 'Editorial cinema' : 'Cinematic invitation',
+    href: `/preview/cinematic/${design.slug}`,
+  }));
+
 const showcaseDesigns = [
   ...invitationDesigns.map(design => ({
     id: design.id, name: design.name, image: design.preview, paper: design.paper,
     category: 'Interactive invitation', href: `/preview/canva/${design.id}#invitation`,
   })),
-  ...landingTemplatePreviews.filter(design => ['royal', 'petal-note'].includes(design.id)).map(design => ({
-    id: design.id, name: design.name, image: design.image, paper: '#fbf8f3',
-    category: 'Wedding website', href: `/templates/${design.id}`,
-  })),
+  ...cinematicShowcaseDesigns,
 ];
 
 export default function HomeTemplateShowcase() {
@@ -56,6 +68,7 @@ export default function HomeTemplateShowcase() {
         </div>
 
         <div className="mt-8 text-center sm:mt-10">
+          <Link href="/invitations" className="mx-5 inline-flex min-h-12 items-center font-bold text-[#933f56] underline underline-offset-4">Browse invitations by theme</Link>
           <Link href="/templates" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary-hover">
             Browse all templates <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

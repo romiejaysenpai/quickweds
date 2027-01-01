@@ -22,6 +22,7 @@
 .artLink { position: absolute; inset: 0; display: block; color: inherit; text-decoration: none; cursor: pointer; scroll-margin-top: 84px; transition: opacity .18s ease, transform .18s ease, filter .18s ease; }
 .artLink:hover { opacity: .82; transform: translateY(-1px); }
 .artLink[data-canva-hotspot='rsvp']:hover { text-decoration: underline; text-underline-offset: 6px; }
+.root:not([data-canva-reference='true']) [data-canva-page] { scroll-margin-top: 64px; }
 .topNav { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid color-mix(in srgb, var(--builder-ink) 12%, transparent); background: color-mix(in srgb, var(--builder-paper) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--builder-ink); }
 .topNavInner { max-width: 1180px; margin: 0 auto; padding: 6px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
 .topNavBrand { font-family: var(--builder-heading-font); font-size: 18px; line-height: 1.2; text-decoration: none; color: inherit; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
@@ -183,3 +184,37 @@
     .referenceNavigation nav[data-open='true'] { display: flex; }
 }
 .root[data-canva-source-navigation='true'] :is([data-canva-page], [data-canva-region]) { scroll-margin-top: 48px; }
+
+.root[data-canva-wedding='vintage-photobooth'] [data-canva-page='invitation'] [data-canva-photo] {
+    box-shadow: 0 0 0 8px #2c2421, 0 8px 18px #21151040;
+    filter: grayscale(1);
+}
+.root [data-canva-text='invitationWording'] { text-wrap: balance; }
+.root [data-canva-text='invitationHeading'] { text-wrap: balance; }
+
+/* Use the same paper edge around variable-length chapters as on the invitation.
+   Only the border is painted so long guest content never stretches the artwork. */
+.root[data-canva-stationery] .envelopeCta { display: none; }
+.root[data-canva-stationery] .nativeBody:has(> section),
+.root[data-canva-stationery] .footerInner,
+.root[data-canva-stationery] .extras :global(#rsvp) {
+    border: clamp(15px, 4vw, 52px) solid transparent;
+    border-image: var(--stationery-sheet) 12% / 1 stretch;
+}
+.root[data-canva-stationery] .nativeBody:not(:has(> *)) { display: none; }
+.root[data-canva-stationery] .nativeBody { padding: clamp(28px, 5vw, 72px) clamp(10px, 3vw, 42px); }
+.root[data-canva-stationery] .footerInner { padding: clamp(18px, 4vw, 48px); }
+.root[data-canva-stationery] .story img { aspect-ratio: 4/5; }
+.root[data-canva-wedding='polaroid-keepsake'] .story img {
+    border: 12px solid white;
+    border-bottom-width: 44px;
+    transform: rotate(-3deg);
+    box-shadow: 0 10px 24px #56382030;
+}
+.root:is([data-canva-wedding='villa-toscana'], [data-canva-wedding='pressed-wildflower']) .story img {
+    border-radius: 50% 50% 0 0;
+}
+.root[data-canva-wedding='wedding-gazette'] .story img {
+    filter: grayscale(1);
+    aspect-ratio: 3/2;
+}

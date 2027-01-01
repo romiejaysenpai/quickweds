@@ -24,25 +24,28 @@ async function collectPageProblems(page: Page) {
 }
 
 test.describe('pre-deploy smoke', () => {
-  test('public marketing, auth, and protected entry routes load', async ({ page }) => {
-    const problems = await collectPageProblems(page);
-
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
-    await expect(page).toHaveTitle(/QuickWeds/i);
-    await expect(page.getByRole('link', { name: /start/i }).first()).toBeVisible();
-
-    await page.goto('/login', { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('button', { name: /login/i })).toBeVisible();
-
-    await page.goto('/signup', { waitUntil: 'domcontentloaded' });
-    await expect(page.getByRole('button', { name: /sign up/i })).toBeVisible();
-
-    await page.goto('/builder', { waitUntil: 'domcontentloaded' });
-    await expect(page).toHaveURL(/\/login/);
-    await expect(page.getByPlaceholder('hello@example.com')).toBeVisible();
-
-    expect(problems).toEqual([]);
-  });
+  // Give each entry point its own page so a subsequent navigation cannot
+  // cancel the previous page's in-flight pricing or route prefetch requests.
+  for (const path of ['/', '/login', '/signup', '/builder']) {
+    test(`public marketing, auth, and protected entry routes load at ${path}`, async ({ page }) => {
+      const problems = await collectPageProblems(page);
+      const response = await page.goto(path, { waitUntil: 'load' });
+      expect(response?.ok()).toBe(true);
+      if (path === '/') {
+        await expect(page).toHaveTitle(/QuickWeds/i);
+        await expect(page.getByRole('link', { name: /start/i }).first()).toBeVisible();
+        await expect(page.getByRole('combobox', { name: 'Pro pricing currency' })).toBeEnabled();
+      } else if (path === '/login') {
+        await expect(page.getByRole('button', { name: /login/i })).toBeVisible();
+      } else if (path === '/signup') {
+        await expect(page.getByRole('button', { name: /sign up/i })).toBeVisible();
+      } else {
+        await expect(page).toHaveURL(/\/login/);
+        await expect(page.getByPlaceholder('hello@example.com')).toBeVisible();
+      }
+      expect(problems).toEqual([]);
+    });
+  }
 
   test('public wedding page hydrates and keeps guest sections available', async ({ page }) => {
     const problems = await collectPageProblems(page);

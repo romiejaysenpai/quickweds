@@ -19,14 +19,14 @@ const designs = [
     templateId: t.templateId,
     style: t.id,
     cinematic: false,
-    canva: true,
+    canva: t.id !== "sofia-sand",
     compact: false,
   })),
   ...CINEMATIC_INVITATIONS.map((t) => ({
     id: t.id,
     templateId: t.templateId,
     style: t.id,
-    cinematic: t.renderer !== "canva" && t.slug !== "istudio-amara",
+    cinematic: t.renderer !== "canva" && t.renderer !== "studio" && t.slug !== "istudio-amara" && (t.renderer !== "editorial" || ["crimson-seal", "garnet-suite"].includes(t.slug)),
     canva: t.renderer === "canva",
     compact: t.format === "save-the-date",
   })),
@@ -81,6 +81,22 @@ for (const width of [390, 1440])
         await expect(
           page.locator("[data-cinematic-phase]").first(),
         ).toHaveAttribute("data-cinematic-phase", "open");
+      }
+      if (design.id === "cinematic-crimson-seal") {
+        for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Next card" }).click();
+      }
+      if (design.id === "cinematic-garnet-suite") {
+        await page.getByRole("button", { name: "Pull cord to open wedding menu" }).first().click();
+        await page.locator(".qw-ed-garnet-card-btn").filter({ hasText: /rsvp/i }).last().click();
+      }
+      if (design.id === "cinematic-noir-edition") {
+        await page.locator("[data-ed-noir-spine]").filter({ hasText: /rsvp/i }).first().click();
+      }
+      if (design.id === "cinematic-moonlit-fable") await page.getByRole('button', { name: 'Turn the page for me', exact: true }).click();
+      if (design.canva) {
+        await page.locator("[data-canva-page]").first().waitFor();
+        const opener = page.locator('[data-canva-open-envelope]').filter({ visible: true }).first();
+        if (await opener.count()) await opener.click();
       }
       if ((design.canva || design.id === "sofia-sand") && !design.compact)
         await page

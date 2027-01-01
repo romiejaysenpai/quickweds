@@ -45,13 +45,13 @@ export function ReviewModal({ isOpen, onClose, onReviewSubmitted }: ReviewModalP
     rating: rating,
     quote: quote.trim() || 'QuickWeds made our wedding planning feel calm, beautiful, and completely organized.',
     story: story.trim() || undefined,
-    verified_couple: true,
+    verified_couple: false,
     status: 'approved',
     is_featured: false,
     created_at: new Date().toISOString(),
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
 
@@ -69,6 +69,7 @@ export function ReviewModal({ isOpen, onClose, onReviewSubmitted }: ReviewModalP
 
     try {
       const res = await submitAppReview({
+        publicationPermission: new FormData(e.currentTarget).get('publicationPermission') === 'on',
         couple_names: coupleNames,
         wedding_role: weddingRole,
         detail: detail || undefined,
@@ -146,7 +147,7 @@ export function ReviewModal({ isOpen, onClose, onReviewSubmitted }: ReviewModalP
               Thank you for sharing your story!
             </h3>
             <p className="mt-2 max-w-md text-sm text-text-secondary">
-              Your review has been submitted for review. Once verified by our team, it will appear on the landing page!
+              Our team will review your submission before it can appear publicly.
             </p>
           </div>
         ) : (
@@ -312,6 +313,11 @@ export function ReviewModal({ isOpen, onClose, onReviewSubmitted }: ReviewModalP
                   <ReviewCard review={previewReview} index={0} featured={false} />
                 </div>
               </div>
+
+              <label className="flex min-h-11 items-start gap-3 text-sm leading-6 text-text-secondary">
+                <input type="checkbox" required name="publicationPermission" className="mt-1 size-4 shrink-0" />
+                I agree that QuickWeds may publish the names, rating, wedding details and story I entered on its website.
+              </label>
 
               {/* Action Buttons */}
               <div className="flex items-center justify-end gap-3 pt-4 border-t border-border">

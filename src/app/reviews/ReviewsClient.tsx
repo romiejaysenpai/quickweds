@@ -68,16 +68,16 @@ export default function ReviewsClient({ initialReviews }: { initialReviews: AppR
         <div className="mx-auto max-w-4xl">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-3.5 py-1 text-xs font-black uppercase tracking-widest text-primary shadow-sm mb-4">
             <Sparkles className="h-3.5 w-3.5 fill-primary text-primary" />
-            Real Couples • Genuine Stories
+            Community reviews
           </span>
           <h1 className="font-serif text-3xl font-bold text-foreground sm:text-5xl lg:text-6xl tracking-tight">
-            Loved by Couples. Celebrated by Guests.
+            Wedding stories from QuickWeds couples
           </h1>
           <p className="mt-4 text-sm text-text-secondary sm:text-lg max-w-2xl mx-auto">
-            Discover why modern newlyweds choose QuickWeds for their wedding websites, QR RSVPs, seating charts, and stress-free planning.
+            Share how you used QuickWeds for invitations, RSVPs and wedding planning.
           </p>
 
-          <div className="mt-8 sm:mt-10 mx-auto max-w-3xl rounded-3xl border border-primary/15 bg-white p-6 shadow-[0_16px_50px_rgba(87,55,62,0.08)] sm:p-8">
+          {reviews.length > 0 && <div className="mt-8 sm:mt-10 mx-auto max-w-3xl rounded-3xl border border-primary/15 bg-white p-6 shadow-[0_16px_50px_rgba(87,55,62,0.08)] sm:p-8">
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:divide-x sm:divide-border/80">
               <div className="flex flex-col items-center justify-center">
                 <div className="flex items-center gap-1 text-secondary">
@@ -89,26 +89,26 @@ export default function ReviewsClient({ initialReviews }: { initialReviews: AppR
                   {stats.averageRating} <span className="text-sm font-normal text-text-secondary">/ 5.0</span>
                 </p>
                 <p className="text-xs font-bold text-text-secondary uppercase tracking-wider">
-                  Average Couple Rating
+                  Average rating
                 </p>
               </div>
 
               <div className="flex flex-col items-center justify-center sm:px-4">
                 <p className="text-3xl font-extrabold text-primary font-serif">
-                  {stats.totalCount}+
+                  {stats.totalCount}
                 </p>
                 <p className="mt-2 text-xs font-bold text-text-secondary uppercase tracking-wider">
-                  Stories &amp; Feedback Shared
+                  Published reviews
                 </p>
                 <p className="mt-1 text-[11px] text-text-secondary">
-                  From weddings of 20 to 500+ guests
+                  Approved reviews shown here
                 </p>
               </div>
 
               <div className="flex flex-col items-center justify-center sm:px-4">
                 <div className="flex items-center gap-1.5 text-emerald-600 font-bold text-sm">
                   <CheckCircle2 className="h-4 w-4" />
-                  <span>100% Genuine</span>
+                  <span>{stats.verifiedCount} verified</span>
                 </div>
                 <p className="mt-2 text-3xl font-extrabold text-foreground font-serif">
                   {stats.fiveStarPercentage}%
@@ -118,7 +118,7 @@ export default function ReviewsClient({ initialReviews }: { initialReviews: AppR
                 </p>
               </div>
             </div>
-          </div>
+          </div>}
         </div>
       </section>
 
@@ -139,7 +139,7 @@ export default function ReviewsClient({ initialReviews }: { initialReviews: AppR
             >
               All ({reviews.length})
             </button>
-            {[5, 4, 3].map((r) => (
+            {[5, 4, 3, 2, 1].map((r) => (
               <button
                 key={r}
                 type="button"
@@ -150,7 +150,7 @@ export default function ReviewsClient({ initialReviews }: { initialReviews: AppR
                     : 'bg-white border border-border text-text-secondary hover:border-primary/50'
                 }`}
               >
-                <span>{r} Stars</span>
+                <span>{r} {r === 1 ? 'Star' : 'Stars'}</span>
                 <Star className="h-3 w-3 fill-current text-[#eab308]" />
               </button>
             ))}
@@ -169,8 +169,8 @@ export default function ReviewsClient({ initialReviews }: { initialReviews: AppR
         {filteredReviews.length === 0 ? (
           <div className="rounded-3xl border border-border bg-white p-12 text-center">
             <Heart className="mx-auto h-8 w-8 text-primary/40 mb-3" />
-            <h2 className="font-serif text-xl font-bold text-foreground">No reviews match this filter</h2>
-            <p className="mt-1 text-xs text-text-secondary">Try switching back to &apos;All&apos; to view all couple stories.</p>
+            <h2 className="font-serif text-xl font-bold text-foreground">{reviews.length ? 'No reviews match this filter' : 'No reviews to show yet'}</h2>
+            <p className="mt-1 text-xs text-text-secondary">{reviews.length ? 'Choose All to see the other stories.' : 'You can share your experience using the review form.'}</p>
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

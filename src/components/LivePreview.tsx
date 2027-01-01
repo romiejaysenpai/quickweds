@@ -1,8 +1,9 @@
 'use client';
 
-import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef } from 'react';
 import type { SignaturePreviewAction } from './SignatureLayoutControls';
-import { ExternalLink, MailOpen, Monitor } from 'lucide-react';
+import { BatteryFull, ExternalLink, Monitor, Signal, Wifi } from 'lucide-react';
+import styles from './LivePreview.module.css';
 import { getTemplateMeta, getTemplateStyleLabel } from '@/lib/template-catalog';
 import { serializeDecorationSettings } from '@/lib/decoration-settings';
 import { serializeDressCodeValue } from '@/lib/dress-code';
@@ -17,7 +18,6 @@ function LivePreview({
     previews,
     isMobileView = false,
     hasMonogramPro = false,
-    signatureControls,
     signatureAction,
     signatureName,
     announcementOnly = false,
@@ -26,7 +26,6 @@ function LivePreview({
     previews: any;
     isMobileView?: boolean;
     hasMonogramPro?: boolean;
-    signatureControls?: ReactNode;
     signatureAction?: SignaturePreviewAction | null;
     signatureName?: string;
     announcementOnly?: boolean;
@@ -251,7 +250,7 @@ function LivePreview({
     }, [signatureAction, formData.templateStyle]);
 
     // Resize only the physical phone, keeping the iframe's mobile layout and
-    // scroll position stable as the toolbar wraps or the browser is resized.
+    // scroll position stable as the browser is resized.
     useLayoutEffect(() => {
         const space = deviceSpace.current;
         const bezel = device.current;
@@ -271,7 +270,6 @@ function LivePreview({
     if (isMobileView) {
         return (
             <div className="relative flex h-full w-full flex-col overflow-hidden bg-white">
-                {signatureControls && <div className="shrink-0 px-2 pt-2">{signatureControls}</div>}
                 <iframe
                     ref={iframeRef}
                     src={`/preview?preview=${encodeURIComponent(previewInstanceId)}`}
@@ -296,49 +294,41 @@ function LivePreview({
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-text-secondary">Live Preview</p>
                     <p className="text-sm font-semibold leading-tight text-foreground" title={templateMeta.name}>{previewName}</p>
                 </div>
-                <div className="flex shrink-0 items-center gap-1.5">
-                    {!signatureControls && <button
-                        type="button"
-                        onClick={() => {
-                            iframeRef.current?.contentWindow?.postMessage(
-                                { type: 'REPLAY_ENTRANCE' },
-                                window.location.origin
-                            );
-                        }}
-                        title="Replay the opening envelope / entrance door animation"
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-2.5 text-[11px] font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-white hover:text-primary active:scale-95"
-                    >
-                        <MailOpen className="h-3.5 w-3.5 text-primary" />
-                        <span>Opening Card</span>
-                    </button>}
-                    <a
-                        href={`/preview?preview=${encodeURIComponent(previewInstanceId)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="Open full desktop preview in new tab"
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-2.5 text-[11px] font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-white hover:text-primary active:scale-95"
-                    >
-                        <Monitor className="h-3.5 w-3.5 text-primary" />
-                        <span>Desktop View</span>
-                        <ExternalLink className="hidden h-3 w-3 text-text-secondary/60 xl:block" />
-                    </a>
-                </div>
+                <a
+                    href={`/preview?preview=${encodeURIComponent(previewInstanceId)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Open full desktop preview in new tab"
+                    className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-primary/20 bg-white/90 px-2.5 text-[11px] font-bold text-foreground shadow-sm transition hover:border-primary/40 hover:bg-white hover:text-primary active:scale-95"
+                >
+                    <Monitor className="h-3.5 w-3.5 text-primary" />
+                    <span>Desktop View</span>
+                    <ExternalLink className="hidden h-3 w-3 text-text-secondary/60 xl:block" />
+                </a>
             </div>
 
-            {signatureControls}
             <div ref={deviceSpace} className="relative min-h-0 flex-1">
-                <div ref={device} data-preview-device
-                    className="absolute left-1/2 top-1/2 h-[640px] w-[360px] overflow-hidden rounded-[2.5rem] border-[8px] border-[#171717] bg-[#111111] shadow-[0_16px_40px_rgba(0,0,0,0.24)]">
-                    <div className="pointer-events-none absolute left-1/2 top-0 z-30 h-7 w-36 -translate-x-1/2 rounded-b-[1.4rem] bg-black" />
-                    <div className="absolute inset-[3px] overflow-hidden rounded-[2.1rem] bg-white">
+                <div ref={device} data-preview-device className={styles.phone}>
+                    <span aria-hidden="true" className={styles.keys} />
+                    <div className={styles.screen}>
+                        <div aria-hidden="true" className={styles.status}>
+                            <span>9:41</span>
+                            <span className={styles.island} />
+                            <span className="flex items-center gap-1">
+                                <Signal size={19} strokeWidth={3} />
+                                <Wifi size={17} strokeWidth={3} />
+                                <BatteryFull size={24} />
+                            </span>
+                        </div>
                         <iframe
                             ref={iframeRef}
                             src={`/preview?preview=${encodeURIComponent(previewInstanceId)}`}
                             allow="clipboard-write"
                             onLoad={syncAfterFrameLoad}
-                            className="block h-full w-full rounded-[2.1rem] border-0"
+                            className="block h-auto min-h-0 w-full self-stretch border-0"
                             title="Live Preview"
                         />
+                        <span aria-hidden="true" className={styles.home} />
                     </div>
                 </div>
             </div>

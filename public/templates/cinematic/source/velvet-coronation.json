@@ -1,0 +1,2842 @@
+{
+  "source": "https://theroyalinvite.com/templates/royal/",
+  "folder": "royal",
+  "tree": [
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "frame",
+        "aria-hidden": "true"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "frame-corner fc-tl"
+          },
+          "style": {},
+          "children": [
+            {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 64 64",
+                "fill": "none",
+                "stroke": "currentColor",
+                "stroke-width": "1.2"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M2 30 V8 a6 6 0 0 1 6-6 H30"
+                  },
+                  "style": {},
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M2 22 V12 a4 4 0 0 1 4-4 H22"
+                  },
+                  "style": {},
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M10 10 q14 0 22 6 q-6-8-22-6 Z",
+                    "fill": "currentColor",
+                    "stroke": "none"
+                  },
+                  "style": {},
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "frame-corner fc-tr"
+          },
+          "style": {},
+          "children": [
+            {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 64 64",
+                "fill": "none",
+                "stroke": "currentColor",
+                "stroke-width": "1.2"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M2 30 V8 a6 6 0 0 1 6-6 H30"
+                  },
+                  "style": {},
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M2 22 V12 a4 4 0 0 1 4-4 H22"
+                  },
+                  "style": {},
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M10 10 q14 0 22 6 q-6-8-22-6 Z",
+                    "fill": "currentColor",
+                    "stroke": "none"
+                  },
+                  "style": {},
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "frame-corner fc-bl"
+          },
+          "style": {},
+          "children": [
+            {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 64 64",
+                "fill": "none",
+                "stroke": "currentColor",
+                "stroke-width": "1.2"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M2 30 V8 a6 6 0 0 1 6-6 H30"
+                  },
+                  "style": {},
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M2 22 V12 a4 4 0 0 1 4-4 H22"
+                  },
+                  "style": {},
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M10 10 q14 0 22 6 q-6-8-22-6 Z",
+                    "fill": "currentColor",
+                    "stroke": "none"
+                  },
+                  "style": {},
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "frame-corner fc-br"
+          },
+          "style": {},
+          "children": [
+            {
+              "tag": "svg",
+              "attrs": {
+                "viewBox": "0 0 64 64",
+                "fill": "none",
+                "stroke": "currentColor",
+                "stroke-width": "1.2"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M2 30 V8 a6 6 0 0 1 6-6 H30"
+                  },
+                  "style": {},
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M2 22 V12 a4 4 0 0 1 4-4 H22"
+                  },
+                  "style": {},
+                  "children": []
+                },
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "d": "M10 10 q14 0 22 6 q-6-8-22-6 Z",
+                    "fill": "currentColor",
+                    "stroke": "none"
+                  },
+                  "style": {},
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        "\n"
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "dust",
+        "id": "dust",
+        "aria-hidden": "true"
+      },
+      "style": {},
+      "children": [
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "87.8812%",
+            "--dur": "13.682067812204236s",
+            "--del": "-15.681307699367256s",
+            "--dx": "25.67801901937715px",
+            "height": "2.9px",
+            "width": "2.9px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "98.078%",
+            "--dur": "16.206195148320173s",
+            "--del": "-10.48469609396584s",
+            "--dx": "35.02212999923833px",
+            "height": "5.3px",
+            "width": "5.3px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "86.6536%",
+            "--dur": "18.125205786797654s",
+            "--del": "-2.986944351789786s",
+            "--dx": "58.50987069896084px",
+            "height": "4.4px",
+            "width": "4.4px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "33.2371%",
+            "--dur": "21.768661261019435s",
+            "--del": "-7.935147541122468s",
+            "--dx": "-58.288818180090985px",
+            "height": "5.1px",
+            "width": "5.1px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "68.5845%",
+            "--dur": "20.793777160975402s",
+            "--del": "-11.0351179260043s",
+            "--dx": "23.210275249288802px",
+            "height": "5.3px",
+            "width": "5.3px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "36.9575%",
+            "--dur": "13.250673391036589s",
+            "--del": "-7.236333749818078s",
+            "--dx": "33.572540480208126px",
+            "height": "3px",
+            "width": "3px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "22.2806%",
+            "--dur": "14.508474742153311s",
+            "--del": "-1.7169924537668972s",
+            "--dx": "59.05186236143052px",
+            "height": "3.1px",
+            "width": "3.1px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "74.3668%",
+            "--dur": "14.60759308325169s",
+            "--del": "-15.37955854076063s",
+            "--dx": "18.54254175369246px",
+            "height": "4.3px",
+            "width": "4.3px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "69.9321%",
+            "--dur": "20.53309973518534s",
+            "--del": "-9.482356750206081s",
+            "--dx": "16.51515615163177px",
+            "height": "3.2px",
+            "width": "3.2px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "85.4342%",
+            "--dur": "13.293970954078738s",
+            "--del": "-7.0271676459572845s",
+            "--dx": "39.20247457297541px",
+            "height": "4.8px",
+            "width": "4.8px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "55.2764%",
+            "--dur": "17.00775242937204s",
+            "--del": "-14.358915434587075s",
+            "--dx": "-21.479222291304268px",
+            "height": "3.6px",
+            "width": "3.6px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "66.8321%",
+            "--dur": "14.849639686842806s",
+            "--del": "-9.688331686907734s",
+            "--dx": "8.60831219937908px",
+            "height": "1.9px",
+            "width": "1.9px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "76.072%",
+            "--dur": "10.362833748632308s",
+            "--del": "-15.143788181839415s",
+            "--dx": "25.821746922189284px",
+            "height": "2.8px",
+            "width": "2.8px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "50.6596%",
+            "--dur": "15.875690023196531s",
+            "--del": "-1.9578541146638813s",
+            "--dx": "45.51761122557618px",
+            "height": "3px",
+            "width": "3px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "81.8061%",
+            "--dur": "16.2494688523483s",
+            "--del": "-6.049077530765997s",
+            "--dx": "-31.265014955179403px",
+            "height": "4px",
+            "width": "4px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "53.8667%",
+            "--dur": "12.760605873961724s",
+            "--del": "-6.390305559578671s",
+            "--dx": "35.125120414881025px",
+            "height": "5.1px",
+            "width": "5.1px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "3.34524%",
+            "--dur": "17.353947034730684s",
+            "--del": "-15.262221636016896s",
+            "--dx": "-9.829066949568052px",
+            "height": "4.5px",
+            "width": "4.5px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "90.2254%",
+            "--dur": "16.05588717813564s",
+            "--del": "-9.289477167918173s",
+            "--dx": "-54.56618240088334px",
+            "height": "5.2px",
+            "width": "5.2px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "49.4143%",
+            "--dur": "17.04212560454252s",
+            "--del": "-11.416733223733273s",
+            "--dx": "-6.010690409012125px",
+            "height": "3.5px",
+            "width": "3.5px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "67.0416%",
+            "--dur": "19.174405048058738s",
+            "--del": "-0.2274045152588524s",
+            "--dx": "-26.491142969124066px",
+            "height": "4.5px",
+            "width": "4.5px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "59.5494%",
+            "--dur": "13.07971212374853s",
+            "--del": "-10.459443449691873s",
+            "--dx": "-34.743676541562884px",
+            "height": "3.1px",
+            "width": "3.1px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "18.385%",
+            "--dur": "18.774271269646476s",
+            "--del": "-13.075237867861425s",
+            "--dx": "-27.30864915427634px",
+            "height": "4.1px",
+            "width": "4.1px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "28.1857%",
+            "--dur": "19.118659675269384s",
+            "--del": "-14.05000925706097s",
+            "--dx": "-30.825841711410607px",
+            "height": "2.3px",
+            "width": "2.3px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "39.5636%",
+            "--dur": "11.78342173666163s",
+            "--del": "-12.20827132527037s",
+            "--dx": "31.792845732117982px",
+            "height": "2.4px",
+            "width": "2.4px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "39.3939%",
+            "--dur": "14.065301559778034s",
+            "--del": "-13.263272310606146s",
+            "--dx": "-25.575074171149556px",
+            "height": "5.3px",
+            "width": "5.3px"
+          },
+          "children": []
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "mote"
+          },
+          "style": {
+            "left": "93.9339%",
+            "--dur": "13.036260416307087s",
+            "--del": "-5.615395244006489s",
+            "--dx": "-26.570985228241433px",
+            "height": "4.6px",
+            "width": "4.6px"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "gate",
+        "id": "gate"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "gate-langs",
+            "id": "langPills"
+          },
+          "style": {},
+          "children": [
+            {
+              "tag": "button",
+              "attrs": {
+                "class": "lang-pill active"
+              },
+              "style": {},
+              "children": [
+                "English"
+              ]
+            },
+            {
+              "tag": "button",
+              "attrs": {
+                "class": "lang-pill"
+              },
+              "style": {},
+              "children": [
+                "Français"
+              ]
+            },
+            {
+              "tag": "button",
+              "attrs": {
+                "class": "lang-pill"
+              },
+              "style": {},
+              "children": [
+                "Español"
+              ]
+            }
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "envelope",
+            "id": "envelope",
+            "role": "button",
+            "tabindex": "0",
+            "aria-label": "Open invitation"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-back"
+              },
+              "style": {},
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-card"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "env-c-mono",
+                    "id": "envMono"
+                  },
+                  "style": {},
+                  "children": [
+                    "J·H"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "env-c-names",
+                    "id": "envNames"
+                  },
+                  "style": {},
+                  "children": [
+                    "Joséphine & Henri"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "env-c-date",
+                    "id": "envDate"
+                  },
+                  "style": {},
+                  "children": [
+                    "12 · VI · 2027"
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-front"
+              },
+              "style": {},
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-flap"
+              },
+              "style": {},
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "wax-seal",
+                "id": "waxSeal"
+              },
+              "style": {},
+              "children": [
+                "♛"
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "p",
+          "attrs": {
+            "class": "gate-hint",
+            "data-i18n": "tapToOpen"
+          },
+          "style": {},
+          "children": [
+            "Break the seal to enter"
+          ]
+        },
+        "\n"
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "curtains",
+        "id": "curtains",
+        "aria-hidden": "true"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "curtain curtain-l"
+          },
+          "style": {},
+          "children": []
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "curtain curtain-r"
+          },
+          "style": {},
+          "children": []
+        },
+        "\n"
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "float-controls"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "float-btn",
+            "id": "musicBtn",
+            "title": "Music"
+          },
+          "style": {},
+          "children": [
+            "♪"
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "float-btn",
+            "id": "langBtn",
+            "title": "Français"
+          },
+          "style": {},
+          "children": [
+            "FR"
+          ]
+        },
+        "\n"
+      ]
+    },
+    {
+      "tag": "nav",
+      "attrs": {
+        "class": "rail",
+        "id": "rail",
+        "aria-label": "Chapters"
+      },
+      "style": {},
+      "children": [
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "rail-dot active",
+            "data-label": "Welcome"
+          },
+          "style": {},
+          "children": []
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "rail-dot",
+            "data-label": "Invitation"
+          },
+          "style": {},
+          "children": []
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "rail-dot",
+            "data-label": "Countdown"
+          },
+          "style": {},
+          "children": []
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "rail-dot",
+            "data-label": "Programme"
+          },
+          "style": {},
+          "children": []
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "rail-dot",
+            "data-label": "The Palace"
+          },
+          "style": {},
+          "children": []
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "rail-dot",
+            "data-label": "Details"
+          },
+          "style": {},
+          "children": []
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "rail-dot",
+            "data-label": "RSVP"
+          },
+          "style": {},
+          "children": []
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "rail-dot",
+            "data-label": "Farewell"
+          },
+          "style": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "chambers",
+        "id": "chambers"
+      },
+      "style": {},
+      "children": [
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "chamber in",
+            "data-rail": "Welcome"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "video",
+              "attrs": {
+                "class": "ch-bg",
+                "id": "heroVideo",
+                "autoplay": "",
+                "muted": "",
+                "loop": "",
+                "playsinline": "",
+                "poster": "/templates/cinematic/source/assets/e097c6e4d7148c6efef047ba.jpg",
+                "src": "/templates/cinematic/source/assets/2c6bba17775d3b42dc2302b1.mp4"
+              },
+              "style": {},
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ch-veil"
+              },
+              "style": {
+                "backgroundImage": "linear-gradient(rgba(25, 10, 29, 0.55), rgba(25, 10, 29, 0.25) 40%, rgba(25, 10, 29, 0.7))",
+                "backgroundPositionX": "0%",
+                "backgroundPositionY": "0%",
+                "backgroundSize": "auto",
+                "backgroundRepeat": "repeat",
+                "backgroundAttachment": "scroll",
+                "backgroundOrigin": "padding-box",
+                "backgroundClip": "border-box",
+                "backgroundColor": "transparent"
+              },
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ch-inner"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "hero-kicker",
+                    "data-i18n": "weAreGettingMarried"
+                  },
+                  "style": {},
+                  "children": [
+                    "Together with our families, we request the honour of your presence"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "h1",
+                  "attrs": {
+                    "class": "hero-names"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "id": "name1"
+                      },
+                      "style": {},
+                      "children": [
+                        "Joséphine"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "amp"
+                      },
+                      "style": {},
+                      "children": [
+                        "&"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "id": "name2"
+                      },
+                      "style": {},
+                      "children": [
+                        "Henri"
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "hero-date",
+                    "id": "heroDate"
+                  },
+                  "style": {},
+                  "children": [
+                    "June 12, 2027"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "hero-city",
+                    "id": "heroCity"
+                  },
+                  "style": {},
+                  "children": [
+                    "Château de Vaux-le-Vicomte · France"
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "scroll-cue",
+                "aria-hidden": "true"
+              },
+              "style": {},
+              "children": [
+                "↓"
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "chamber",
+            "data-rail": "Invitation"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ch-veil"
+              },
+              "style": {
+                "backgroundImage": "radial-gradient(120% 80% at 50% 40%, rgba(58, 28, 67, 0.5), transparent 70%)",
+                "backgroundPositionX": "0%",
+                "backgroundPositionY": "0%",
+                "backgroundSize": "auto",
+                "backgroundRepeat": "repeat",
+                "backgroundAttachment": "scroll",
+                "backgroundOrigin": "padding-box",
+                "backgroundClip": "border-box",
+                "backgroundColor": "transparent"
+              },
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ch-inner"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "ch-label",
+                    "data-i18n": "aWordFromUs"
+                  },
+                  "style": {},
+                  "children": [
+                    "An invitation"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "story-text",
+                    "id": "storyText"
+                  },
+                  "style": {},
+                  "children": [
+                    "Some love stories deserve a palace. After eight years, we invite you to the evening we are crowned husband and wife — beneath the chandeliers, with everyone we love."
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "story-hash",
+                    "id": "hashtag"
+                  },
+                  "style": {},
+                  "children": [
+                    "#JosephineEtHenri"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "crest-div"
+                  },
+                  "style": {},
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "cd-line"
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "cd-mark"
+                      },
+                      "style": {},
+                      "children": [
+                        "♛"
+                      ]
+                    },
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "cd-line r"
+                      },
+                      "style": {},
+                      "children": []
+                    }
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "chamber",
+            "data-rail": "Countdown"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ch-inner"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "ch-label",
+                    "data-i18n": "untilTheCoronation"
+                  },
+                  "style": {},
+                  "children": [
+                    "Until the coronation"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "count-grid"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "cd-cell"
+                      },
+                      "style": {},
+                      "children": [
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "cd-num",
+                            "id": "cdDays"
+                          },
+                          "style": {},
+                          "children": [
+                            "180"
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "cd-lab",
+                            "data-i18n": "days"
+                          },
+                          "style": {},
+                          "children": [
+                            "Days"
+                          ]
+                        }
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "cd-sep"
+                      },
+                      "style": {},
+                      "children": [
+                        ":"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "cd-cell"
+                      },
+                      "style": {},
+                      "children": [
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "cd-num",
+                            "id": "cdHours"
+                          },
+                          "style": {},
+                          "children": [
+                            "14"
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "cd-lab",
+                            "data-i18n": "hours"
+                          },
+                          "style": {},
+                          "children": [
+                            "Hours"
+                          ]
+                        }
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "cd-sep"
+                      },
+                      "style": {},
+                      "children": [
+                        ":"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "cd-cell"
+                      },
+                      "style": {},
+                      "children": [
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "cd-num",
+                            "id": "cdMins"
+                          },
+                          "style": {},
+                          "children": [
+                            "47"
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "cd-lab",
+                            "data-i18n": "minutes"
+                          },
+                          "style": {},
+                          "children": [
+                            "Minutes"
+                          ]
+                        }
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "cd-sep"
+                      },
+                      "style": {},
+                      "children": [
+                        ":"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "cd-cell"
+                      },
+                      "style": {},
+                      "children": [
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "cd-num",
+                            "id": "cdSecs"
+                          },
+                          "style": {},
+                          "children": [
+                            "11"
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "cd-lab",
+                            "data-i18n": "seconds"
+                          },
+                          "style": {},
+                          "children": [
+                            "Seconds"
+                          ]
+                        }
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "crest-div"
+                  },
+                  "style": {},
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "cd-line"
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "cd-mark"
+                      },
+                      "style": {},
+                      "children": [
+                        "♛"
+                      ]
+                    },
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "cd-line r"
+                      },
+                      "style": {},
+                      "children": []
+                    }
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "chamber",
+            "data-rail": "Programme"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ch-inner"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "ch-label",
+                    "data-i18n": "theEvening"
+                  },
+                  "style": {},
+                  "children": [
+                    "The evening"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "h2",
+                  "attrs": {
+                    "class": "ch-title",
+                    "data-i18n": "orderOfCeremony"
+                  },
+                  "style": {},
+                  "children": [
+                    "Order of ceremony"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "prog-list",
+                    "id": "progList"
+                  },
+                  "style": {},
+                  "children": [
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "prog-row"
+                      },
+                      "style": {},
+                      "children": [
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "prog-num"
+                          },
+                          "style": {},
+                          "children": [
+                            "I"
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "attrs": {},
+                          "style": {},
+                          "children": [
+                            {
+                              "tag": "div",
+                              "attrs": {
+                                "class": "prog-name"
+                              },
+                              "style": {},
+                              "children": [
+                                "The Receiving"
+                              ]
+                            },
+                            {
+                              "tag": "div",
+                              "attrs": {
+                                "class": "prog-detail"
+                              },
+                              "style": {},
+                              "children": [
+                                "Champagne on the south terrace"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "prog-when"
+                          },
+                          "style": {},
+                          "children": [
+                            "4:00 PM"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "prog-row"
+                      },
+                      "style": {},
+                      "children": [
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "prog-num"
+                          },
+                          "style": {},
+                          "children": [
+                            "II"
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "attrs": {},
+                          "style": {},
+                          "children": [
+                            {
+                              "tag": "div",
+                              "attrs": {
+                                "class": "prog-name"
+                              },
+                              "style": {},
+                              "children": [
+                                "The Ceremony"
+                              ]
+                            },
+                            {
+                              "tag": "div",
+                              "attrs": {
+                                "class": "prog-detail"
+                              },
+                              "style": {},
+                              "children": [
+                                "In the Grand Salon"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "prog-when"
+                          },
+                          "style": {},
+                          "children": [
+                            "5:00 PM"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "prog-row"
+                      },
+                      "style": {},
+                      "children": [
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "prog-num"
+                          },
+                          "style": {},
+                          "children": [
+                            "III"
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "attrs": {},
+                          "style": {},
+                          "children": [
+                            {
+                              "tag": "div",
+                              "attrs": {
+                                "class": "prog-name"
+                              },
+                              "style": {},
+                              "children": [
+                                "The Banquet"
+                              ]
+                            },
+                            {
+                              "tag": "div",
+                              "attrs": {
+                                "class": "prog-detail"
+                              },
+                              "style": {},
+                              "children": [
+                                "A feast beneath the chandeliers"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "prog-when"
+                          },
+                          "style": {},
+                          "children": [
+                            "7:30 PM"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "prog-row"
+                      },
+                      "style": {},
+                      "children": [
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "prog-num"
+                          },
+                          "style": {},
+                          "children": [
+                            "IV"
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "attrs": {},
+                          "style": {},
+                          "children": [
+                            {
+                              "tag": "div",
+                              "attrs": {
+                                "class": "prog-name"
+                              },
+                              "style": {},
+                              "children": [
+                                "The Ball"
+                              ]
+                            },
+                            {
+                              "tag": "div",
+                              "attrs": {
+                                "class": "prog-detail"
+                              },
+                              "style": {},
+                              "children": [
+                                "Dancing until the candles surrender"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "prog-when"
+                          },
+                          "style": {},
+                          "children": [
+                            "10:00 PM"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "chamber",
+            "data-rail": "The Palace"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ch-inner"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "ch-label",
+                    "data-i18n": "theVenue"
+                  },
+                  "style": {},
+                  "children": [
+                    "The palace"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "venue-frame"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "venue-window"
+                      },
+                      "style": {},
+                      "children": [
+                        {
+                          "tag": "img",
+                          "attrs": {
+                            "id": "venueImg",
+                            "src": "/templates/cinematic/source/assets/7ecbe3a3ba271b25f2000c92.jpg",
+                            "alt": "The venue"
+                          },
+                          "style": {},
+                          "children": []
+                        }
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "h2",
+                  "attrs": {
+                    "class": "venue-name",
+                    "id": "venueName"
+                  },
+                  "style": {},
+                  "children": [
+                    "Château de Vaux-le-Vicomte"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "venue-addr",
+                    "id": "venueAddr"
+                  },
+                  "style": {},
+                  "children": [
+                    "77950 Maincy, France"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "venue-note",
+                    "id": "venueNote"
+                  },
+                  "style": {},
+                  "children": [
+                    "Carriages and cars enter through the Grand Gates from 3:15 PM. Black-tie attire is requested for the evening."
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "class": "btn-line",
+                    "id": "venueMap",
+                    "target": "_blank",
+                    "rel": "noopener",
+                    "data-i18n": "openMap",
+                    "href": "https://maps.google.com/?q=Chateau+de+Vaux-le-Vicomte"
+                  },
+                  "style": {},
+                  "children": [
+                    "Open in maps"
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "chamber",
+            "data-rail": "Details"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ch-veil"
+              },
+              "style": {
+                "backgroundImage": "radial-gradient(120% 80%, rgba(58, 28, 67, 0.45), transparent 72%)",
+                "backgroundPositionX": "0%",
+                "backgroundPositionY": "0%",
+                "backgroundSize": "auto",
+                "backgroundRepeat": "repeat",
+                "backgroundAttachment": "scroll",
+                "backgroundOrigin": "padding-box",
+                "backgroundClip": "border-box",
+                "backgroundColor": "transparent"
+              },
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ch-inner"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "ch-label",
+                    "data-i18n": "goodToKnow"
+                  },
+                  "style": {},
+                  "children": [
+                    "Good to know"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "detail-cards"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "detail-card"
+                      },
+                      "style": {},
+                      "children": [
+                        {
+                          "tag": "h3",
+                          "attrs": {
+                            "id": "dressTitle"
+                          },
+                          "style": {},
+                          "children": [
+                            "Attire"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "id": "dressText"
+                          },
+                          "style": {},
+                          "children": [
+                            "White tie & ball gowns. Jewel tones and, of course, your finest crown jewels — real or otherwise."
+                          ]
+                        }
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "detail-card"
+                      },
+                      "style": {},
+                      "children": [
+                        {
+                          "tag": "h3",
+                          "attrs": {
+                            "id": "giftsTitle"
+                          },
+                          "style": {},
+                          "children": [
+                            "Gifts"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "id": "giftsText"
+                          },
+                          "style": {},
+                          "children": [
+                            "Your presence in our court is the truest honour. Should you wish to give, a contribution to our wedding voyage awaits in lieu of gifts."
+                          ]
+                        }
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "chamber",
+            "data-rail": "RSVP",
+            "id": "rsvp"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ch-inner"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "ch-label"
+                  },
+                  "style": {},
+                  "children": [
+                    "RSVP"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "h2",
+                  "attrs": {
+                    "class": "ch-title",
+                    "data-i18n": "willYouJoinUs"
+                  },
+                  "style": {},
+                  "children": [
+                    "Will you join the court?"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "form",
+                  "attrs": {
+                    "class": "decree",
+                    "id": "rsvpForm",
+                    "novalidate": ""
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "decree-mono",
+                        "id": "decreeMono"
+                      },
+                      "style": {},
+                      "children": [
+                        "— J·H —"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "r-field"
+                      },
+                      "style": {},
+                      "children": [
+                        "\n          ",
+                        {
+                          "tag": "label",
+                          "attrs": {
+                            "for": "rName",
+                            "data-i18n": "fullName"
+                          },
+                          "style": {},
+                          "children": [
+                            "Full name"
+                          ]
+                        },
+                        "\n          ",
+                        {
+                          "tag": "input",
+                          "attrs": {
+                            "id": "rName",
+                            "name": "name",
+                            "type": "text",
+                            "required": ""
+                          },
+                          "style": {},
+                          "children": []
+                        },
+                        "\n        "
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "r-field"
+                      },
+                      "style": {},
+                      "children": [
+                        "\n          ",
+                        {
+                          "tag": "label",
+                          "attrs": {
+                            "data-i18n": "willYouAttend"
+                          },
+                          "style": {},
+                          "children": [
+                            "Will you attend?"
+                          ]
+                        },
+                        "\n          ",
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "attend-toggle"
+                          },
+                          "style": {},
+                          "children": [
+                            "\n            ",
+                            {
+                              "tag": "button",
+                              "attrs": {
+                                "type": "button",
+                                "class": "attend-btn",
+                                "id": "btnYes",
+                                "data-i18n": "joyfullyAccepts"
+                              },
+                              "style": {},
+                              "children": [
+                                "Joyfully accepts"
+                              ]
+                            },
+                            "\n            ",
+                            {
+                              "tag": "button",
+                              "attrs": {
+                                "type": "button",
+                                "class": "attend-btn",
+                                "id": "btnNo",
+                                "data-i18n": "regretfullyDeclines"
+                              },
+                              "style": {},
+                              "children": [
+                                "Regretfully declines"
+                              ]
+                            },
+                            "\n          "
+                          ]
+                        },
+                        "\n          ",
+                        {
+                          "tag": "input",
+                          "attrs": {
+                            "type": "hidden",
+                            "id": "rAttending",
+                            "name": "attending",
+                            "value": ""
+                          },
+                          "style": {},
+                          "children": []
+                        },
+                        "\n        "
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "r-row"
+                      },
+                      "style": {},
+                      "children": [
+                        "\n          ",
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "r-field"
+                          },
+                          "style": {},
+                          "children": [
+                            "\n            ",
+                            {
+                              "tag": "label",
+                              "attrs": {
+                                "for": "rGuests",
+                                "data-i18n": "numberOfGuests"
+                              },
+                              "style": {},
+                              "children": [
+                                "Guests (including you)"
+                              ]
+                            },
+                            "\n            ",
+                            {
+                              "tag": "select",
+                              "attrs": {
+                                "id": "rGuests",
+                                "name": "guests"
+                              },
+                              "style": {},
+                              "children": [
+                                {
+                                  "tag": "option",
+                                  "attrs": {},
+                                  "style": {},
+                                  "children": [
+                                    "1"
+                                  ]
+                                },
+                                {
+                                  "tag": "option",
+                                  "attrs": {},
+                                  "style": {},
+                                  "children": [
+                                    "2"
+                                  ]
+                                },
+                                {
+                                  "tag": "option",
+                                  "attrs": {},
+                                  "style": {},
+                                  "children": [
+                                    "3"
+                                  ]
+                                },
+                                {
+                                  "tag": "option",
+                                  "attrs": {},
+                                  "style": {},
+                                  "children": [
+                                    "4"
+                                  ]
+                                },
+                                {
+                                  "tag": "option",
+                                  "attrs": {},
+                                  "style": {},
+                                  "children": [
+                                    "5"
+                                  ]
+                                }
+                              ]
+                            },
+                            "\n          "
+                          ]
+                        },
+                        "\n          ",
+                        {
+                          "tag": "div",
+                          "attrs": {
+                            "class": "r-field"
+                          },
+                          "style": {},
+                          "children": [
+                            "\n            ",
+                            {
+                              "tag": "label",
+                              "attrs": {
+                                "for": "rDiet",
+                                "data-i18n": "dietary"
+                              },
+                              "style": {},
+                              "children": [
+                                "Dietary requirements"
+                              ]
+                            },
+                            "\n            ",
+                            {
+                              "tag": "input",
+                              "attrs": {
+                                "id": "rDiet",
+                                "name": "dietary",
+                                "type": "text"
+                              },
+                              "style": {},
+                              "children": []
+                            },
+                            "\n          "
+                          ]
+                        },
+                        "\n        "
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "r-field"
+                      },
+                      "style": {},
+                      "children": [
+                        "\n          ",
+                        {
+                          "tag": "label",
+                          "attrs": {
+                            "for": "rMsg",
+                            "data-i18n": "messageForCouple"
+                          },
+                          "style": {},
+                          "children": [
+                            "A message for the couple"
+                          ]
+                        },
+                        "\n          ",
+                        {
+                          "tag": "textarea",
+                          "attrs": {
+                            "id": "rMsg",
+                            "name": "message"
+                          },
+                          "style": {},
+                          "children": []
+                        },
+                        "\n        "
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "button",
+                      "attrs": {
+                        "class": "rsvp-submit",
+                        "type": "submit",
+                        "id": "rsvpSubmit",
+                        "data-i18n": "confirm"
+                      },
+                      "style": {},
+                      "children": [
+                        "Seal your reply"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "rsvp-status",
+                        "id": "rsvpStatus"
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "rsvp-deadline",
+                    "id": "rsvpDeadline"
+                  },
+                  "style": {},
+                  "children": [
+                    "Your reply is requested by April 1, 2027"
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "chamber",
+            "data-rail": "Farewell"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ch-veil"
+              },
+              "style": {
+                "backgroundImage": "radial-gradient(120% 90% at 50% 60%, rgba(58, 28, 67, 0.55), transparent 72%)",
+                "backgroundPositionX": "0%",
+                "backgroundPositionY": "0%",
+                "backgroundSize": "auto",
+                "backgroundRepeat": "repeat",
+                "backgroundAttachment": "scroll",
+                "backgroundOrigin": "padding-box",
+                "backgroundClip": "border-box",
+                "backgroundColor": "transparent"
+              },
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "ch-inner"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "footer-script",
+                    "data-i18n": "seeYouThere"
+                  },
+                  "style": {},
+                  "children": [
+                    "We shall see you at the palace"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "crest-div"
+                  },
+                  "style": {},
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "cd-line"
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "cd-mark"
+                      },
+                      "style": {},
+                      "children": [
+                        "♛"
+                      ]
+                    },
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "cd-line r"
+                      },
+                      "style": {},
+                      "children": []
+                    }
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "footer-brand"
+                  },
+                  "style": {},
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "data-i18n": "craftedBy"
+                      },
+                      "style": {},
+                      "children": [
+                        "Crafted with love by"
+                      ]
+                    },
+                    " ",
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "/"
+                      },
+                      "style": {},
+                      "children": [
+                        "The Royal Invite"
+                      ]
+                    }
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n"
+      ]
+    }
+  ],
+  "defaults": {
+    "couple": {
+      "name1": "Joséphine",
+      "name2": "Henri",
+      "monogram": "J·H",
+      "hashtag": "#JosephineEtHenri"
+    },
+    "languages": [
+      "en",
+      "fr",
+      "es"
+    ],
+    "defaultLang": "en",
+    "weddingDate": "2027-06-12T16:00:00",
+    "dateDisplay": {
+      "en": "June 12, 2027",
+      "fr": "12 juin 2027",
+      "es": "12 de junio de 2027"
+    },
+    "dateShort": "12 · VI · 2027",
+    "cityDisplay": {
+      "en": "Château de Vaux-le-Vicomte · France",
+      "fr": "Château de Vaux-le-Vicomte · France",
+      "es": "Château de Vaux-le-Vicomte · Francia"
+    },
+    "media": {
+      "heroVideo": "media/palace-hero.mp4",
+      "heroPoster": "media/palace-hero.jpg",
+      "venueImage": "media/venue.jpg",
+      "music": "media/royal-theme.m4a"
+    },
+    "story": {
+      "en": "Some love stories deserve a palace. After eight years, we invite you to the evening we are crowned husband and wife — beneath the chandeliers, with everyone we love.",
+      "fr": "Certaines histoires d'amour méritent un palais. Après huit ans, nous vous convions au soir où nous serons couronnés mari et femme — sous les lustres, entourés de ceux que nous aimons.",
+      "es": "Algunas historias de amor merecen un palacio. Tras ocho años, os invitamos a la noche en que seremos coronados marido y mujer — bajo las arañas de cristal, con quienes más queremos."
+    },
+    "events": [
+      {
+        "numeral": "I",
+        "name": {
+          "en": "The Receiving",
+          "fr": "L'Accueil",
+          "es": "La Recepción"
+        },
+        "when": {
+          "en": "4:00 PM",
+          "fr": "16h00",
+          "es": "16:00"
+        },
+        "detail": {
+          "en": "Champagne on the south terrace",
+          "fr": "Champagne sur la terrasse sud",
+          "es": "Champán en la terraza sur"
+        }
+      },
+      {
+        "numeral": "II",
+        "name": {
+          "en": "The Ceremony",
+          "fr": "La Cérémonie",
+          "es": "La Ceremonia"
+        },
+        "when": {
+          "en": "5:00 PM",
+          "fr": "17h00",
+          "es": "17:00"
+        },
+        "detail": {
+          "en": "In the Grand Salon",
+          "fr": "Dans le Grand Salon",
+          "es": "En el Gran Salón"
+        }
+      },
+      {
+        "numeral": "III",
+        "name": {
+          "en": "The Banquet",
+          "fr": "Le Banquet",
+          "es": "El Banquete"
+        },
+        "when": {
+          "en": "7:30 PM",
+          "fr": "19h30",
+          "es": "19:30"
+        },
+        "detail": {
+          "en": "A feast beneath the chandeliers",
+          "fr": "Un festin sous les lustres",
+          "es": "Un festín bajo las arañas"
+        }
+      },
+      {
+        "numeral": "IV",
+        "name": {
+          "en": "The Ball",
+          "fr": "Le Bal",
+          "es": "El Baile"
+        },
+        "when": {
+          "en": "10:00 PM",
+          "fr": "22h00",
+          "es": "22:00"
+        },
+        "detail": {
+          "en": "Dancing until the candles surrender",
+          "fr": "Danse jusqu'à ce que les bougies s'éteignent",
+          "es": "Baile hasta que se rindan las velas"
+        }
+      }
+    ],
+    "venue": {
+      "name": "Château de Vaux-le-Vicomte",
+      "address": "77950 Maincy, France",
+      "mapUrl": "https://maps.google.com/?q=Chateau+de+Vaux-le-Vicomte",
+      "note": {
+        "en": "Carriages and cars enter through the Grand Gates from 3:15 PM. Black-tie attire is requested for the evening.",
+        "fr": "Les voitures entrent par les Grandes Grilles à partir de 15h15. Tenue de soirée exigée.",
+        "es": "Los coches entran por las Grandes Verjas a partir de las 15:15. Se solicita etiqueta de gala."
+      }
+    },
+    "dressCode": {
+      "title": {
+        "en": "Attire",
+        "fr": "Tenue",
+        "es": "Etiqueta"
+      },
+      "text": {
+        "en": "White tie & ball gowns. Jewel tones and, of course, your finest crown jewels — real or otherwise.",
+        "fr": "Habit et robes de bal. Tons joyaux et, bien sûr, vos plus beaux joyaux de couronne — vrais ou non.",
+        "es": "Frac y vestidos de gala. Tonos joya y, por supuesto, vuestras mejores joyas de la corona — reales o no."
+      }
+    },
+    "gifts": {
+      "title": {
+        "en": "Gifts",
+        "fr": "Cadeaux",
+        "es": "Regalos"
+      },
+      "text": {
+        "en": "Your presence in our court is the truest honour. Should you wish to give, a contribution to our wedding voyage awaits in lieu of gifts.",
+        "fr": "Votre présence à notre cour est le plus grand honneur. Si vous le souhaitez, une contribution à notre voyage de noces remplace les cadeaux.",
+        "es": "Vuestra presencia en nuestra corte es el mayor honor. Si deseáis obsequiar, una contribución a nuestro viaje de bodas sustituye a los regalos."
+      }
+    },
+    "rsvp": {
+      "endpoint": "",
+      "deadline": {
+        "en": "Your reply is requested by April 1, 2027",
+        "fr": "Réponse souhaitée avant le 1er avril 2027",
+        "es": "Se ruega responder antes del 1 de abril de 2027"
+      }
+    }
+  },
+  "translations": {
+    "en": {
+      "keys": {
+        "tapToOpen": "Break the seal to enter",
+        "weAreGettingMarried": "Together with our families, we request the honour of your presence",
+        "aWordFromUs": "An invitation",
+        "untilTheCoronation": "Until the coronation",
+        "days": "Days",
+        "hours": "Hours",
+        "minutes": "Minutes",
+        "seconds": "Seconds",
+        "theEvening": "The evening",
+        "orderOfCeremony": "Order of ceremony",
+        "theVenue": "The palace",
+        "openMap": "Open in maps",
+        "goodToKnow": "Good to know",
+        "willYouJoinUs": "Will you join the court?",
+        "fullName": "Full name",
+        "willYouAttend": "Will you attend?",
+        "joyfullyAccepts": "Joyfully accepts",
+        "regretfullyDeclines": "Regretfully declines",
+        "numberOfGuests": "Guests (including you)",
+        "dietary": "Dietary requirements",
+        "messageForCouple": "A message for the couple",
+        "confirm": "Seal your reply",
+        "seeYouThere": "We shall see you at the palace",
+        "craftedBy": "Crafted with love by"
+      },
+      "ids": {
+        "envMono": "J·H",
+        "envNames": "Joséphine & Henri",
+        "envDate": "12 · VI · 2027",
+        "waxSeal": "♛",
+        "musicBtn": "♪",
+        "langBtn": "FR",
+        "bgMusic": "",
+        "heroVideo": "",
+        "name1": "Joséphine",
+        "name2": "Henri",
+        "heroDate": "June 12, 2027",
+        "heroCity": "Château de Vaux-le-Vicomte · France",
+        "storyText": "Some love stories deserve a palace. After eight years, we invite you to the evening we are crowned husband and wife — beneath the chandeliers, with everyone we love.",
+        "hashtag": "#JosephineEtHenri",
+        "cdDays": "180",
+        "cdHours": "14",
+        "cdMins": "47",
+        "cdSecs": "11",
+        "venueImg": "",
+        "venueName": "Château de Vaux-le-Vicomte",
+        "venueAddr": "77950 Maincy, France",
+        "venueNote": "Carriages and cars enter through the Grand Gates from 3:15 PM. Black-tie attire is requested for the evening.",
+        "venueMap": "Open in maps",
+        "dressTitle": "Attire",
+        "dressText": "White tie & ball gowns. Jewel tones and, of course, your finest crown jewels — real or otherwise.",
+        "giftsTitle": "Gifts",
+        "giftsText": "Your presence in our court is the truest honour. Should you wish to give, a contribution to our wedding voyage awaits in lieu of gifts.",
+        "decreeMono": "— J·H —",
+        "rName": "",
+        "btnYes": "Joyfully accepts",
+        "btnNo": "Regretfully declines",
+        "rAttending": "",
+        "rDiet": "",
+        "rMsg": "",
+        "rsvpSubmit": "Seal your reply",
+        "rsvpStatus": "",
+        "rsvpDeadline": "Your reply is requested by April 1, 2027",
+        "adminTableWrap": "",
+        "adminCsv": "Download CSV",
+        "adminClose": "Close"
+      }
+    },
+    "fr": {
+      "keys": {
+        "tapToOpen": "Brisez le sceau pour entrer",
+        "weAreGettingMarried": "Avec nos familles, nous sollicitons l'honneur de votre présence",
+        "aWordFromUs": "Une invitation",
+        "untilTheCoronation": "Avant le couronnement",
+        "days": "Jours",
+        "hours": "Heures",
+        "minutes": "Minutes",
+        "seconds": "Secondes",
+        "theEvening": "La soirée",
+        "orderOfCeremony": "Ordre de la cérémonie",
+        "theVenue": "Le palais",
+        "openMap": "Ouvrir la carte",
+        "goodToKnow": "Bon à savoir",
+        "willYouJoinUs": "Vous joindrez-vous à la cour ?",
+        "fullName": "Nom complet",
+        "willYouAttend": "Serez-vous présent ?",
+        "joyfullyAccepts": "Accepte avec joie",
+        "regretfullyDeclines": "Décline à regret",
+        "numberOfGuests": "Invités (vous compris)",
+        "dietary": "Régimes alimentaires",
+        "messageForCouple": "Un mot pour les mariés",
+        "confirm": "Scellez votre réponse",
+        "seeYouThere": "Rendez-vous au palais",
+        "craftedBy": "Créé avec amour par"
+      },
+      "ids": {
+        "envMono": "J·H",
+        "envNames": "Joséphine & Henri",
+        "envDate": "12 · VI · 2027",
+        "waxSeal": "♛",
+        "musicBtn": "♪",
+        "langBtn": "ES",
+        "bgMusic": "",
+        "heroVideo": "",
+        "name1": "Joséphine",
+        "name2": "Henri",
+        "heroDate": "12 juin 2027",
+        "heroCity": "Château de Vaux-le-Vicomte · France",
+        "storyText": "Certaines histoires d'amour méritent un palais. Après huit ans, nous vous convions au soir où nous serons couronnés mari et femme — sous les lustres, entourés de ceux que nous aimons.",
+        "hashtag": "#JosephineEtHenri",
+        "cdDays": "180",
+        "cdHours": "14",
+        "cdMins": "47",
+        "cdSecs": "11",
+        "venueImg": "",
+        "venueName": "Château de Vaux-le-Vicomte",
+        "venueAddr": "77950 Maincy, France",
+        "venueNote": "Les voitures entrent par les Grandes Grilles à partir de 15h15. Tenue de soirée exigée.",
+        "venueMap": "Ouvrir la carte",
+        "dressTitle": "Tenue",
+        "dressText": "Habit et robes de bal. Tons joyaux et, bien sûr, vos plus beaux joyaux de couronne — vrais ou non.",
+        "giftsTitle": "Cadeaux",
+        "giftsText": "Votre présence à notre cour est le plus grand honneur. Si vous le souhaitez, une contribution à notre voyage de noces remplace les cadeaux.",
+        "decreeMono": "— J·H —",
+        "rName": "",
+        "btnYes": "Accepte avec joie",
+        "btnNo": "Décline à regret",
+        "rAttending": "",
+        "rDiet": "",
+        "rMsg": "",
+        "rsvpSubmit": "Scellez votre réponse",
+        "rsvpStatus": "",
+        "rsvpDeadline": "Réponse souhaitée avant le 1er avril 2027",
+        "adminTableWrap": "",
+        "adminCsv": "Download CSV",
+        "adminClose": "Close"
+      }
+    },
+    "es": {
+      "keys": {
+        "tapToOpen": "Rompe el sello para entrar",
+        "weAreGettingMarried": "Junto a nuestras familias, solicitamos el honor de su presencia",
+        "aWordFromUs": "Una invitación",
+        "untilTheCoronation": "Hasta la coronación",
+        "days": "Días",
+        "hours": "Horas",
+        "minutes": "Minutos",
+        "seconds": "Segundos",
+        "theEvening": "La velada",
+        "orderOfCeremony": "Orden de la ceremonia",
+        "theVenue": "El palacio",
+        "openMap": "Abrir en el mapa",
+        "goodToKnow": "Conviene saber",
+        "willYouJoinUs": "¿Os uniréis a la corte?",
+        "fullName": "Nombre completo",
+        "willYouAttend": "¿Asistirás?",
+        "joyfullyAccepts": "Acepta con alegría",
+        "regretfullyDeclines": "Declina con pesar",
+        "numberOfGuests": "Invitados (incluyéndote)",
+        "dietary": "Restricciones alimentarias",
+        "messageForCouple": "Un mensaje para la pareja",
+        "confirm": "Sella tu respuesta",
+        "seeYouThere": "Nos vemos en el palacio",
+        "craftedBy": "Creado con amor por"
+      },
+      "ids": {
+        "envMono": "J·H",
+        "envNames": "Joséphine & Henri",
+        "envDate": "12 · VI · 2027",
+        "waxSeal": "♛",
+        "musicBtn": "♪",
+        "langBtn": "EN",
+        "bgMusic": "",
+        "heroVideo": "",
+        "name1": "Joséphine",
+        "name2": "Henri",
+        "heroDate": "12 de junio de 2027",
+        "heroCity": "Château de Vaux-le-Vicomte · Francia",
+        "storyText": "Algunas historias de amor merecen un palacio. Tras ocho años, os invitamos a la noche en que seremos coronados marido y mujer — bajo las arañas de cristal, con quienes más queremos.",
+        "hashtag": "#JosephineEtHenri",
+        "cdDays": "180",
+        "cdHours": "14",
+        "cdMins": "47",
+        "cdSecs": "11",
+        "venueImg": "",
+        "venueName": "Château de Vaux-le-Vicomte",
+        "venueAddr": "77950 Maincy, France",
+        "venueNote": "Los coches entran por las Grandes Verjas a partir de las 15:15. Se solicita etiqueta de gala.",
+        "venueMap": "Abrir en el mapa",
+        "dressTitle": "Etiqueta",
+        "dressText": "Frac y vestidos de gala. Tonos joya y, por supuesto, vuestras mejores joyas de la corona — reales o no.",
+        "giftsTitle": "Regalos",
+        "giftsText": "Vuestra presencia en nuestra corte es el mayor honor. Si deseáis obsequiar, una contribución a nuestro viaje de bodas sustituye a los regalos.",
+        "decreeMono": "— J·H —",
+        "rName": "",
+        "btnYes": "Acepta con alegría",
+        "btnNo": "Declina con pesar",
+        "rAttending": "",
+        "rDiet": "",
+        "rMsg": "",
+        "rsvpSubmit": "Sella tu respuesta",
+        "rsvpStatus": "",
+        "rsvpDeadline": "Se ruega responder antes del 1 de abril de 2027",
+        "adminTableWrap": "",
+        "adminCsv": "Download CSV",
+        "adminClose": "Close"
+      }
+    }
+  },
+  "media": {
+    "https://theroyalinvite.com/templates/royal/media/palace-hero.mp4": "/templates/cinematic/source/assets/2c6bba17775d3b42dc2302b1.mp4",
+    "https://theroyalinvite.com/templates/royal/media/palace-hero.jpg": "/templates/cinematic/source/assets/e097c6e4d7148c6efef047ba.jpg",
+    "https://theroyalinvite.com/templates/royal/media/venue.jpg": "/templates/cinematic/source/assets/7ecbe3a3ba271b25f2000c92.jpg",
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jDOjw.ttf": "/templates/cinematic/source/assets/0b9a8a33cfaa624d30f70f9b.ttf",
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_v86GnM.ttf": "/templates/cinematic/source/assets/6d37a86241a25d63f8fe6018.ttf",
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_s06GnM.ttf": "/templates/cinematic/source/assets/1724047c8988ca5155bff667.ttf",
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_iE9GnM.ttf": "/templates/cinematic/source/assets/69e7ae35cba23d962227b86f.ttf",
+    "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN-XC.ttf": "/templates/cinematic/source/assets/9d76b8c67f5289c310114c93.ttf",
+    "https://fonts.gstatic.com/s/jost/v20/92zPtBhPNqw79Ij1E865zBUv7mz9JQVG.ttf": "/templates/cinematic/source/assets/f6fe95f2bd642e9cbab84430.ttf",
+    "https://fonts.gstatic.com/s/jost/v20/92zPtBhPNqw79Ij1E865zBUv7myjJQVG.ttf": "/templates/cinematic/source/assets/c3143e923ed1ca7bdf27f96c.ttf",
+    "https://fonts.gstatic.com/s/jost/v20/92zPtBhPNqw79Ij1E865zBUv7myRJQVG.ttf": "/templates/cinematic/source/assets/d6ff7726ec21576cf2fdac55.ttf"
+  }
+}
