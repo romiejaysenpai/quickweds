@@ -4,7 +4,7 @@ import Link from "next/link";
 import DeliveryRecoveryPanel from "./DeliveryRecoveryPanel";
 import { normalizeCurrencyCode } from "@/lib/currency";
 import { getCachedSession } from "@/lib/session-cache";
-import { guestPartySize, isGuestAttending } from "@/lib/guest-counts";
+import { dashboardRsvpStatus, guestPartySize } from "@/lib/guest-counts";
 import { summarizeCatering, csvCell } from "@/lib/planner-progress";
 import {
   calculatePlannerBudget,
@@ -136,7 +136,7 @@ export default function PlannerOverview({ weddingId, onPaymentSaved }: {
         )}
       </section>
     );
-  const attending = data.rsvps.filter(isGuestAttending);
+  const attending = data.rsvps.filter((row) => dashboardRsvpStatus(row) === "confirmed");
   const seated = new Set(data.seating_assignments.map((row) => row.rsvp_id));
   const unseated = attending
     .filter((row) => !seated.has(row.id))

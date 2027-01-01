@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getAuthenticatedRequest } from '@/lib/api-rate-limit';
+import { dashboardRsvpStatus, guestPartySize, type GuestAttendance } from '@/lib/guest-counts';
 import { isKnownAdminEmail } from '@/lib/admin';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { EMPTY_PLANNER_USAGE, getPlannerUsage } from '@/lib/planner-limits';
@@ -318,7 +319,7 @@ export async function GET(req: NextRequest) {
                 safePlannerList(db.from('planner_food_drinks').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'food and drinks'),
                 safePlannerMaybeSingle(db.from('planner_google_calendar_connections').select('connected_at, last_synced_at, google_calendar_id, revoked_at').eq('wedding_id', resolvedWeddingId).eq('user_id', user.id).is('revoked_at', null).maybeSingle(), 'Google calendar connection'),
                 safePlannerList(db.from('planner_honeymoon_items').select('*').eq('wedding_id', resolvedWeddingId).order('created_at', { ascending: false }).limit(1000), 'honeymoon items'),
-                safePlannerList(db.from('rsvps').select('num_guests, rsvp_status, attendance').eq('wedding_id', resolvedWeddingId).limit(5000), 'RSVPs'),
+                safePlannerList(db.from('rsvps').select('num_guests, rsvp_status, attendance, plus_one_allowed, plus_one_name, plus_one_rsvp_status').eq('wedding_id', resolvedWeddingId).limit(5000), 'RSVPs'),
             ]),
             getPlannerUsage(db, resolvedWeddingId),
             canManageFinances ? db.from('planner_payment_milestones')
@@ -328,8 +329,8 @@ export async function GET(req: NextRequest) {
         const [tasks, budgets, vendors, events, foodDrinks, googleCalendarConnection, honeymoonItems, rsvps] = plannerLists;
 
         const confirmedGuests = rsvps
-            .filter((rsvp: any) => rsvp.rsvp_status === 'confirmed' || rsvp.rsvp_status === 'confirmed_manual' || rsvp.attendance === 'Yes')
-            .reduce((count: number, rsvp: any) => count + (rsvp.num_guests || 1), 0);
+            .filter((rsvp: GuestAttendance) => dashboardRsvpStatus(rsvp) === 'confirmed')
+            .reduce((count: number, rsvp: GuestAttendance) => count + guestPartySize(rsvp), 0);
 
         return NextResponse.json({
             accessRole,

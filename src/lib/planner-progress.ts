@@ -1,6 +1,6 @@
 import {
   guestPartySize,
-  isGuestAttending,
+  dashboardRsvpStatus,
   type GuestAttendance,
 } from "./guest-counts";
 
@@ -16,7 +16,7 @@ type CateringGuest = GuestAttendance & {
 export function summarizeCatering(guests: CateringGuest[], eventId?: string) {
   const attendees = guests.filter(
     (guest) =>
-      isGuestAttending(guest) &&
+      dashboardRsvpStatus(guest) === "confirmed" &&
       (!eventId ||
         guest.event_responses?.some(
           (event) => event.eventId === eventId && event.attendance === "Yes",
@@ -52,9 +52,7 @@ export function summarizeCatering(guests: CateringGuest[], eventId?: string) {
         ? guest.attendance !== "No" && guest.rsvp_status !== "declined" && !guest.event_responses?.some(
             (event) => event.eventId === eventId && ["Yes", "No"].includes(event.attendance),
           )
-        : !isGuestAttending(guest) &&
-          guest.attendance !== "No" &&
-          guest.rsvp_status !== "declined",
+        : dashboardRsvpStatus(guest) === "pending",
     ).length,
   };
 }

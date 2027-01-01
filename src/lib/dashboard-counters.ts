@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { redisDel, redisJsonGet, redisJsonSet } from '@/lib/redis';
-import { guestPartySize, isGuestAttending } from '@/lib/guest-counts';
+import { dashboardRsvpStatus, guestPartySize, summarizeDashboardRsvps } from '@/lib/guest-counts';
 
 export type DashboardCounters = {
     confirmed: number;
@@ -25,7 +25,7 @@ export type DashboardCounters = {
 const DASHBOARD_COUNTER_TTL_SECONDS = 2 * 60;
 
 export function dashboardCountersKey(weddingId: string) {
-    return `quickweds:dashboard:counters:${weddingId}`;
+    return `quickweds:dashboard:counters:v2:${weddingId}`;
 }
 
 export async function getDashboardCounters(db: any, weddingId: string): Promise<DashboardCounters> {
@@ -53,13 +53,8 @@ export async function getDashboardCounters(db: any, weddingId: string): Promise<
     if (tablesRes.error) throw tablesRes.error;
 
     const rsvps = rsvpsRes.data || [];
-    const mealChoices: Record<string, number> = {};
     const assignedByTable = new Map<string, number>();
     const tableCapacities = new Map<string, number | null>();
-    let confirmed = 0;
-    let declined = 0;
-    let pending = 0;
-    let totalGuests = 0;
     let checkedInGuests = 0;
     let vipCount = 0;
 
@@ -68,33 +63,16 @@ export async function getDashboardCounters(db: any, weddingId: string): Promise<
     }
 
     for (const rsvp of rsvps) {
-        const status = rsvp.rsvp_status || (rsvp.attendance === 'Yes' ? 'confirmed' : rsvp.attendance === 'No' ? 'declined' : 'pending');
-        const isDeclined = status === 'declined' || rsvp.attendance === 'No';
-        const attending = isGuestAttending(rsvp);
-        const partySize = isDeclined ? 0 : guestPartySize(rsvp);
-
-        if (attending) {
-            confirmed += 1;
-            totalGuests += partySize;
-        } else if (isDeclined) {
-            declined += 1;
-        } else {
-            pending += 1;
-        }
-
+        const isDeclined = dashboardRsvpStatus(rsvp) === 'declined';
         if (rsvp.checked_in_at && !isDeclined) checkedInGuests += 1;
         if (String(rsvp.guest_group || '').toLowerCase() === 'vip') vipCount += 1;
 
         if (!isDeclined) {
+            const partySize = guestPartySize(rsvp);
             const tableName = String(rsvp.table_assignment || '').trim();
             if (tableName && partySize > 0) {
                 assignedByTable.set(tableName, (assignedByTable.get(tableName) || 0) + partySize);
                 if (!tableCapacities.has(tableName)) tableCapacities.set(tableName, null);
-            }
-
-            if (attending) {
-                const meal = rsvp.meal_preference || 'No Preference';
-                mealChoices[meal] = (mealChoices[meal] || 0) + Math.max(1, partySize);
             }
         }
     }
@@ -113,16 +91,11 @@ export async function getDashboardCounters(db: any, weddingId: string): Promise<
         .sort((a, b) => a.tableName.localeCompare(b.tableName));
 
     const counters: DashboardCounters = {
-        confirmed,
-        declined,
-        pending,
-        totalGuests,
-        totalRsvps: rsvps.length,
+        ...summarizeDashboardRsvps(rsvps),
         checkedInGuests,
         photoUploadCount: Number(photosRes.count || 0),
         vipCount,
         tableFill,
-        mealChoices,
         cachedAt: new Date().toISOString(),
     };
 
