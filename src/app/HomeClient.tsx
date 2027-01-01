@@ -720,7 +720,6 @@ function HomepageDemoSection() {
             <AppDemoVideo
               className="w-full"
               autoPlay
-              playWithSound
               floatingAudioControl
             />
           </div>
