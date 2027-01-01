@@ -62,90 +62,47 @@ test('Design Catalog replaces Royal Proclamation and Petal Note with Wisteria an
   expect(problems).toEqual([]);
 });
 
-async function waitForAutoplayMock(page: Page, calls: '__playAttempts' | '__playCalls') {
-  // Keep native autoplay from starting before the mocked play() policy runs during hydration.
-  await page.route('**/demo/quickweds-app-demo.mp4', async route => {
-    await page.waitForFunction(key =>
-      (window as unknown as Record<string, unknown[]>)[key]?.length > 0, calls);
-    await route.continue();
-  }, { times: 1 });
-}
+for (const width of [375, 1440]) {
+  test.describe(`homepage autoplay at ${width}px`, () => {
+    test.use({ viewport: { width, height: 850 }, hasTouch: width === 375 });
 
-test('homepage video autoplays immediately at scrollY=0 and falls back + unlocks sound on first interaction when blocked', async ({ page }) => {
-  const problems = await collectPageErrors(page);
+    test('video plays silently until the visitor explicitly enables sound', async ({ page }) => {
+      const problems = await collectPageErrors(page);
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-  await page.addInitScript(() => {
-    const win = window as unknown as {
-      __playAttempts: Array<{ muted: boolean; unlocked: boolean }>;
-    };
-    win.__playAttempts = [];
-    let unlocked = false;
-    const markUnlocked = () => {
-      unlocked = true;
-    };
-    window.addEventListener('pointerdown', markUnlocked, { capture: true });
-    window.addEventListener('touchend', markUnlocked, { capture: true });
-    window.addEventListener('click', markUnlocked, { capture: true });
-    window.addEventListener('keydown', markUnlocked, { capture: true });
+      const video = page.locator('#demo-video video');
+      await expect(video).toHaveAttribute('src', '/demo/quickweds-app-demo.mp4');
+      await expect(video).toHaveAttribute('autoplay', '');
+      await expect(video).toHaveAttribute('muted', '');
+      await expect(video).toHaveAttribute('playsinline', '');
+      await expect(video).toHaveAttribute('preload', 'auto');
+      await expect(video).toHaveJSProperty('muted', true);
+      await expect.poll(() => video.evaluate(node => (node as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
 
-    const originalPlay = HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play = function patchedPlay(this: HTMLMediaElement) {
-      win.__playAttempts.push({
-        muted: this.muted,
-        unlocked,
-      });
-      if (!this.muted && !unlocked) {
-        return Promise.reject(new DOMException('play() failed because the user didn\'t interact with the document first.', 'NotAllowedError'));
-      }
-      return originalPlay.call(this);
-    };
+      const toggle = page.locator('button[data-demo-video-audio-control]');
+      await expect(toggle).toHaveAccessibleName('Unmute demo video');
+      const heading = page.locator('main h1').first();
+      if (width === 375) await heading.tap();
+      else await heading.click();
+      await page.keyboard.press('a');
+      await page.mouse.wheel(0, 300);
+      await expect(video).toHaveJSProperty('muted', true);
+      await expect(video).toHaveJSProperty('paused', false);
+      await expect(toggle).toHaveAttribute('data-demo-audio-state', 'muted');
+
+      await toggle.click();
+      await expect(video).toHaveJSProperty('muted', false);
+      await expect(video).toHaveJSProperty('paused', false);
+      await expect(toggle).toHaveAccessibleName('Mute demo video');
+      await toggle.click();
+      await expect(video).toHaveJSProperty('muted', true);
+      await expect(toggle).toHaveAccessibleName('Unmute demo video');
+      await expect(page.locator('#demo-video').getByRole('link', { name: /Watch full tutorial/ })).toHaveAttribute('href', '/demo');
+      expect(problems).toEqual([]);
+    });
   });
-
-  await waitForAutoplayMock(page, '__playAttempts');
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-
-  const video = page.locator('#demo-video video');
-  await expect(video).toHaveAttribute('src', '/demo/quickweds-app-demo.mp4');
-  await expect(video).toHaveAttribute('autoplay', '');
-  await expect(video).toHaveAttribute('preload', 'auto');
-
-  // Starts playing immediately without scrolling down to #demo-video
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-  await expect.poll(() => video.evaluate((node) => !(node as HTMLVideoElement).paused)).toBe(true);
-
-  // First attempt tried unmuted playback; fallback muted it and kept playing
-  const attempts = await page.evaluate(() => (window as unknown as { __playAttempts: Array<{ muted: boolean; unlocked: boolean }> }).__playAttempts);
-  expect(attempts.length).toBeGreaterThanOrEqual(2);
-  expect(attempts[0].muted).toBe(false);
-  await expect.poll(() => video.evaluate((node) => (node as HTMLVideoElement).muted)).toBe(true);
-
-  // Both overlay and floating sound controls show blocked state cleanly
-  const overlayPrompt = page.locator('#demo-video button[data-demo-video-audio-control]:not([data-demo-audio-state])');
-  const floatingPill = page.locator('button[data-demo-video-audio-control][data-demo-audio-state]');
-  await expect(overlayPrompt).toBeAttached();
-  await expect(floatingPill).toBeVisible();
-  await expect(floatingPill).toHaveAttribute('data-demo-audio-state', 'blocked');
-
-  // Clicking anywhere on the page unlocks sound while keeping playback running
-  await page.locator('main h1').first().click();
-  await expect.poll(() => video.evaluate((node) => (node as HTMLVideoElement).muted)).toBe(false);
-  await expect.poll(() => video.evaluate((node) => !(node as HTMLVideoElement).paused)).toBe(true);
-  await expect(floatingPill).toHaveAttribute('data-demo-audio-state', 'unmuted');
-  await expect(overlayPrompt).toHaveCount(0);
-
-  // Floating pill toggles mute/unmute explicitly
-  await floatingPill.click();
-  await expect(floatingPill).toHaveAttribute('data-demo-audio-state', 'muted');
-  expect(await video.evaluate((node) => (node as HTMLVideoElement).muted)).toBe(true);
-  await floatingPill.click();
-  await expect(floatingPill).toHaveAttribute('data-demo-audio-state', 'unmuted');
-  expect(await video.evaluate((node) => (node as HTMLVideoElement).muted)).toBe(false);
-
-  await expect(page.locator('#demo-video').getByRole('link', { name: /Watch full tutorial/ })).toHaveAttribute('href', '/demo');
-
-  expect(problems).toEqual([]);
-});
+}
 
 for (const width of [375, 1440]) {
   test(`Demo navigation opens the full tutorial directly at ${width}px`, async ({ page }) => {
@@ -165,46 +122,6 @@ for (const width of [375, 1440]) {
     await expect(page.getByRole('heading', { name: 'Chapters' })).toBeVisible();
   });
 }
-
-test('homepage video plays unmuted immediately when browser permits unmuted autoplay', async ({ page }) => {
-  const problems = await collectPageErrors(page);
-
-  await page.addInitScript(() => {
-    const win = window as unknown as { __playCalls: Array<{ muted: boolean; volume: number }> };
-    win.__playCalls = [];
-    const originalPlay = HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play = function patchedPlay(this: HTMLMediaElement) {
-      win.__playCalls.push({ muted: this.muted, volume: this.volume });
-      if (!this.muted) {
-        // Simulate a browser that allows unmuted autoplay without requiring a muted fallback
-        Object.defineProperty(this, 'paused', { configurable: true, get: () => false });
-        this.dispatchEvent(new Event('play'));
-        return Promise.resolve();
-      }
-      return originalPlay.call(this);
-    };
-  });
-
-  await waitForAutoplayMock(page, '__playCalls');
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-
-  const video = page.locator('#demo-video video');
-  await expect.poll(() =>
-    page.evaluate(() => (window as unknown as { __playCalls: Array<{ muted: boolean; volume: number }> }).__playCalls.length)
-  ).toBeGreaterThanOrEqual(1);
-
-  const playCalls = await page.evaluate(() => (window as unknown as { __playCalls: Array<{ muted: boolean; volume: number }> }).__playCalls);
-  expect(playCalls[0]).toEqual({ muted: false, volume: 1 });
-  expect(await video.evaluate((node) => (node as HTMLVideoElement).muted)).toBe(false);
-  expect(await video.evaluate((node) => (node as HTMLVideoElement).paused)).toBe(false);
-
-  const floatingPill = page.locator('button[data-demo-video-audio-control][data-demo-audio-state]');
-  await expect(floatingPill).toBeVisible();
-  await expect(floatingPill).toHaveAttribute('data-demo-audio-state', 'unmuted');
-  await expect(page.locator('#demo-video button[data-demo-video-audio-control]:not([data-demo-audio-state])')).toHaveCount(0);
-
-  expect(problems).toEqual([]);
-});
 
 test('demo page keeps video paused by default and responsive viewports stay overflow-free', async ({ page }) => {
   const problems = await collectPageErrors(page);
