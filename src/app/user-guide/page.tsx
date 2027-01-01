@@ -1,3 +1,4 @@
+import { PlanningLinks } from '@/components/resources/PlanningLinks';
 import Link from 'next/link';
 import {
   LIVE_PHOTO_WALL_GUIDE,
@@ -98,7 +99,7 @@ const recentUpdates = [
   {
     badge: 'New',
     title: 'Community Reviews & Verified Couple Stories',
-    desc: 'Read real wedding journeys, vendor recommendations, and honest ratings from verified couples, or submit your own story after your wedding.',
+    desc: 'Read real wedding journeys, vendor recommendations, and ratings from the community, or submit your own story after your wedding.',
     href: '/user-guide/community-reviews',
     icon: Star,
   },
@@ -419,6 +420,8 @@ export default function UserGuidePage() {
           </div>
         </div>
       </section>
+
+      <PlanningLinks />
 
       {/* What's New Section */}
       <section className="px-4 pb-14 sm:px-6 sm:pb-16">

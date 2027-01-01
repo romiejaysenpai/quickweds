@@ -50,10 +50,34 @@ export async function getWeddingPlanStatus(db: any, weddingId: string): Promise<
     if (!data) throw new Error('Wedding plan is unavailable.');
     return data as PlanStatus;
 }
-const signatureStyles = new Set(signatureDesigns.map(design => design.id));
+// Match the styles protected by the two legacy database triggers.
+const guardedStyles = new Set([
+    ...signatureDesigns.map(design => design.id),
+    'cinematic-blue-hour',
+    'cinematic-paper-studio',
+    'cinematic-cinema-club',
+    'cinematic-moonlit-fable',
+    'cinematic-velvet-coronation',
+    'cinematic-candlelight-passage',
+    'cinematic-firefly-vows',
+    'cinematic-azure-reverie',
+    'cinematic-passport-to-always',
+    'cinematic-the-vow-gazette',
+    'cinematic-confetti-post',
+    'forever-on-vinyl',
+    'lucky-in-love',
+    'paws-and-promises',
+    'ever-after-national-park',
+    'a-perfect-match',
+    'groovy-ever-after',
+    'library-of-us',
+    'casa-amor',
+    'golden-heritage',
+    'double-happiness',
+]);
 type FeatureAccess = Pick<PlanStatus, 'hasPro' | 'premiumFeatures' | 'legacyTemplate'>;
 
-// Some installations predate the plan RPC. Only these two Signature flows
+// Some installations predate the plan RPC. Only guarded designs
 // can use stored purchases there. A denied or broken RPC remains authoritative.
 export async function getWeddingFeatureAccess(db: SupabaseClient, weddingId: string,
     request: { feature: 'publish'; style?: string } | { feature: 'check-in' }): Promise<FeatureAccess> {
@@ -63,14 +87,14 @@ export async function getWeddingFeatureAccess(db: SupabaseClient, weddingId: str
         const failure = error as { code?: string; message?: string };
         if (!['PGRST202', '42883'].includes(failure?.code || '') ||
             !/\bfunction\s+(?:public\.)?quickweds_plan_status\s*\(/i.test(failure?.message || '')) throw error;
-        if (request.feature === 'publish' && !signatureStyles.has(request.style || '')) throw error;
+        if (request.feature === 'publish' && !guardedStyles.has(request.style || '')) throw error;
 
         const { data: wedding, error: weddingError } = await db.from('weddings')
             .select('user_id, template_style, is_premium, payment_status, deleted_at')
             .eq('id', weddingId).is('deleted_at', null).maybeSingle();
         if (weddingError) throw weddingError;
         if (!wedding?.user_id || wedding.deleted_at) return { hasPro: false };
-        if (request.feature === 'check-in' && !signatureStyles.has(wedding.template_style)) throw error;
+        if (request.feature === 'check-in' && !guardedStyles.has(wedding.template_style)) throw error;
         if (wedding.is_premium === true || wedding.payment_status === 'paid') return { hasPro: true };
 
         const { data: owner, error: ownerError } = await db.from('user_app_profiles')

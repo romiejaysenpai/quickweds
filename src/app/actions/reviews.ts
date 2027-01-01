@@ -26,6 +26,10 @@ export async function submitAppReview(input: SubmitReviewInput): Promise<{
       return { success: false, error: 'Spam detected.' };
     }
 
+    if (input.publicationPermission !== true) {
+      return { success: false, error: 'Please confirm that QuickWeds may publish this review.' };
+    }
+
     // 2. IP rate limit
     const clientIp = await getActionClientIp();
     const limit = await checkRateLimitAsync(`app-review:${clientIp}`, 'GUEST_BOOK');

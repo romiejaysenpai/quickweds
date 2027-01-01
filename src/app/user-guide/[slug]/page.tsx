@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { LIVE_PHOTO_WALL_GUIDE } from '@/lib/planning-guides';
 import {
   buildArticleJsonLd,
-  LIVE_PHOTO_WALL_GUIDE,
   buildBreadcrumbJsonLd,
   buildHowToJsonLd,
   publicPageMetadata,
@@ -541,17 +541,17 @@ const guides = {
   },
   'community-reviews': {
     title: 'Community Reviews & Couple Stories Guide',
-    description: 'Share your wedding planning journey, read advice from real couples, and explore verified community reviews.',
+    description: 'Share your wedding planning journey, read advice from real couples, and explore community reviews.',
     icon: Star,
-    overview: 'Community Reviews & Couple Stories connects QuickWeds couples to exchange genuine tips, vendor praise, and planning insights. Couples can leave 1-5 star ratings, submit photos, highlight standout suppliers, and earn Verified Couple badges.',
+    overview: 'Share your experience with a star rating, a short highlight and an optional wedding story. QuickWeds reviews each submission before it can appear on the website.',
     steps: [
-      'Visit the Reviews page (/reviews) and click "Share Your Story".',
+      'Visit the Reviews page and choose Share Your Experience.',
       'Enter your couple names, wedding role, a highlight quote, overall rating (1–5 stars), and optional wedding story.',
-      'Submit the review for verification. Once approved by our team, your review appears on the community hub.',
+      'Review your public details and confirm permission to publish before submitting.',
       'Browse stories from other couples for vendor recommendations, budget tips, and wedding day inspiration.',
     ],
     automated: [
-      'Verified Couple badges are displayed on approved community reviews.',
+      'A Verified Couple badge appears only when the couple has also been verified.',
       'Community rating statistics (average score, 5-star ratio) recalculate dynamically upon new approvals.',
       'Admin notification alerts trigger 1-click review moderation.',
     ],
@@ -617,7 +617,8 @@ export default async function FeatureGuidePage({
   const isWall = slug === 'live-photo-wall';
   const connected = wallConnections.includes(slug);
   const published = isWall ? LIVE_PHOTO_WALL_GUIDE.datePublished : '2026-10-31';
-  const modified = isWall || connected ? LIVE_PHOTO_WALL_GUIDE.datePublished : '2026-11-26';
+  const modified = isWall || connected ? LIVE_PHOTO_WALL_GUIDE.datePublished
+    : slug === 'community-reviews' ? '2026-12-18' : '2026-11-26';
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [

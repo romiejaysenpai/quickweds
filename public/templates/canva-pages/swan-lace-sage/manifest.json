@@ -2,6 +2,8 @@
   "id": "swan-lace-sage",
   "assets": [
     "/templates/canva-pages/swan-lace-sage/envelope.webp",
-    "/templates/canva-pages/swan-lace-sage/invitation-frame.webp"
+    "/templates/canva-pages/swan-lace-sage/invitation-frame.webp",
+    "/templates/canva-pages/swan-lace-sage/cover.webp",
+    "/templates/canva-pages/swan-lace-sage/card.webp"
   ]
 }

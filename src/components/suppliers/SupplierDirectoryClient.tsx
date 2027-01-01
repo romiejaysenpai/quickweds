@@ -170,6 +170,10 @@ export default function SupplierDirectoryClient({ suppliers }: { suppliers: Supp
                                     {isSupplierAccount ? 'Manage Listing' : 'Open Planner'}
                                 </Link>
                             </div>
+                            <div className="mt-3 flex flex-wrap justify-center gap-x-5 text-sm font-bold text-[#933f56] lg:justify-start">
+                                <Link href="/tips/wedding-supplier-shortlist" className="inline-flex min-h-11 items-center underline">How to shortlist suppliers</Link>
+                                <Link href="/supplier/resources" className="inline-flex min-h-11 items-center underline">Resources for suppliers</Link>
+                            </div>
                         </div>
 
                         <div className="rounded-[2rem] border border-white/70 bg-white/65 p-5 shadow-2xl shadow-primary/10 backdrop-blur">

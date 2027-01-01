@@ -1,0 +1,142 @@
+[
+  {
+    "source": "https://jovela.app/designs/storybook-castle/book-still.jpg?v=da8c467f0c",
+    "local": "/templates/cinematic/source/assets/2640c6fc2582b19bebc0582f.jpg",
+    "bytes": 298301
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/book-open.mp4?v=da8c467f0c",
+    "local": "/templates/cinematic/source/assets/21ee0a7b808fae483703dd09.mp4",
+    "bytes": 2745952
+  },
+  {
+    "source": "https://jovela.app/demo/castle-portrait-2.webp",
+    "local": "/templates/cinematic/source/assets/4add2f7ad10799869da3818f.webp",
+    "bytes": 155068
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/frame.webp?v=da8c467f0c",
+    "local": "/templates/cinematic/source/assets/3c7bcca9d75355f8cd69a9a4.webp",
+    "bytes": 182248
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/page.jpg?v=da8c467f0c",
+    "local": "/templates/cinematic/source/assets/ca58f65e0fbd2fe563269303.jpg",
+    "bytes": 262419
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/swallow-up.webp?v=da8c467f0c",
+    "local": "/templates/cinematic/source/assets/36dbb1eb4a95feeba31e675a.webp",
+    "bytes": 49390
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/wish-scene.jpg?v=da8c467f0c",
+    "local": "/templates/cinematic/source/assets/33b6f0c51bff6e149620cc49.jpg",
+    "bytes": 135724
+  },
+  {
+    "source": "https://jovela.app/demo/album/castle-b4.webp",
+    "local": "/templates/cinematic/source/assets/5ab9076d670340dc9e667c76.webp",
+    "bytes": 101108
+  },
+  {
+    "source": "https://jovela.app/demo/album/castle-b2.webp",
+    "local": "/templates/cinematic/source/assets/4f81fd2193bca045cbb76231.webp",
+    "bytes": 146324
+  },
+  {
+    "source": "https://jovela.app/demo/album/castle-b3.webp",
+    "local": "/templates/cinematic/source/assets/e9249b8e6081ecf896feb3f1.webp",
+    "bytes": 123614
+  },
+  {
+    "source": "https://jovela.app/demo/album/castle-b1.webp",
+    "local": "/templates/cinematic/source/assets/763de0366288a9875c0142da.webp",
+    "bytes": 130746
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/crest.webp?v=da8c467f0c",
+    "local": "/templates/cinematic/source/assets/b26e5fe459e74b841c4597f7.webp",
+    "bytes": 145028
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/layer-forest.webp?v=da8c467f0c",
+    "local": "/templates/cinematic/source/assets/4fd772f6b253a546922f23f4.webp",
+    "bytes": 86298
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/layer-jasmine.webp?v=da8c467f0c",
+    "local": "/templates/cinematic/source/assets/6b10bd2a7e8125f86ef3b2ae.webp",
+    "bytes": 119772
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/book-open-sm.mp4",
+    "local": "/templates/cinematic/source/assets/a7241fad4fb42d5fe2fff491.mp4",
+    "bytes": 1367399
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/book-still.jpg",
+    "local": "/templates/cinematic/source/assets/2640c6fc2582b19bebc0582f.jpg",
+    "bytes": 298301
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd5rDDOjw.ttf",
+    "local": "/templates/cinematic/source/assets/b13a316f34ce9c69f634b729.ttf",
+    "bytes": 292904
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jDOjw.ttf",
+    "local": "/templates/cinematic/source/assets/0b9a8a33cfaa624d30f70f9b.ttf",
+    "bytes": 293036
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_qE6GnM.ttf",
+    "local": "/templates/cinematic/source/assets/63e313fb9c65b6b2e1772220.ttf",
+    "bytes": 289788
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_v86GnM.ttf",
+    "local": "/templates/cinematic/source/assets/6d37a86241a25d63f8fe6018.ttf",
+    "bytes": 290236
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_s06GnM.ttf",
+    "local": "/templates/cinematic/source/assets/1724047c8988ca5155bff667.ttf",
+    "bytes": 290496
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf",
+    "local": "/templates/cinematic/source/assets/1b08e7fc267a5c7e1d614100.ttf",
+    "bytes": 324820
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf",
+    "local": "/templates/cinematic/source/assets/8c883f63b2c4157d997319f2.ttf",
+    "bytes": 325304
+  },
+  {
+    "source": "https://fonts.gstatic.com/s/pinyonscript/v24/6xKpdSJbL9-e9LuoeQiDRQR8aOI.ttf",
+    "local": "/templates/cinematic/source/assets/3683830e3bb3f1a2138b6098.ttf",
+    "bytes": 144584
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/night.jpg",
+    "local": "/templates/cinematic/source/assets/8de09f04c131d23e6e476cbf.jpg",
+    "bytes": 196482
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/motifs.webp",
+    "local": "/templates/cinematic/source/assets/ea4ddb44e27b19888be5d47f.webp",
+    "bytes": 346334
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/swallow-up.webp",
+    "local": "/templates/cinematic/source/assets/36dbb1eb4a95feeba31e675a.webp",
+    "bytes": 49390
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/swallow-down.webp",
+    "local": "/templates/cinematic/source/assets/1164747345d70a48b25ade82.webp",
+    "bytes": 46344
+  }
+]

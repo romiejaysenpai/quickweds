@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { landingTemplatePreviews } from '@/lib/landing-templates';
-import { CANVA_WEDDING_DESIGNS } from '@/lib/canva-wedding-designs';
+import { CANVA_WEDDING_DESIGNS, hasCanvaEnvelope } from '@/lib/canva-wedding-designs';
 import { catalogWeddingDesigns } from '@/lib/featured-wedding-designs';
 import { templateMatchesFilter, type TemplateFilter } from '@/lib/template-catalog';
 import {
@@ -27,13 +27,6 @@ const CATALOG_FILTERS: { id: TemplateFilter; label: string }[] = [
   { id: 'destination', label: 'Destination' },
   { id: 'bold', label: 'Bold' },
 ];
-
-const WITHOUT_ENVELOPE = new Set([
-  'secret-garden-postcards', 'retro-checkered',
-  'sofia-sand', 'beach', 'sofia-gold',
-  'pearls-and-pears', 'tropical-aloha', 'italian-burgundy', 'garden-green-botanical',
-  'beige-editorial-neutral', 'colorful-bloom-summer', 'western-desert-romance', 'lavender-sage-floral',
-]);
 
 function UnavailableTemplateNotice() {
   const searchParams = useSearchParams();
@@ -101,6 +94,9 @@ export default function TemplatesPage() {
           <p className="mx-auto mt-4 max-w-2xl text-base text-text-secondary sm:text-lg">
             Start with an interactive envelope stationery suite or a classic QuickWeds layout, then make it entirely your own with your story, photos, schedule, and RSVP details.
           </p>
+          <Link href="/invitations" className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-[#933f56] underline underline-offset-4">
+            Explore invitations by style, color and wording <ArrowRight className="size-4" aria-hidden />
+          </Link>
         </div>
 
         <Suspense fallback={null}><UnavailableTemplateNotice /></Suspense>
@@ -117,7 +113,7 @@ export default function TemplatesPage() {
                 Canva-style Wedding Pages ({CANVA_WEDDING_DESIGNS.length})
               </h2>
               <p className="mt-1.5 max-w-2xl text-sm text-text-secondary">
-                Illustrated envelopes, animated stationery cards, editorial broadsheets, and travel keepsakes — ready to preview instantly and connected directly to QuickWeds RSVP, maps, dress code, and calendar.
+                Illustrated envelopes, animated stationery cards, editorial broadsheets, and travel keepsakes — ready to preview instantly and connected directly to QuickWeds RSVP, maps, dress code, and calendar. Build and preview for free. Publishing Canva-style designs requires Pro.
               </p>
             </div>
             <Link
@@ -132,7 +128,7 @@ export default function TemplatesPage() {
           <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {visibleCanvaDesigns.map((design) => {
               const invitationHref = design.id === 'sofia-sand' ? '/preview/sofia-sand' : `/preview/canva/${design.id}#invitation`;
-              const hasEnvelope = !WITHOUT_ENVELOPE.has(design.id);
+              const hasEnvelope = hasCanvaEnvelope(design.id);
               return (
                 <article
                   key={design.id}

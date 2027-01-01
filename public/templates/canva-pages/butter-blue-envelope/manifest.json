@@ -2,6 +2,8 @@
   "id": "butter-blue-envelope",
   "assets": [
     "/templates/canva-pages/butter-blue-envelope/envelope.webp",
-    "/templates/canva-pages/butter-blue-envelope/invitation-frame.webp"
+    "/templates/canva-pages/butter-blue-envelope/invitation-frame.webp",
+    "/templates/canva-pages/butter-blue-envelope/cover.webp",
+    "/templates/canva-pages/butter-blue-envelope/card.webp"
   ]
 }

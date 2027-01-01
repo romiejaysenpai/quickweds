@@ -1,3 +1,4 @@
+import { PlanningLinks } from '@/components/resources/PlanningLinks';
 import type { Metadata } from 'next';
 import {
   HOME_FAQS,
@@ -88,14 +89,6 @@ export default async function HomePage() {
         url: `${siteOrigin}/wedding-website-builder`,
         availability: 'https://schema.org/InStock',
       },
-      {
-        '@type': 'Offer',
-        name: 'Planner Pro',
-        price: '850',
-        priceCurrency: 'PHP',
-        url: `${homeUrl}#pricing`,
-        availability: 'https://schema.org/InStock',
-      },
     ],
     publisher: {
       '@id': `${homeUrl}#organization`,
@@ -173,7 +166,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(landingStructuredData) }} />
-      <HomeClient initialReviews={reviews} templateShowcase={<HomeTemplateShowcase />} />
+      <HomeClient initialReviews={reviews} templateShowcase={<><HomeTemplateShowcase /><PlanningLinks /></>} />
     </>
   );
 }

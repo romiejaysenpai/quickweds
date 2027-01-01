@@ -1,0 +1,61 @@
+[
+  {
+    "source": "https://theroyalinvite.com/templates/royal/media/palace-hero.jpg",
+    "local": "/templates/cinematic/immersive/velvet-coronation.webp",
+    "bytes": 320484,
+    "purpose": "Decorative scene only; no reference wedding details or photographs"
+  },
+  {
+    "source": "https://theroyalinvite.com/templates/royal/media/palace-hero.mp4",
+    "local": "/templates/cinematic/immersive/velvet-coronation.mp4",
+    "bytes": 3014480,
+    "purpose": "Decorative scene only; no reference wedding details or photographs"
+  },
+  {
+    "source": "https://theroyalinvite.com/templates/jardin/media/garden-hero.jpg",
+    "local": "/templates/cinematic/immersive/firefly-vows.webp",
+    "bytes": 258592,
+    "purpose": "Decorative scene only; no reference wedding details or photographs"
+  },
+  {
+    "source": "https://theroyalinvite.com/templates/jardin/media/garden-hero.mp4",
+    "local": "/templates/cinematic/immersive/firefly-vows.mp4",
+    "bytes": 3600690,
+    "purpose": "Decorative scene only; no reference wedding details or photographs"
+  },
+  {
+    "source": "https://theroyalinvite.com/templates/celeste/media/como-hero.jpg",
+    "local": "/templates/cinematic/immersive/azure-reverie.webp",
+    "bytes": 161216,
+    "purpose": "Decorative scene only; no reference wedding details or photographs"
+  },
+  {
+    "source": "https://theroyalinvite.com/templates/celeste/media/como-hero.mp4",
+    "local": "/templates/cinematic/immersive/azure-reverie.mp4",
+    "bytes": 3492393,
+    "purpose": "Decorative scene only; no reference wedding details or photographs"
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/book-still.jpg",
+    "local": "/templates/cinematic/immersive/book-still.jpg",
+    "bytes": 298301,
+    "purpose": "Decorative storybook artwork"
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/book-open-sm.mp4",
+    "local": "/templates/cinematic/immersive/book-open-sm.mp4",
+    "bytes": 1367399,
+    "purpose": "Decorative storybook artwork"
+  },
+  {
+    "source": "https://jovela.app/designs/storybook-castle/page.jpg",
+    "local": "/templates/cinematic/immersive/page.jpg",
+    "bytes": 262419,
+    "purpose": "Decorative storybook artwork"
+  },
+  {
+    "source": "https://theroyalinvite.com/templates/lumiere/media/venue.jpg",
+    "local": "/templates/cinematic/immersive/candlelight-passage.webp",
+    "purpose": "Empty decorative manor; source couple portraits deliberately excluded"
+  }
+]

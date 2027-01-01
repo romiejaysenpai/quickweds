@@ -24,9 +24,13 @@ export function referenceContent(layer: CanvaLayer, wedding: Wedding): string {
         case 'welcome':
             text = contentNotes['welcome message'] || contentNotes['invitation wording'] || 'We are delighted to celebrate this new chapter with the people we love. Join us for a day filled with good company, happy moments and memories to keep. Explore our plans for the celebration, find the details for your visit, and let us know if you can be there. We look forward to sharing this day with you.';
             break;
+        case 'transport': text = contentNotes.transport || contentNotes.travel || ''; break;
+        case 'accommodation': text = contentNotes.accommodation || ''; break;
         case 'story': text = wedding.story || ''; break;
         case 'quote': text = wedding.quote || ''; break;
         case 'contact': text = wedding.contact_person || ''; break;
+        case 'publicPhone': text = contentNotes['public phone'] || wedding.contact_person?.match(/(?:\+?\d[\d ()-]{6,}\d)/)?.[0] || ''; break;
+        case 'publicEmail': text = wedding.contact_person?.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0] || ''; break;
         case 'faq': text = notes[Number(index)]?.[part === 'question' ? 'question' : 'answer'] || ''; break;
         case 'dressCode': text = wedding.dress_code ? parseDressCodeValue(wedding.dress_code, wedding.motif_color).guests.attire : ''; break;
         case 'children': text = notes.find(note => /child|kids|adults/i.test(note.question))?.answer || ''; break;

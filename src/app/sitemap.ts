@@ -1,5 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { LIVE_PHOTO_WALL_GUIDE, TIPS_GUIDES, siteOrigin, sitePreviewImage } from '@/lib/seo';
+import { siteOrigin, sitePreviewImage } from '@/lib/seo';
+import { GUIDE_INDEX, GUIDE_UPDATED, LIVE_PHOTO_WALL_GUIDE } from '@/lib/planning-guides';
+import { WEDDING_TOOLS } from '@/lib/wedding-tools';
+import { INVITATION_COLLECTIONS, INVITATION_PAGES } from '@/lib/invitation-pages';
 import { landingTemplatePreviews } from '@/lib/landing-templates';
 import {
   filterSuppliersByLocation,
@@ -14,17 +17,11 @@ export const revalidate = 3600;
 const STATIC_UPDATED_AT = new Date('2026-11-26T00:00:00Z');
 
 const staticPublicPaths = [
-  '/',
-  '/templates',
   '/wedding-budget-planner',
   '/wedding-checklist',
   '/wedding-rsvp',
   '/wedding-seating-chart',
   '/wedding-website-builder',
-  '/wedding-planner-philippines',
-  '/tips',
-  ...TIPS_GUIDES.map((guide) => guide.path),
-  '/user-guide',
   '/user-guide/wedding-website-builder',
   '/user-guide/rsvp-guest-list',
   '/user-guide/planner-workspace',
@@ -47,10 +44,6 @@ const staticPublicPaths = [
   '/user-guide/post-wedding-memories',
   '/user-guide/attire-guide-dress-code',
   '/user-guide/smart-rsvp-search',
-  '/user-guide/community-reviews',
-  '/suppliers',
-  '/supplier/signup',
-  '/reviews',
   '/demo',
   '/support',
   '/privacy',
@@ -62,16 +55,39 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = staticPublicPaths.map((path) => ({
     url: `${siteOrigin}${path}`,
     lastModified: STATIC_UPDATED_AT,
-    ...(path === '/' ? { images: [sitePreviewImage] } : {}),
   }));
-
   for (const path of ['/live-photo-wall', LIVE_PHOTO_WALL_GUIDE.path]) {
     entries.push({ url: siteOrigin + path, lastModified: new Date(LIVE_PHOTO_WALL_GUIDE.datePublished) });
   }
 
+  const resourcePaths = [
+    '/', '/templates', '/templates/canva-style', '/templates/cinematic', '/reviews',
+    '/user-guide', '/user-guide/community-reviews', '/suppliers',
+    '/wedding-planner-philippines', '/supplier/signup', '/supplier/resources', '/tips', '/tools', '/invitations',
+    ...GUIDE_INDEX.map(guide => guide.path),
+    ...WEDDING_TOOLS.map(tool => `/tools/${tool.slug}`),
+  ];
+  for (const path of resourcePaths) {
+    entries.push({
+      url: siteOrigin + path,
+      lastModified: new Date(GUIDE_UPDATED),
+      ...(path === '/' ? { images: [sitePreviewImage] } : {}),
+    });
+  }
+  for (const page of [...INVITATION_COLLECTIONS, ...INVITATION_PAGES]) {
+    entries.push({
+      url: siteOrigin + page.path,
+      lastModified: new Date(GUIDE_UPDATED),
+      images: [new URL(page.image, siteOrigin).href],
+    });
+  }
+
   for (const template of landingTemplatePreviews) {
+    // The cinematic collection has a dedicated route above.
+    if (template.id === 'cinematic') continue;
     entries.push({
       url: `${siteOrigin}/templates/${template.id}`,
+      images: [new URL(template.image, siteOrigin).href],
       lastModified: STATIC_UPDATED_AT,
     });
   }

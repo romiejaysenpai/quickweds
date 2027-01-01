@@ -6,7 +6,7 @@ export const siteName = 'QuickWeds';
 export const homeTitle = 'Free Wedding Website, RSVP & Planning Tools | QuickWeds';
 export const homeDescription =
   'Build a free wedding website with digital invitations and online RSVPs. Plan your guest list, seating, budget, and wedding day in one place.';
-export const sitePreviewImage = `${siteOrigin}/opengraph-image`;
+export const sitePreviewImage = `${siteOrigin}/opengraph-image?v=2`;
 export const sitePreviewImageWidth = 1200;
 export const sitePreviewImageHeight = 630;
 export const rsvpWordingPath = '/tips/wedding-rsvp-wording';
@@ -45,7 +45,7 @@ export const HOME_FAQS = [
   {
     question: 'Can I start free?',
     answer:
-      'Yes. All templates, the builder, your wedding website, RSVP tools, QR sharing, basic guest tracking, 50 guest emails, and Planner Lite are free. Planner Lite includes starter limits for checklist, budget, supplier, calendar, food, honeymoon, seating, and partner collaboration. Planner Pro unlocks unlimited planning, unlimited guest emails, QR seating, reminders, collaborators, exports, photo tools, and thank-you tools.',
+      'Yes. You can publish a classic wedding website for free with online RSVP, QR sharing, basic guest tracking, 50 guest emails and Planner Lite. Cinematic and Canva-style invitations are free to build and preview. Publishing those designs requires Pro.',
   },
   {
     question: 'Can wedding suppliers join QuickWeds?',
@@ -79,7 +79,7 @@ export const TIPS_GUIDES = [
     title: 'Philippines Wedding Budget Breakdown: ₱150k to ₱1M Guide',
     shortTitle: 'Philippines Wedding Budget Breakdown',
     description:
-      'Plan your wedding budget in the Philippines with realistic cost percentages for ₱150k, ₱300k, ₱500k, and ₱1M celebrations, plus hidden fees to watch out for.',
+      'Explore sample wedding budgets in Philippine pesos with category allocations for ₱150k, ₱300k, ₱500k, and ₱1M celebrations, plus hidden fees to watch out for.',
     category: 'Budget & Costs',
     datePublished: '2026-11-26',
   },

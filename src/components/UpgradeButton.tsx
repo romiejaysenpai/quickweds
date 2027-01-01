@@ -90,6 +90,7 @@ export default function UpgradeButton({ weddingId: propWeddingId, plan = 'planne
         if ((scope === 'wedding' && !weddingId) || loading) return;
 
         void trackUpgrade('upgrade_cta_clicked', { weddingId: weddingId || undefined, feature, source, scope });
+        setCheckoutError(null);
         setLoading(true);
         try {
             const { data: sessionData } = await getCachedSession();

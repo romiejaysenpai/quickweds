@@ -1,0 +1,2487 @@
+{
+  "source": "https://theroyalinvite.com/templates/jardin/",
+  "folder": "jardin",
+  "tree": [
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "gate",
+        "id": "gate"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "gate-fireflies",
+            "id": "gateFireflies"
+          },
+          "style": {},
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "84.0084%",
+                "top": "21.9001%",
+                "--dur": "9.711628435722671s",
+                "--del": "-2.6114955698632114s",
+                "--dx1": "-25.60350917871329px",
+                "--dy1": "-79.62269666237792px",
+                "--dx2": "-17.44047714736751px",
+                "--dy2": "-89.97098104561718px",
+                "--dx3": "29.18848995031505px",
+                "--dy3": "-127.60642610287681px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "61.5204%",
+                "top": "67.056%",
+                "--dur": "9.987514918464342s",
+                "--del": "-3.32009593815025s",
+                "--dx1": "33.77192474783516px",
+                "--dy1": "-44.009216026620024px",
+                "--dx2": "-7.3138796754336965px",
+                "--dy2": "-78.61482041674311px",
+                "--dx3": "13.161332990422645px",
+                "--dy3": "-96.3435862106558px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "78.8977%",
+                "top": "26.0804%",
+                "--dur": "7.910460737865575s",
+                "--del": "-4.7527734534643615s",
+                "--dx1": "-11.377297979337078px",
+                "--dy1": "-23.222818634360845px",
+                "--dx2": "27.549224271018275px",
+                "--dy2": "-90.32661113223195px",
+                "--dx3": "-6.792327558607969px",
+                "--dy3": "-122.16070981464534px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "17.3275%",
+                "top": "44.3236%",
+                "--dur": "6.13207372504594s",
+                "--del": "-6.637579629212031s",
+                "--dx1": "-37.80780218223797px",
+                "--dy1": "-72.99596986181285px",
+                "--dx2": "-31.31060705265123px",
+                "--dy2": "-112.08171854896754px",
+                "--dx3": "-5.414380776247754px",
+                "--dy3": "-143.57312920579776px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "10.29%",
+                "top": "6.91073%",
+                "--dur": "8.142879649791947s",
+                "--del": "-4.081213824052446s",
+                "--dx1": "16.426435431203696px",
+                "--dy1": "-68.79585240577558px",
+                "--dx2": "16.506425426926814px",
+                "--dy2": "-86.08816688814292px",
+                "--dx3": "-33.67549425799783px",
+                "--dy3": "-98.47553077969289px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "62.998%",
+                "top": "85.0014%",
+                "--dur": "8.951562172734114s",
+                "--del": "-1.9191973516334588s",
+                "--dx1": "17.841513115164265px",
+                "--dy1": "-65.79132964939569px",
+                "--dx2": "-20.314343534160493px",
+                "--dy2": "-82.62401217716624px",
+                "--dx3": "4.29066356481008px",
+                "--dy3": "-156.4606892608948px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "51.9283%",
+                "top": "25.0686%",
+                "--dur": "7.591391550913489s",
+                "--del": "-3.8211452242503245s",
+                "--dx1": "-7.558424663247756px",
+                "--dy1": "-31.325980603241746px",
+                "--dx2": "-54.72936751470695px",
+                "--dy2": "-52.07513423982749px",
+                "--dx3": "-38.486284687175534px",
+                "--dy3": "-119.61877480149036px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "80.6831%",
+                "top": "57.7033%",
+                "--dur": "8.450471572437309s",
+                "--del": "-1.6521673877662577s",
+                "--dx1": "-23.74495785067686px",
+                "--dy1": "-23.051942442860177px",
+                "--dx2": "-27.228098438201137px",
+                "--dy2": "-108.00337092534667px",
+                "--dx3": "-7.386884349600891px",
+                "--dy3": "-124.97674513260544px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "99.9647%",
+                "top": "70.2708%",
+                "--dur": "6.5268299811035195s",
+                "--del": "-1.390192834054174s",
+                "--dx1": "15.553684822906613px",
+                "--dy1": "-34.55202545425337px",
+                "--dx2": "-1.8923354714692353px",
+                "--dy2": "-97.29524936908665px",
+                "--dx3": "20.3640412762881px",
+                "--dy3": "-117.87159770550338px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "12.2669%",
+                "top": "61.8839%",
+                "--dur": "9.283263637162165s",
+                "--del": "-5.661995710077958s",
+                "--dx1": "-8.107463625587465px",
+                "--dy1": "-20.979045270275268px",
+                "--dx2": "31.652495369614584px",
+                "--dy2": "-113.2785066835022px",
+                "--dx3": "-11.439317056784688px",
+                "--dy3": "-172.35813663226148px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "74.3029%",
+                "top": "73.2649%",
+                "--dur": "9.199148119861235s",
+                "--del": "-1.6974794713651358s",
+                "--dx1": "23.115644186043003px",
+                "--dy1": "-68.65134150724732px",
+                "--dx2": "-38.72328007827828px",
+                "--dy2": "-118.37800223536605px",
+                "--dx3": "-23.905573603546564px",
+                "--dy3": "-156.42188609787956px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "67.1913%",
+                "top": "33.1794%",
+                "--dur": "8.66914038338323s",
+                "--del": "-4.839294089968131s",
+                "--dx1": "13.003137817810284px",
+                "--dy1": "-30.194415667806386px",
+                "--dx2": "-18.78237716552329px",
+                "--dy2": "-99.78428370936162px",
+                "--dx3": "28.5786255438068px",
+                "--dy3": "-155.8037309835757px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "79.9325%",
+                "top": "63.0304%",
+                "--dur": "9.146749060606847s",
+                "--del": "-4.895592669384982s",
+                "--dx1": "-34.89159294561861px",
+                "--dy1": "-40.7501293287117px",
+                "--dx2": "57.416514991402394px",
+                "--dy2": "-69.01324786884521px",
+                "--dx3": "-4.448441566889878px",
+                "--dy3": "-157.63676195894328px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "17.3969%",
+                "top": "77.2505%",
+                "--dur": "7.6224526283694605s",
+                "--del": "-4.1551249185186645s",
+                "--dx1": "-8.323820765473915px",
+                "--dy1": "-43.356955201963075px",
+                "--dx2": "17.115807136490698px",
+                "--dy2": "-92.01198887616195px",
+                "--dx3": "39.211445344048144px",
+                "--dy3": "-95.60168108406637px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "11.5527%",
+                "top": "82.6092%",
+                "--dur": "8.62596200801493s",
+                "--del": "-4.497672534459528s",
+                "--dx1": "-35.60750501911652px",
+                "--dy1": "-29.323291117261164px",
+                "--dx2": "6.5749422957739645px",
+                "--dy2": "-126.01386861338055px",
+                "--dx3": "13.953140259645354px",
+                "--dy3": "-141.63893971981827px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "86.8566%",
+                "top": "21.0302%",
+                "--dur": "9.488146790234767s",
+                "--del": "-1.0501988824255832s",
+                "--dx1": "33.18295717748833px",
+                "--dy1": "-27.658276271989422px",
+                "--dx2": "-4.760143056613311px",
+                "--dy2": "-106.39973433344741px",
+                "--dx3": "28.978961059104194px",
+                "--dy3": "-117.82887776939478px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "96.3771%",
+                "top": "91.6192%",
+                "--dur": "9.053861388709333s",
+                "--del": "-1.0775065205522987s",
+                "--dx1": "-38.986012098407244px",
+                "--dy1": "-44.158474232875875px",
+                "--dx2": "-29.39509975627878px",
+                "--dy2": "-78.40404831630634px",
+                "--dx3": "-4.338423764763277px",
+                "--dy3": "-82.1442935316304px"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "firefly"
+              },
+              "style": {
+                "left": "30.6738%",
+                "top": "40.6188%",
+                "--dur": "6.471756323502788s",
+                "--del": "-1.1080026965779215s",
+                "--dx1": "37.636855378549264px",
+                "--dy1": "-64.06330237453577px",
+                "--dx2": "-18.76322186037998px",
+                "--dy2": "-124.35438473189522px",
+                "--dx3": "-21.09656753620074px",
+                "--dy3": "-175.4870537113328px"
+              },
+              "children": []
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "gate-langs",
+            "id": "gateLangs"
+          },
+          "style": {},
+          "children": [
+            {
+              "tag": "button",
+              "attrs": {
+                "class": "gate-lang-pill active"
+              },
+              "style": {},
+              "children": [
+                "English"
+              ]
+            },
+            {
+              "tag": "button",
+              "attrs": {
+                "class": "gate-lang-pill"
+              },
+              "style": {},
+              "children": [
+                "Italiano"
+              ]
+            },
+            {
+              "tag": "button",
+              "attrs": {
+                "class": "gate-lang-pill"
+              },
+              "style": {},
+              "children": [
+                "Español"
+              ]
+            }
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "envelope",
+            "id": "envelope",
+            "role": "button",
+            "tabindex": "0",
+            "aria-label": "Open your invitation"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-back"
+              },
+              "style": {},
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-card"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "env-c-monogram",
+                    "id": "envMonogram"
+                  },
+                  "style": {},
+                  "children": [
+                    "E·M"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "env-c-names",
+                    "id": "envNames"
+                  },
+                  "style": {},
+                  "children": [
+                    "Elena & Marco"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "env-c-date",
+                    "id": "envDate"
+                  },
+                  "style": {},
+                  "children": [
+                    "September 5, 2026"
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-front"
+              },
+              "style": {},
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-flap"
+              },
+              "style": {},
+              "children": []
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "env-seal",
+                "id": "envSeal"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "seal-mono"
+                  },
+                  "style": {},
+                  "children": [
+                    "E·M"
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "seal-ring"
+                  },
+                  "style": {},
+                  "children": [
+                    "· · · · · ·"
+                  ]
+                }
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        {
+          "tag": "p",
+          "attrs": {
+            "class": "gate-hint",
+            "id": "gateHint"
+          },
+          "style": {},
+          "children": [
+            "Tap to open your invitation"
+          ]
+        },
+        "\n"
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "reveal",
+        "id": "reveal",
+        "aria-hidden": "true"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "video",
+          "attrs": {
+            "class": "reveal-bg",
+            "id": "revealBg",
+            "autoplay": "",
+            "muted": "",
+            "loop": "",
+            "playsinline": "",
+            "poster": "/templates/cinematic/source/assets/fa8abcdc0f81ce60c67dac07.jpg",
+            "src": "/templates/cinematic/source/assets/dd8e814154e9cda0fec12c85.mp4"
+          },
+          "style": {},
+          "children": []
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "reveal-veil"
+          },
+          "style": {},
+          "children": []
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "reveal-stage",
+            "id": "revealStage"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "rv-kicker",
+                "id": "rvKicker"
+              },
+              "style": {},
+              "children": [
+                "Together with our families, we invite you to our wedding"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "rv-names"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "rv-n1",
+                    "id": "rvN1"
+                  },
+                  "style": {},
+                  "children": [
+                    "Elena"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "rv-amp"
+                  },
+                  "style": {},
+                  "children": [
+                    "✦"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "rv-n2",
+                    "id": "rvN2"
+                  },
+                  "style": {},
+                  "children": [
+                    "Marco"
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "rv-date",
+                "id": "rvDate"
+              },
+              "style": {},
+              "children": [
+                "September 5, 2026"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "rv-city",
+                "id": "rvCity"
+              },
+              "style": {},
+              "children": [
+                "Val d'Orcia · Tuscany"
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "reveal-petals",
+            "id": "revealPetals"
+          },
+          "style": {},
+          "children": []
+        },
+        "\n  ",
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "reveal-skip",
+            "id": "revealSkip",
+            "aria-label": "Skip to invitation"
+          },
+          "style": {},
+          "children": [
+            "skip ›"
+          ]
+        },
+        "\n"
+      ]
+    },
+    {
+      "tag": "div",
+      "attrs": {
+        "class": "float-controls",
+        "id": "floatControls"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "float-btn",
+            "id": "musicBtn",
+            "title": "Music"
+          },
+          "style": {},
+          "children": [
+            "♪"
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "button",
+          "attrs": {
+            "class": "float-btn",
+            "id": "langBtn",
+            "title": "Italiano"
+          },
+          "style": {},
+          "children": [
+            "IT"
+          ]
+        },
+        "\n"
+      ]
+    },
+    {
+      "tag": "main",
+      "attrs": {
+        "class": "invite"
+      },
+      "style": {},
+      "children": [
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect hero-sect fade-in"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "hero-kicker",
+                "id": "heroKicker"
+              },
+              "style": {},
+              "children": [
+                "Together with our families, we invite you to our wedding"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "h1",
+              "attrs": {
+                "class": "hero-names"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "id": "name1"
+                  },
+                  "style": {},
+                  "children": [
+                    "Elena"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "amp"
+                  },
+                  "style": {},
+                  "children": [
+                    "✦"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "id": "name2"
+                  },
+                  "style": {},
+                  "children": [
+                    "Marco"
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "hero-date",
+                "id": "heroDate"
+              },
+              "style": {},
+              "children": [
+                "September 5, 2026"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "hero-city",
+                "id": "heroCity"
+              },
+              "style": {},
+              "children": [
+                "Val d'Orcia · Tuscany"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "arch-wrap"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "arch"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "arch-keystone"
+                      },
+                      "style": {},
+                      "children": [
+                        "❦"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "arch-inner"
+                      },
+                      "style": {},
+                      "children": [
+                        "\n          ",
+                        {
+                          "tag": "video",
+                          "attrs": {
+                            "id": "heroVideo",
+                            "autoplay": "",
+                            "muted": "",
+                            "loop": "",
+                            "playsinline": "",
+                            "poster": "/templates/cinematic/source/assets/fa8abcdc0f81ce60c67dac07.jpg",
+                            "src": "/templates/cinematic/source/assets/dd8e814154e9cda0fec12c85.mp4"
+                          },
+                          "style": {},
+                          "children": []
+                        },
+                        "\n        "
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "arch-caption",
+                    "id": "archCaption"
+                  },
+                  "style": {},
+                  "children": [
+                    "Our garden, the evening it all begins"
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect fade-in"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "vine"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {},
+                  "style": {},
+                  "children": [
+                    "❦"
+                  ]
+                }
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "story-text",
+                "id": "storyText"
+              },
+              "style": {},
+              "children": [
+                "In a garden at dusk, between the vines and the fireflies, we found the rest of our lives. Come share the first evening of it with us."
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "story-sign",
+                "id": "storySign"
+              },
+              "style": {},
+              "children": [
+                "— Elena & Marco"
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect photos-sect fade-in",
+            "id": "photosSect"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "label",
+                "id": "photosLabel"
+              },
+              "style": {},
+              "children": [
+                "Our Story"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "photos-scroll",
+                "id": "photosScroll"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "photo-card"
+                  },
+                  "style": {
+                    "--rot": "-3deg",
+                    "--del": "0s"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "/templates/cinematic/source/assets/745b12e048344c37324fe3c6.jpg",
+                        "alt": "Where he proposed · the pergola",
+                        "loading": "lazy",
+                        "draggable": "false"
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "photo-caption"
+                      },
+                      "style": {},
+                      "children": [
+                        "Where he proposed · the pergola"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "photo-card"
+                  },
+                  "style": {
+                    "--rot": "1.5deg",
+                    "--del": "0.12s"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "/templates/cinematic/source/assets/10a874d327517ce098811279.jpg",
+                        "alt": "Val d'Orcia · June 2024",
+                        "loading": "lazy",
+                        "draggable": "false"
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "photo-caption"
+                      },
+                      "style": {},
+                      "children": [
+                        "Val d'Orcia · June 2024"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "photo-card"
+                  },
+                  "style": {
+                    "--rot": "-1deg",
+                    "--del": "0.24s"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "/templates/cinematic/source/assets/36d494fe739a81bb245e9ccd.jpg",
+                        "alt": "Our first dance rehearsal",
+                        "loading": "lazy",
+                        "draggable": "false"
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "photo-caption"
+                      },
+                      "style": {},
+                      "children": [
+                        "Our first dance rehearsal"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "scroll-hint",
+                "aria-hidden": "true"
+              },
+              "style": {},
+              "children": [
+                "scroll ›"
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect fade-in"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "label",
+                "id": "countLabel"
+              },
+              "style": {},
+              "children": [
+                "Counting down"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "count-sentence",
+                "id": "countSentence"
+              },
+              "style": {},
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "n",
+                    "id": "cn0"
+                  },
+                  "style": {},
+                  "children": [
+                    "0"
+                  ]
+                },
+                " days · ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "n",
+                    "id": "cn1"
+                  },
+                  "style": {},
+                  "children": [
+                    "0"
+                  ]
+                },
+                " hours · ",
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "n",
+                    "id": "cn2"
+                  },
+                  "style": {},
+                  "children": [
+                    "0"
+                  ]
+                },
+                " minutes"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "count-sub",
+                "id": "countSub"
+              },
+              "style": {},
+              "children": [
+                "until we meet in the garden"
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect fade-in"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "menu-card"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "h2",
+                  "attrs": {
+                    "class": "menu-title",
+                    "id": "menuTitle"
+                  },
+                  "style": {},
+                  "children": [
+                    "Il Programma"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "menu-sub",
+                    "id": "menuSub"
+                  },
+                  "style": {},
+                  "children": [
+                    "September 5, 2026 · Val d'Orcia · Tuscany"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "id": "menuRows"
+                  },
+                  "style": {},
+                  "children": [
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "menu-row"
+                      },
+                      "style": {
+                        "--row-delay": "0s"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": "menu-time"
+                          },
+                          "style": {},
+                          "children": [
+                            "5:00 PM"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": "menu-name"
+                          },
+                          "style": {},
+                          "children": [
+                            {
+                              "tag": "span",
+                              "attrs": {
+                                "class": "mi"
+                              },
+                              "style": {},
+                              "children": [
+                                "🥂"
+                              ]
+                            },
+                            {
+                              "tag": "span",
+                              "attrs": {
+                                "class": "mn"
+                              },
+                              "style": {},
+                              "children": [
+                                "Welcome Aperitivo"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": "menu-detail"
+                          },
+                          "style": {},
+                          "children": [
+                            "The Olive Terrace, Borgo San Felice"
+                          ]
+                        },
+                        {
+                          "tag": "a",
+                          "attrs": {
+                            "class": "menu-map",
+                            "target": "_blank",
+                            "rel": "noopener",
+                            "href": "https://maps.google.com/?q=Borgo+San+Felice+Tuscany"
+                          },
+                          "style": {},
+                          "children": [
+                            "View on map →"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "menu-row"
+                      },
+                      "style": {
+                        "--row-delay": "0.12s"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": "menu-time"
+                          },
+                          "style": {},
+                          "children": [
+                            "6:00 PM"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": "menu-name"
+                          },
+                          "style": {},
+                          "children": [
+                            {
+                              "tag": "span",
+                              "attrs": {
+                                "class": "mi"
+                              },
+                              "style": {},
+                              "children": [
+                                "🌿"
+                              ]
+                            },
+                            {
+                              "tag": "span",
+                              "attrs": {
+                                "class": "mn"
+                              },
+                              "style": {},
+                              "children": [
+                                "Ceremony"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": "menu-detail"
+                          },
+                          "style": {},
+                          "children": [
+                            "The Wisteria Pergola"
+                          ]
+                        },
+                        {
+                          "tag": "a",
+                          "attrs": {
+                            "class": "menu-map",
+                            "target": "_blank",
+                            "rel": "noopener",
+                            "href": "https://maps.google.com/?q=Borgo+San+Felice+Tuscany"
+                          },
+                          "style": {},
+                          "children": [
+                            "View on map →"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "menu-row"
+                      },
+                      "style": {
+                        "--row-delay": "0.24s"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": "menu-time"
+                          },
+                          "style": {},
+                          "children": [
+                            "8:00 PM"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": "menu-name"
+                          },
+                          "style": {},
+                          "children": [
+                            {
+                              "tag": "span",
+                              "attrs": {
+                                "class": "mi"
+                              },
+                              "style": {},
+                              "children": [
+                                "🍝"
+                              ]
+                            },
+                            {
+                              "tag": "span",
+                              "attrs": {
+                                "class": "mn"
+                              },
+                              "style": {},
+                              "children": [
+                                "Dinner in the Garden"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": "menu-detail"
+                          },
+                          "style": {},
+                          "children": [
+                            "The Long Table, under the lights"
+                          ]
+                        },
+                        {
+                          "tag": "a",
+                          "attrs": {
+                            "class": "menu-map",
+                            "target": "_blank",
+                            "rel": "noopener",
+                            "href": "https://maps.google.com/?q=Borgo+San+Felice+Tuscany"
+                          },
+                          "style": {},
+                          "children": [
+                            "View on map →"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "menu-row"
+                      },
+                      "style": {
+                        "--row-delay": "0.36s"
+                      },
+                      "children": [
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": "menu-time"
+                          },
+                          "style": {},
+                          "children": [
+                            "11:00 PM"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": "menu-name"
+                          },
+                          "style": {},
+                          "children": [
+                            {
+                              "tag": "span",
+                              "attrs": {
+                                "class": "mi"
+                              },
+                              "style": {},
+                              "children": [
+                                "✨"
+                              ]
+                            },
+                            {
+                              "tag": "span",
+                              "attrs": {
+                                "class": "mn"
+                              },
+                              "style": {},
+                              "children": [
+                                "Dancing under the stars"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {
+                            "class": "menu-detail"
+                          },
+                          "style": {},
+                          "children": [
+                            "The Lower Lawn"
+                          ]
+                        },
+                        {
+                          "tag": "a",
+                          "attrs": {
+                            "class": "menu-map",
+                            "target": "_blank",
+                            "rel": "noopener",
+                            "href": "https://maps.google.com/?q=Borgo+San+Felice+Tuscany"
+                          },
+                          "style": {},
+                          "children": [
+                            "View on map →"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect fade-in"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "notes"
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "note-block"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "h3",
+                      "attrs": {
+                        "id": "dressTitle"
+                      },
+                      "style": {},
+                      "children": [
+                        "Dress code"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "id": "dressText"
+                      },
+                      "style": {},
+                      "children": [
+                        "Garden elegant — linen suits, flowing dresses, earthy tones and soft pastels. The lawn is kind to flats and brave to heels."
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "notes-rule"
+                  },
+                  "style": {},
+                  "children": []
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "note-block"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "h3",
+                      "attrs": {
+                        "id": "giftsTitle"
+                      },
+                      "style": {},
+                      "children": [
+                        "Gifts"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "id": "giftsText"
+                      },
+                      "style": {},
+                      "children": [
+                        "Having you in our garden is gift enough. If you wish for more, our honeymoon dreams of the Amalfi Coast."
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n  ",
+        "\n  ",
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "sect fade-in",
+            "id": "rsvp"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "label"
+              },
+              "style": {},
+              "children": [
+                "RSVP"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "h2",
+              "attrs": {
+                "id": "rsvpTitle"
+              },
+              "style": {},
+              "children": [
+                "Will you join us?"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "p",
+              "attrs": {
+                "class": "rsvp-deadline",
+                "id": "rsvpDeadline"
+              },
+              "style": {},
+              "children": [
+                "Kindly respond by August 1, 2026"
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "form",
+              "attrs": {
+                "class": "postcard",
+                "id": "rsvpForm",
+                "novalidate": ""
+              },
+              "style": {},
+              "children": [
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "postcard-head"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "p",
+                      "attrs": {
+                        "class": "postcard-title",
+                        "id": "postcardTitle"
+                      },
+                      "style": {},
+                      "children": [
+                        "Send us a word, as if by post —"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "stamp",
+                        "aria-hidden": "true"
+                      },
+                      "style": {},
+                      "children": [
+                        "\n          ",
+                        {
+                          "tag": "span",
+                          "attrs": {
+                            "class": "s-mono",
+                            "id": "stampMono"
+                          },
+                          "style": {},
+                          "children": [
+                            "E·M"
+                          ]
+                        },
+                        "\n          ",
+                        {
+                          "tag": "span",
+                          "attrs": {
+                            "class": "s-year",
+                            "id": "stampYear"
+                          },
+                          "style": {},
+                          "children": [
+                            "2026"
+                          ]
+                        },
+                        "\n        "
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "r-field"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "label",
+                      "attrs": {
+                        "for": "rName",
+                        "id": "labelName"
+                      },
+                      "style": {},
+                      "children": [
+                        "Full name"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "input",
+                      "attrs": {
+                        "id": "rName",
+                        "name": "name",
+                        "type": "text",
+                        "required": ""
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "r-field"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "label",
+                      "attrs": {
+                        "id": "labelAttend"
+                      },
+                      "style": {},
+                      "children": [
+                        "Will you attend?"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "attend-toggle"
+                      },
+                      "style": {},
+                      "children": [
+                        "\n          ",
+                        {
+                          "tag": "button",
+                          "attrs": {
+                            "type": "button",
+                            "class": "attend-btn",
+                            "id": "btnYes"
+                          },
+                          "style": {},
+                          "children": [
+                            "With pleasure"
+                          ]
+                        },
+                        "\n          ",
+                        {
+                          "tag": "button",
+                          "attrs": {
+                            "type": "button",
+                            "class": "attend-btn",
+                            "id": "btnNo"
+                          },
+                          "style": {},
+                          "children": [
+                            "Regretfully, no"
+                          ]
+                        },
+                        "\n        "
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "input",
+                      "attrs": {
+                        "type": "hidden",
+                        "id": "rAttending",
+                        "name": "attending",
+                        "value": ""
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "r-row"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "r-field"
+                      },
+                      "style": {},
+                      "children": [
+                        "\n          ",
+                        {
+                          "tag": "label",
+                          "attrs": {
+                            "for": "rGuests",
+                            "id": "labelGuests"
+                          },
+                          "style": {},
+                          "children": [
+                            "Guests (including you)"
+                          ]
+                        },
+                        "\n          ",
+                        {
+                          "tag": "select",
+                          "attrs": {
+                            "id": "rGuests",
+                            "name": "guests"
+                          },
+                          "style": {},
+                          "children": [
+                            "\n            ",
+                            {
+                              "tag": "option",
+                              "attrs": {},
+                              "style": {},
+                              "children": [
+                                "1"
+                              ]
+                            },
+                            {
+                              "tag": "option",
+                              "attrs": {},
+                              "style": {},
+                              "children": [
+                                "2"
+                              ]
+                            },
+                            {
+                              "tag": "option",
+                              "attrs": {},
+                              "style": {},
+                              "children": [
+                                "3"
+                              ]
+                            },
+                            {
+                              "tag": "option",
+                              "attrs": {},
+                              "style": {},
+                              "children": [
+                                "4"
+                              ]
+                            },
+                            {
+                              "tag": "option",
+                              "attrs": {},
+                              "style": {},
+                              "children": [
+                                "5"
+                              ]
+                            },
+                            "\n          "
+                          ]
+                        },
+                        "\n        "
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "r-field"
+                      },
+                      "style": {},
+                      "children": [
+                        "\n          ",
+                        {
+                          "tag": "label",
+                          "attrs": {
+                            "for": "rDiet",
+                            "id": "labelDiet"
+                          },
+                          "style": {},
+                          "children": [
+                            "Dietary requirements"
+                          ]
+                        },
+                        "\n          ",
+                        {
+                          "tag": "input",
+                          "attrs": {
+                            "id": "rDiet",
+                            "name": "dietary",
+                            "type": "text"
+                          },
+                          "style": {},
+                          "children": []
+                        },
+                        "\n        "
+                      ]
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "r-field"
+                  },
+                  "style": {},
+                  "children": [
+                    "\n        ",
+                    {
+                      "tag": "label",
+                      "attrs": {
+                        "for": "rMsg",
+                        "id": "labelMsg"
+                      },
+                      "style": {},
+                      "children": [
+                        "A note for the couple"
+                      ]
+                    },
+                    "\n        ",
+                    {
+                      "tag": "textarea",
+                      "attrs": {
+                        "id": "rMsg",
+                        "name": "message"
+                      },
+                      "style": {},
+                      "children": []
+                    },
+                    "\n      "
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "button",
+                  "attrs": {
+                    "class": "rsvp-submit",
+                    "type": "submit",
+                    "id": "rsvpSubmit"
+                  },
+                  "style": {},
+                  "children": [
+                    "Send the postcard"
+                  ]
+                },
+                "\n      ",
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "rsvp-status",
+                    "id": "rsvpStatus"
+                  },
+                  "style": {},
+                  "children": []
+                },
+                "\n    "
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n\n"
+      ]
+    },
+    {
+      "tag": "footer",
+      "attrs": {
+        "class": "invite-footer fade-in"
+      },
+      "style": {},
+      "children": [
+        "\n  ",
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "vine"
+          },
+          "style": {},
+          "children": [
+            {
+              "tag": "span",
+              "attrs": {},
+              "style": {},
+              "children": [
+                "❦"
+              ]
+            }
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "p",
+          "attrs": {
+            "class": "footer-script",
+            "id": "footerScript"
+          },
+          "style": {},
+          "children": [
+            "A presto, nel giardino"
+          ]
+        },
+        "\n  ",
+        {
+          "tag": "p",
+          "attrs": {
+            "class": "footer-brand"
+          },
+          "style": {},
+          "children": [
+            "\n    ",
+            {
+              "tag": "span",
+              "attrs": {
+                "id": "craftedBy"
+              },
+              "style": {},
+              "children": [
+                "Crafted with love by "
+              ]
+            },
+            "\n    ",
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "/"
+              },
+              "style": {},
+              "children": [
+                "The Royal Invite"
+              ]
+            },
+            "\n  "
+          ]
+        },
+        "\n"
+      ]
+    }
+  ],
+  "defaults": {
+    "couple": {
+      "name1": "Elena",
+      "name2": "Marco",
+      "monogram": "E·M",
+      "hashtag": "#ElenaEMarco"
+    },
+    "languages": [
+      "en",
+      "it",
+      "es"
+    ],
+    "defaultLang": "en",
+    "weddingDate": "2026-09-05T17:00:00",
+    "dateDisplay": {
+      "en": "September 5, 2026",
+      "it": "5 settembre 2026",
+      "es": "5 de septiembre de 2026"
+    },
+    "cityDisplay": {
+      "en": "Val d'Orcia · Tuscany",
+      "it": "Val d'Orcia · Toscana",
+      "es": "Val d'Orcia · Toscana"
+    },
+    "media": {
+      "heroVideo": "media/garden-hero.mp4",
+      "heroPoster": "media/garden-hero.jpg",
+      "ambientVideo": "media/garden-hero.mp4",
+      "music": "media/jardin-theme.m4a"
+    },
+    "story": {
+      "en": "In a garden at dusk, between the vines and the fireflies, we found the rest of our lives. Come share the first evening of it with us.",
+      "it": "In un giardino al tramonto, tra le vigne e le lucciole, abbiamo trovato il resto della nostra vita. Venite a condividere con noi la sua prima sera.",
+      "es": "En un jardín al atardecer, entre las viñas y las luciérnagas, encontramos el resto de nuestra vida. Ven a compartir con nosotros su primera noche."
+    },
+    "events": [
+      {
+        "icon": "🥂",
+        "name": {
+          "en": "Welcome Aperitivo",
+          "it": "Aperitivo di benvenuto",
+          "es": "Aperitivo de bienvenida"
+        },
+        "when": {
+          "en": "Saturday, Sep 5 · 5:00 PM",
+          "it": "Sabato 5 settembre · 17:00",
+          "es": "Sábado 5 sep · 17:00"
+        },
+        "venue": "The Olive Terrace, Borgo San Felice",
+        "mapUrl": "https://maps.google.com/?q=Borgo+San+Felice+Tuscany"
+      },
+      {
+        "icon": "🌿",
+        "name": {
+          "en": "Ceremony",
+          "it": "Cerimonia",
+          "es": "Ceremonia"
+        },
+        "when": {
+          "en": "Saturday, Sep 5 · 6:00 PM",
+          "it": "Sabato 5 settembre · 18:00",
+          "es": "Sábado 5 sep · 18:00"
+        },
+        "venue": "The Wisteria Pergola",
+        "mapUrl": "https://maps.google.com/?q=Borgo+San+Felice+Tuscany"
+      },
+      {
+        "icon": "🍝",
+        "name": {
+          "en": "Dinner in the Garden",
+          "it": "Cena in giardino",
+          "es": "Cena en el jardín"
+        },
+        "when": {
+          "en": "Saturday, Sep 5 · 8:00 PM",
+          "it": "Sabato 5 settembre · 20:00",
+          "es": "Sábado 5 sep · 20:00"
+        },
+        "venue": "The Long Table, under the lights",
+        "mapUrl": "https://maps.google.com/?q=Borgo+San+Felice+Tuscany"
+      },
+      {
+        "icon": "✨",
+        "name": {
+          "en": "Dancing under the stars",
+          "it": "Balli sotto le stelle",
+          "es": "Baile bajo las estrellas"
+        },
+        "when": {
+          "en": "Saturday, Sep 5 · 11:00 PM",
+          "it": "Sabato 5 settembre · 23:00",
+          "es": "Sábado 5 sep · 23:00"
+        },
+        "venue": "The Lower Lawn",
+        "mapUrl": "https://maps.google.com/?q=Borgo+San+Felice+Tuscany"
+      }
+    ],
+    "dressCode": {
+      "title": {
+        "en": "Dress code",
+        "it": "Dress code",
+        "es": "Vestimenta"
+      },
+      "text": {
+        "en": "Garden elegant — linen suits, flowing dresses, earthy tones and soft pastels. The lawn is kind to flats and brave to heels.",
+        "it": "Eleganza da giardino — completi di lino, abiti fluidi, toni terra e pastelli delicati. Il prato è gentile con le ballerine, coraggioso con i tacchi.",
+        "es": "Elegancia de jardín — trajes de lino, vestidos fluidos, tonos tierra y pasteles suaves. El césped es amable con los zapatos planos y valiente con los tacones."
+      }
+    },
+    "gifts": {
+      "title": {
+        "en": "Gifts",
+        "it": "Regali",
+        "es": "Regalos"
+      },
+      "text": {
+        "en": "Having you in our garden is gift enough. If you wish for more, our honeymoon dreams of the Amalfi Coast.",
+        "it": "Avervi nel nostro giardino è già un regalo. Se desiderate di più, la nostra luna di miele sogna la Costiera Amalfitana.",
+        "es": "Tenerte en nuestro jardín ya es un regalo. Si deseas algo más, nuestra luna de miel sueña con la Costa Amalfitana."
+      }
+    },
+    "photos": [
+      {
+        "src": "media/couple-1.jpg",
+        "caption": {
+          "en": "Where he proposed · the pergola",
+          "it": "Dove ha fatto la proposta · la pergola",
+          "es": "Donde él se declaró · la pérgola"
+        }
+      },
+      {
+        "src": "media/couple-2.jpg",
+        "caption": {
+          "en": "Val d'Orcia · June 2024",
+          "it": "Val d'Orcia · giugno 2024",
+          "es": "Val d'Orcia · junio de 2024"
+        }
+      },
+      {
+        "src": "media/couple-3.jpg",
+        "caption": {
+          "en": "Our first dance rehearsal",
+          "it": "Le prove del nostro primo ballo",
+          "es": "Ensayando nuestro primer baile"
+        }
+      }
+    ],
+    "rsvp": {
+      "endpoint": "",
+      "deadline": {
+        "en": "Kindly respond by August 1, 2026",
+        "it": "Vi preghiamo di rispondere entro il 1° agosto 2026",
+        "es": "Por favor responde antes del 1 de agosto de 2026"
+      }
+    }
+  },
+  "translations": {
+    "en": {
+      "keys": {},
+      "ids": {
+        "envMonogram": "E·M",
+        "envNames": "Elena & Marco",
+        "envDate": "September 5, 2026",
+        "gateHint": "Tap to open your invitation",
+        "revealBg": "",
+        "rvKicker": "Together with our families, we invite you to our wedding",
+        "rvN1": "Elena",
+        "rvN2": "Marco",
+        "rvDate": "September 5, 2026",
+        "rvCity": "Val d'Orcia · Tuscany",
+        "revealPetals": "",
+        "revealSkip": "skip ›",
+        "musicBtn": "♪",
+        "langBtn": "IT",
+        "bgMusic": "",
+        "heroKicker": "Together with our families, we invite you to our wedding",
+        "name1": "Elena",
+        "name2": "Marco",
+        "heroDate": "September 5, 2026",
+        "heroCity": "Val d'Orcia · Tuscany",
+        "heroVideo": "",
+        "archCaption": "Our garden, the evening it all begins",
+        "storyText": "In a garden at dusk, between the vines and the fireflies, we found the rest of our lives. Come share the first evening of it with us.",
+        "storySign": "— Elena & Marco",
+        "photosLabel": "Our Story",
+        "countLabel": "Counting down",
+        "cn0": "0",
+        "cn1": "0",
+        "cn2": "0",
+        "countSub": "until we meet in the garden",
+        "menuTitle": "Il Programma",
+        "menuSub": "September 5, 2026 · Val d'Orcia · Tuscany",
+        "dressTitle": "Dress code",
+        "dressText": "Garden elegant — linen suits, flowing dresses, earthy tones and soft pastels. The lawn is kind to flats and brave to heels.",
+        "giftsTitle": "Gifts",
+        "giftsText": "Having you in our garden is gift enough. If you wish for more, our honeymoon dreams of the Amalfi Coast.",
+        "rsvpTitle": "Will you join us?",
+        "rsvpDeadline": "Kindly respond by August 1, 2026",
+        "postcardTitle": "Send us a word, as if by post —",
+        "stampMono": "E·M",
+        "stampYear": "2026",
+        "labelName": "Full name",
+        "rName": "",
+        "labelAttend": "Will you attend?",
+        "btnYes": "With pleasure",
+        "btnNo": "Regretfully, no",
+        "rAttending": "",
+        "labelGuests": "Guests (including you)",
+        "labelDiet": "Dietary requirements",
+        "rDiet": "",
+        "labelMsg": "A note for the couple",
+        "rMsg": "",
+        "rsvpSubmit": "Send the postcard",
+        "rsvpStatus": "",
+        "footerScript": "A presto, nel giardino",
+        "craftedBy": "Crafted with love by ",
+        "lbBackdrop": "",
+        "lbImg": "",
+        "lbClose": "✕",
+        "adminTableWrap": "",
+        "adminCsv": "Download CSV",
+        "adminClose": "Close"
+      }
+    },
+    "it": {
+      "keys": {},
+      "ids": {
+        "envMonogram": "E·M",
+        "envNames": "Elena & Marco",
+        "envDate": "5 settembre 2026",
+        "gateHint": "Tocca per aprire il tuo invito",
+        "revealBg": "",
+        "rvKicker": "Insieme alle nostre famiglie, vi invitiamo al nostro matrimonio",
+        "rvN1": "Elena",
+        "rvN2": "Marco",
+        "rvDate": "5 settembre 2026",
+        "rvCity": "Val d'Orcia · Toscana",
+        "revealPetals": "",
+        "revealSkip": "skip ›",
+        "musicBtn": "♪",
+        "langBtn": "ES",
+        "bgMusic": "",
+        "heroKicker": "Insieme alle nostre famiglie, vi invitiamo al nostro matrimonio",
+        "name1": "Elena",
+        "name2": "Marco",
+        "heroDate": "5 settembre 2026",
+        "heroCity": "Val d'Orcia · Toscana",
+        "heroVideo": "",
+        "archCaption": "Il nostro giardino, la sera in cui tutto comincia",
+        "storyText": "In un giardino al tramonto, tra le vigne e le lucciole, abbiamo trovato il resto della nostra vita. Venite a condividere con noi la sua prima sera.",
+        "storySign": "— Elena & Marco",
+        "photosLabel": "La Nostra Storia",
+        "countLabel": "Il conto alla rovescia",
+        "cn0": "0",
+        "cn1": "0",
+        "cn2": "0",
+        "countSub": "a quando ci vedremo in giardino",
+        "menuTitle": "Il Programma",
+        "menuSub": "5 settembre 2026 · Val d'Orcia · Toscana",
+        "dressTitle": "Dress code",
+        "dressText": "Eleganza da giardino — completi di lino, abiti fluidi, toni terra e pastelli delicati. Il prato è gentile con le ballerine, coraggioso con i tacchi.",
+        "giftsTitle": "Regali",
+        "giftsText": "Avervi nel nostro giardino è già un regalo. Se desiderate di più, la nostra luna di miele sogna la Costiera Amalfitana.",
+        "rsvpTitle": "Sarete dei nostri?",
+        "rsvpDeadline": "Vi preghiamo di rispondere entro il 1° agosto 2026",
+        "postcardTitle": "Mandateci due righe, come per posta —",
+        "stampMono": "E·M",
+        "stampYear": "2026",
+        "labelName": "Nome e cognome",
+        "rName": "",
+        "labelAttend": "Parteciperete?",
+        "btnYes": "Con piacere",
+        "btnNo": "Purtroppo no",
+        "rAttending": "",
+        "labelGuests": "Ospiti (incluso te)",
+        "labelDiet": "Esigenze alimentari",
+        "rDiet": "",
+        "labelMsg": "Un biglietto per gli sposi",
+        "rMsg": "",
+        "rsvpSubmit": "Invia la cartolina",
+        "rsvpStatus": "",
+        "footerScript": "A presto, nel giardino",
+        "craftedBy": "Creato con amore da ",
+        "lbBackdrop": "",
+        "lbImg": "",
+        "lbClose": "✕",
+        "adminTableWrap": "",
+        "adminCsv": "Download CSV",
+        "adminClose": "Close"
+      }
+    },
+    "es": {
+      "keys": {},
+      "ids": {
+        "envMonogram": "E·M",
+        "envNames": "Elena & Marco",
+        "envDate": "5 de septiembre de 2026",
+        "gateHint": "Toca para abrir tu invitación",
+        "revealBg": "",
+        "rvKicker": "Junto a nuestras familias, te invitamos a nuestra boda",
+        "rvN1": "Elena",
+        "rvN2": "Marco",
+        "rvDate": "5 de septiembre de 2026",
+        "rvCity": "Val d'Orcia · Toscana",
+        "revealPetals": "",
+        "revealSkip": "skip ›",
+        "musicBtn": "♪",
+        "langBtn": "EN",
+        "bgMusic": "",
+        "heroKicker": "Junto a nuestras familias, te invitamos a nuestra boda",
+        "name1": "Elena",
+        "name2": "Marco",
+        "heroDate": "5 de septiembre de 2026",
+        "heroCity": "Val d'Orcia · Toscana",
+        "heroVideo": "",
+        "archCaption": "Nuestro jardín, la noche en que todo comienza",
+        "storyText": "En un jardín al atardecer, entre las viñas y las luciérnagas, encontramos el resto de nuestra vida. Ven a compartir con nosotros su primera noche.",
+        "storySign": "— Elena & Marco",
+        "photosLabel": "Nuestra Historia",
+        "countLabel": "La cuenta atrás",
+        "cn0": "0",
+        "cn1": "0",
+        "cn2": "0",
+        "countSub": "para vernos en el jardín",
+        "menuTitle": "El Programa",
+        "menuSub": "5 de septiembre de 2026 · Val d'Orcia · Toscana",
+        "dressTitle": "Vestimenta",
+        "dressText": "Elegancia de jardín — trajes de lino, vestidos fluidos, tonos tierra y pasteles suaves. El césped es amable con los zapatos planos y valiente con los tacones.",
+        "giftsTitle": "Regalos",
+        "giftsText": "Tenerte en nuestro jardín ya es un regalo. Si deseas algo más, nuestra luna de miel sueña con la Costa Amalfitana.",
+        "rsvpTitle": "¿Nos acompañarás?",
+        "rsvpDeadline": "Por favor responde antes del 1 de agosto de 2026",
+        "postcardTitle": "Envíanos unas líneas, como por correo —",
+        "stampMono": "E·M",
+        "stampYear": "2026",
+        "labelName": "Nombre completo",
+        "rName": "",
+        "labelAttend": "¿Asistirás?",
+        "btnYes": "Con mucho gusto",
+        "btnNo": "Lamentablemente, no",
+        "rAttending": "",
+        "labelGuests": "Invitados (incluyéndote)",
+        "labelDiet": "Restricciones alimentarias",
+        "rDiet": "",
+        "labelMsg": "Una nota para la pareja",
+        "rMsg": "",
+        "rsvpSubmit": "Enviar la postal",
+        "rsvpStatus": "",
+        "footerScript": "Nos vemos en el jardín",
+        "craftedBy": "Creado con amor por ",
+        "lbBackdrop": "",
+        "lbImg": "",
+        "lbClose": "✕",
+        "adminTableWrap": "",
+        "adminCsv": "Download CSV",
+        "adminClose": "Close"
+      }
+    }
+  },
+  "media": {
+    "https://theroyalinvite.com/templates/jardin/media/garden-hero.mp4": "/templates/cinematic/source/assets/dd8e814154e9cda0fec12c85.mp4",
+    "https://theroyalinvite.com/templates/jardin/media/garden-hero.jpg": "/templates/cinematic/source/assets/fa8abcdc0f81ce60c67dac07.jpg",
+    "https://theroyalinvite.com/templates/jardin/media/couple-1.jpg": "/templates/cinematic/source/assets/745b12e048344c37324fe3c6.jpg",
+    "https://theroyalinvite.com/templates/jardin/media/couple-2.jpg": "/templates/cinematic/source/assets/10a874d327517ce098811279.jpg",
+    "https://theroyalinvite.com/templates/jardin/media/couple-3.jpg": "/templates/cinematic/source/assets/36d494fe739a81bb245e9ccd.jpg",
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jDOjw.ttf": "/templates/cinematic/source/assets/0b9a8a33cfaa624d30f70f9b.ttf",
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_v86GnM.ttf": "/templates/cinematic/source/assets/6d37a86241a25d63f8fe6018.ttf",
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_s06GnM.ttf": "/templates/cinematic/source/assets/1724047c8988ca5155bff667.ttf",
+    "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_iE9GnM.ttf": "/templates/cinematic/source/assets/69e7ae35cba23d962227b86f.ttf",
+    "https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN-XC.ttf": "/templates/cinematic/source/assets/9d76b8c67f5289c310114c93.ttf",
+    "https://fonts.gstatic.com/s/jost/v20/92zPtBhPNqw79Ij1E865zBUv7mz9JQVG.ttf": "/templates/cinematic/source/assets/f6fe95f2bd642e9cbab84430.ttf",
+    "https://fonts.gstatic.com/s/jost/v20/92zPtBhPNqw79Ij1E865zBUv7myjJQVG.ttf": "/templates/cinematic/source/assets/c3143e923ed1ca7bdf27f96c.ttf",
+    "https://fonts.gstatic.com/s/jost/v20/92zPtBhPNqw79Ij1E865zBUv7myRJQVG.ttf": "/templates/cinematic/source/assets/d6ff7726ec21576cf2fdac55.ttf"
+  }
+}

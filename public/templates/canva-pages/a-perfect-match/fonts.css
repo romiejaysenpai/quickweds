@@ -1,0 +1,10 @@
+@font-face{font-family:'QW Source6 a-perfect-match YACgEQzTJgs_0';src:url('/templates/canva-pages/a-perfect-match/source-assets/b8b4f9d0580372194886c485.woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'QW Source6 a-perfect-match YAGX3zbaTQc_0';src:url('/templates/canva-pages/a-perfect-match/source-assets/2ad012e3a6477612719477b5.woff');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:'QW Source6 a-perfect-match YAFcfvQTZ4Y_1';src:url('/templates/canva-pages/a-perfect-match/source-assets/9a4c59e9d9b222c3cac71b6f.woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'QW Source6 a-perfect-match YAFdJhem5V8_1';src:url('/templates/canva-pages/a-perfect-match/source-assets/d6e732dcdca08488cab556e7.woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'QW Source6 a-perfect-match YACkoOF0Xck_0';src:url('/templates/canva-pages/a-perfect-match/source-assets/def796c2427c90cac185aaab.woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'QW Source6 a-perfect-match YAGL3qRU9qw_0';src:url('/templates/canva-pages/a-perfect-match/source-assets/14504ea10f5e3e2a422ae3db.woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'QW Source6 a-perfect-match YAFJsrsM0TY_0';src:url('/templates/canva-pages/a-perfect-match/source-assets/764e9b73b68db3a66e503c68.woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'QW Source6 a-perfect-match YAD1aLikJo8_0';src:url('/templates/canva-pages/a-perfect-match/source-assets/19647b64e4f463d0cbd17e83.woff2');font-style:normal;font-weight:400;font-display:swap}
+/* source-photo-toning */
+[data-canva-wedding="a-perfect-match"] [data-canva-photo] img{filter:grayscale(1)}

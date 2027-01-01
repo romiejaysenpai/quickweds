@@ -104,7 +104,7 @@ export const viewport: Viewport = {
 import { ProPricingProvider } from "@/context/ProPricingContext";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
-import { Analytics } from "@vercel/analytics/react";
+import { SiteAnalytics } from "@/components/resources/SiteAnalytics";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import PWAInstaller from "@/components/PWAInstaller";
 import NativeAppChrome from "@/components/NativeAppChrome";
@@ -131,7 +131,7 @@ export default function RootLayout({
             </ProPricingProvider>
             <NativeAppChrome />
             <PWAInstaller />
-            <Analytics />
+            <SiteAnalytics />
             <SpeedInsights />
             {googleAnalyticsId && (
               <>

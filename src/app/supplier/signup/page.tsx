@@ -82,6 +82,7 @@ export default function SupplierSignupPage() {
                 Manage Existing Profile
               </Link>
             </div>
+            <Link href="/supplier/resources" className="mt-3 inline-flex min-h-11 items-center font-bold text-[#933f56] underline">Free guides and tools to share with clients</Link>
           </div>
 
           <div className="rounded-[2rem] border border-border bg-white p-5 shadow-2xl shadow-primary/10 sm:p-8">

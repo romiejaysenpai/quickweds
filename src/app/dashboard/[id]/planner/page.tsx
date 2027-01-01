@@ -1,5 +1,7 @@
 'use client';
 
+import PendingTool from '@/components/resources/PendingTool';
+import { trackAcquisition } from '@/lib/acquisition';
 import { useState, useEffect, use, useRef, useCallback, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { supabase } from '@/lib/supabase';
@@ -187,7 +189,9 @@ function decodePlannerTask(task: any) {
         };
     }
 
-    const [section, encodedMeta] = category.split(TASK_META_SEPARATOR);
+    const separator = category.indexOf(TASK_META_SEPARATOR);
+    const section = category.slice(0, separator);
+    const encodedMeta = category.slice(separator + TASK_META_SEPARATOR.length);
     try {
         const meta = JSON.parse(encodedMeta || '{}');
         return {
@@ -356,6 +360,7 @@ async function plannerItemRequest(method: 'POST' | 'PATCH', payload: Record<stri
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
+        if (data.code === 'planner_lite_limit_reached') throw new Error('Planner Lite limit reached. ' + data.error);
         throw new Error(data.error || 'Unable to save planner item.');
     }
 
@@ -677,6 +682,29 @@ export default function PlannerPage({ params }: { params: Promise<{ id: string }
 
                 {/* Main Content Area */}
                 <div className="flex-1 min-w-0 overflow-x-hidden">
+                    {user && wedding && <PendingTool
+                      key={user.id + weddingId}
+                      userId={user.id}
+                      workspace={[wedding.bride_name, wedding.groom_name].filter(Boolean).join(' & ') || 'this wedding'}
+                      onSave={async draft => {
+                        const item = await createPlannerItem(weddingId, 'task', {
+                            title: draft.title, notes: draft.result, section: 'General', status: 'pending',
+                        }).catch(error => {
+                            if (!(error instanceof Error && error.message.startsWith('Planner Lite limit reached.'))) throw error;
+                            handlePlannerActionError(error, 'Checklist limit reached.', openProUpgrade);
+                            return null;
+                        });
+                        if (item === null) return false;
+                        const savedTask = decodePlannerTask(item);
+                        if (!item?.id || savedTask.notes !== draft.result.trim()) {
+                            throw new Error('Checklist note was not confirmed');
+                        }
+                        setTasks(current => [...current, savedTask]);
+                        setActiveTab('checklist');
+                        trackAcquisition('tool_result_saved');
+                        void refreshPlannerData();
+                        return true;
+                    }} />}
                     <PlanUsagePrompt weddingId={weddingId} /><PlannerLiteUsageBanner activeTab={activeTab} hasPlannerPro={hasPlannerPro} usage={planUsage} weddingId={weddingId} />
                     <RetainedPlannerTab key={`overview:${weddingId}:${user?.id}`} active={activeTab === 'overview'}><PlannerOverview weddingId={weddingId} onPaymentSaved={refreshPlannerData} /></RetainedPlannerTab>
                     {activeTab === 'checklist' && <PlannerChecklists weddingId={weddingId} initialTasks={tasks} setTasks={setTasks} vendors={vendors} wedding={wedding} reload={refreshPlannerData} onRequirePro={openProUpgrade} />}
@@ -1406,7 +1434,7 @@ function PlannerChecklists({ weddingId, initialTasks, setTasks, vendors = [], we
                                                         <p className="mt-1 break-words text-xs leading-5 text-text-secondary">
                                                             {[task.assigned_to, task.due_date ? new Date(task.due_date).toLocaleDateString() : null, linkedVendor?.name || task.custom_supplier_name].filter(Boolean).join(' - ') || 'No details yet'}
                                                         </p>
-                                                        {task.notes && <p className="mt-1 break-words text-xs italic leading-5 text-text-secondary">{task.notes}</p>}
+                                                        {task.notes && <p className="mt-1 whitespace-pre-wrap break-words text-xs italic leading-5 text-text-secondary">{task.notes}</p>}
                                                     </>
                                                 )}
                                             </div>

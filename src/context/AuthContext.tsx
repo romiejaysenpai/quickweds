@@ -1,5 +1,6 @@
 'use client';
 
+import { clearToolDraft } from '@/lib/tool-draft';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
@@ -176,6 +177,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
         // Listen for changes on auth state (logged in, signed out, etc.)
         const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+            if (_event === 'SIGNED_OUT') clearToolDraft();
             invalidateSessionCache();
             if (!isMountedRef.current) return;
             const currentUser = session?.user ?? null;
@@ -193,6 +195,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
     const logout = useCallback(async (options?: { localOnly?: boolean }) => {
         checkGenerationRef.current += 1;
+        clearToolDraft();
         invalidateSessionCache();
         try {
             if (options?.localOnly) {

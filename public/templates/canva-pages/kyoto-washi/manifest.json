@@ -2,6 +2,8 @@
   "id": "kyoto-washi",
   "assets": [
     "/templates/canva-pages/kyoto-washi/envelope.webp",
-    "/templates/canva-pages/kyoto-washi/invitation-frame.webp"
+    "/templates/canva-pages/kyoto-washi/invitation-frame.webp",
+    "/templates/canva-pages/kyoto-washi/cover.webp",
+    "/templates/canva-pages/kyoto-washi/card.webp"
   ]
 }

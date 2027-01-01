@@ -1,3 +1,5 @@
+import { GuideByline } from '@/components/resources/GuideByline';
+import { GUIDE_UPDATED } from '@/lib/planning-guides';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
@@ -44,7 +46,7 @@ const timeline = [
   {
     window: '4 – 6 Months Before',
     tasks: [
-      'Request PSA birth certificates and CENOMAR (valid 6 months for church/civil use)',
+      'Ask your civil registrar and ceremony venue which PSA documents they need and how recently each must have been issued',
       'Book prenup shoot location, outfits, and HMUA',
       'Schedule food tasting and finalize menu selections with your caterer',
       'Confirm wedding rings, cake, souvenirs, and hotel prep rooms',
@@ -53,7 +55,7 @@ const timeline = [
   {
     window: '2 – 3 Months Before',
     tasks: [
-      'Apply for your Marriage License at the Local Civil Registrar (valid 120 days) and attend Pre-Cana / Family Planning Seminar',
+      'Check the marriage license application window and seminar schedule with your local civil registrar and parish, if applicable',
       'Complete canonical interview and marriage banns (for Catholic church weddings)',
       'Send official invitations and wedding website RSVP link with a clear deadline',
       'Hold first gown/suit fitting and finalize entourage attire',
@@ -74,12 +76,12 @@ const faqs = [
   {
     question: 'When should we get our Marriage License in the Philippines?',
     answer:
-      'Apply 2 to 3 months before your wedding. A Philippine Marriage License requires a 10-day posting period before release and stays valid for 120 days from the date of issue.',
+      'Where a license is required, allow for ten consecutive days of notice posting. The license is valid for 120 days from issue. Ask your local civil registrar about your documents, appointment dates and any additional processing time.',
   },
   {
     question: 'How far in advance should we book a church and venue in the Philippines?',
     answer:
-      'Popular churches and Tagaytay/Metro Manila venues often fill up 10 to 18 months ahead for December, January, and weekend dates. Lock in your ceremony and reception venues first before booking other suppliers.',
+      'Ask about available dates as soon as you know your preferred month and guest count. Lock in your ceremony and reception venues first before booking other suppliers.',
   },
 ];
 
@@ -92,7 +94,7 @@ export default function WeddingChecklistPhilippinesPage() {
         headline: title,
         description,
         datePublished: '2026-11-26',
-        dateModified: '2026-11-26',
+        dateModified: GUIDE_UPDATED,
       }),
       buildFaqJsonLd(faqs),
       buildBreadcrumbJsonLd([
@@ -112,6 +114,7 @@ export default function WeddingChecklistPhilippinesPage() {
         </Link>
         <p className="mt-5 text-xs font-black uppercase tracking-[0.2em] text-primary">Timeline &amp; Checklist</p>
         <h1 className="mt-2 font-serif text-4xl font-bold leading-tight sm:text-5xl">{title}</h1>
+        <GuideByline />
         <p className="mt-5 text-lg leading-8 text-text-secondary">
           Planning a church or civil wedding in the Philippines runs smoothly when you sequence bookings from biggest constraints (venue, church, and major suppliers) down to legal requirements (CENOMAR, Marriage License, Pre-Cana) and final guest counts.
         </p>
@@ -144,6 +147,7 @@ export default function WeddingChecklistPhilippinesPage() {
           </div>
         </section>
 
+        <p className="mt-5 leading-7 text-text-secondary">For license timing, see <a href="https://lawphil.net/executive/execord/eo1987/eo_209_1987.html" className="font-bold underline">Articles 17 and 20 of the Family Code of the Philippines</a>. Check local deadlines before using the <Link href="/tools/wedding-countdown" className="font-bold underline">wedding countdown</Link>.</p>
         <aside className="mt-12 rounded-2xl border border-primary/20 bg-white p-6 shadow-sm sm:p-8">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-primary">Interactive Checklist</p>
           <h2 className="mt-2 font-serif text-2xl font-bold text-foreground">Load a 12-month checklist tailored to your date</h2>

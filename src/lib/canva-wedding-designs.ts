@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import type { Wedding } from '@/types/wedding';
 import { CINEMATIC_INVITATIONS } from './cinematic-invitations';
 
-export const CANVA_LAYOUT_REVISION = '2026-12-04-visible-content-2';
+export const CANVA_LAYOUT_REVISION = '2026-12-18-stationery-4';
 
 /** Asset-based invitation collection; saved through existing template/style fields. */
 export const CANVA_WEDDING_DESIGNS = [
@@ -513,7 +513,139 @@ export const CANVA_WEDDING_DESIGNS = [
         "preview": "/templates/canva-pages/previews/dutch-still-life-reference.webp"
     },
     {
+        "id": "forever-on-vinyl",
+        "samplePhoto": "/templates/canva-pages/previews/couple-reception.webp",
+        "collection": "celebration",
+        "name": "Forever on Vinyl",
+        "templateId": "film",
+        "accent": "#372f2a",
+        "paper": "#f4f2ee",
+        "source": "https://rsvp-now.my.canva.site/vinyl-record-website",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/forever-on-vinyl.webp"
+    },
+    {
+        "id": "lucky-in-love",
+        "samplePhoto": "/templates/canva-pages/previews/couple-city.webp",
+        "collection": "celebration",
+        "name": "Lucky in Love",
+        "templateId": "vintage",
+        "accent": "#af222c",
+        "paper": "#ffe8e6",
+        "source": "https://rsvp-now.my.canva.site/85",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/lucky-in-love.webp"
+    },
+    {
+        "id": "paws-and-promises",
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
+        "collection": "celebration",
+        "name": "Paws & Promises",
+        "templateId": "garden",
+        "accent": "#49512d",
+        "paper": "#f5f4e9",
+        "source": "https://p143306.my.canva.site/paw-wedding-website",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/paws-and-promises.webp"
+    },
+    {
+        "id": "ever-after-national-park",
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
+        "collection": "celebration",
+        "name": "Ever After National Park",
+        "templateId": "elopement",
+        "accent": "#435542",
+        "paper": "#f8f1e8",
+        "source": "https://eclecticspell.my.canva.site/08-wedding-website",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/ever-after-national-park.webp"
+    },
+    {
+        "id": "a-perfect-match",
+        "samplePhoto": "/templates/canva-pages/previews/couple-city.webp",
+        "collection": "celebration",
+        "name": "A Perfect Match",
+        "templateId": "editorial",
+        "accent": "#5b3125",
+        "paper": "#f7f2ea",
+        "source": "https://studioack.my.canva.site/classic",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/a-perfect-match.webp"
+    },
+    {
+        "id": "groovy-ever-after",
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
+        "collection": "celebration",
+        "name": "Groovy Ever After",
+        "templateId": "editorial",
+        "accent": "#533858",
+        "paper": "#f7f3f9",
+        "source": "https://wedding-retro-photo.my.canva.site/bold-wedding",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/groovy-ever-after.webp"
+    },
+    {
+        "id": "library-of-us",
+        "samplePhoto": "/templates/canva-pages/previews/couple-reception.webp",
+        "collection": "celebration",
+        "name": "The Library of Us",
+        "templateId": "luxury",
+        "accent": "#551e26",
+        "paper": "#f3eee5",
+        "source": "https://editexample.my.canva.site/dark-academia-website",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/library-of-us.webp"
+    },
+    {
+        "id": "casa-amor",
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
+        "collection": "celebration",
+        "name": "Casa Amor",
+        "templateId": "elopement",
+        "accent": "#8b5131",
+        "paper": "#fffaf4",
+        "source": "https://daintiestdesigns.my.canva.site/beige-example-talavera-terracotta-wedding-website",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/casa-amor.webp"
+    },
+    {
+        "id": "golden-heritage",
+        "samplePhoto": "/templates/canva-pages/previews/couple-heritage.webp",
+        "collection": "celebration",
+        "name": "Golden Heritage",
+        "templateId": "traditional",
+        "accent": "#81441a",
+        "paper": "#fff3d8",
+        "source": "https://www.etsy.com/listing/4444551386/ghanaian-traditional-wedding-invitation",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/golden-heritage.webp"
+    },
+    {
+        "id": "double-happiness",
+        "samplePhoto": "/templates/canva-pages/previews/couple-reception.webp",
+        "collection": "celebration",
+        "name": "Double Happiness",
+        "templateId": "royal",
+        "accent": "#8b141c",
+        "paper": "#fff6f1",
+        "source": "https://www.etsy.com/uk/listing/4467207004/wedding-website-template-canva-online",
+        "fontStyle": "Calligraphy",
+        "titleFontStyle": "default",
+        "preview": "/templates/canva-pages/previews/double-happiness.webp"
+    },
+    {
         "id": "amalfi-limoni",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
         "name": "Amalfi Limoni · Capri Tile",
         "templateId": "coastal-vow",
         "accent": "#1e4d8c",
@@ -525,6 +657,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "wedding-gazette",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-city.webp",
         "name": "The Wedding Gazette",
         "templateId": "vogue",
         "accent": "#2c2623",
@@ -536,6 +670,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "villa-toscana",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-heritage.webp",
         "name": "Villa Toscana · Olive Arch",
         "templateId": "rustic",
         "accent": "#a95335",
@@ -547,6 +683,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "polaroid-keepsake",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-reception.webp",
         "name": "Polaroid Keepsake",
         "templateId": "film",
         "accent": "#b56e56",
@@ -558,6 +696,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "parisian-bow",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-city.webp",
         "name": "Parisian Bow · Silk Ribbon",
         "templateId": "romantic",
         "accent": "#b0717a",
@@ -569,6 +709,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "boarding-pass",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
         "name": "Boarding Pass · First Class",
         "templateId": "elopement",
         "accent": "#1e324a",
@@ -580,6 +722,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "chinoiserie-toile",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-heritage.webp",
         "name": "Chinoiserie Blue · Toile",
         "templateId": "heirloom",
         "accent": "#2e4f7a",
@@ -591,6 +735,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "kyoto-washi",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
         "name": "Kyoto Minimal · Washi",
         "templateId": "sakura",
         "accent": "#9c7e47",
@@ -602,6 +748,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "midnight-velvet",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-reception.webp",
         "name": "Midnight Velvet · Starlight",
         "templateId": "celestial",
         "accent": "#d4af6a",
@@ -613,6 +761,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "pressed-wildflower",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
         "name": "Pressed Wildflower · Meadow",
         "templateId": "wildflower",
         "accent": "#6b7b60",
@@ -624,6 +774,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "heirloom-lace-espresso",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-heritage.webp",
         "name": "Heirloom Lace · Espresso & Ivory",
         "templateId": "heirloom",
         "accent": "#634231",
@@ -635,6 +787,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "swan-lace-sage",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-meadow.webp",
         "name": "Swan Lace · Sage & Blush",
         "templateId": "romantic",
         "accent": "#6d8068",
@@ -646,6 +800,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "butter-blue-envelope",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-city.webp",
         "name": "Butter & Blue · Envelope Suite",
         "templateId": "elegance",
         "accent": "#4a6b94",
@@ -657,6 +813,8 @@ export const CANVA_WEDDING_DESIGNS = [
     },
     {
         "id": "vintage-photobooth",
+        "stationery": true,
+        "samplePhoto": "/templates/canva-pages/previews/couple-city.webp",
         "name": "Vintage Photo-Booth · Lace Edition",
         "templateId": "vintage",
         "accent": "#7a5340",
@@ -667,6 +825,18 @@ export const CANVA_WEDDING_DESIGNS = [
         "preview": "/templates/canva-pages/previews/vintage-photobooth.webp"
     }
 ] as const;
+
+const WITHOUT_ENVELOPE = new Set([
+    'secret-garden-postcards', 'retro-checkered',
+    'forever-on-vinyl', 'lucky-in-love', 'ever-after-national-park', 'groovy-ever-after', 'library-of-us', 'casa-amor',
+    'sofia-sand', 'beach', 'sofia-gold',
+    'pearls-and-pears', 'tropical-aloha', 'italian-burgundy', 'garden-green-botanical',
+    'beige-editorial-neutral', 'colorful-bloom-summer', 'western-desert-romance', 'lavender-sage-floral',
+]);
+
+export function hasCanvaEnvelope(id: string) {
+    return !WITHOUT_ENVELOPE.has(id);
+}
 
 export type CanvaWeddingDesign = typeof CANVA_WEDDING_DESIGNS[number];
 export function getCanvaWeddingDesign(wedding: Pick<Wedding, 'template' | 'template_style'>) {

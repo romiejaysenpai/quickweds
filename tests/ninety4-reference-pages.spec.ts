@@ -72,7 +72,9 @@ test('reference menu supports keyboard navigation and thank-you restrictions', a
     await menu.click();
     await page.getByRole('navigation', { name: 'Primary wedding navigation' }).getByRole('link', { name: 'Details', exact: true }).click();
     await expect(page.locator('[data-canva-page="details"]')).toBeVisible();
-    await expect(page.locator('#attire')).toBeHidden();
+    // Both navigation routes expose the saved attire details on this page.
+    await expect(page.locator('#attire')).toHaveCount(1);
+    await expect(page.locator('#attire')).toBeVisible();
     await menu.click();
     await page.getByRole('navigation', { name: 'Primary wedding navigation' }).getByRole('link', { name: 'RSVP', exact: true }).click();
     await expect(page.locator('#rsvp input[type="email"]')).toBeVisible();
@@ -86,7 +88,7 @@ test('single-page references omit unavailable envelopes and keep old bookmarks u
     const pearls = page.locator('article').filter({ has: page.getByRole('heading', { name: 'Pearls & Pears · Orchard Romance', exact: true }) });
     await expect(pearls.getByRole('link', { name: 'Envelope', exact: true })).toHaveCount(0);
     await page.goto('/templates');
-    await page.getByRole('button', { name: 'Show all 60 Canva-style suites', exact: true }).click();
+    await page.getByRole('button', { name: 'Show all 70 Canva-style suites', exact: true }).click();
     const mainPearls = page.locator('article').filter({ has: page.getByRole('heading', { name: 'Pearls & Pears · Orchard Romance', exact: true }) });
     await expect(mainPearls.getByRole('link', { name: 'Envelope', exact: true })).toHaveCount(0);
     await expect(mainPearls.getByText('Envelope Reveal', { exact: true })).toHaveCount(0);

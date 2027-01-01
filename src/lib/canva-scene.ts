@@ -3,6 +3,8 @@ export type CanvaRegionKind = 'scene' | 'story' | 'details' | 'travel' | 'stay' 
 export type CanvaLayer = {
     kind: 'image' | 'text' | 'video' | 'countdown' | 'map' | 'rsvp'; x: number; y: number; w: number; h: number; rotate?: number; flipY?: boolean; opacity?: number;
     leadingLines?: number;
+    paletteIndex?: number;
+    venueRole?: 'ceremony' | 'reception';
     src?: string; poster?: string; maskSrc?: string; photo?: number; binding?: string; text?: string; href?: string;
     photoFrame?: { src: string; x: number; y: number; w: number; h: number };
     content?: { field: string; range?: [number, number] };
@@ -15,6 +17,7 @@ export type CanvaLayer = {
 export type CanvaRegion = {
     id: string; width: number; height: number; background: string; kind: CanvaRegionKind;
     anchor?: string;
+    optionalField?: 'faq' | 'timeline';
     heading?: string; headingFont?: string; headingColor?: string; bodyFont?: string; bodyColor?: string; layers: CanvaLayer[];
 };
 export type CanvaScene = {

@@ -249,7 +249,7 @@ for (const [slug, width] of [['istudio-verona', 320], ['istudio-noisette', 390]]
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const design = CINEMATIC_INVITATIONS.find(item => item.slug === slug)!;
-    const photo = new URL('/templates/cinematic/assets/1d5c736d20452137.jpg', baseURL).href;
+    const photo = new URL('/templates/canva-pages/previews/couple-city.webp', baseURL).href;
     const tall = new URL('/templates/cinematic/istudio/assets/1571f7d14ebbc07b932e18db.webp', baseURL).href;
     const captions = ['', 'Our trip', '', 'The proposal', 'Engaged'];
     const wedding = weddingForTemplate(design.templateId, {

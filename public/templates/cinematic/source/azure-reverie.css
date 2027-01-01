@@ -1,0 +1,660 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/cinematic/source/assets/0b9a8a33cfaa624d30f70f9b.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/cinematic/source/assets/6d37a86241a25d63f8fe6018.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/cinematic/source/assets/1724047c8988ca5155bff667.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/templates/cinematic/source/assets/69e7ae35cba23d962227b86f.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Great Vibes';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/cinematic/source/assets/9d76b8c67f5289c310114c93.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/templates/cinematic/source/assets/f6fe95f2bd642e9cbab84430.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/templates/cinematic/source/assets/c3143e923ed1ca7bdf27f96c.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/templates/cinematic/source/assets/d6ff7726ec21576cf2fdac55.ttf) format('truetype');
+}
+
+/* ============================================================
+   CELESTE — template styles (pristine dawn edition)
+   White wax envelope · drifting clouds · kinetic type ·
+   marquee ribbons · Ken Burns scenery · stationery RSVP
+   ============================================================ */
+.qw-source[data-source="celeste"] {
+  --porcelain: #f9f7f3;
+  --card: #fffdf9;
+  --ink: #3a4350;
+  --ink-soft: #76808d;
+  --champagne: #c3a368;
+  --champagne-deep: #a8884d;
+  --mist: #b9c7cd;
+  --line: #e3ddd0;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Great Vibes", cursive;
+  --sans: "Jost", "Segoe UI", sans-serif;
+}
+
+.qw-source[data-source="celeste"] * { margin: 0; padding: 0; box-sizing: border-box; }
+
+.qw-source[data-source="celeste"] { scroll-behavior: smooth; }
+
+.qw-source[data-source="celeste"] {
+  font-family: var(--serif);
+  font-weight: 400;
+  background: var(--porcelain);
+  color: var(--ink);
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+.qw-source[data-source="celeste"].locked { overflow: hidden; height: 100dvh; }
+
+.qw-source[data-source="celeste"] a { color: inherit; }
+
+/* ============================================================
+   DRIFTING CLOUDS — across the entire page
+   ============================================================ */
+.qw-source[data-source="celeste"] .clouds {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.qw-source[data-source="celeste"] .cloud {
+  position: absolute;
+  width: 60vmax; height: 24vmax;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.55;
+}
+.qw-source[data-source="celeste"] .cloud-a {
+  top: 6%; left: -28%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  animation: qw-azure-reverie-driftA 70s linear infinite;
+}
+.qw-source[data-source="celeste"] .cloud-b {
+  top: 42%; left: 36%;
+  background: radial-gradient(closest-side, rgba(185, 199, 205, 0.4), rgba(185, 199, 205, 0));
+  animation: qw-azure-reverie-driftB 95s linear infinite;
+}
+.qw-source[data-source="celeste"] .cloud-c {
+  top: 74%; left: -16%;
+  background: radial-gradient(closest-side, rgba(195, 163, 104, 0.16), rgba(195, 163, 104, 0));
+  animation: qw-azure-reverie-driftA 120s linear infinite reverse;
+}
+@keyframes qw-azure-reverie-driftA { from { transform: translateX(-12vw); } to { transform: translateX(112vw); } }
+@keyframes qw-azure-reverie-driftB { from { transform: translateX(40vw); } to { transform: translateX(-90vw); } }
+
+/* ============================================================
+   GATE — white wax envelope on a porcelain sky
+   ============================================================ */
+.qw-source[data-source="celeste"] .gate {
+  position: fixed; inset: 0; z-index: 1000;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(195, 163, 104, 0.14), transparent 55%),
+    linear-gradient(180deg, #f6f3ec, var(--porcelain) 65%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2.1rem;
+  overflow: hidden;
+  transition: opacity 0.8s ease 0.55s, visibility 0.8s ease 0.55s;
+}
+.qw-source[data-source="celeste"] .gate.opening { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.qw-source[data-source="celeste"] .gate .clouds { position: absolute; }
+
+.qw-source[data-source="celeste"] .gate-langs { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; z-index: 2; }
+.qw-source[data-source="celeste"] .lang-pill {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase;
+  padding: 0.42rem 1.1rem; border-radius: 999px;
+  cursor: pointer; transition: all 0.3s ease;
+}
+.qw-source[data-source="celeste"] .lang-pill.active,.qw-source[data-source="celeste"] .lang-pill:hover { border-color: var(--champagne); color: var(--champagne-deep); background: rgba(195, 163, 104, 0.07); }
+
+/* ---- the white envelope ---- */
+.qw-source[data-source="celeste"] .envelope {
+  position: relative;
+  width: min(350px, 82vw);
+  aspect-ratio: 16 / 11;
+  cursor: pointer;
+  z-index: 2;
+  filter: drop-shadow(0 26px 50px rgba(58, 67, 80, 0.22));
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.45s ease;
+  animation: qw-azure-reverie-envFloat 6s ease-in-out infinite;
+}
+@keyframes qw-azure-reverie-envFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.qw-source[data-source="celeste"] .envelope:hover { transform: scale(1.025); filter: drop-shadow(0 34px 62px rgba(58, 67, 80, 0.28)); }
+
+.qw-source[data-source="celeste"] .env-back {
+  position: absolute; inset: 0;
+  border-radius: 7px;
+  background: linear-gradient(160deg, #f4efe4, #e9e2d2);
+}
+.qw-source[data-source="celeste"] .env-card {
+  position: absolute;
+  left: 8%; right: 8%; top: 7%; bottom: 16%;
+  border-radius: 3px;
+  background: linear-gradient(170deg, #ffffff, #faf6ee);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.15rem;
+  z-index: 2;
+  box-shadow: 0 2px 10px rgba(58, 67, 80, 0.14);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+.qw-source[data-source="celeste"] .envelope.open .env-card { transform: translateY(-55%); }
+.qw-source[data-source="celeste"] .env-c-mono { font-size: 1rem; color: var(--champagne-deep); letter-spacing: 0.1em; }
+.qw-source[data-source="celeste"] .env-c-names { font-family: var(--script); font-size: clamp(1rem, 4.4vw, 1.55rem); color: var(--ink); line-height: 1.2; }
+.qw-source[data-source="celeste"] .env-c-date { font-family: var(--sans); font-size: 0.52rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-soft); margin-top: 0.15rem; }
+
+.qw-source[data-source="celeste"] .env-front {
+  position: absolute; inset: 0;
+  border-radius: 7px;
+  z-index: 3;
+  background:
+    linear-gradient(120deg, transparent 49.4%, rgba(58, 67, 80, 0.07) 49.4%, rgba(58, 67, 80, 0.07) 50.6%, transparent 50.6%),
+    linear-gradient(-120deg, transparent 49.4%, rgba(58, 67, 80, 0.07) 49.4%, rgba(58, 67, 80, 0.07) 50.6%, transparent 50.6%),
+    linear-gradient(165deg, #fcf9f2, #efe9da);
+  clip-path: polygon(0 0, 50% 48%, 100% 0, 100% 100%, 0 100%);
+}
+.qw-source[data-source="celeste"] .env-flap {
+  position: absolute; inset: 0;
+  border-radius: 7px 7px 0 0;
+  z-index: 4;
+  background: linear-gradient(190deg, #f7f3ea, #ece5d4);
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top center;
+  transition: transform 0.75s cubic-bezier(0.55, 0, 0.45, 1);
+  box-shadow: inset 0 -1px 0 rgba(58, 67, 80, 0.08);
+}
+.qw-source[data-source="celeste"] .envelope.open .env-flap { transform: rotateX(190deg); z-index: 1; }
+
+/* champagne wax seal */
+.qw-source[data-source="celeste"] .wax-seal {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  width: 70px; height: 70px;
+  border-radius: 47% 53% 51% 49% / 52% 48% 52% 48%;
+  background:
+    radial-gradient(circle at 36% 30%, #dcc18b, var(--champagne) 55%, #93753c 100%);
+  box-shadow:
+    0 5px 16px rgba(58, 67, 80, 0.3),
+    inset 0 2px 5px rgba(255, 255, 255, 0.5),
+    inset 0 -3px 7px rgba(80, 60, 22, 0.35);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 1.05rem; color: #fffdf6;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px rgba(80, 60, 22, 0.5);
+  animation: qw-azure-reverie-sealPulse 2.8s ease-in-out infinite;
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+@keyframes qw-azure-reverie-sealPulse {
+  0%, 100% { box-shadow: 0 5px 16px rgba(58,67,80,0.3), inset 0 2px 5px rgba(255,255,255,0.5), inset 0 -3px 7px rgba(80,60,22,0.35), 0 0 0 0 rgba(195,163,104,0.4); }
+  50% { box-shadow: 0 5px 16px rgba(58,67,80,0.3), inset 0 2px 5px rgba(255,255,255,0.5), inset 0 -3px 7px rgba(80,60,22,0.35), 0 0 0 18px rgba(195,163,104,0); }
+}
+.qw-source[data-source="celeste"] .envelope.open .wax-seal { transform: translate(-50%, -50%) scale(0.3) rotate(40deg); opacity: 0; }
+
+.qw-source[data-source="celeste"] .gate-hint {
+  font-family: var(--sans);
+  font-size: 0.68rem; letter-spacing: 0.38em; text-transform: uppercase;
+  color: var(--ink-soft);
+  z-index: 2;
+  animation: qw-azure-reverie-hintBreathe 2.6s ease-in-out infinite;
+}
+@keyframes qw-azure-reverie-hintBreathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+/* ============================================================
+   FLOATING CONTROLS
+   ============================================================ */
+.qw-source[data-source="celeste"] .float-controls {
+  position: fixed; top: 1.1rem; right: 1.1rem; z-index: 200;
+  display: flex; gap: 0.55rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.6s ease 1.2s;
+}
+.qw-source[data-source="celeste"].invite-open .float-controls { opacity: 1; pointer-events: auto; }
+.qw-source[data-source="celeste"] .float-btn {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(255, 253, 249, 0.85);
+  border: 1px solid var(--line);
+  color: var(--champagne-deep);
+  font-family: var(--sans); font-size: 0.72rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.3s;
+}
+.qw-source[data-source="celeste"] .float-btn:hover { border-color: var(--champagne); }
+.qw-source[data-source="celeste"] .float-btn[hidden] { display: none; }
+.qw-source[data-source="celeste"] .float-btn.playing { animation: qw-azure-reverie-spin 6s linear infinite; }
+@keyframes qw-azure-reverie-spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   HERO — scenic film in a porcelain frame, tracking-in names
+   ============================================================ */
+.qw-source[data-source="celeste"] .hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 4rem 1.5rem 5rem;
+  z-index: 1;
+}
+.qw-source[data-source="celeste"] .hero-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.qw-source[data-source="celeste"] .hero-shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(249, 247, 243, 0.62), rgba(249, 247, 243, 0.06) 38%, rgba(249, 247, 243, 0.12) 70%, var(--porcelain) 99%);
+}
+.qw-source[data-source="celeste"] .hero-content { position: relative; z-index: 2; }
+
+.qw-source[data-source="celeste"] .hero-kicker {
+  font-family: var(--sans);
+  font-size: 0.68rem; letter-spacing: 0.46em; text-transform: uppercase;
+  color: var(--ink);
+}
+.qw-source[data-source="celeste"] .hero-names {
+  font-weight: 500;
+  font-size: clamp(2.7rem, 10.5vw, 4.8rem);
+  line-height: 1.16;
+  color: var(--ink);
+  margin: 1.3rem 0 0.6rem;
+  text-shadow: 0 2px 30px rgba(249, 247, 243, 0.9);
+}
+.qw-source[data-source="celeste"] .hero-names .track-in {
+  display: block;
+  letter-spacing: 0.42em;
+  filter: blur(6px);
+  opacity: 0;
+  transition: letter-spacing 2.4s cubic-bezier(0.16, 1, 0.3, 1), filter 1.6s ease, opacity 1.2s ease;
+}
+.qw-source[data-source="celeste"].invite-open .hero-names .track-in { letter-spacing: 0.1em; filter: blur(0); opacity: 1; }
+.qw-source[data-source="celeste"] .hero-names .amp {
+  display: block;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 0.46em;
+  color: var(--champagne-deep);
+  line-height: 1.3;
+  opacity: 0;
+  transition: opacity 1.4s ease 1s;
+}
+.qw-source[data-source="celeste"].invite-open .hero-names .amp { opacity: 1; }
+.qw-source[data-source="celeste"] .hero-date {
+  font-style: italic; font-size: 1.3rem; color: var(--ink);
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 1s ease 1.5s, transform 1s ease 1.5s;
+}
+.qw-source[data-source="celeste"] .hero-city {
+  font-family: var(--sans);
+  font-size: 0.7rem; letter-spacing: 0.42em; text-transform: uppercase;
+  color: var(--ink-soft); margin-top: 0.5rem;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 1s ease 1.8s, transform 1s ease 1.8s;
+}
+.qw-source[data-source="celeste"].invite-open .hero-date,.qw-source[data-source="celeste"].invite-open .hero-city { opacity: 1; transform: translateY(0); }
+.qw-source[data-source="celeste"] .hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  z-index: 2; color: var(--champagne-deep); font-size: 1.15rem;
+  animation: qw-azure-reverie-cue 2.2s ease-in-out infinite;
+}
+@keyframes qw-azure-reverie-cue { 0%, 100% { transform: translate(-50%, 0); opacity: 0.5; } 50% { transform: translate(-50%, 9px); opacity: 1; } }
+
+/* ============================================================
+   MARQUEE RIBBONS
+   ============================================================ */
+.qw-source[data-source="celeste"] .ribbon {
+  position: relative; z-index: 1;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+  padding: 0.85rem 0;
+  white-space: nowrap;
+}
+.qw-source[data-source="celeste"] .ribbon-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: qw-azure-reverie-ribbonMove 36s linear infinite;
+}
+.qw-source[data-source="celeste"] .ribbon.reverse .ribbon-track { animation-direction: reverse; }
+@keyframes qw-azure-reverie-ribbonMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.qw-source[data-source="celeste"] .ribbon span {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  letter-spacing: 0.12em;
+  padding: 0 1.4rem;
+}
+.qw-source[data-source="celeste"] .ribbon .rb-sep { color: var(--champagne); font-style: normal; }
+
+/* ============================================================
+   CONTENT
+   ============================================================ */
+.qw-source[data-source="celeste"] .invite { position: relative; z-index: 1; max-width: 660px; margin: 0 auto; padding: 0 1.5rem; }
+
+.qw-source[data-source="celeste"] .sect { padding: 4.6rem 0; text-align: center; }
+
+.qw-source[data-source="celeste"] .fade-in { opacity: 0; transform: translateY(26px); transition: opacity 1s ease, transform 1s ease; }
+.qw-source[data-source="celeste"] .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+.qw-source[data-source="celeste"] .label {
+  font-family: var(--sans);
+  font-size: 0.66rem; letter-spacing: 0.44em; text-transform: uppercase;
+  color: var(--champagne-deep); margin-bottom: 1.4rem;
+}
+
+/* kinetic letter-by-letter headings */
+.qw-source[data-source="celeste"] .kinetic { font-weight: 500; font-size: clamp(1.8rem, 6vw, 2.5rem); line-height: 1.2; margin-bottom: 1rem; }
+.qw-source[data-source="celeste"] .kinetic .k {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.55em) rotate(4deg);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--kd, 0s);
+}
+.qw-source[data-source="celeste"] .kinetic.on .k { opacity: 1; transform: translateY(0) rotate(0); }
+
+.qw-source[data-source="celeste"] .story-text {
+  font-style: italic;
+  font-size: 1.32rem;
+  line-height: 1.9;
+  max-width: 530px;
+  margin: 0 auto;
+}
+.qw-source[data-source="celeste"] .story-hash { font-family: var(--script); font-size: 1.7rem; color: var(--champagne-deep); margin-top: 1.4rem; }
+
+/* ============================================================
+   COUNTDOWN — monumental days in a rotating ring
+   ============================================================ */
+.qw-source[data-source="celeste"] .count-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+.qw-source[data-source="celeste"] .count-ring {
+  position: relative;
+  width: clamp(190px, 52vw, 240px);
+  aspect-ratio: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.qw-source[data-source="celeste"] .count-ring::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 1px dashed var(--champagne);
+  opacity: 0.55;
+  animation: qw-azure-reverie-ringSpin 60s linear infinite;
+}
+.qw-source[data-source="celeste"] .count-ring::after {
+  content: "";
+  position: absolute; inset: 13px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 249, 0.6);
+  z-index: -1;
+}
+@keyframes qw-azure-reverie-ringSpin { to { transform: rotate(360deg); } }
+.qw-source[data-source="celeste"] .cd-days { font-size: clamp(3.6rem, 13vw, 5rem); font-weight: 500; line-height: 1; color: var(--ink); }
+.qw-source[data-source="celeste"] .cd-days-label {
+  font-family: var(--sans);
+  font-size: 0.64rem; letter-spacing: 0.42em; text-transform: uppercase;
+  color: var(--champagne-deep);
+  margin-top: 0.5rem;
+}
+.qw-source[data-source="celeste"] .cd-line { font-style: italic; font-size: 1.05rem; color: var(--ink-soft); }
+.qw-source[data-source="celeste"] .cd-line .n { color: var(--ink); font-style: normal; }
+
+/* ============================================================
+   CHAPTERS — roman numeral events
+   ============================================================ */
+.qw-source[data-source="celeste"] .chapter { padding: 2.6rem 0; position: relative; }
+.qw-source[data-source="celeste"] .chapter + .chapter::before {
+  content: "";
+  position: absolute; top: 0; left: 50%;
+  width: 1px; height: 0;
+  background: linear-gradient(180deg, transparent, var(--champagne), transparent);
+  transition: height 1.1s ease 0.2s;
+}
+.qw-source[data-source="celeste"] .chapter.visible + .chapter.visible::before { height: 2.2rem; transform: translateY(-2.6rem); }
+.qw-source[data-source="celeste"] .ch-numeral {
+  font-size: 1.1rem;
+  letter-spacing: 0.5em;
+  color: var(--champagne-deep);
+  margin-bottom: 0.6rem;
+}
+.qw-source[data-source="celeste"] .ch-name { font-weight: 500; font-size: 1.75rem; line-height: 1.25; }
+.qw-source[data-source="celeste"] .ch-when {
+  font-family: var(--sans);
+  font-size: 0.7rem; letter-spacing: 0.34em; text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0.5rem 0 0.3rem;
+}
+.qw-source[data-source="celeste"] .ch-detail { font-style: italic; color: var(--ink-soft); font-size: 1.02rem; }
+
+/* ============================================================
+   VENUE SHOWCASE
+   ============================================================ */
+.qw-source[data-source="celeste"] .venue-frame {
+  position: relative;
+  margin: 2.4rem auto 0;
+  border: 1px solid var(--line);
+  outline: 1px solid var(--line);
+  outline-offset: 7px;
+  background: var(--card);
+  padding: 9px;
+  box-shadow: 0 26px 60px rgba(58, 67, 80, 0.16);
+}
+.qw-source[data-source="celeste"] .venue-window { overflow: hidden; position: relative; aspect-ratio: 16 / 10; }
+.qw-source[data-source="celeste"] .venue-window img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  animation: qw-azure-reverie-kenburns 26s ease-in-out infinite alternate;
+}
+@keyframes qw-azure-reverie-kenburns {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.14) translate(-2.5%, -2%); }
+}
+.qw-source[data-source="celeste"] .venue-name { font-weight: 500; font-size: 2rem; margin-top: 1.8rem; }
+.qw-source[data-source="celeste"] .venue-addr {
+  font-family: var(--sans);
+  font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--ink-soft); margin-top: 0.2rem;
+}
+.qw-source[data-source="celeste"] .venue-note { font-style: italic; font-size: 1rem; color: var(--ink-soft); max-width: 480px; margin: 1.4rem auto 0; }
+.qw-source[data-source="celeste"] .btn-line {
+  display: inline-block; margin-top: 1.8rem;
+  font-family: var(--sans);
+  font-size: 0.68rem; letter-spacing: 0.34em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none;
+  border: 1px solid var(--ink);
+  padding: 0.9rem 2.3rem;
+  transition: all 0.3s ease;
+  background: rgba(255, 253, 249, 0.6);
+}
+.qw-source[data-source="celeste"] .btn-line:hover { background: var(--ink); color: var(--porcelain); }
+
+/* ============================================================
+   NOTES — dress code & gifts
+   ============================================================ */
+.qw-source[data-source="celeste"] .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 2.4rem; }
+.qw-source[data-source="celeste"] .note-card {
+  background: rgba(255, 253, 249, 0.75);
+  border: 1px solid var(--line);
+  padding: 2.3rem 1.8rem;
+}
+.qw-source[data-source="celeste"] .note-card h3 { font-weight: 500; font-size: 1.4rem; }
+.qw-source[data-source="celeste"] .note-card h3::after {
+  content: ""; display: block;
+  width: 34px; height: 1px;
+  background: var(--champagne);
+  margin: 0.7rem auto 0.9rem;
+}
+.qw-source[data-source="celeste"] .note-card p { font-style: italic; font-size: 0.98rem; color: var(--ink-soft); }
+
+/* ============================================================
+   RSVP — engraved stationery
+   ============================================================ */
+.qw-source[data-source="celeste"] .stationery {
+  margin-top: 2.4rem;
+  background: var(--card);
+  border: 1px solid var(--champagne);
+  outline: 1px solid var(--line);
+  outline-offset: 6px;
+  box-shadow: 0 24px 60px rgba(58, 67, 80, 0.14), inset 0 0 0 5px var(--card), inset 0 0 0 6px var(--line);
+  padding: 2.8rem 2.3rem;
+  text-align: left;
+}
+.qw-source[data-source="celeste"] .stationery-mono {
+  text-align: center;
+  font-size: 1.15rem;
+  letter-spacing: 0.3em;
+  color: var(--champagne-deep);
+  margin-bottom: 1.8rem;
+}
+.qw-source[data-source="celeste"] .r-field { margin-bottom: 1.3rem; }
+.qw-source[data-source="celeste"] .r-field label {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.6rem; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 0.35rem;
+}
+.qw-source[data-source="celeste"] .r-field input,.qw-source[data-source="celeste"] .r-field select,.qw-source[data-source="celeste"] .r-field textarea {
+  width: 100%;
+  background: transparent;
+  border: none; border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font-family: var(--serif); font-size: 1.1rem; color: var(--ink);
+  padding: 0.45rem 0.1rem;
+  transition: border-color 0.3s;
+}
+.qw-source[data-source="celeste"] .r-field input:focus,.qw-source[data-source="celeste"] .r-field select:focus,.qw-source[data-source="celeste"] .r-field textarea:focus { outline: none; border-color: var(--champagne); }
+.qw-source[data-source="celeste"] .r-field textarea { min-height: 76px; resize: vertical; }
+.qw-source[data-source="celeste"] .r-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+
+.qw-source[data-source="celeste"] .attend-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.4rem; }
+.qw-source[data-source="celeste"] .attend-btn {
+  background: none;
+  border: 1px solid var(--line);
+  font-family: var(--serif); font-size: 1.02rem; font-style: italic;
+  color: var(--ink-soft);
+  padding: 0.85rem 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.qw-source[data-source="celeste"] .attend-btn.selected { border-color: var(--champagne); color: var(--ink); background: rgba(195, 163, 104, 0.08); }
+
+.qw-source[data-source="celeste"] .rsvp-submit {
+  width: 100%;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--porcelain);
+  font-family: var(--sans);
+  font-size: 0.7rem; letter-spacing: 0.34em; text-transform: uppercase;
+  padding: 1.05rem;
+  cursor: pointer;
+  margin-top: 0.4rem;
+  transition: background 0.3s, color 0.3s;
+}
+.qw-source[data-source="celeste"] .rsvp-submit:hover { background: transparent; color: var(--ink); }
+.qw-source[data-source="celeste"] .rsvp-submit:disabled { opacity: 0.5; cursor: wait; }
+
+.qw-source[data-source="celeste"] .rsvp-deadline { font-style: italic; font-size: 0.98rem; color: var(--ink-soft); }
+.qw-source[data-source="celeste"] .rsvp-status { margin-top: 1.1rem; text-align: center; font-size: 0.95rem; display: none; font-family: var(--sans); }
+.qw-source[data-source="celeste"] .rsvp-status.ok { display: block; color: #5a7a52; }
+.qw-source[data-source="celeste"] .rsvp-status.err { display: block; color: #a05252; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.qw-source[data-source="celeste"] .invite-footer { position: relative; z-index: 1; padding: 4rem 0 2.8rem; text-align: center; }
+.qw-source[data-source="celeste"] .footer-script { font-family: var(--script); font-size: 2.1rem; color: var(--champagne-deep); }
+.qw-source[data-source="celeste"] .footer-brand {
+  margin-top: 2rem;
+  font-family: var(--sans);
+  font-size: 0.62rem; letter-spacing: 0.32em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.qw-source[data-source="celeste"] .footer-brand a { color: var(--champagne-deep); text-decoration: none; }
+
+/* admin panel */
+.qw-source[data-source="celeste"] .admin-panel {
+  position: fixed; inset: auto 0 0 0; z-index: 500;
+  background: var(--card);
+  border-top: 2px solid var(--ink);
+  padding: 1.4rem 1.6rem 1.8rem;
+  max-height: 50vh; overflow: auto;
+  display: none;
+  font-family: var(--sans);
+}
+.qw-source[data-source="celeste"] .admin-panel.show { display: block; }
+.qw-source[data-source="celeste"] .admin-panel h3 { font-family: var(--serif); margin-bottom: 0.7rem; }
+.qw-source[data-source="celeste"] .admin-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.qw-source[data-source="celeste"] .admin-table th,.qw-source[data-source="celeste"] .admin-table td { border: 1px solid var(--line); padding: 0.45rem 0.65rem; text-align: left; }
+.qw-source[data-source="celeste"] .admin-table th { color: var(--champagne-deep); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.66rem; }
+.qw-source[data-source="celeste"] .admin-actions { margin-top: 0.9rem; display: flex; gap: 0.8rem; }
+.qw-source[data-source="celeste"] .admin-actions button {
+  background: none; border: 1px solid var(--ink); color: var(--ink);
+  font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 0.5rem 1.2rem; cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .qw-source[data-source="celeste"] .sect { padding: 3.4rem 0; }
+  .qw-source[data-source="celeste"] .r-row,.qw-source[data-source="celeste"] .attend-toggle,.qw-source[data-source="celeste"] .notes { grid-template-columns: 1fr; }
+  .qw-source[data-source="celeste"] .stationery { padding: 2.2rem 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qw-source[data-source="celeste"] .hero-video { display: none; }
+  .qw-source[data-source="celeste"] .hero { background: var(--porcelain) url("/templates/cinematic/source/assets/d38774a132081b904b6e4cff.jpg") center / cover no-repeat; }
+  .qw-source[data-source="celeste"] .cloud,.qw-source[data-source="celeste"] .ribbon-track,.qw-source[data-source="celeste"] .venue-window img,.qw-source[data-source="celeste"] .count-ring::before { animation: none; }
+  .qw-source[data-source="celeste"] .hero-names .track-in { letter-spacing: 0.1em; filter: none; opacity: 1; transition: none; }
+}
