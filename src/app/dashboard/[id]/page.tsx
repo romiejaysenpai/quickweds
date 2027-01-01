@@ -1,5 +1,6 @@
 'use client';
 
+import { dashboardRsvpStatus, guestPartySize, summarizeDashboardRsvps } from '@/lib/guest-counts';
 import { calculatePlannerBudget } from '@/lib/planner-budget';
 import { isRsvpDeadlineExpired } from '@/lib/rsvp-deadline';
 
@@ -283,23 +284,10 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
 
     // Computed stats
     const stats = useMemo(() => {
-        const confirmed = rsvps.filter(r => r.rsvp_status === 'confirmed' || r.rsvp_status === 'confirmed_manual' || r.attendance === 'Yes');
-        const declined = rsvps.filter(r => r.rsvp_status === 'declined' || r.attendance === 'No');
-        const pending = rsvps.filter(r => r.rsvp_status === 'pending');
-
-        const totalGuests = confirmed.reduce((acc, r) => acc + (r.num_guests || 1), 0);
-        const totalChildren = confirmed.reduce((acc, r) => acc + (r.children_count || 0), 0);
+        const summary = summarizeDashboardRsvps(rsvps);
         const invitedCount = rsvps.filter(r => r.invitation_sent).length;
         const seatedCount = rsvps.filter(r => r.table_assignment).length;
         const groupedCount = rsvps.filter(r => r.guest_group).length;
-
-        // Meal preferences (only confirmed guests)
-        const meals: Record<string, number> = {};
-        confirmed.forEach(r => {
-            const pref = r.meal_preference || 'No Preference';
-            const count = Math.max(1, Number(r.num_guests || 1));
-            meals[pref] = (meals[pref] || 0) + count;
-        });
 
         const groups: Record<string, number> = {};
         rsvps.forEach((rsvp) => {
@@ -317,18 +305,17 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
         const budgetPercent = totalBudget > 0 ? Math.min(100, Math.round((totalCommitted / totalBudget) * 100)) : 0;
 
         return {
-            confirmed: cachedCounters?.confirmed ?? confirmed.length,
-            declined: cachedCounters?.declined ?? declined.length,
-            pending: cachedCounters?.pending ?? pending.length,
-            totalGuests: cachedCounters?.totalGuests ?? totalGuests,
-            totalChildren,
+            confirmedRsvps: cachedCounters?.confirmed ?? summary.confirmed,
+            declined: cachedCounters?.declined ?? summary.declined,
+            pending: cachedCounters?.pending ?? summary.pending,
+            confirmedGuests: cachedCounters?.totalGuests ?? summary.totalGuests,
             invitedCount,
             seatedCount,
             groupedCount,
-            meals: cachedCounters?.mealChoices ?? meals,
+            meals: cachedCounters?.mealChoices ?? summary.mealChoices,
             groups,
             songs,
-            total: cachedCounters?.totalRsvps ?? rsvps.length,
+            total: cachedCounters?.totalRsvps ?? summary.totalRsvps,
             totalBudget,
             totalSpent: totalCommitted, // Using Committed as "Spent" for the dashboard overview
             remainingBudget,
@@ -347,10 +334,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                 getGuestGroupLabel(r.guest_group),
                 r.plus_one_name,
             ].some((value) => (value || '').toLowerCase().includes(normalizedQuery));
-            let matchStatus = true;
-            if (filterStatus === 'confirmed') matchStatus = r.rsvp_status === 'confirmed' || r.rsvp_status === 'confirmed_manual' || r.attendance === 'Yes';
-            else if (filterStatus === 'declined') matchStatus = r.rsvp_status === 'declined' || r.attendance === 'No';
-            else if (filterStatus === 'pending') matchStatus = r.rsvp_status === 'pending';
+            const matchStatus = filterStatus === 'all' || dashboardRsvpStatus(r) === filterStatus;
             const matchGroup = groupFilter === 'all' ? true : r.guest_group === groupFilter;
             const matchInvitation = invitationFilter === 'all'
                 ? true
@@ -698,7 +682,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
     }
 
     // Pie chart angles
-    const attendPct = stats.total > 0 ? (stats.confirmed / stats.total) * 100 : 0;
+    const attendPct = stats.total > 0 ? (stats.confirmedRsvps / stats.total) * 100 : 0;
     const declinePct = stats.total > 0 ? (stats.declined / stats.total) * 100 : 0;
     const pendingPct = stats.total > 0 ? (stats.pending / stats.total) * 100 : 0;
 
@@ -1111,7 +1095,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                             <div className="sm:hidden grid grid-cols-2 gap-2 mb-4">
                                 <div className="p-4 rounded-3xl bg-white border border-border soft-shadow text-center">
                                     <p className="text-[7px] uppercase font-black tracking-widest text-text-secondary/50 mb-0.5">Guests</p>
-                                    <p className="text-2xl font-serif font-bold text-primary">{stats.confirmed}</p>
+                                    <p className="text-2xl font-serif font-bold text-primary">{stats.confirmedGuests}</p>
                                     <p className="text-[7px] font-bold text-text-secondary/40 uppercase tracking-widest">Confirmed</p>
                                 </div>
                                 {canManageFinances && <div className="p-4 rounded-3xl bg-white border border-border soft-shadow text-center">
@@ -1129,29 +1113,29 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                     <div className="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                                         <Users className="w-5 h-5 text-primary" />
                                     </div>
-                                    <p className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-foreground">{stats.totalGuests}</p>
-                                    <p className="text-[8px] sm:text-[10px] uppercase tracking-[0.2em] font-black text-text-secondary/40">Total Guests</p>
+                                    <p className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-foreground">{stats.confirmedGuests}</p>
+                                    <p className="text-[8px] sm:text-[10px] uppercase tracking-[0.2em] font-black text-text-secondary/40">Confirmed Guests</p>
                                 </div>
                                 <div className="group p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-border soft-shadow text-center hover:border-green-500/30 transition-all">
                                     <div className="w-10 h-10 rounded-full bg-green-500/5 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                                         <CheckCircle2 className="w-5 h-5 text-green-500" />
                                     </div>
-                                    <p className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-foreground">{stats.confirmed}</p>
-                                    <p className="text-[8px] sm:text-[10px] uppercase tracking-[0.2em] font-black text-text-secondary/40">Confirmed</p>
+                                    <p className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-foreground">{stats.confirmedRsvps}</p>
+                                    <p className="text-[8px] sm:text-[10px] uppercase tracking-[0.2em] font-black text-text-secondary/40">Confirmed RSVPs</p>
                                 </div>
                                 <div className="group p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-border soft-shadow text-center hover:border-red-400/30 transition-all">
                                     <div className="w-10 h-10 rounded-full bg-red-400/5 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                                         <X className="w-5 h-5 text-red-400" />
                                     </div>
                                     <p className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-foreground">{stats.declined}</p>
-                                    <p className="text-[8px] sm:text-[10px] uppercase tracking-[0.2em] font-black text-text-secondary/40">Declined</p>
+                                    <p className="text-[8px] sm:text-[10px] uppercase tracking-[0.2em] font-black text-text-secondary/40">Declined RSVPs</p>
                                 </div>
                                 <div className="group p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-border soft-shadow text-center hover:border-amber-500/30 transition-all">
                                     <div className="w-10 h-10 rounded-full bg-amber-500/5 flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
                                         <AlertCircle className="w-5 h-5 text-amber-500" />
                                     </div>
                                     <p className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-foreground">{stats.pending}</p>
-                                    <p className="text-[8px] sm:text-[10px] uppercase tracking-[0.2em] font-black text-text-secondary/40">Pending</p>
+                                    <p className="text-[8px] sm:text-[10px] uppercase tracking-[0.2em] font-black text-text-secondary/40">Pending RSVPs</p>
                                 </div>
                             </div>
                         )}
@@ -1241,7 +1225,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                             <div className="flex items-center gap-3">
                                                 <div className="w-3 h-3 rounded-full bg-green-500 shadow-sm" />
                                                 <div>
-                                                    <p className="text-xs font-black text-foreground">{stats.confirmed}</p>
+                                                    <p className="text-xs font-black text-foreground">{stats.confirmedRsvps}</p>
                                                     <p className="text-[8px] font-bold uppercase text-text-secondary/50">Confirmed</p>
                                                 </div>
                                             </div>
@@ -1276,7 +1260,7 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                                     <span className="text-primary">{count} guests</span>
                                                 </div>
                                                 <div className="h-1.5 bg-neutral/20 rounded-full overflow-hidden">
-                                                    <div className="h-full bg-primary rounded-full transition-all duration-1000" style={{ width: `${Math.min(100, stats.totalGuests > 0 ? (count / stats.totalGuests) * 100 : 0)}%` }} />
+                                                    <div className="h-full bg-primary rounded-full transition-all duration-1000" style={{ width: `${Math.min(100, stats.confirmedGuests > 0 ? (count / stats.confirmedGuests) * 100 : 0)}%` }} />
                                                 </div>
                                             </div>
                                         )) : (
@@ -1397,7 +1381,10 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                                 </tr>
                                             </thead>
                                             <tbody className="divide-y divide-border/50">
-                                                {filteredRsvps.slice(0, visibleCount).map((rsvp) => (
+                                                {filteredRsvps.slice(0, visibleCount).map((rsvp) => {
+                                                    const status = dashboardRsvpStatus(rsvp);
+                                                    const partySize = guestPartySize(rsvp);
+                                                    return (
                                                     <tr key={rsvp.id} className="hover:bg-neutral/30 transition-colors group/row">
                                                         <td className="px-3 sm:px-6 py-3 sm:py-5">
                                                             <div className="flex items-center gap-3 sm:gap-4">
@@ -1407,18 +1394,18 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                                                 <div>
                                                                     <p className="font-bold text-foreground text-xs sm:text-sm truncate max-w-[120px] sm:max-w-none">{rsvp.guest_name}</p>
                                                                     <p className="text-[10px] text-text-secondary/40 truncate italic max-w-[120px] sm:max-w-none">{rsvp.guest_email || 'No email provided'}</p>
-                                                                    {rsvp.num_guests > 1 && <span className="text-[7px] bg-primary/5 text-primary px-1.5 py-0.5 rounded font-black mt-1 inline-block uppercase tracking-widest">+{rsvp.num_guests - 1} party</span>}
+                                                                    {partySize > 1 && <span className="text-[7px] bg-primary/5 text-primary px-1.5 py-0.5 rounded font-black mt-1 inline-block uppercase tracking-widest">+{partySize - 1} party</span>}
                                                                 </div>
                                                             </div>
                                                         </td>
                                                         <td className="px-3 sm:px-6 py-3 sm:py-5">
                                                             <span className={`px-2 py-1 rounded-full text-[8px] font-black uppercase tracking-tighter sm:tracking-widest ${
-                                                                (rsvp.rsvp_status === 'confirmed' || rsvp.attendance === 'Yes') ? 'bg-emerald-50 text-emerald-600' :
-                                                                (rsvp.rsvp_status === 'declined' || rsvp.attendance === 'No') ? 'bg-red-50 text-red-600' :
+                                                                status === 'confirmed' ? 'bg-emerald-50 text-emerald-600' :
+                                                                status === 'declined' ? 'bg-red-50 text-red-600' :
                                                                 'bg-amber-50 text-amber-600'
                                                             }`}>
-                                                                { (rsvp.rsvp_status === 'confirmed' || rsvp.attendance === 'Yes') ? 'YES' :
-                                                                  (rsvp.rsvp_status === 'declined' || rsvp.attendance === 'No') ? 'NO' : '?' }
+                                                                { status === 'confirmed' ? 'YES' :
+                                                                  status === 'declined' ? 'NO' : '?' }
                                                             </span>
                                                         </td>
                                                         <td className="px-3 sm:px-6 py-3 sm:py-5 hidden sm:table-cell">
@@ -1440,7 +1427,8 @@ export default function DashboardPage({ params }: { params: Promise<{ id: string
                                                             )}
                                                         </td>
                                                     </tr>
-                                                ))}
+                                                    );
+                                                })}
                                             </tbody>
                                         </table>
                                         {filteredRsvps.length === 0 && (

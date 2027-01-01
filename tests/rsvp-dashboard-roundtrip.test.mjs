@@ -144,3 +144,40 @@ test('dashboard denies non-managers and unknown weddings before reading private 
     assert.equal((await app.dashboard('foreign-wedding')).status, 404);
     assert.equal(db.state.reads.includes('rsvps'), false);
 });
+
+test('dashboard separates 74 confirmed guests from 68 confirmed invitations on fresh and cached reads', async () => {
+    const rows = [
+        ...Array.from({ length: 68 }, (_, i) => ({
+            rsvp_status: 'confirmed', attendance: 'Yes', num_guests: i < 6 ? 2 : 1,
+        })),
+        { rsvp_status: 'pending', attendance: 'Yes', num_guests: 1 },
+        { rsvp_status: 'declined', attendance: 'No', num_guests: 1 },
+    ];
+    const db = database({}, rows.map(row => ({ ...row, wedding_id: privateWedding.id })));
+    const app = integration(db);
+    for (let read = 0; read < 2; read++) {
+        const { counters } = await (await app.dashboard()).json();
+        assert.equal(counters.totalGuests, 74);
+        assert.equal(counters.confirmed, 68);
+        assert.equal(counters.pending, 1);
+        assert.equal(counters.declined, 1);
+        assert.equal(counters.totalRsvps, 70);
+        assert.equal(counters.mealChoices['No Preference'], 74);
+    }
+    assert.equal(db.state.writes.length, 0);
+});
+
+test('manual, legacy and named plus-ones count once and conflicting declines stay out', () => {
+    const { summarizeDashboardRsvps } = load('src/lib/guest-counts.ts', {});
+    const pair = { plus_one_allowed: true, plus_one_name: 'Companion', plus_one_rsvp_status: 'confirmed' };
+    const counts = summarizeDashboardRsvps([
+        { ...pair, num_guests: 2, rsvp_status: 'confirmed_manual' },
+        { ...pair, num_guests: 1, attendance: 'Yes' },
+        { ...pair, num_guests: 1, attendance: 'Yes', plus_one_rsvp_status: 'declined' },
+        { rsvp_status: 'declined', attendance: 'Yes', num_guests: 4 },
+        { rsvp_status: 'confirmed', attendance: 'No', num_guests: 5 },
+    ]);
+    assert.equal(counts.totalGuests, 5);
+    assert.equal(counts.confirmed, 3);
+    assert.equal(counts.declined, 2);
+});

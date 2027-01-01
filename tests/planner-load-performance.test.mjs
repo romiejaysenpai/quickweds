@@ -4,6 +4,11 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 
+const guestCounts = {};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/lib/guest-counts.ts', 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, { exports: guestCounts });
+
 const routeFile = 'src/app/api/planner/load/route.ts';
 const request = { url: 'https://example.test/api/planner/load?weddingId=wedding' };
 const owner = { id: 'owner', email: 'owner@example.test', email_confirmed_at: '2026-01-01' };
@@ -55,7 +60,8 @@ function fixture({ user = owner, collaborator = { status: 'accepted', role: 'par
             { num_guests: 2, rsvp_status: 'confirmed' },
             { num_guests: 3, rsvp_status: 'confirmed_manual' },
             { num_guests: 0, attendance: 'Yes' },
-            { num_guests: 9, rsvp_status: 'declined' },
+            { num_guests: 9, rsvp_status: 'declined', attendance: 'Yes' },
+            { num_guests: 4, rsvp_status: 'pending', attendance: 'Yes' },
           ] : [{ id: table }];
       return { data, error: null };
     };
@@ -71,6 +77,7 @@ function fixture({ user = owner, collaborator = { status: 'accepted', role: 'par
     return query;
   } };
   const mocks = {
+    '@/lib/guest-counts': guestCounts,
     'next/server': { NextResponse: { json: (data, options) => Response.json(data, options) } },
     '@/lib/api-rate-limit': { getAuthenticatedRequest: async () => { await authGate?.promise; return { user }; } },
     '@/lib/admin': { isKnownAdminEmail: () => false },

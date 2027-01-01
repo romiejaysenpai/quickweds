@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "NODE_OPTIONS='--dns-result-order=ipv4first' next dev -H 0.0.0.0 -p 3000",
-    "build": "next build && node scripts/prepare-standalone.mjs",
+    "build": "node scripts/check-invite-schema.mjs && next build && node scripts/prepare-standalone.mjs",
     "start": "next start",
     "lint": "eslint",
     "test:smoke": "playwright test tests/predeploy-smoke.spec.ts",

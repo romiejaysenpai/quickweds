@@ -48,6 +48,9 @@ test("catering excludes declines and unresolved event responses, and CSV neutral
   assert.equal(report.parties, 1);
   assert.equal(report.unresolved, 1);
   assert.equal(summarizeCatering(guests).people, 5);
+  const pending = { id: "pending", rsvp_status: "pending", attendance: "Yes", num_guests: 4 };
+  assert.equal(summarizeCatering([...guests, pending]).people, 5);
+  assert.equal(summarizeCatering([...guests, pending]).unresolved, 1);
   assert.equal(summarizeCatering([...guests, {id:"pending",rsvp_status:"pending"}], "dinner").unresolved, 2);
   assert.equal(csvCell('=HYPERLINK("bad")'), '"\'=HYPERLINK(""bad"")"');
   assert.equal(csvCell("Alice, Bob"), '"Alice, Bob"');
